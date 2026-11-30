@@ -80,4 +80,4 @@ Hai video: short hoạt hình "tên trộm chỉ dịch đồ đạc" (9:16, 58 
 - Rối phượng hoàng: người dùng chê bản đầu "hiền, như con gà" (đầu tròn, mỏ tam giác, chân que) và viền `sketch` "mờ, đứt". Sửa: đầu chim ưng góc cạnh, cổ dày có bờm, thân to, chân giáp lông vuốt đen đứng trước sau, nét mực liền cho từng mảnh. Bắt đầu nhân vật mới từ dáng uy nghiêm và nét liền ngay bản đầu.
 - Ảnh mẫu 6 góc tạo bằng ChatGPT (người dùng tự tạo) rất hợp làm khuôn cho rối cắt giấy; dùng prompt có "flat cut-paper puppet, visible joint pins", ghi thông số rút từ ảnh vào thiết kế.
 - Đánh giá độ nét bằng still `--scale=2`; ảnh crop phóng to từ bảng nhỏ luôn trông mờ.
-- `pixguard.sh check`: so 7 khung #001/#002/vs01 với `out/base/` sau mỗi lần sửa file dùng chung.
+- `pixguard.sh check`: so 10 khung #001/#002/vs01 với `out/base/` sau mỗi lần sửa file dùng chung.

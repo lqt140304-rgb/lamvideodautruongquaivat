@@ -14,7 +14,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - KHÔNG đọc hay in `D:\lamvideoquaivat\.env` (khoá ElevenLabs). `src/eleven.py` tự đọc file này.
 - Tập đã duyệt không được đổi: #001 (Short001 = 2828 khung), #002 (Short002 = 2747 khung).
   - Mọi kiểu mới phải là tuỳ chọn bật thêm (prop / cờ), mặc định giữ nguyên.
-  - Sửa file dùng chung xong thì so pixel với ảnh gốc ở `spike-remotion/out/base/` (chụp bằng 4.0.547): chạy `bash pixguard.sh check` trong spike-remotion (7 khung của #001, #002, vs01; báo `DIFF` thì dừng lại xem). `pixguard.sh base` chỉ chụp ảnh gốc còn thiếu, không ghi đè. Ảnh cũ của 4.0.300 nằm ở `out/base_4.0.300/`.
+  - Sửa file dùng chung xong thì so pixel với ảnh gốc ở `spike-remotion/out/base/` (chụp bằng 4.0.547): chạy `bash pixguard.sh check` trong spike-remotion (10 khung của #001, #002, vs01; báo `DIFF` thì dừng lại xem). `pixguard.sh base` chỉ chụp ảnh gốc còn thiếu, không ghi đè. Ảnh cũ của 4.0.300 nằm ở `out/base_4.0.300/`.
 - Không tạo lại giọng đọc đã có; giọng mới chỉ tạo cho câu mới. Tiếng động và nhạc: mỗi file chỉ tạo 1 lần.
   - Các lệnh này đều bỏ qua file đã tồn tại.
 - Không cài thêm npm ngoài các gói đã có: `remotion`, `@remotion/cli`, `@remotion/noise`, `@remotion/transitions`, đều bản 4.0.547 (nâng cấp từ 4.0.300 ngày 2026-11-30).
@@ -57,7 +57,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - Dàn dựng mượn từ anime (từ vs02). Giữ nét rối cắt giấy, KHÔNG đổi sang nét vẽ anime:
   - chiêu đặc biệt: gồng (tối màn, đường tốc độ toả ra từ nhân vật, hào quang màu nhân vật) → chữ tên chiêu lớn đập ngang màn kèm dấu triện và tiếng hô → tung chiêu;
   - khung va chạm kiểu tranh in: 2–3 khung giản màu thành nét mực, cho đòn quyết định, tối đa 1 lần mỗi hiệp;
-  - cận mắt loé sáng trước đòn lớn, tối đa 1 lần mỗi hiệp;
+  - cận mắt loé sáng trước đòn lớn, tối đa 1 lần mỗi hiệp và tối đa 3 lần cả tập (tính gộp cả cận mắt thường);
   - màn biến hình cho khoảnh khắc lớn nhất tập (ví dụ phượng hoàng tái sinh), có nhạc riêng;
   - đường tốc độ nhẹ khi bổ nhào, không phủ kín màn;
   - tính cách thể hiện qua dáng diễn và lời dẫn, nhân vật không nói;

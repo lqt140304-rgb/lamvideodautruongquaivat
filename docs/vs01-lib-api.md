@@ -1,5 +1,7 @@
 # vs01 toolkit — API reference (scene builders)
 
+> Chỉ áp dụng cho vs01. Từ vs02 rối dùng nét mực liền (`ink="solid"` + `stroke` riêng mỗi mảnh), KHÔNG dùng `ink="sketch"`: xem CLAUDE.md mục Phong cách.
+
 Everything lives in `D:\lamvideoquaivat\spike-remotion\src`. Composition is 1920×1080, 30 fps. All times are **seconds**
 (design clock, `t = f / 30`) unless a prop is named `f` (frames). `k` is always a 0..1 strength/progress.
 Episodes 001/002 are pixel-identical (all additions are opt-in props with old defaults).

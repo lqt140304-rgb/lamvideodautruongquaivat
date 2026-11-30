@@ -22,7 +22,7 @@ Dùng ở bước 4 (dựng cảnh) và bước 5 (kiểm tra) của "Quy trình
 - **Kiến trúc phương Đông, dấu hiệu torii cần tránh:** hai cột đỏ son, xà ngang dài chìa ra hai bên, khoảng trống giữa các cột, mái treo không có tường đỡ. Tam quan Việt cần gian bên xây kín (tường vôi, ô cửa tròn, hồi văn), cột gỗ hoặc đá, mái đặt trên tường. Lỗi này đã gặp ở `Gate` trong `epvs01/scenes/Round3.tsx` (cảnh 40, 41, 50). vs01 đã duyệt: chỉ ghi để tham khảo, không sửa.
 - **Duyệt nhanh bằng ảnh tĩnh:** ảnh xám còn tách được 3 lớp; tô đen cả rối ở 3 nhịp chuẩn bị, ra đòn, trúng đòn vẫn tách được đầu, móng, đuôi; thu nhỏ cỡ điện thoại vẫn đọc được mặt.
 - **Nét mực (từ vs02).** Mỗi mảnh rối một nét liền, sắc; viền ngoài đậm hơn nét trong; không nét đứt. Viền `sketch` chỉ còn ở vs01. Kiểm bằng still `--scale=2`.
-- **Dàn dựng anime (từ vs02).** Gồng chiêu, chữ tên chiêu, khung va chạm tranh in, cận mắt loé, màn biến hình: danh sách và hạn mức ở CLAUDE.md mục Phong cách. Mỗi lần gồng khoảng 1–1,5 s; khung in và cận mắt mỗi thứ tối đa 1 lần mỗi hiệp.
+- **Dàn dựng anime (từ vs02).** Gồng chiêu, chữ tên chiêu, khung va chạm tranh in, cận mắt loé, màn biến hình: danh sách và hạn mức ở CLAUDE.md mục Phong cách. Mỗi lần gồng khoảng 1–1,5 s; khung in và cận mắt mỗi thứ tối đa 1 lần mỗi hiệp; cận mắt tối đa 3 lần cả tập.
 - **Ảnh tham chiếu ở `docs/ref-frames/` chỉ để trên máy** (đã chặn trong `.gitignore`, repo công khai). Link tới các ảnh đó trên GitHub sẽ không mở được.
 
 ## Bài học từ nguồn tham khảo

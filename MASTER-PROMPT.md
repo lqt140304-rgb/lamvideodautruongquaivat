@@ -31,16 +31,14 @@ Dự án đã chuyển từ ảnh tư liệu + PIL sang rối cắt giấy 2.5D 
 - Màu nhãn vàng đồng `#D6AC5C`, chữ kem `#F0E4C8`; font có đủ dấu tiếng Việt, tiêu đề có chân, phụ đề không chân đậm có viền.
 - Đồ hoạ giải phẫu, bản đồ, thẻ chỉ số vẽ bằng code (SVG). Ảnh AI chỉ dùng làm ảnh mẫu thiết kế nhân vật (`docs/ref/`), không đưa vào video.
 
-## 4. (Đã gộp vào mục 2)
-
-## 5. Quy tắc ảnh và bản quyền
+## 4. Quy tắc ảnh và bản quyền
 
 - Ưu tiên tranh cổ, bản thảo, hiện vật, ảnh bảo tàng: **Public Domain** hoặc giấy phép cho phép dùng thương mại.
 - Ảnh CC BY / CC BY-SA bắt buộc ghi tên tác giả và giấy phép trên màn hình (theo kịch bản).
 - **Không dùng:** tranh hay ảnh của họa sĩ hiện đại còn bản quyền, hình nhân vật phim, game, truyện (Godzilla, Smaug, Pokémon...), ảnh do AI tạo.
 - Ảnh phải khớp đúng điều lời đọc đang nói. Không có ảnh khớp thì dùng đồ họa tự vẽ, không lấy ảnh "na ná".
 
-## 6. Thẻ chỉ số (dùng chung cả series)
+## 5. Thẻ chỉ số (dùng chung cả series)
 
 Thang 1–10 cố định, 7 chỉ số theo đúng thứ tự:
 
@@ -65,7 +63,7 @@ Kèm thêm: **Vũ khí**, **Điểm yếu tiêu biểu**, và dòng ghi chú "Đ
 
 Bố cục và thứ tự chỉ số giống nhau giữa các tập, để video đối đầu đặt hai thẻ cạnh nhau. Từ VS02, khung, viền và thanh chỉ số theo chủ đề từng quái vật (thẻ giấy da cũ giữ cho tập đã duyệt).
 
-## 7. Quy tắc nội dung
+## 6. Quy tắc nội dung
 
 - Chỉ nói điều có trong truyền thuyết hoặc nguồn đã đối chiếu. Không khái quát kiểu "mọi con rồng đều...".
 - Lời đọc không lặp câu mẫu giữa các tập: hook, câu chuyển ý và câu kết phải viết mới mỗi lần.
@@ -73,7 +71,7 @@ Bố cục và thứ tự chỉ số giống nhau giữa các tập, để video
 - Video nhắm người từ 13 tuổi trở lên. Khi đăng chọn **"Không, nội dung này không dành cho trẻ em"**.
 - Cảnh cuối mỗi Short nhá tập tiếp theo, mỗi lần viết một kiểu khác.
 
-## 8. Tự kiểm tra trước khi giao
+## 7. Tự kiểm tra trước khi giao
 
 - [ ] Mỗi cảnh đúng ảnh, đúng chú thích nguồn theo kịch bản
 - [ ] Phụ đề khớp giọng, không chữ nào tràn khung hoặc bị che
@@ -82,7 +80,7 @@ Bố cục và thứ tự chỉ số giống nhau giữa các tập, để video
 - [ ] Âm thanh: giọng rõ, nhạc nền không lấn giọng, không có khoảng lặng bất thường
 - [ ] Tổng thời lượng trong khoảng của định dạng
 
-## 9. Định hướng cho các tập sau
+## 8. Định hướng cho các tập sau
 
 - Video đối đầu: mở bằng màn chọn đấu thủ và hai thẻ chỉ số; chia hiệp theo địa hình; kết quả suy ra từ thẻ chỉ số và điểm yếu; kết bằng điều kiện lật kèo, hỏi người xem, nhá trận sau.
 - Thiết kế và kế hoạch từng tập: `docs/superpowers/specs/` và `docs/superpowers/plans/`.
