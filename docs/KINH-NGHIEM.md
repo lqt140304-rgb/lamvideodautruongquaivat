@@ -53,3 +53,20 @@
 - Render vs01 (17.048 khung): mặc định Chrome vẽ bằng CPU (~1,3 s/khung, ~4 giờ). `--gl=angle` dùng card RTX 3050: ~0,13 s/khung, cả video ~37 phút, hình giống hệt (chỉ lệch khử răng cưa). Chạy 2 tiến trình song song CHẬM hơn (card 6 GB đầy bộ nhớ) → render 1 tiến trình.
 - Từng phần: `h264-mkv` + `pcm-16` (tiếng không nén) rồi ghép `-c:v copy`, nén AAC một lần → chỗ nối không hở tiếng. Tiếng trộn chạm 0 dB ở đòn nặng → khi nén thêm `alimiter=limit=0.79` (đỉnh -1,4 dB, độ to trung bình không đổi). Script: `spike-remotion/render_vs01.sh`.
 - Nâng cấp Remotion 4.0.300 → 4.0.547 (2026-11-30): `npx remotion upgrade` lỗi trên Windows (spawn npm ENOENT) → `npm install --save-exact` từng gói. tsc sạch, `<Audio>` cũ vẫn chạy. 14 ảnh so pixel: chỉ lệch khử răng cưa chữ/mép (Chrome 134 → 158). Tiếng 30 s đầu: độ to y hệt, lệch < 0,35 ms. Render 1.000 khung: 108 s → 95 s. Độ dài 3 tập không đổi.
+
+## Phân tích video tham khảo (2026-12-01)
+Hai video: short hoạt hình "tên trộm chỉ dịch đồ đạc" (9:16, 58 s, 2.5D) và phim tốt nghiệp "Bụi đời vườn chuối" (16:9, 5:13, 2D vẽ tay). Chỉ xem hình (ảnh ghép khung), chưa nghe tiếng.
+- Kịch bản short giữ người xem: giả thuyết vô lý → leo thang 3–4 bậc → lật kèo cuối. Hình minh hoạ đúng từng câu (như `beat(subs,i)`). Phụ đề 1–2 từ, to, giữa màn (kênh mình để đáy; nếu thử thì làm cờ tuỳ chọn).
+- Cả hai đều cho thấy chiều sâu bằng **phối cảnh vẽ trong hình**: mỗi góc máy một tấm nền riêng, sàn chạy về điểm tụ, đồ đạc vẽ nghiêng có mặt bên/mặt trên. Họ cắt sang tấm vẽ khác chứ không xoay máy. Mình xếp lớp đứng theo `z` (`Stage`/`Plane`) → mặt đất là dải đứng, nhìn như sân khấu rối.
+- So với họ, hình mình: nhân vật nhỏ trong khung (rồng vs01 ~20–25% bề ngang), màu tối xám nâu, viền tối dày, nền thưa và lặp (#002 dùng cùng khung rồng ngang + tia sáng ~9 câu liền), mọi lớp nét như nhau.
+- Mình hơn ở giao diện game, hiệu ứng theo bối cảnh, hoa văn và bản sắc Việt.
+- Nên thử (cờ tuỳ chọn, không đổi #001/#002):
+  - Sàn nằm ngang: `Plane` xoay `rotateX` ~75–85°, vẽ hoa văn sàn (đá lát, vết nứt, bóng đổ) cho CSS 3D tự kéo về điểm tụ. Rồng vẫn đứng trên sàn nên không phạm luật ±15°.
+  - Khoảnh khắc lớn đẩy máy để nhân vật chiếm ≥50% khung. Cảnh tối có một nguồn sáng ấm duy nhất, giảm viền tối.
+  - Tiền cảnh làm khung: lớp `z` âm tối màu ở mép (đá nhọn, mây, lá), dùng `blur`/`haze` có sẵn.
+  - Cảnh cận đồ vật thay lời (ngọc rơi, vảy rụng, vết cào) 1–2 s, hợp luật "sự kiện có nguyên nhân thấy được".
+  - Kịch bản màu cho cả tập: tông đổi theo diễn biến (bên thắng/thua, hối hận, chiến thắng), không chỉ theo địa hình. Thời tiết là cảm xúc.
+  - Cảnh toàn mở đầu mỗi hiệp cho thấy cả đấu trường và tầm vóc, rồi mới vào cận.
+  - Góc khó (nhìn từ trên xuống, ngã nằm) vẽ hình rối riêng như 6 góc phượng hoàng, không cố xoay rối cũ.
+- Không theo: diễn xuất vẽ tay (rút ngắn phối cảnh, đổi hình liên tục) và 3D thật (three.js/Blender: phải thêm gói npm, mất chất cắt giấy, render nặng).
+- Cần kiểm: một khung vs01 hiệp ba trên biển ("chiến thắng áp đảo") có cổng hai trụ trông như torii, trái luật CLAUDE.md. Chưa tìm ra cảnh.
