@@ -84,9 +84,14 @@ const HydraRim: React.FC<{id: string; t: number; f: number}> = ({id, t, f}) => {
     <g>
       <defs>
         <linearGradient id={`${id}st`} x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stopColor="#5a6a52" /><stop offset="0.6" stopColor="#3a4a36" /><stop offset="1" stopColor="#263222" /></linearGradient>
+        <pattern id={`${id}tx`} width={260} height={220} patternUnits="userSpaceOnUse">
+          {Array.from({length: 26}, (_, i) => <ellipse key={i} cx={rnd(i + 200) * 260} cy={rnd(i + 230) * 220} rx={3 + rnd(i + 260) * 9} ry={2 + rnd(i + 290) * 5} fill={i % 3 ? '#1a2418' : '#a8b898'} opacity={0.16} />)}
+          {Array.from({length: 5}, (_, i) => <path key={`c${i}`} d={`M${rnd(i + 320) * 260},${rnd(i + 340) * 220} l${18 + rnd(i + 360) * 30},${8 - rnd(i + 380) * 22} l${10 + rnd(i + 400) * 20},${12 - rnd(i + 420) * 6}`} stroke="#141c10" strokeWidth={1.6} fill="none" opacity={0.22} />)}
+        </pattern>
         <pattern id={`${id}sc`} width={22} height={14} patternUnits="userSpaceOnUse"><rect width={22} height={14} fill="#3f7a26" /><path d="M0,14 A11,11 0 0 1 22,14 M-11,7 A11,11 0 0 1 11,7 M11,7 A11,11 0 0 1 33,7" fill="none" stroke="#1c3a10" strokeWidth={2} /></pattern>
       </defs>
       <rect x={X0} y={0} width={CW} height={CH} rx={26} fill={`url(#${id}st)`} />
+      <rect x={X0} y={0} width={CW} height={CH} rx={26} fill={`url(#${id}tx)`} />
       {/* cracks + moss on the lower edge */}
       <path d={`M${X0 + 80},0 L${X0 + 120},70 L${X0 + 96},130 M${-X0 - 60},${CH} L${-X0 - 110},${CH - 90} L${-X0 - 80},${CH - 150} M${X0},560 L${X0 + 30},590`} stroke="#1a2216" strokeWidth={4} fill="none" />
       {Array.from({length: 14}, (_, i) => <ellipse key={i} cx={X0 + 30 + i * 58} cy={CH - 18 - rnd(i) * 14} rx={40 + rnd(i + 3) * 20} ry={16 + rnd(i + 5) * 10} fill={i % 2 ? '#4a7a2a' : '#5e8e34'} opacity={0.85} />)}
@@ -149,6 +154,10 @@ const PhoenixRim: React.FC<{id: string; t: number; f: number}> = ({id, t, f}) =>
     <g>
       <defs>
         <radialGradient id={`${id}bg`} cx="0.5" cy="0" r="1.1"><stop offset="0" stopColor="#f0b048" /><stop offset="0.45" stopColor="#c46a26" /><stop offset="1" stopColor="#7a3212" /></radialGradient>
+        <pattern id={`${id}tx`} width={240} height={200} patternUnits="userSpaceOnUse">
+          {Array.from({length: 34}, (_, i) => <circle key={i} cx={rnd(i + 500) * 240} cy={rnd(i + 540) * 200} r={1.2 + rnd(i + 580) * 3} fill={i % 2 ? '#6a2a0a' : '#ffe0a0'} opacity={0.18} />)}
+          {Array.from({length: 8}, (_, i) => <path key={`g${i}`} d={`M${rnd(i + 620) * 240},${rnd(i + 650) * 200} q${10 + rnd(i + 680) * 20},${-4 + rnd(i + 700) * 8} ${26 + rnd(i + 720) * 30},${-2 + rnd(i + 740) * 4}`} stroke="#5a2008" strokeWidth={1.4} fill="none" opacity={0.18} />)}
+        </pattern>
         <clipPath id={`${id}cl`}><rect x={X0} y={0} width={CW} height={CH} rx={20} /></clipPath>
         <linearGradient id={`${id}fl`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#c62028" /><stop offset="0.55" stopColor="#f07a1a" /><stop offset="1" stopColor="#ffd24a" /></linearGradient>
       </defs>
@@ -160,6 +169,7 @@ const PhoenixRim: React.FC<{id: string; t: number; f: number}> = ({id, t, f}) =>
         {Array.from({length: 4}, (_, j) => <Feather key={`g${j}`} x={0} y={0} a={30 + j * 16} l={90} c="#f2c230" f={f} seed={j + 30} />)}
       </g>)}
       <rect x={X0} y={0} width={CW} height={CH} rx={20} fill={`url(#${id}bg)`} stroke="#3a1a0a" strokeWidth={6} />
+      <rect x={X0} y={0} width={CW} height={CH} rx={20} fill={`url(#${id}tx)`} />
       {/* sun rays from the top of the slab */}
       <g opacity={0.35} clipPath={`url(#${id}cl)`}>{Array.from({length: 13}, (_, i) => { const a = (Math.PI * (i + 0.5)) / 13; return <path key={i} d={`M0,0 L${Math.cos(a - 0.04) * 1300},${Math.sin(a - 0.04) * 1300} L${Math.cos(a + 0.04) * 1300},${Math.sin(a + 0.04) * 1300} Z`} fill="#ffe8a0" />; })}</g>
       <rect x={X0 + 16} y={16} width={CW - 32} height={CH - 32} rx={12} fill="none" stroke="#f2c230" strokeWidth={4} />

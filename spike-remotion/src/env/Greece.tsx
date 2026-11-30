@@ -35,6 +35,31 @@ const Ground: React.FC<{y: number; c: string; line?: boolean}> = ({y, c, line = 
   </g>
 );
 
+// ================================================================ painterly layers (spec "Chất tranh và chiều sâu")
+// big organic colour wash (low-contrast radial gradient, seeded outline: fixed per asset, never re-rolled per frame)
+export const Wash: React.FC<{x: number; y: number; rx: number; ry: number; c: string; k?: number; seed?: number}> = ({x, y, rx, ry, c, k = 0.22, seed = 0}) => {
+  const id = 'gw' + React.useId().replace(/[^a-zA-Z0-9]/g, ''), n = 9;
+  const pts = Array.from({length: n}, (_, i) => { const a = (i / n) * Math.PI * 2, r = 0.75 + 0.35 * rnd(seed + i); return [x + Math.cos(a) * rx * r, y + Math.sin(a) * ry * r]; });
+  const d = pts.map((p, i) => { const q = pts[(i + 1) % n]; return `${i ? '' : `M${(p[0] + q[0]) / 2},${(p[1] + q[1]) / 2}`} Q${q[0]},${q[1]} ${(q[0] + pts[(i + 2) % n][0]) / 2},${(q[1] + pts[(i + 2) % n][1]) / 2}`; }).join(' ') + ' Z';
+  return (
+    <g>
+      <defs><radialGradient id={id}><stop offset={0} stopColor={c} stopOpacity={k} /><stop offset={0.7} stopColor={c} stopOpacity={k * 0.6} /><stop offset={1} stopColor={c} stopOpacity={0} /></radialGradient></defs>
+      <path d={d} fill={`url(#${id})`} />
+    </g>
+  );
+};
+// long cast shadow from a contact point, away from the light (lx = light x in the same plane coords). Pair with lib/Depth Shadow
+// (the small contact shadow): this one is soft and fades with distance.
+export const LongShadow: React.FC<{x: number; y: number; w: number; lx: number; len?: number; k?: number}> = ({x, y, w, lx, len = 520, k = 0.35}) => {
+  const id = 'gls' + React.useId().replace(/[^a-zA-Z0-9]/g, ''), dir = x >= lx ? 1 : -1;
+  return k <= 0 ? null : (
+    <g>
+      <defs><linearGradient id={id} x1={dir > 0 ? 0 : 1} x2={dir > 0 ? 1 : 0}><stop offset={0} stopColor="#000" stopOpacity={k} /><stop offset={1} stopColor="#000" stopOpacity={0} /></linearGradient></defs>
+      <path d={`M${x - w * 0.4},${y} L${x + w * 0.4},${y} L${x + dir * len + w * 0.3},${y + 40} L${x + dir * len - w * 0.5},${y + 50} Z`} fill={`url(#${id})`} />
+    </g>
+  );
+};
+
 // ================================================================ shared bits
 export const OliveTree: React.FC<{x: number; y: number; s?: number; c?: string; burnt?: number}> = ({x, y, s = 1, c = '#7a8a5a', burnt = 0}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -78,8 +103,16 @@ export const Embers: React.FC<{f: number; k: number; n?: number}> = ({f, k, n = 
 // poison fog banks (green), k 0..1 = density
 export const PoisonFog: React.FC<{f: number; k: number; color?: string; y?: number}> = ({f, k, color = '#5fd04a', y = 700}) =>
   k <= 0 ? null : (
-    <g opacity={k} filter="url(#softer)">
-      {Array.from({length: 9}, (_, i) => <ellipse key={i} cx={X0 + ((i * 420 + f * (1 + rnd(i))) % (FW + 600)) - 300} cy={y - rnd(i + 2) * 500 * k} rx={420 + rnd(i) * 200} ry={150 + rnd(i + 1) * 90} fill={color} opacity={0.35 + 0.2 * rnd(i + 5)} />)}
+    <g opacity={k}>
+      {/* edge warp: fixed noise seed, only the scale breathes (no boil); region bounded to the fog band */}
+      <filter id="grFogWarp" filterUnits="userSpaceOnUse" x={X0 - 400} y={y - 900} width={FW + 800} height={1300}>
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves={2} seed={7} result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale={60 + 20 * Math.sin(f / 25)} xChannelSelector="R" yChannelSelector="G" result="d" />
+        <feGaussianBlur in="d" stdDeviation={18} />
+      </filter>
+      <g filter="url(#grFogWarp)">
+        {Array.from({length: 9}, (_, i) => <ellipse key={i} cx={X0 + ((i * 420 + f * (1 + rnd(i))) % (FW + 600)) - 300} cy={y - rnd(i + 2) * 500 * k} rx={420 + rnd(i) * 200} ry={150 + rnd(i + 1) * 90} fill={color} opacity={0.35 + 0.2 * rnd(i + 5)} />)}
+      </g>
     </g>
   );
 // whole-picture firelight: fire 0..1.2 -> darker and greyer as it dies, floor 0.18 so outlines and subtitles stay readable
@@ -100,8 +133,9 @@ export const PlainsBack: React.FC<{f: number; cam?: Cam; burn?: number; herd?: n
   const v = (z: number) => visBox(cam, z);
   return (
     <>
-      <Plane z={-1100}><Plains0 f={f} /></Plane>
-      <Plane z={-850} haze={{color: '#c8d0d8', k: 0.6}}><path d={ridge(560, 300, 4, 14, true)} fill="#7a7a8a" stroke={INK} strokeWidth={4} /></Plane>
+      <Plane z={-1100}><Plains0 f={f} /><Wash x={1500} y={200} rx={900} ry={360} c="#fff0c0" k={0.35} seed={1} /><Wash x={100} y={300} rx={700} ry={260} c="#7aa0d8" k={0.25} seed={2} /></Plane>
+      <Plane z={-850} haze={{color: '#e8e0c8', k: 0.7}}><path d={ridge(560, 300, 4, 14, true)} fill="#7a7a8a" stroke={INK} strokeWidth={3} />
+        {/* strata along the broken faces */}{Array.from({length: 10}, (_, i) => <path key={i} d={`M${X0 + 100 + i * 340},${520 + rnd(i) * 60} l${120 + rnd(i + 1) * 80},${-30 - rnd(i + 2) * 40}`} stroke="#5a5a6a" strokeWidth={3} />)}</Plane>
       <Plane z={-620} haze={{color: '#d8d0b8', k: 0.4}}>
         <path d={ridge(680, 150, 9)} fill="#9a9a5a" stroke={INK} strokeWidth={4} />
         {Array.from({length: 14}, (_, i) => { const x = X0 + 100 + i * 240 + rnd(i) * 80; return inVis(v(-620), x, 100) && <OliveTree key={i} x={x} y={660 + rnd(i + 3) * 30} s={0.45} />; })}
@@ -115,7 +149,7 @@ export const PlainsBack: React.FC<{f: number; cam?: Cam; burn?: number; herd?: n
         </g>}
         {Array.from({length: 8}, (_, i) => { const x = 1200 + (i % 4) * 110 + rnd(i) * 50 - herd * 1600 * (0.8 + rnd(i + 4) * 0.4); return inVis(v(-400), x, 60) && <Cow key={i} x={x} y={770 + (i >> 2) * 22} s={0.5} flip={herd > 0} f={f} run={herd > 0 ? 1 : 0} />; })}
       </Plane>
-      <Plane z={-200}><Ground y={GY - 40} c="#c09a4a" /></Plane>
+      <Plane z={-200}><Ground y={GY - 40} c="#c09a4a" /><Wash x={300} y={GY + 120} rx={900} ry={160} c="#8a6a2a" k={0.3} seed={3} /><Wash x={1700} y={GY + 200} rx={800} ry={200} c="#e8c878" k={0.3} seed={4} /></Plane>
       <Plane z={0}>
         <Ground y={GY} c="#b8903e" />
         {Array.from({length: 90}, (_, i) => {
@@ -149,7 +183,13 @@ const WATER_Y = 760;
 export const SwampSurface: React.FC<{f: number; ripples?: [number, number, number][]; bubbles?: [number, number, number][]; reflect?: React.ReactNode; reflectY?: number}> =
   ({f, ripples = [], bubbles = [], reflect, reflectY = WATER_Y}) => (
   <g>
-    {reflect && <g opacity={0.35} transform={`translate(0 ${2 * reflectY}) scale(1 -1)`}><g transform={`translate(${Math.sin(f / 7) * 6} 0)`}>{reflect}</g></g>}
+    {reflect && <g opacity={0.35}>
+      <filter id="grWaterWarp" filterUnits="userSpaceOnUse" x={X0} y={reflectY - 20} width={FW} height={900}>
+        <feTurbulence type="fractalNoise" baseFrequency="0.002 0.05" numOctaves={1} seed={3} result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale={18 + 6 * Math.sin(f / 9)} xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <g filter="url(#grWaterWarp)"><g transform={`translate(0 ${2 * reflectY}) scale(1 -1)`}>{reflect}</g></g>
+    </g>}
     {ripples.map(([x, y, age], i) => age > 0 && age < 2.5 && [0, 0.4, 0.8].map((d) => { const u = (age - d) / 1.7; return u > 0 && u < 1 && <ellipse key={`${i}${d}`} cx={x} cy={y} rx={40 + u * 300} ry={10 + u * 60} fill="none" stroke="#d8e8e0" strokeWidth={4 * (1 - u)} opacity={0.8 * (1 - u)} />; }))}
     {bubbles.map(([x, y, seed], i) => { const u = ((f / 30 + rnd(seed) * 3) % 1.2) / 1.2; return <circle key={i} cx={x + Math.sin(seed + f / 6) * 8} cy={y} r={4 + 14 * u} fill="none" stroke="#c8e0d8" strokeWidth={3} opacity={u < 0.9 ? 0.8 : (1 - u) * 8} />; })}
   </g>
@@ -171,9 +211,10 @@ export const SwampBack: React.FC<{f: number; cam?: Cam; night?: number; fog?: nu
       <Plane z={-1100}>
         <Sky id={`grSwampSky${Math.round(n * 10)}`} stops={[[0, mix('#5a5a7a', '#04060e', n)], [0.5, mix('#c88a6a', '#101828', n)], [0.75, mix('#e8b080', '#1a2430', n)]]} />
         <circle cx={1300} cy={540} r={70} fill={mix('#ffc080', '#e8f0ff', n)} opacity={lerp(0.8, 0.9, n)} />
+        <Wash x={1300} y={560} rx={900} ry={300} c={mix('#ffd8a0', '#2a3a5a', n)} k={0.35} seed={11} /><Wash x={0} y={300} rx={800} ry={300} c={mix('#8a6a8a', '#000000', n)} k={0.3} seed={12} />
         {n > 0.3 && Array.from({length: 40}, (_, i) => <circle key={i} cx={X0 + rnd(i) * FW} cy={Y0 + 300 + rnd(i + 1) * 700} r={1.5 + rnd(i + 2) * 2} fill="#fff" opacity={(n - 0.3) * (0.5 + 0.5 * Math.sin(f / 10 + i))} />)}
       </Plane>
-      <Plane z={-820} haze={{color: mix('#b89a80', '#141a24', n), k: 0.5}}><path d={ridge(650, 120, 21)} fill={far} stroke={INK} strokeWidth={3} /></Plane>
+      <Plane z={-820} haze={{color: mix('#e8d8c8', '#0a0e16', n), k: 0.7}}><path d={ridge(650, 120, 21)} fill={far} stroke={INK} strokeWidth={3} /></Plane>
       <Plane z={-560} haze={{color: mix('#a89a80', '#101820', n), k: 0.3}}>
         <rect x={X0 - 200} y={700} width={FW + 400} height={1000} fill={water} />
         <Reeds x0={X0} x1={X1} y={705} n={40} seed={5} s={0.7} c={mix('#5a6a3a', '#1a2418', n)} f={f} vis={v(-560)} />
@@ -183,6 +224,7 @@ export const SwampBack: React.FC<{f: number; cam?: Cam; night?: number; fog?: nu
         <rect x={X0 - 200} y={WATER_Y - 30} width={FW + 400} height={1200} fill={water} />
         {Array.from({length: 16}, (_, i) => { const y = WATER_Y + 20 + i * i * 4.5, x = X0 + ((i * 377 + f * (0.6 + rnd(i))) % FW); return <path key={i} d={`M${x},${y} l${120 + rnd(i) * 200},0`} stroke={mix('#8aa098', '#2a3a48', n)} strokeWidth={3} opacity={0.6} />; })}
         <path d={`M${X0 - 200},${WATER_Y - 30} L${X1 + 200},${WATER_Y - 30}`} stroke={INK} strokeWidth={3} />
+        <Wash x={500} y={WATER_Y + 200} rx={900} ry={180} c={mix('#1a2a20', '#000000', n)} k={0.4} seed={13} /><Wash x={1500} y={WATER_Y + 120} rx={700} ry={120} c={mix('#c8a080', '#3a4a6a', n)} k={0.25} seed={14} />
       </Plane>
       {fog > 0 && <Plane z={-120}><g opacity={fog} filter="url(#softer)">{Array.from({length: 8}, (_, i) => <ellipse key={i} cx={X0 + ((i * 450 + f * 0.8) % (FW + 400)) - 200} cy={WATER_Y - 20 + rnd(i) * 60} rx={500} ry={70} fill={mix('#e8e0d8', '#6a7a88', n)} opacity={0.55} />)}</g></Plane>}
     </>
@@ -220,12 +262,13 @@ export const ForestFireBack: React.FC<{f: number; cam?: Cam; k: number}> = ({f, 
   });
   return (
     <>
-      <Plane z={-1100}><Sky id="grFireSky" stops={[[0, mix('#1a1420', '#3a0e08', k)], [0.55, mix('#5a4a50', '#b8401a', k)], [0.8, mix('#8a6a58', '#ff9a3a', k)]]} /></Plane>
-      <Plane z={-800} haze={{color: '#4a2418', k: 0.4}}>
+      <Plane z={-1100}><Sky id="grFireSky" stops={[[0, mix('#1a1420', '#3a0e08', k)], [0.55, mix('#5a4a50', '#b8401a', k)], [0.8, mix('#8a6a58', '#ff9a3a', k)]]} />
+        <Wash x={960} y={600} rx={1400} ry={400} c="#ff8a2a" k={0.35 * k} seed={21} /><Wash x={200} y={200} rx={800} ry={300} c="#1a0c0a" k={0.4} seed={22} /></Plane>
+      <Plane z={-800} haze={{color: mix('#4a2418', '#d8602a', k), k: 0.4 + 0.4 * k}}>
         <path d={ridge(660, 120, 31)} fill="#2a1a16" stroke={INK} strokeWidth={3} />
         {Array.from({length: 6}, (_, i) => <ellipse key={i} cx={X0 + i * 600 + Math.sin(f / 40 + i) * 60} cy={300 - f * 0.4 % 200} rx={400} ry={160} fill="#2a2024" opacity={0.5 * k} filter="url(#softer)" />)}
       </Plane>
-      <Plane z={-560}>{trees(-560, 720, 0.8, 3, 12)}</Plane>
+      <Plane z={-560} haze={{color: '#c85a20', k: 0.35 * k}}>{trees(-560, 720, 0.8, 3, 12)}</Plane>
       <Plane z={-250}>
         <rect x={X0 - 200} y={WATER_Y - 30} width={FW + 400} height={1200} fill="#1a1a1a" />
         <rect x={X0 - 200} y={WATER_Y - 30} width={FW + 400} height={1200} fill="#ff6a1a" opacity={0.18 * k} />
@@ -246,10 +289,11 @@ export const MountainDawnBack: React.FC<{f: number; cam?: Cam; sun?: number}> = 
         <Sky id={`grDawnSky${Math.round(sun * 10)}`} stops={[[0, mix('#141a3a', '#3a5a9a', sun)], [0.45, mix('#5a3a5a', '#f0a070', sun)], [0.7, mix('#c86a4a', '#ffe0a0', sun)]]} />
         <circle cx={MOUNTAIN_SUN[0]} cy={sy} r={110} fill="#fff4c8" />
         <circle cx={MOUNTAIN_SUN[0]} cy={sy} r={260} fill="#ffe0a0" opacity={0.3 * sun} />
+        <Wash x={MOUNTAIN_SUN[0]} y={sy + 120} rx={1200} ry={360} c="#ffc890" k={0.4 * sun} seed={31} /><Wash x={-100} y={100} rx={800} ry={300} c="#2a2a5a" k={0.3} seed={32} />
       </Plane>
       <Plane z={-850} haze={{color: mix('#6a5a7a', '#f0c8a0', sun), k: 0.55}}><path d={ridge(720, 240, 41, 10, true)} fill="#5a4a6a" stroke={INK} strokeWidth={3} /></Plane>
       {/* the valley far below in mist: the scale cue */}
-      <Plane z={-650} haze={{color: mix('#7a6a8a', '#f8d8b8', sun), k: 0.4}}>
+      <Plane z={-650} haze={{color: mix('#7a6a8a', '#f8d8b8', sun), k: 0.6}}>
         <path d={ridge(840, 120, 47)} fill="#6a6a5a" />
         {Array.from({length: 5}, (_, i) => <ellipse key={i} cx={X0 + i * 700 + Math.sin(f / 60 + i) * 50} cy={820} rx={500} ry={50} fill="#fff" opacity={0.35} filter="url(#softer)" />)}
       </Plane>
@@ -258,6 +302,7 @@ export const MountainDawnBack: React.FC<{f: number; cam?: Cam; sun?: number}> = 
         <path d={`M${X0 - 200},${Y1 + 200} L${X0 - 200},860 L200,${GY - 20} L700,${GY - 60} L1150,${GY - 40} L1700,${GY - 10} L${X1 + 200},880 L${X1 + 200},${Y1 + 200} Z`} fill="#6a5a50" stroke={INK} strokeWidth={5} />
         {Array.from({length: 10}, (_, i) => { const x = X0 + 200 + i * 300; return inVis(v(-300), x, 100) && <path key={i} d={`M${x},${GY + 20 + rnd(i) * 80} l${40 - rnd(i + 1) * 80},${60 + rnd(i + 2) * 120}`} stroke="#3a2e28" strokeWidth={5} />; })}
         <rect x={X0 - 200} y={GY - 60} width={FW + 400} height={1200} fill="#ffc890" opacity={0.12 * sun} />
+        <Wash x={1300} y={GY + 160} rx={900} ry={200} c="#3a2a28" k={0.35} seed={33} />
       </Plane>
     </>
   );
