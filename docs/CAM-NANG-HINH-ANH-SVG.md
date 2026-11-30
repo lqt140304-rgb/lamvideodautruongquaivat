@@ -328,3 +328,57 @@ Ví dụ một sinh vật quật đuôi khiến đối thủ mất vật đang g
 | +15 trở đi | Mở khung nếu cần đọc cự ly mới, hoặc cắt cận vật khi nó quyết định nhịp tiếp theo. | Cho môi trường dịu xuống rồi mới nhấn pha mới. |
 
 Trong mã, tận dụng `Moves.ts` cho pose và tín hiệu, `Shots.ts` cho máy, `Impact.tsx` cho nhịp chạm, `CamFx.tsx` và `Anime.tsx` cho lớp hình nếu thích hợp. Neo F0 vào `beat(subs, i)` khi cảnh có lời, không đặt giờ cứng. Khi sắp lại khung thời gian, giữ một mốc chạm chung cho tiếng, pose, hiệu ứng và thương tích. Kiểm tra bản cơ sở ở tốc độ thật trước, rồi bật lần lượt smear, hit-stop hoặc khung va chạm để xem kỹ thuật nào thực sự tăng độ rõ và sức nặng. Phần này nghiên cứu từ tài liệu sản xuất, phỏng vấn và bài phân tích. Bảng thời gian mẫu chưa chạy thử trong Studio.
+
+## Thiết kế bối cảnh SVG có chuyển động và thay đổi theo câu chuyện
+
+**Hướng đề xuất là một địa điểm có hình dáng riêng, có nhịp sống và lưu dấu sự kiện.** Mỗi địa điểm nên nhận ra được qua một hình bóng lớn, một vật mốc và một chất liệu chủ đạo. Khi sinh vật xuất hiện, luồng gió, ánh sáng, mặt nước hoặc đồ vật phản ứng theo vị trí của nó. Khi sự kiện qua đi, khung cảnh còn giữ hậu quả đủ lâu để người xem nhìn thấy.
+
+### Nguồn nghiên cứu và cách chuyển sang dự án
+
+- **Máy quay đa lớp của Disney.** Nền được vẽ trên nhiều lớp kính để thay đổi vị trí tương đối theo độ sâu. Chuyển sang SVG bằng cách chỉ tách những mặt cần dịch khác nhau hoặc che nhau. Cột và hoa văn trên cùng mặt đá nên đi cùng một nhóm. [Walt Disney Family Museum](https://www.waltdisney.org/blog/machine-imagination-walt-disneys-pinocchio-and-multiplane-camera).
+- **Thiết kế bối cảnh và camera theo Pixar.** Bối cảnh, cách đặt đạo cụ và khung máy truyền tải tình huống, diễn biến và cảm xúc. Quy đổi thành sơ đồ địa điểm có tuyến hành động, điểm chắn máy và vật chuẩn cho tỷ lệ. [The Science Behind Pixar](https://sciencebehindpixar.org/pipeline/sets-and-cameras).
+- **Tạo lớp và lặp họa tiết trong SVG.** Dùng pattern cho nhịp lặp nằm trên cùng mặt. Dùng clip cho ranh giới kiến trúc và mask cho bụi, sương hoặc vùng chuyển sáng. Khi mặt sàn thu về xa, phối cảnh cần được vẽ vào hình hoặc biến đổi cả mặt sàn. [MDN về pattern](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/pattern) · [MDN về clip và mask](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Clipping_and_masking).
+- **Khung phim đã đối chiếu.** HERO khoảng 02:12 cho thấy máy lùi và lộ mặt đứng của vách đá. Spring khoảng 05:44 chuyển từ sương gần sang toàn thung lũng sáng, cho thấy phạm vi tác động. Hai thủ pháp này phù hợp để thiết kế phần địa hình sẽ lộ và phần môi trường sẽ đổi. [Phân tích và mốc hình](PHAN-TICH-KHUNG-HINH-THAM-KHAO.md).
+
+### Dựng từ một chi tiết đến cả địa điểm
+
+| Cấp | Thiết kế | Cách dựng và duyệt |
+|---|---|---|
+| **Bề mặt** | Chọn cạnh, vết mòn và hoa văn theo vật liệu. Mặt đứng cột có đường chạm và cạnh hắt sáng. Mặt sàn có vết nứt nối qua hai viên gạch. | Vẽ nét theo mặt thấy được, clip vào đúng mảng. Duyệt dưới thang xám để thấy mặt trên, mặt đứng và bóng chân. |
+| **Vật mốc** | Chọn một vật có bóng dáng riêng, như vòm sập lệch, trụ chạm sóng hoặc gốc cây ôm đá. Cho nó có công dụng, chẳng hạn che tầm nhìn hoặc chia luồng nước. | Giữ tỷ lệ và phía đặt vật qua các góc. Ghi vết sứt hoặc nét khắc để khi cắt cận vẫn nhận ra. |
+| **Không gian** | Bố trí điểm vào, nơi chạm, hướng thoát và vị trí vật chuẩn. Dành vùng trống cho cánh, thân và hiệu ứng chính. | Vẽ sơ đồ từ trên và ba khung toàn, trung, cận. Khi đổi góc lớn, dùng nền vẽ riêng dựa trên sơ đồ đó. |
+| **Khí quyển** | Tạo nhịp sống bằng một chuyển động chủ đạo như sương lùa qua cửa, gió kéo cỏ hoặc tia sáng dạt theo sóng. | Tách một lớp gần, một lớp trung và một lớp xa khi chúng có nhiệm vụ khác nhau. Ở khung tĩnh, vẫn phải thấy hướng sáng, chiều sâu và chủ thể. |
+| **Sự kiện** | Đặt thứ môi trường sẽ báo trước, thứ phản ứng ở điểm chạm và thứ còn lại sau đó. | Dùng một mốc chung cho pose và môi trường. Tọa độ đòn được đổi sang hệ tọa độ lớp sàn hoặc nước trước khi phát bụi, bọt và vết nứt. |
+| **Cả phân đoạn** | Thiết kế màu và độ thoáng theo thế trận. Ví dụ nhìn rõ đường thoát lúc vào trận, tầm thấy thu hẹp khi sương tràn, rồi mở lại khi thế trận đổi. | Duyệt ba khung màu trước, trong và sau. Khóa một vật mốc qua ba trạng thái để người xem vẫn định vị được. |
+
+### Ba loại chuyển động của bối cảnh
+
+1. **Chuyển động do máy.** Tiền cảnh đi nhanh hơn hậu cảnh khi trượt máy. Dùng một vật lướt sát ống kính để lộ thêm không gian. Chừa phần nền ngoài khung theo tuyến máy thực tế, nhất là cuối cú lùi và lúc rung.
+2. **Chuyển động tự nhiên.** Khi giữ máy, một lớp vẫn cho biết nơi này đang sống. Rong uốn từ gốc với độ trễ ở ngọn, cỏ chạy theo cụm gió, mây lớn trôi chậm và lớp sương nhỏ đổi hình nhẹ. Lệch pha giữa các cụm để hạn chế cảm giác cả nền lặp cùng nhịp.
+3. **Phản ứng có nguyên nhân.** Khi đáp đất, bụi bung tại chân chịu lực, sỏi gần bật sau và vết nứt có thể còn ở cảnh sau. Khi gọi xoáy, rong nghiêng về tâm trước, sau đó bọt chạy theo vòng, cuối cùng vụn đá lắng xuống. Khi có lời, neo sự kiện vào câu đang mô tả nó. Ưu tiên mỗi lúc một vùng chuyển động chính và giữ tối đa hai FX mạnh.
+
+### Bốn mẫu địa điểm cho series
+
+| Địa điểm | Hình ảnh nhận diện | Lúc yên | Lúc hành động và hậu quả |
+|---|---|---|---|
+| **Hẻm mây** | Hai vách mây lệch nhau, dải trời mở ở giữa, chim hoặc mặt đất xa làm chuẩn. | Lớp xa trôi nhẹ, mây gần thỉnh thoảng che mép. | Cánh hoặc thân mở đường mây theo quỹ đạo. Mép rách tiếp tục cuộn rồi khép dần, để lại đường bay đủ lâu cho cú cắt. |
+| **Đấu trường đá mưa** | Sàn lát thu về vòm gãy, rãnh thoát và vân khắc trên trụ. | Mưa nghiêng một hướng, vũng nước phản sáng từng nhịp, mảng đá gần có vệt quệt theo thớ. | Chân dậm làm nước bật và sỏi trượt theo dốc. Tia sét hắt lên đúng mặt trụ quay về nguồn. Vũng gợn và viên đá đã vỡ tiếp tục tồn tại. |
+| **Đền chìm** | Cụm bệ đá thấp, phù điêu lá đề hoặc vân sóng, khe sáng từ mặt nước. | Rong gần đi theo dòng, phù sa xa mờ, vài vệt sáng chạy trên mặt đá. | Rong và hạt hút về tâm xoáy trước khi nước đục. Sau đòn, mở khu vực giữa để thấy bên nào còn giữ vị trí. Kiến trúc phía Đông theo mẫu đã duyệt và tránh dáng torii. |
+| **Hang dấu tích** | Miệng hang lở theo một hình rõ, ngách tối và mảng phù điêu nằm trong luồng sáng. | Giọt rơi đúng hốc, bụi đi qua luồng sáng, vùng sâu chìm tối. | Hơi thở làm bụi đổi hướng. Va chạm làm mảnh phù điêu rơi khỏi đúng chỗ sứt. Cận dấu sứt có thể dẫn sang đoạn kể truyền thuyết. |
+
+### Bài mẫu 8 giây · sân đá có mưa
+
+- **0–2 giây.** Giữ máy thấp sau mảng trụ. Nhìn thấy vệt mưa trên một vùng sáng, vài gợn ở vũng và đường gạch kéo vào khoảng trống. Trụ mở ra khỏi góc khung để lộ vòm gãy.
+- **2–4 giây.** Sinh vật bước vào. Bóng lướt qua hoa văn trước khi thấy thân. Máy dừng đủ lâu để chân trụ, vũng nước và khoảng cách với vòm đều đọc được.
+- **4–6 giây.** Chân đáp. Nước bật từ điểm tiếp xúc và lan trên sàn. Một vài sỏi trượt xuống rãnh. Chọn bụi hoặc nước làm hiệu ứng chính theo tình trạng bề mặt.
+- **6–8 giây.** Vệt nước yên dần, sỏi nằm ở vị trí mới. Lùi toàn để thấy sinh vật, vòm và phần sàn vừa đổi. Mốc giây là gợi ý cho một cảnh thử không lời.
+
+**Bản dọc** cho máy vén từ vũng nước lên chân và đầu, giữ vòm ở một mép. **Bản ngang** trượt qua trụ, dành phần giữa cho dáng và phía đối diện cho đường thoát. Hai bản dùng chung sơ đồ, màu và tài sản kiến trúc.
+
+### Đưa vào Remotion và kiểm tra
+
+- `env/Versus.tsx` đã có các nhóm trời, đồng hoang, biển, dưới nước và bão. Có thể tận dụng các lớp trước/sau cùng tham số `cam`, `recede`, `depth`, `lit`, `litX` ở những thành phần hỗ trợ. Bước bổ sung quan trọng là gắn sự kiện vào đúng vị trí và giữ trạng thái môi trường qua các cảnh liền nhau.
+- Với cảnh thử, tách nhóm nền tĩnh, chuyển động nền và phản ứng theo sự kiện. Vẽ chi tiết lớn trước, thêm chi tiết cận sau. Gắn vân giấy vào mặt trang, họa tiết vào mặt khối. Cắt node ngoài khung với biên đủ cho bóng, blur và rung. Mọi thời điểm tính theo frame.
+- **Duyệt khung tĩnh.** Tắt chuyển động và xem thu nhỏ. Đọc được địa điểm, mốc tỷ lệ, vùng hành động và nguồn sáng.
+- **Duyệt chuyển động.** Xem một lượt chỉ có máy, một lượt thêm nhịp nền, một lượt thêm phản ứng ở mốc chạm. Sau mỗi lượt xác định thông tin mới người xem thấy. Nếu họ chỉ thấy nhiều thứ cùng động, giảm lớp cạnh tranh với chủ thể.
+- **Duyệt liên tục.** So hai góc liền nhau và khung sau đòn để thấy vết nứt, vật rơi và mực nước giữ vị trí. So cùng một still nặng trước và sau khi thêm lớp để ước lượng chi phí. Mẫu này là đề xuất nghiên cứu, chưa dựng và đo trong Studio.
