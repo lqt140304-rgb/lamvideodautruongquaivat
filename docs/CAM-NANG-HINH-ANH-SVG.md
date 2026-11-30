@@ -230,11 +230,11 @@ Tài sản mẫu tối thiểu để thử quy trình gồm **một rối có ba
 
 | Chi tiết | Cách dựng SVG | Tiêu chí duyệt |
 |---|---|---|
-| **Nét có lực** | Vẽ nét nhấn dưới hàm, ở chân trụ hoặc chỗ hai khối gặp nhau. Dùng path kín thuôn đầu để tạo nét dày mỏng theo áp lực. Nét hướng sáng có thể mảnh hoặc ngắt ở một đoạn ngắn. | Ở kích thước phát, silhouette vẫn liền. Nét nhấn giúp hiểu khối cong về đâu. |
+| **Nét có lực** | Vẽ nét nhấn dưới hàm, ở chân trụ hoặc chỗ hai khối gặp nhau. Dùng path kín thuôn đầu để tạo nét dày mỏng theo áp lực. Nét hướng sáng mảnh hơn nhưng vẫn liền, không ngắt (luật nét liền từ vs02). Chỉ làm cho vài nét nhấn (dưới hàm, chân trụ), không vẽ thuôn cho mọi đường vì tốn công. | Ở kích thước phát, silhouette vẫn liền. Nét nhấn giúp hiểu khối cong về đâu. |
 | **Cạnh cứng, cạnh mềm và cạnh tan vào nền** | Giữ mép cứng ở mắt, bàn tay, móng và điểm chạm. Dùng mask hoặc gradient cho mép sương. Ở vùng nền cùng sắc, cho cạnh mờ dần và đặt một nét nhấn nơi cần giữ cấu trúc. | Kiểm tra riêng ở ba vùng. Người xem tìm mắt và động tác trước khi để ý đến họa tiết. |
 | **Nét theo thớ vật liệu** | Vảy ôm theo vòng thân, vân đá chạy theo mặt bị vỡ, nét gỗ đi dọc sợi, sóng chạy theo mặt nước. Tạo vài cụm path rồi đổi hướng, kích thước và khoảng cách có chủ đích. | Khi bỏ màu, hướng nét vẫn mô tả được bề mặt. Khi thu nhỏ, các cụm nét không dính thành mảng đen. |
-| **Nét khô và quệt cọ** | Dùng cụm vệt thưa, đầu thuôn và độ dài khác nhau, đặt dọc theo một hướng cọ. Cắt nhóm nét bằng silhouette hoặc mặt kiến trúc. | Vệt có vị trí và hướng rõ. Mép trán, mắt, răng và vùng phụ đề vẫn sạch. |
-| **Hạt giấy và hạt màu** | Giấy là lớp vân nhẹ trên mặt trang. Hạt màu nằm trong lớp màu theo khối và chỉ dày ở vùng cần. Dùng một tile vân thấp tương phản hoặc một nhóm nét được cắt, giới hạn độ phủ theo cỡ cảnh. | Tua từng frame để phát hiện hạt nhấp nháy. Xem thu nhỏ để phát hiện vân moiré hoặc nền bị xám đục. |
+| **Nét khô và quệt cọ** (chỉ vài mảng nền cận, tốn node) | Dùng cụm vệt thưa, đầu thuôn và độ dài khác nhau, đặt dọc theo một hướng cọ. Cắt nhóm nét bằng silhouette hoặc mặt kiến trúc. | Vệt có vị trí và hướng rõ. Mép trán, mắt, răng và vùng phụ đề vẫn sạch. |
+| **Hạt giấy và hạt màu** (chỉ trên thẻ hồ sơ và trang đứng yên, không dùng trong cảnh đánh: dễ moiré, nhấp nháy, thêm node) | Giấy là lớp vân nhẹ trên mặt trang. Hạt màu nằm trong lớp màu theo khối và chỉ dày ở vùng cần. Dùng một tile vân thấp tương phản hoặc một nhóm nét được cắt, giới hạn độ phủ theo cỡ cảnh. | Tua từng frame để phát hiện hạt nhấp nháy. Xem thu nhỏ để phát hiện vân moiré hoặc nền bị xám đục. |
 | **Màu loang** | Vẽ 2–3 mảng lớn có biên hữu cơ, cho một mảng đậm ở gờ ẩm hoặc vùng tối. Dùng gradient thấp tương phản làm chuyển mảng mềm. Đặt vùng giữ màu sáng như phần giấy lộ. | Still ở thang xám vẫn có mảng chính. Màu loang phù hợp hướng ánh sáng và không lấn silhouette. |
 
 **Phân biệt ba lớp vân khi máy chuyển động.** Vân giấy của trang hồ sơ đi theo mặt trang. Vảy và vân đá đi theo vật thể. Sương đi theo mặt phẳng khí quyển riêng. Gắn từng lớp vào đúng hệ tọa độ để vân bám vật liệu khi máy pan, zoom và đổi góc.
@@ -249,10 +249,10 @@ Tài sản mẫu tối thiểu để thử quy trình gồm **một rối có ba
 
 ### 4. Chuyển vào bộ SVG của repo
 
-- `Rig` đã có tùy chọn `ink="sketch"`. Filter trong `Defs.tsx` dùng noise seed cố định để xử lý viền. Thử cải tiến bằng nét có chủ đích trong hình gốc và ít cụm vân trước. Giữ các góc và lớp mặc định của #001/#002.
-- Dùng path thuôn hoặc stroke cho nét nhấn, `clipPath` cho vân cắt theo bề mặt, `mask` cho sương và mép loang, gradient cho wash. `feDisplacementMap` biến dạng pixel. Khi thử, áp vào nhánh viền hoặc mảng phụ và giữ hình màu gốc để mắt, hàm và điểm gắn FX ổn định. Giới hạn vùng filter theo đối tượng, chừa biên để tránh cắt quầng. [MDN về filter SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/Filters) · [Cách displacement hoạt động](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feDisplacementMap).
+- `Rig` mặc định `ink="solid"`. `ink="sketch"` (filter `#sketch` trong `Defs.tsx`: `feTurbulence` + `feDisplacementMap`) chỉ còn cho vs01; người dùng đã chê nét này mờ, đứt. Từ vs02 làm chất tay bằng nét nhấn vẽ sẵn trong hình gốc và ít cụm vân, không bằng filter. Giữ các góc và lớp mặc định của #001/#002.
+- Dùng path thuôn hoặc stroke cho nét nhấn, `clipPath` cho vân cắt theo bề mặt, `mask` cho sương và mép loang, gradient cho wash. Không dùng `feDisplacementMap` cho viền rối (chính là filter `#sketch` bị chê, lại làm Studio chậm). Nếu cần làm méo, chỉ dùng cho mép sương hoặc nước ở nền, giới hạn vùng filter theo đối tượng và chừa biên để tránh cắt quầng. [MDN về filter SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/Filters) · [Cách displacement hoạt động](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feDisplacementMap).
 - Giữ seed và hình tile cố định theo tài sản. Mọi dịch chuyển, đổi opacity hoặc thay dáng tính theo frame của Remotion. Dùng `Stage`, `Plane`, `Depth`, `Focus` và `Cull` cho phân lớp và chọn vật thể. Giảm chi tiết theo cỡ cảnh, kiểm tra rìa khi culling để bóng hoặc sương còn lọt khung vẫn hiển thị.
-- Nếu buộc thử hiệu ứng nét rung kiểu vẽ lại, chỉ làm ở lớp nét nhấn trong khung hình phù hợp, thử vài phiên bản nét có khóa theo frame. Kiểm tra cận mắt và cảnh máy chạy trước khi dùng rộng.
+- Không dùng nét rung kiểu vẽ lại (boil): làm hình nhấp nháy và trái luật nét sắc.
 
 ### 5. Bài thử duyệt chất tranh trong Studio
 
@@ -260,9 +260,9 @@ Tài sản mẫu tối thiểu để thử quy trình gồm **một rối có ba
 
 | Lượt | Chỉ thay một biến | Câu hỏi duyệt |
 |---|---|---|
-| A | Nét đều so với nét dày mỏng và ngắt chọn lọc | Bóng dáng và biểu cảm còn rõ khi giảm kích thước không? |
+| A | Nét đều so với nét dày mỏng (vẫn liền, không ngắt) | Bóng dáng và biểu cảm còn rõ khi giảm kích thước không? |
 | B | Mảng phẳng so với cạnh mềm và wash có hướng | Cùng một bảng màu, mặt đá, vảy và sương có ra ba chất liệu khác nhau không? |
 | C | Nền phẳng so với bản có mặt sàn, vật che và sắc độ theo khoảng cách | Máy dừng, người xem đã đọc được chiều sâu chưa? |
-| D | Có và không có vân giấy nhẹ | Vân có tăng chất giấy ở cận, có rung hoặc thành lưới ở khung thu nhỏ không? |
+| D | Có và không có vân giấy nhẹ (chỉ thử trên thẻ hồ sơ đứng yên) | Vân có tăng chất giấy ở cận, có rung hoặc thành lưới ở khung thu nhỏ không? |
 
 Duyệt ba khung đầu, giữa và cuối, rồi phát cả cảnh ở tốc độ thật. Ghi nhận hướng nhìn đầu tiên, độ rõ của mắt và thân, sự ổn định của vân khi máy chạy, và thời gian chụp cùng một khung. Các lựa chọn nét, màu và filter trên là giả thuyết nên thử. Lượt nghiên cứu này chưa dựng mẫu chuyển động hay đo hiệu năng.
