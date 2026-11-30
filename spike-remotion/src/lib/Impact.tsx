@@ -57,8 +57,8 @@ export const withShake = (cam: Cam, t: number, hits: Hit[]): Cam => {
 // 2-frame impact frame on power-3 hits (VShot `post`): soft negative, then hot high-contrast colour.
 // Merge with other post: post={{...impactPost(t, H), chroma}}
 export const impactPost = (t: number, hits: Hit[]): Post => {
-  const h = hits.find((h) => h.power === 3 && t >= h.t && t < h.t + 2 / FPS);
-  return h ? {impact: 1, impactMode: t < h.t + 1 / FPS ? 'punch' : 'hot'} : {};
+  const h = hits.find((h) => h.power === 3 && t >= h.t && t < h.t + 1 / FPS);
+  return h ? {impact: 0.7, impactMode: 'hot'} : {};
 };
 
 // ------------------------------------------------------------------ SFX

@@ -305,7 +305,7 @@ const S57: React.FC<SceneProps> = ({f, dur, subs}) => {
     [...strikes.filter(([t0]) => Math.abs(t0 - H57[0].t) > 0.1).map(([t0]) => [t0, 2] as [number, number])]);
   const H = at(H57, scr(cam0, 0, mp(m, X, Y, S, false, 'eu', [-260, -40]))), cam = withShake(cam0, t, H);
   return (
-    <VShot cam={cam} flash={lit * 0.4} post={{...impactPost(t, H), chroma: lit * 0.3}}
+    <VShot cam={cam} flash={lit * 0.4} post={impactPost(t, H)}
       over={<><FX4 id={57} t={t} H={H} /><MoveCallout t={t} at={0.15} name="SÉT TRỜI" side="east" /></>}>
       <StormSet f={f} cam={cam} lit={lit} litX={900} sea={1000} />
       <Plane z={-400}>
@@ -343,7 +343,7 @@ const S58: React.FC<SceneProps> = ({f, dur}) => {
     const cam0 = vcam(t, [[0, xAt(0) - 120, 520, 20, 5, -4, 0], [4.8, xAt(4.8) - 120, 520, 60, 1, -5, 0], [9.6, xAt(9.6) - 80, 520, 70, -4, -4, 0]], strikes.map(([t0]) => [t0, 3] as [number, number]));
     const H = at(H58, scr(cam0, 0, mp(m, X, Y, S, false, 'eu', [-250, -40]))), cam = withShake(cam0, t, H);
     return (
-      <VShot cam={cam} flash={lit * 0.4} post={{...impactPost(t, H), chroma: lit * 0.3}} fx={<LensDrops kind="rain" k={0.7} f={f} />} over={<FX4 id={58} t={t} H={H} />}>
+      <VShot cam={cam} flash={lit * 0.4} post={impactPost(t, H)} fx={<LensDrops kind="rain" k={0.7} f={f} />} over={<FX4 id={58} t={t} H={H} />}>
         <StormSet f={f * 2} cam={cam} lit={lit} litX={X} sea={1000} drift={2} />
         <Plane z={-350}>{far.map(([t0, dx], i) => <Lightning key={i} from={[xAt(t0) + dx + (rnd(i + 3) - 0.5) * 200, -500]} to={[xAt(t0) + dx - 60, 1200]} f={f} k={boltK(t, t0, 0.35)} seed={i * 5 + 3} width={11} />)}</Plane>
         <Plane z={0}>
@@ -360,7 +360,7 @@ const S58: React.FC<SceneProps> = ({f, dur}) => {
     const u = seg(t, 9.6, 12), lit = litAt(t, [10.7]);
     const cam = vcam(t, [[9.6, 960, 600, 0, 4, -10, -3], [12, 960, 460, 120, -4, -11, 3]], [[10.7, 8]]);
     return (
-      <VShot cam={cam} flash={lit * 0.5} post={{chroma: lit * 0.5}} fx={<SpeedLines k={0.5 * (1 - u) + 0.2} f={f} dir={-90} />} over={<Hud4 id={58} t={t} H={H58} />}>
+      <VShot cam={cam} flash={lit * 0.5} fx={<SpeedLines k={0.5 * (1 - u) + 0.2} f={f} dir={-90} />} over={<Hud4 id={58} t={t} H={H58} />}>
         <StormSet f={f * 2} cam={cam} lit={lit} litX={960} drift={2} />
         <Plane z={-300}><Lightning from={[1100, -500]} to={[800, 1300]} f={f} k={boltK(t, 10.7, 0.5)} seed={40} width={14} /></Plane>
         <Plane z={0}>
@@ -613,18 +613,18 @@ const S62: React.FC<SceneProps> = ({f, dur, subs}) => {
   const fall = Math.max(0, pt - (tb + 0.9));
   const X = 1380 + fall * 60, Y = 600 + fall * fall * 80;
   const chest = mp(euM, X, Y, S, false, 'eu', euPoint(euM.pose, 'chest'));
-  const boltOn = t >= tb - 0.02 && t < tb + 0.65 ? (t - tb < 0.45 ? 1 : (Math.floor(f) % 2)) : 0;
+  const boltOn = t >= tb - 0.02 && t < tb + 0.65 ? (t - tb < 0.12 ? 1 : Math.exp(-(t - tb - 0.12) * 6)) : 0;
   const cam0 = vcam(t, [[b1, 760, 500, -20, -5, -7, 0], [tb, 980, 520, -60, 0, -5, 0], [D, 1380, 860, 80, 5, 3, -3]], [[tb + 0.85, 6]]);
   const H = at(H62, scr(cam0, 0, chest)), cam = withShake(cam0, t, H);
   return (
-    <VShot cam={cam} flash={boltOn * 0.45 + (em.fx.glow ?? 0) * 0.15} post={impactPost(t, H)}
+    <VShot cam={cam} flash={boltOn * 0.3 + (em.fx.glow ?? 0) * 0.12} post={impactPost(t, H)}
       over={<><FX4 id={62} t={t} H={H} /><MoveCallout t={t} at={b1 + 0.1} name="NGHỊCH LÂN" side="east" /></>}>
       <StormSet f={f} cam={cam} lit={Math.max(boltOn, litAt(t, [tL]) * 0.5)} litX={1000} sea={1000} />
       <Plane z={0}>
         <East m={em} X={EX} Y={EY} s={ES} shot={62} t={t} lit={{throat: 0.8, eye: 1}} />
         <EyeGlow p={mp(em, EX, EY, ES, false, 'east', eastEye(em.pose))} k={1} r={18} />
         {boltOn > 0 && <Lightning from={mouth} to={chest} f={f} k={1} seed={50} width={24} branches={7} color="#b8d8ff" />}
-        <Eu m={euM} X={X} Y={Y} s={S} shot={62} t={t} hitT={tb} flash={Math.max(euM.fx?.flash ?? 0, boltOn * 0.5)} />
+        <Eu m={euM} X={X} Y={Y} s={S} shot={62} t={t} hitT={tb} flash={Math.max(euM.fx?.flash ?? 0, boltOn * 0.3)} />
         <Smoke x={chest[0]} y={chest[1]} f={f} k={seg(t, tb + 0.3, tb + 0.8)} spread={50} color="#4a4a50" />
       </Plane>
       <RainFront f={f} cam={cam} k={1} />

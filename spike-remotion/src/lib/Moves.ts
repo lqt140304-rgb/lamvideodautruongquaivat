@@ -8,7 +8,7 @@
 // Secondary motion: EU wings and tail segments sample the keyframes slightly late (drag/overlap), so nothing moves rigidly.
 import {DragonPose, mixD, stand, walk, fly, rear, roar, lunge, dive, hit, grapple, swimStruggle, dragonMouth, dragonGeom, dragonChest} from '../chars/Dragon';
 import {EastPose, eastPose, mixE, eastMouth, eastBodyAt, eastFoot, eastThroat, eastHead} from '../chars/EastDragonVS';
-import {rnd, lerp, FPS} from './common';
+import {rnd, lerp, FPS, seg} from './common';
 
 type P = [number, number];
 export type Phase = 'anticipation' | 'action' | 'follow' | 'recovery' | 'done';
@@ -219,8 +219,8 @@ export const EU = {
       return [{t: 0, p: base(o)}, {t: 0.05, p: rigid, e: 'out'}, {t: 0.05 + (o.hold ?? 0.8), p: rigid}, {t: 0.5 + (o.hold ?? 0.8), p: base(o)}];
     },
     ph: (o) => [0, 0.05, 0.05 + (o.hold ?? 0.8), 0.5 + (o.hold ?? 0.8)], events: () => [hitE(0, 'chest', 6), sfx(0, 'lightning_sizzle', 0.9), kick(0, 12)],
-    root: (u, f, o) => (u < 0.05 + (o.hold ?? 0.8) ? {dx: (rnd(f * 3) - 0.5) * 16, dy: (rnd(f * 3 + 1) - 0.5) * 12, rot: (rnd(f * 3 + 2) - 0.5) * 6} : {}),
-    fx: (u, f, o) => { const on = u < 0.05 + (o.hold ?? 0.8); return {shock: on ? 1 : 0, flash: on ? f % 2 : 0}; },
+    root: (u, f, o) => { const q = Math.floor(f / 2); return u < 0.05 + (o.hold ?? 0.8) ? {dx: (rnd(q * 3) - 0.5) * 7, dy: (rnd(q * 3 + 1) - 0.5) * 5, rot: (rnd(q * 3 + 2) - 0.5) * 2.5} : {}; },
+    fx: (u, f, o) => { const on = u < 0.05 + (o.hold ?? 0.8); return {shock: on ? 1 : 0, flash: on ? 0.22 + 0.13 * Math.sin(f * 1.3) : 0}; },
   }),
   // knocked into the water: falls, splash (fx.splash), then struggles
   intoWater: eu({
@@ -269,7 +269,7 @@ export const EAST = {
   lightningLash: ea({
     keys: () => [{t: 0, p: ep('rise')}, {t: 0.4, p: ep('summon'), dy: -20, rot: 6}, {t: 0.52, p: ep('strike', {jaw: 30, head: 20}), rot: -6, dx: 30, e: 'out'}, {t: 0.9, p: ep('rise')}],
     ph: () => [0.4, 0.55, 0.9, 1.2], events: () => [sfx(0.45, 'lightning_sizzle', 0.6), sfx(0.52, 'thunder', 1), hitE(0.55, 'mouth', 5), kick(0.55, 12)],
-    fx: (u, f) => ({bolt: bump(u, 0.5, 0.52, 0.75, 0.9) * (u > 0.75 ? f % 2 : 1), glow: bump(u, 0.2, 0.4, 0.5, 0.6)}),
+    fx: (u, f) => ({bolt: bump(u, 0.5, 0.52, 0.75, 0.9) * (u > 0.75 ? 1 - seg(u, 0.75, 0.9) : 1), glow: bump(u, 0.2, 0.4, 0.5, 0.6)}),
   }),
   // DEFENCE ------------------------------------------------------------
   sDodge: ea({
