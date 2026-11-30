@@ -27,7 +27,7 @@ export const CastVS02: React.FC<{mode?: 'sheet' | 'fire'}> = ({mode = 'sheet'}) 
           const View = view === 'side' ? undefined : views[view];
           return <g key={yaw}>
             <g transform={`translate(${x} 1230) scale(${flip ? -0.143 : 0.143} .143)`}>
-              {View ? <View f={f} fire={fire} /> : <Phoenix f={f} fire={fire} pose={phoenixPose('perch', f)} />}
+              {View ? <View f={f} fire={fire} /> : <Phoenix f={f} fire={fire} pose={phoenixPose('rise', f)} />}
             </g>
             <text x={x} y={1389} textAnchor="middle" fill="#5f321c" fontFamily="Arial" fontWeight="bold" fontSize={25}>{yaw}°</text>
           </g>;

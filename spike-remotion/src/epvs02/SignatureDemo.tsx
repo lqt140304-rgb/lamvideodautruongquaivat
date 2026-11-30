@@ -194,7 +194,7 @@ const HeavenShot: React.FC<ShotProps> = ({f, enabled}) => {
       <Plane>
         {enabled && <>
           <LightPull x={x} y={y - 42} f={f} k={flare} rays={RAYS} shadows={SHADOWS.slice(2)} />
-          <FireSpiritPhoenix x={x - 90} y={y - 52} f={f} k={spirit} size={lerp(235, 515, drop)} angle={142} />
+          <FireSpiritPhoenix x={x - 90} y={y - 52} f={f} k={spirit} size={lerp(200, 330, drop)} angle={142} />
           <SunScorchRing x={1398} y={828} f={f} k={seg(f, 122, 138)} size={lerp(173, 332, seg(f, 122, 143))} glass />
         </>}
         <Bird f={f} x={x + 148 * recoil} y={y - 193 * recoil} size={lerp(0.5, 0.19, ascent) + 0.18 * drop}

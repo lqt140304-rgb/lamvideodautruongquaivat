@@ -35,8 +35,37 @@ const Buildings = React.memo(() => (
       <path d="M-107 -207 V-261 H-76 V-275 H-46 V-258 H43 V-296 H78 V-313 H108 V-297 H135 V-226Z" fill="#b7a07d" stroke="#685745" strokeWidth="3" />
       <path d="M94 -310 H107 V-297 H135 V-226 L82 -231Z" fill="#e5c798" />
     </g>
+    <Ruins a={115} />
+    <Shrine a={235} />
   </>
 ));
+
+// Extra landmarks so the turn past 60–300° is not only hills. Lit face follows the fixed sun.
+const Ruins: React.FC<{a: number}> = ({a}) => {
+  const side = sunSide(a);
+  return <g transform={`translate(${at(MID, a)} 92)`}>
+    <path d="M-230 18 L-200 -6 H210 L236 18 V44 H-230Z" fill="#bea070" stroke="#76644c" strokeWidth="4" />
+    {[[-160, 150], [-95, 60], [-30, 168], [35, 96], [100, 172], [165, 40]].map(([x, h]) => (
+      <g key={x}><path d={`M${x},-4 v${-h} l6,-8 l8,6 l9,-9 l11,7 v${h + 4}Z`} fill="#d8bd8e" stroke="#776451" strokeWidth="3" />
+        <path d={side > 0 ? `M${x + 24},-6 v${-h + 2} h8 v${h - 2}Z` : `M${x + 2},-6 v${-h + 2} h8 v${h - 2}Z`} fill="#f6dcaa" /></g>
+    ))}
+    <path d="M-40 -172 L112 -180 L118 -164 L-36 -158Z" fill="#cfb383" stroke="#776451" strokeWidth="3" />
+    <path d="M150 44 L196 22 L262 30 L250 50Z M-280 44 L-250 28 L-205 34 L-214 46Z" fill="#b29468" stroke="#76644c" strokeWidth="3" />
+  </g>;
+};
+
+const Shrine: React.FC<{a: number}> = ({a}) => {
+  const side = sunSide(a);
+  return <g transform={`translate(${at(MID, a)} 100)`}>
+    <path d="M-330 40 L-230 -60 L-120 -150 L40 -170 L170 -110 L330 40Z" fill="#8d7a5e" />
+    <path d={side > 0 ? 'M40 -170 L170 -110 L330 40 L90 40 L20 -120Z' : 'M-330 40 L-230 -60 L-120 -150 L-60 -110 L-160 40Z'} fill="#b39467" />
+    <g transform="translate(-20 -168)">
+      <path d="M-78 0 V-14 H78 V0Z" fill="#c9ae80" stroke="#685745" strokeWidth="3" />
+      {[-62, -30, 2, 34].map((x) => <path key={x} d={`M${x},-14 v-74 h22 v74Z`} fill="#e1c798" stroke="#685745" strokeWidth="3" />)}
+      <path d="M-86 -88 H86 L0 -124Z" fill="#d2b585" stroke="#685745" strokeWidth="3" />
+    </g>
+  </g>;
+};
 
 const Far = React.memo(() => {
   const w = panoramaWidth(FAR);

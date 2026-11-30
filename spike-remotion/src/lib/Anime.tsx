@@ -6,14 +6,14 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {seg, lerp, rnd, INK} from './common';
 import {Cue} from '../episode';
-import {Scr, Post, SW, SH} from './CamFx';
+import {SpeedLines, Scr, Post, SW, SH} from './CamFx';
 import {HudDefs} from './VersusHud';
 import {AURA, AuraRise, SoftBurst, Sparkles} from './FxAnime';
 
 const uid = () => 'an' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
 export {AURA} from './FxAnime';
 
-// ------------------------------------------------------------------ charge: dark frame and rising light around (cx, cy)
+// ------------------------------------------------------------------ charge: dark frame, light radial speed lines, rising light around (cx, cy)
 // t0..t1 = the charge (s); fades in 0.25 s, out 0.2 s after t1. Put it in VShot `fx`.
 export const ChargeFrame: React.FC<{t: number; t0: number; t1: number; color: string; cx: number; cy: number; f: number}> = ({t, t0, t1, color, cx, cy, f}) => {
   const id = uid();
@@ -30,6 +30,8 @@ export const ChargeFrame: React.FC<{t: number; t0: number; t1: number; color: st
         </defs>
         <rect width={SW} height={SH} fill={`url(#${id}d)`} opacity={k} />
       </Scr>
+      {/* light radial speed lines, kept clear of the body */}
+      <SpeedLines k={0.3 * build * k} f={f} cx={cx} cy={cy} color={color} clear={r + 90} />
       <Scr>
         <AuraRise x={cx} y={cy + r * 0.55} f={f} color={color} size={r} k={k} />
         <Sparkles x={cx} y={cy} f={Math.floor((t - t0) * 30) % 30} seed={14}

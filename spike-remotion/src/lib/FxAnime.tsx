@@ -146,8 +146,8 @@ export const SoftSmoke: React.FC<Animated> = ({x, y, f, color = AURA.poison, siz
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`} opacity={clamp(k)} style={SCREEN}>
       <defs><radialGradient id={id}>
-        <stop stopColor={WHITE} stopOpacity={0.14} />
-        <stop offset={0.45} stopColor={color} stopOpacity={0.21} />
+        <stop stopColor={color} stopOpacity={0.24} />
+        <stop offset={0.45} stopColor={color} stopOpacity={0.2} />
         <stop offset={1} stopColor={color} stopOpacity={0} />
       </radialGradient></defs>
       {Array.from({length: 9}, (_, i) => {

@@ -167,6 +167,12 @@ export const SolarImpact: React.FC<Signal> = ({x, y, f, k, size = 210}) => {
             <stop offset={0.68} stopColor={GOLD} stopOpacity={0.84} />
             <stop offset={1} stopColor="#fa6b23" stopOpacity={0} />
           </radialGradient>
+          {/* centred on the cross, so all four arms carry light out to their tips */}
+          <radialGradient id={id + 'c'} gradientUnits="userSpaceOnUse" cx={0} cy={-0.1} r={1.9}>
+            <stop stopColor="#fffbea" /><stop offset={0.3} stopColor={CORE} />
+            <stop offset={0.7} stopColor={GOLD} stopOpacity={0.85} />
+            <stop offset={1} stopColor="#fa6b23" stopOpacity={0} />
+          </radialGradient>
           <radialGradient id={id + 'w'}>
             <stop offset={0.65} stopColor={GOLD} stopOpacity={0} />
             <stop offset={0.82} stopColor={AURA.fire} stopOpacity={0.5} />
@@ -178,8 +184,8 @@ export const SolarImpact: React.FC<Signal> = ({x, y, f, k, size = 210}) => {
           fill={`url(#${id}w)`} opacity={(1 - wave) ** 1.4} />
         {core > 0 && <g opacity={core} fill={`url(#${id})`}>
           <ellipse cy={-0.12} rx={0.49 + wave * 0.28} ry={0.29 + wave * 0.16} opacity={0.66} />
-          <path transform={`translate(0 -.12) scale(${0.73 + 0.4 * seg(f, 0, 5)})`}
-            d="M0,-1.85 C.12,-.57 .15,-.21 1.62,-.1 C.63,.04 .25,.03 0,.52 C-.23,.08 -.63,.04 -1.62,-.1 C-.2,-.23 -.14,-.57 0,-1.85Z" />
+          <path transform={`translate(0 -.12) scale(${0.73 + 0.4 * seg(f, 0, 5)})`} fill={`url(#${id}c)`}
+            d="M0,-1.85 C.07,-.45 .12,-.2 1.75,-.1 C.12,.01 .07,.25 0,1.15 C-.07,.25 -.12,.01 -1.75,-.1 C-.12,-.2 -.07,-.45 0,-1.85Z" />
         </g>}
         {[0, 1, 2].map((i) => <path key={i} opacity={(1 - wave) * (0.19 - i * 0.036)} fill={`url(#${id})`}
           transform={`rotate(${-8 + i * 8}) scale(${0.79 + wave * 1.4})`}
@@ -195,9 +201,9 @@ export const MyrrhEgg: React.FC<Signal & {crack?: number}> = ({x, y, f, k, size 
   return (
     <g opacity={k}>
       <g transform={`translate(${x} ${y}) scale(${size})`}>
-        <Glow x={0} y={-0.35} r={1.6} color={GOLD} k={0.4 + crack * 0.6} />
+        <Glow x={0} y={-0.35} r={2.3} color={GOLD} k={0.8 + crack * 0.2} />
         <defs><radialGradient id={id} cx="40%" cy="36%" r="68%">
-          <stop stopColor="#ffe0a0" /><stop offset={0.5} stopColor="#b66233" /><stop offset={1} stopColor="#572821" />
+          <stop stopColor="#ffe8b4" /><stop offset={0.5} stopColor="#d07a3e" /><stop offset={1} stopColor="#7a3a26" />
         </radialGradient></defs>
         <path fill={`url(#${id})`} d="M0,-1.06 C.38,-1.06 .65,-.41 .65,.03 C.65,.4 .36,.61 0,.61 C-.36,.61 -.65,.4 -.65,.03 C-.65,-.41 -.38,-1.06 0,-1.06Z" />
         {crack > 0 && <g style={SCREEN} fill={CORE}>

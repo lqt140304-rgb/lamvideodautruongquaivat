@@ -396,7 +396,7 @@ export const PhoenixTop: React.FC<SymProps> = (p) => <Sym kind="top" {...p} />;
 export const PhoenixBottom: React.FC<SymProps> = (p) => <Sym kind="bottom" {...p} />;
 
 const ThreeQuarter: React.FC<SymProps & {back: boolean}> = ({
-  back, f, fire = 1, detail = true, wounds = {}, flap = 0, spread = 1, tuck = 0, beak = 0, halo = 1,
+  back, f, fire = 1, ink = 'solid', detail = true, wounds = {}, flap = 0, spread = 1, tuck = 0, beak = 0, halo = 1,
 }) => {
   const ash = cl(ashOf(fire) + (wounds.soaked ?? 0) * 0.35), fl = cl(fire, 0, 1.4) * (1 - (wounds.soaked ?? 0) * 0.7);
   const wing = (seed: number, a1: number) => WingParts({a1: a1 + flap, a2: -20, a3: -22,
@@ -437,7 +437,7 @@ const ThreeQuarter: React.FC<SymProps & {back: boolean}> = ({
   ];
   return <g>
     {halo > 0 && <Halo p={head} r={150} ash={ash} k={halo} />}
-    <Rig parts={pieces} />
+    <Rig parts={pieces} outline={ink === 'solid'} />
     {detail && <><g transform={wFar}>{far.pins}</g><g transform={wNear}>{near.pins}</g><Pin p={[-56, 99]} /></>}
     <g transform={wFar}>{far.flames}</g><g transform={wNear}>{near.flames}</g>{tail.flames}{plume.fl}
   </g>;
