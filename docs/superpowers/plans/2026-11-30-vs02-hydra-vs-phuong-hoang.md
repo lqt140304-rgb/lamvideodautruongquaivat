@@ -111,6 +111,8 @@ File dùng chung chỉ được thêm prop tuỳ chọn, mặc định giữ hà
 
 ### Task 3: Thẻ chỉ số theo chủ đề
 
+> Chất tranh (spec mục "Chất tranh và chiều sâu"): thẻ là chỗ duy nhất có vân giấy hoặc vân đá. Dùng một tile vân cố định, thấp tương phản, cắt theo mặt thẻ. Tua từng frame lúc thẻ hiện ra để bắt nhấp nháy, xem bản thu nhỏ để bắt moiré.
+
 **Files:**
 - Create: `spike-remotion/src/lib/CardThemes.tsx`
 - Modify: `spike-remotion/src/lib/Card.tsx`. Thêm prop `theme?: CardTheme`; khi `theme` không có thì giữ nguyên đường vẽ cũ.
@@ -213,6 +215,14 @@ File dùng chung chỉ được thêm prop tuỳ chọn, mặc định giữ hà
 - [ ] **Step 5: `npx tsc -p .`. Commit** `VS02: Phuong hoang, Hydra, moves, so co va vet thuong`
 
 ### Task 6: Bối cảnh Hy Lạp
+
+> Chất tranh và chiều sâu (spec mục cùng tên):
+> - mỗi nền phân 3 lớp sắc độ, nền xa pha về màu không khí riêng của cảnh;
+> - 2–3 mảng màu loang lớn;
+> - nét theo thớ vật liệu;
+> - `Shadow` tiếp xúc tách khỏi bóng đổ dài.
+>
+> Chỉ `PoisonFog` và `SwampSurface` được dùng displacement, với vùng filter giới hạn. Không dùng vân giấy và không dùng boil. Kiểm bằng still xám: ba lớp vẫn tách được.
 
 **Files:**
 - Create: `spike-remotion/src/env/Greece.tsx`

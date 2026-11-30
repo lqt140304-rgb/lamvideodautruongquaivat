@@ -214,6 +214,41 @@ Người dùng yêu cầu: thẻ không được đơn giản. Mỗi quái vật
 - **Màn so hai thẻ.** Thay cho `TwoCards` của VS01. Hai thẻ đặt cạnh nhau, chỉ số nào cao hơn thì thanh bên đó sáng lên.
 - **Giữ tính đọc được.** Hoa văn chỉ nằm ở viền. Vùng chữ và thanh giữ nền phẳng, tương phản rõ, đọc được trong 1–2 giây.
 
+## Chất tranh và chiều sâu
+Áp dụng mục "Làm SVG có chất tranh vẽ tay và chiều sâu nghệ thuật" trong `docs/CAM-NANG-HINH-ANH-SVG.md`.
+
+**Nhân vật**
+- Giữ nét mực liền từng mảnh.
+- Thêm vài **nét nhấn dày mỏng**, vẽ bằng path kín thuôn đầu, chỉ ở chỗ có lực:
+  - phượng hoàng: dưới mỏ, chỗ cổ gặp ngực, chân trụ;
+  - Hydra: chỗ các cổ tách khỏi thân, dưới hàm đầu bất tử.
+- Không vẽ thuôn cho mọi đường.
+
+**Bối cảnh**
+- **Phân 3 lớp sắc độ** gần, giữa, xa. Vùng tương phản chính dành cho hai sinh vật.
+- **Phối cảnh khí quyển theo từng cảnh:**
+  - đồng bằng Argos: nền xa nhạt về màu trời nóng;
+  - đầm lầy: nền xa sáng và mờ trong sương;
+  - đêm sương độc: nền xa chìm tối;
+  - rừng cháy: khói cam phủ dày dần;
+  - núi lúc bình minh: thung lũng xa nhạt về màu nắng sớm.
+- **Màu loang:** mỗi nền 2–3 mảng lớn có biên hữu cơ cùng gradient thấp tương phản.
+- **Nét theo thớ vật liệu:** vân đá theo mặt vỡ, lau sậy theo gió, sóng theo mặt nước.
+
+**Ánh sáng và bóng**
+- Bóng tiếp xúc nhỏ dưới chân phượng hoàng và dưới thân Hydra (`Shadow`), tách khỏi bóng đổ dài theo hướng nguồn sáng.
+- Ở hiệp 3–4, nguồn sáng là lửa phượng hoàng, nên hướng bóng đổi theo vị trí của nó.
+
+**Vân giấy**
+- Chỉ dùng trên hai thẻ chỉ số theo chủ đề và trang hồ sơ đứng yên (bình gốm, phù điêu).
+- Không dùng trong cảnh đánh, vì dễ moiré, nhấp nháy và thêm node.
+
+**Không dùng**
+- `feDisplacementMap` cho viền rối.
+- Nét rung kiểu boil.
+
+Chỉ được làm méo ở mép sương độc và mặt nước đầm, với vùng filter giới hạn theo đối tượng.
+
 ## Nhân vật (dựng trên khung có sẵn)
 **Hydra**
 - Thân to, nằm thấp.
