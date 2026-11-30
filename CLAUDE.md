@@ -22,7 +22,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
   - Trước và sau khi nâng cấp phải so ảnh chụp #001, #002 và vs01, so tiếng một đoạn và đo thời gian render.
   - KHÔNG lên Remotion 5 khi chưa kiểm tra (tự premount, buffering mặc định…).
   - `<Audio>` từ 'remotion' vẫn chạy ở 4.0.547; không đổi sang `@remotion/media` khi chưa thử.
-- Git repo, nhánh `main`, remote `origin` = https://github.com/lqt140304-rgb/lamvideodautruongquaivat (CÔNG KHAI: không bao giờ đưa khoá, `.env` hay thông tin riêng tư lên). `.gitignore` đã loại `.env`, `node_modules`, `out/`, `sfx_raw/`.
+- Git repo, nhánh `main`, remote `origin` = https://github.com/lqt140304-rgb/lamvideodautruongquaivat (CÔNG KHAI: không bao giờ đưa khoá, `.env` hay thông tin riêng tư lên). `.gitignore` đã loại `.env`, `node_modules`, `out/`, `sfx_raw/`, `docs/ref-frames/` (ảnh cắt từ video người khác: chỉ để trên máy).
   - 2 tài khoản Claude dùng chung repo này làm kho luật + dữ liệu chung: BẮT ĐẦU phiên bằng `git pull`, KẾT THÚC mỗi phần việc bằng commit + `git push`. Chia việc theo file; bị xung đột thì merge, không ghi đè phần của bên kia.
   - Commit sau mỗi phần việc xong, message ngắn bằng tiếng Việt không dấu hoặc tiếng Anh. Không `reset --hard`, không `stash`, không viết lại lịch sử.
 - Chạy Python với `PYTHONIOENCODING=utf-8`.
@@ -52,7 +52,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
   - dừng hình, rung màn hình, hiệu ứng riêng theo loại đòn, thanh máu, tiếng đòn có tiếng trầm;
   - có lực cả tiếng lẫn hình nhưng KHÔNG rối: mỗi lúc một hành động chính, tối đa 2 hiệu ứng mạnh, hiệu ứng hợp bối cảnh.
 - Rồng phương Đông (vs01: `chars/EastDragonVS.ts`) luôn uốn chữ S hoặc vòng xoắn, đầu nhìn thẳng về đối thủ. Không bao giờ thẳng đơ, ngửa mặt lên trời.
-- Hoa văn trên khung và kiến trúc (`lib/Ornament.tsx`): phương Tây là knotwork, rune; phương Đông là vân mây, sóng, hồi văn, trống đồng. Không dùng cổng torii Nhật.
+- Hoa văn trên khung và kiến trúc (`lib/Ornament.tsx`): phương Tây là knotwork, rune; phương Đông là vân mây, sóng, hồi văn, trống đồng. Không dùng cổng torii Nhật (hai cột đỏ + xà ngang + khoảng trống giữa cột là ra torii; tam quan cần gian bên xây kín, mái đặt trên tường).
 - Không vẽ vật ngoài khung (`lib/Cull.tsx`).
 
 ## Tiêu chí người dùng đặt ra (chuỗi đối đầu)
@@ -76,6 +76,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 
 ## Tài liệu chi tiết
 - `docs/KINH-NGHIEM.md`: bài học từng tập. Đọc trước khi làm, và ghi thêm bài học khi xong.
+- `docs/CAM-NANG-HINH-ANH-SVG.md`: cẩm nang hình ảnh. Đọc mục "Checklist nhanh" trước khi dựng cảnh (sàn phối cảnh, bóng chân, cỡ chủ thể, hạn mức cắt, kịch bản màu). Ngưỡng trong đó đang thử ở tập mới (từ 2026-12-01), chưa phải luật cứng: so kết quả rồi ghi vào KINH-NGHIEM.
 - `docs/superpowers/specs/*`, `docs/superpowers/plans/*`: thiết kế và kế hoạch từng tập.
 - `docs/vs01-v2-design.md`: bản làm lại vs01 theo góp ý người dùng (đấu trường, menu chọn, đòn nặng, cảnh thêm 72–79).
 - `docs/vs01-lib-api.md`: API thư viện dùng chung (East v2, Impact v2, Moves, Wounds, Ornament, VShot…).
