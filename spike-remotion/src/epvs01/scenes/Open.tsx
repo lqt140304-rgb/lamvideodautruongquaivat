@@ -16,10 +16,11 @@ import {Shockwave, WindTrails, freezeT, Freeze} from '../../lib/CamFx';
 import {FireStream, Smoke, Embers} from '../../lib/Fire';
 import {woundsAt, Wounds} from '../../lib/Wounds';
 import {StormBack, StormFront, StormClouds, ArenaSky, CloudFloor, Rain, OceanSea} from '../../env/Versus';
-import {OrnateFrame, CineFrame, RuneStone, StoneArch, Triquetra, DrumSun, KnotBand, WaveBand, RuneBand, MeanderBand, BeastHead, SeaGate, OrnDefs} from '../../lib/Ornament';
+import {OrnateFrame, CineFrame, RuneStone, StoneArch, Triquetra, DrumSun, KnotBand, WaveBand, RuneBand, MeanderBand, BeastHead, TamQuan, OrnDefs} from '../../lib/Ornament';
 import {GoldText, EuEmblem, EastEmblem, RoundTitle} from '../../lib/VersusHud';
 import {Cull, visBox, project} from '../../lib/Cull';
 import {HitFlash} from '../../lib/Weight';
+import {Rim} from '../../lib/Depth';
 
 type P = [number, number];
 type DP = DragonPose;
@@ -627,7 +628,8 @@ const Shot6: React.FC<SceneProps> = ({f, subs, dur}) => {
       <LairBack f={f} cam={cam} />
       <Plane z={0}>
         <Hoard f={f} glint={pop(t, tGold)} cam={cam} />
-        <EUD m={m} X={X} Y={Y} s={s} w={w} />
+        {/* the hoard's fire light catches its edge: warm rim, stronger once it rises */}
+        <Rim dir="left" color="#ffb050" k={0.35 + 0.5 * seg(t, b1, b1 + 0.8)}><EUD m={m} X={X} Y={Y} s={s} w={w} /></Rim>
         {eyeOpen > 0 && eyeOpen < 1 && (() => { const e = wpt([-262, -40], m, X, Y, s, false, 'eu'); return <circle cx={e[0]} cy={e[1]} r={60 * eyeOpen} fill="url(#fireGlow)" opacity={1 - eyeOpen} />; })()}
         <Smoke x={mouth[0]} y={mouth[1]} f={f} k={smokeK} spread={40} />
         <FireStream from={mouth} to={[mouth[0] - 620, mouth[1] - 90]} k={m.fx.fire ?? 0} f={f} width={100} />
@@ -660,7 +662,7 @@ const Shot7: React.FC<SceneProps> = ({f, subs, dur}) => {
   const cx = (p: P) => Math.max(620, Math.min(1300, p[0]));
   const p1 = posAt(b0 + 0.9), p2 = posAt(b1 + 1.2), p3 = posAt(tStorm + 0.4), p4 = posAt(b2 + 0.5);
   const cam = vcam(t, [[0, 1250, 260, 40, 3, -8, 0], [b0 + 0.9, cx(p1), 440, 140, 2, -3, 0], [b1 + 1.2, cx(p2), 450, 110, -3, -2, 0],
-    [tStorm + 0.4, cx(p3), 430, -20, 0, -1, 0], [b2 + 0.5, cx(p4), 420, -110, 0, 2, 0], [D, cx(p4), 420, -150, 3, 3, 0]], [[b0 + 0.6, 10]]);
+    [tStorm + 0.4, cx(p3), 450, -10, 0, -5, 0], [b2 + 0.5, cx(p4), 470, -70, 0, -6, 0], [D, cx(p4), 480, -100, 3, -6, 0]], [[b0 + 0.6, 10]]);
   const mouth = wpt([80, 9], m, X, Y, s, true, 'east');
   const v = (z: number) => visBox(cam, z);
   return (
@@ -679,7 +681,7 @@ const Shot7: React.FC<SceneProps> = ({f, subs, dur}) => {
       <Plane z={-650} haze={{color: '#1a2230', k: 0.3}}><StormClouds f={f} layer={1} lit={lit} litX={1100} vis={v(-650)} /><Rain f={f} k={rainK * 0.6} s={0.6} n={80} vis={v(-650)} />
         {bolts.map((b, i) => <Lightning key={i} from={[300 + i * 520, -300]} to={[360 + i * 480, 880]} f={f} k={flick(t, b)} seed={i * 7} width={8} />)}</Plane>
       <Plane z={-480}><TidalWall f={f} y={900} k={tide * 0.62} lean={0.4} />
-        <Cull cam={cam} z={-480} box={[100, 500, 700, 950]}><SeaGate x={400} y={900} s={0.5} /></Cull></Plane>
+        <Cull cam={cam} z={-480} box={[100, 500, 700, 950]}><TamQuan x={400} y={900} s={0.55} /></Cull></Plane>
       <Plane z={-300}>
         <g transform={`translate(${-tear * 900} ${-tear * 120})`}><Blob x={700} y={60} r={420} c="#4a5668" sh="#20283a" seed={1} n={9} /></g>
         <g transform={`translate(${tear * 900} ${-tear * 120})`}><Blob x={1700} y={40} r={420} c="#4a5668" sh="#20283a" seed={4} n={9} /></g>
@@ -687,7 +689,8 @@ const Shot7: React.FC<SceneProps> = ({f, subs, dur}) => {
       </Plane>
       <Plane z={0}>
         <WindTrails pts={[mouth, wpt([-300, 0], m, X, Y, s, true, 'east'), wpt([-600, 0], m, X, Y, s, true, 'east')]} k={seg(t, b1, b1 + 0.3) * (1 - seg(t, tStorm, tStorm + 0.4))} f={f} />
-        <EAD m={m} X={X} Y={Y} s={s} flip w={w} pearl pk={m.fx.pearl ?? 0.4} />
+        {/* storm light rims the body, flaring with each bolt */}
+        <Rim dir="right" color="#cfe4ff" k={0.3 + 0.6 * Math.max(lit, seg(t, tStorm - 0.6, tStorm))}><EAD m={m} X={X} Y={Y} s={s} flip w={w} pearl pk={m.fx.pearl ?? 0.4} /></Rim>
       </Plane>
       <Plane z={260} blur={3}><Rain f={f} k={rainK * 0.8} s={1.8} n={60} vis={v(260)} /></Plane>
     </VShot>

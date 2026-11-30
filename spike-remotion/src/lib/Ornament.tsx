@@ -235,7 +235,26 @@ export const StoneArch: React.FC<{x: number; y: number; s?: number; tone?: numbe
     {[[-180, -10], [80, -30], [420, -6]].map(([bx, by], i) => <path key={i} d={`M${bx - 50},${by + 10} L${bx - 40},${by - 30} L${bx + 30},${by - 40} L${bx + 60},${by + 10} Z`} fill={stone(tone + 2)} stroke={INK} strokeWidth={4} />)}
   </g>
 );
-// EAST: sea gate (tam quan / torii-like): two pillars with cloud scrolls, wave-band bases, double lintel, curled roof ridge with a pearl
+// Chinese / Vietnamese style sea gate (tam quan): three bays, tiled roofs with upturned eaves, not a torii
+export const TamQuan: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => {
+  const roof = (cx: number, top: number, w: number, h: number) =>
+    `M${cx - w / 2 - 40},${top + h - 30} Q${cx - w / 2},${top + h} ${cx - w / 2 + 30},${top + h - 6} L${cx + w / 2 - 30},${top + h - 6} Q${cx + w / 2},${top + h} ${cx + w / 2 + 40},${top + h - 30}
+     L${cx + w / 2 - 20},${top + 14} L${cx - w / 2 + 20},${top + 14} Z`;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} stroke={INK} strokeWidth={5} strokeLinejoin="round">
+      {[-330, -150, 150, 330].map((px) => <rect key={px} x={px - 22} y={-420} width={44} height={420} fill="#8a3a2a" />)}
+      {[-330, -150, 150, 330].map((px) => <rect key={`b${px}`} x={px - 32} y={-26} width={64} height={26} fill="#6a6a62" />)}
+      <rect x={-360} y={-330} width={720} height={36} fill="#6a5a3a" />
+      <rect x={-140} y={-520} width={280} height={44} fill="#2a4a5a" /><rect x={-90} y={-512} width={180} height={28} fill="#c8a040" strokeWidth={3} />
+      <path d={roof(0, -620, 380, 110)} fill="#3a4a44" />
+      <path d={roof(-240, -470, 250, 90)} fill="#3a4a44" /><path d={roof(240, -470, 250, 90)} fill="#3a4a44" />
+      {[[-220, -520], [220, -520], [-470, -390], [-10, -390], [10, -390], [470, -390]].map(([px, py], i) => <path key={i} d={`M${px},${py} q${px < 0 ? -18 : 18},-26 ${px < 0 ? -6 : 6},-44`} fill="none" strokeWidth={6} />)}
+      <circle cx={0} cy={-640} r={18} fill="#c8a040" strokeWidth={3} />
+    </g>
+  );
+};
+
+// EAST: sea gate (old, reads like a Japanese torii: do not use in new shots): two pillars with cloud scrolls, wave-band bases, double lintel, curled roof ridge with a pearl
 export const SeaGate: React.FC<{x: number; y: number; s?: number; tone?: number}> = ({x, y, s = 1, tone = 0}) => {
   const st = ['#5e6e6a', '#6a7a74', '#4e5e5a'][tone % 3];
   return (

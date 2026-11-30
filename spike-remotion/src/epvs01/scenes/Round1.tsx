@@ -21,8 +21,9 @@ import {FireStream, Flames, Embers} from '../../lib/Fire';
 import {RoundTitle, Scoreboard, MiniStat} from '../../lib/VersusHud';
 import {RuneStone, StoneArch} from '../../lib/Ornament';
 import {SkyArenaBack, SkyArenaFront} from '../../env/Versus';
+import {Rim} from '../../lib/Depth';
 import {Dragon, DragonPose, dragonGeom, fly, mixD, roar, grapple, dragonMouth, DragonBack, DragonFront, DragonTop, DragonBottom, DragonEye} from '../../chars/Dragon';
-import {EastDragonP, EastPose, eastPose, mixE, EastBack, EastFront, EastEye} from '../../chars/EastDragonVS';
+import {EastDragonP, EastPose, eastPose, mixE, EastBack, EastFront} from '../../chars/EastDragonVS';
 
 type P = [number, number];
 type Root = {dx: number; dy: number; rot: number; sx: number; sy: number};
@@ -364,8 +365,8 @@ const S19: React.FC<SceneProps> = ({f}) => {
   const Bp = t < 9.7, t0 = Bp ? 5 : 9.7, dir = Bp ? -1 : 1;
   const pt = hitstop(t, H19), L = pass19(Bp, pt - t0, pt * 30), u = t - t0;
   const camF = (tt: number) => vcam(tt - t0, Bp
-    ? [[0, 1060, 470, 60, -8, -2, 0], [1.4, 980, 450, 180, -2, -3, -2], [2.75, 800, 450, 170, 2, -2, 0], [4.7, 740, 470, 110, 5, -2, 0]]
-    : [[0, 860, 470, 80, 8, -2, 0], [1.72, 920, 450, 200, 2, -3, 2], [3.02, 1020, 450, 190, -2, -3, 0], [4.7, 1120, 460, 110, -5, -1, 0]]);
+    ? [[0, 1040, 470, 90, -4, -3, 0], [1.4, 980, 460, 150, -1, -3, -1], [2.75, 820, 460, 150, 1, -3, 0], [4.7, 760, 470, 110, 3, -3, 0]]
+    : [[0, 880, 470, 100, 4, -3, 0], [1.72, 920, 460, 160, 1, -3, 1], [3.02, 1000, 460, 150, -1, -3, 0], [4.7, 1100, 470, 110, -3, -2, 0]], [], 0.7);
   const H = toScr(H19.filter((h) => h.t >= t0 && h.t < t0 + 4.7).map((h) => {
     const l = pass19(Bp, h.t - t0, h.t * 30);
     const p = h.kind === 'tail' ? mapT(l.dm, l.EX, l.EY, SE, dir < 0, 'east', eastPoint(l.dm.pose, 'tail'))
@@ -424,7 +425,7 @@ const pass19 = (Bp: boolean, u: number, f: number) => {
   const em = chainEU(u, f, [[-1, FLY(0.3)], [1.3, EU.bite, {air: true}], [3.02, EU.struckHigh, {air: true}]]);
   const dm = chainEast(u, f, [[-1, SWIM], [1.4, EAST.corkscrew], [2.6, EAST.tailLash]]);
   // the East brakes so the pursuing EU runs its face into the lash (the lash curls the tail under the body at contact)
-  const UX = 600 + 180 * seg(u, 0.6, 1.7) + 290 * seg(u, 1.9, 2.9) - 320 * seg(u, 3.1, 4.7), EX = 1260 - 180 * seg(u, 2.2, 2.8) + 480 * seg(u, 3.3, 4.7);
+  const UX = 600 + 180 * seg(u, 0.6, 1.7) + 190 * seg(u, 1.9, 2.9) - 260 * seg(u, 3.1, 4.7), EX = 1290 - 90 * seg(u, 2.2, 2.8) + 480 * seg(u, 3.3, 4.7);
   return {em, dm, UX, UY: 490, EX, EY: 470, dir: 1};
 };
 
@@ -546,7 +547,8 @@ const S22: React.FC<SceneProps> = ({f, subs, dur}) => {
   if (tc < hitA) m = {...R0, pose: upWing(fc, seg(tc, hitA - 0.7, hitA - 0.1))};
   else {
     const o = EU.struckWing(tc - hitA, fc), d = Math.max(0, tc - fallA);
-    m = {...o, dy: o.dy + 520 * d * d + 120 * d, sy: o.sy * (d > 0 ? Math.cos(d * 4.5) : 1), rot: o.rot + (d > 0 ? Math.sin(d * 5) * 6 : 0)};
+    m = {...o, dy: o.dy + 75 * d * d + 20 * d, // slow tumble: it sinks into the cloud floor as the shot ends
+      sy: o.sy * (d > 0 ? Math.cos(d * 4.5) : 1), rot: o.rot + (d > 0 ? Math.sin(d * 5) * 6 : 0)};
   }
   // East (heading -x, from behind/above): tailLash timed so its tail tip meets the EU's near wing at hitA
   const tl0 = hitA - 0.42;
@@ -563,7 +565,7 @@ const S22: React.FC<SceneProps> = ({f, subs, dur}) => {
   };
   const ea = eastAt(tc);
   const camF = (tt: number) => vcam(tt, [[0, 1160, 290, 20, 6, -2, 0], [hit - 0.22, 1110, 300, 110, 3, -2, 0], [hit, W[0], W[1] + 110, 250, 0, -2, 0],
-    [b1, 1060, 430, 230, -3, 0, 2], [end, 1000, 620, 40, -5, 7, -3]], [[b1 + 0.1, 5]]);
+    [b1, 1060, 430, 230, -3, 0, 2], [end, 1030, 650, 130, -4, 4, -2]], [[b1 + 0.1, 5]]);
   const H = toScr(H22(subs).map((h) => ({...h, x: W[0], y: W[1]})), camF), cam = withShake(camF(t), t, H);
   const Ws = scr(cam, W);
   const zoom = seg(t, hit - 0.22, hit - 0.02) * (t < hit ? 1 : 0); // zoom-rush telegraph, gone before the impact frame
@@ -580,7 +582,7 @@ const S22: React.FC<SceneProps> = ({f, subs, dur}) => {
         {ta > fallA && <WindTrails k={0.8} f={f} pts={[[X, Y + m.dy * s - 60], [X + 30, Y + m.dy * s - 260], [X - 20, Y + m.dy * s - 480]]} />}
       </Plane>
       {/* cloud floor below: the EU drops into it */}
-      <Plane z={60}><Drift t={t} vx={30} n={16} seed={71} r={180} tone={3} band={[800, 960]} /></Plane>
+      <Plane z={60}><Drift t={t} vx={30} n={16} seed={71} r={180} tone={3} band={[960, 1100]} /></Plane>
       <SkyArenaFront f={f} cam={cam} />
     </VShot>
   );
@@ -589,42 +591,32 @@ const S22: React.FC<SceneProps> = ({f, subs, dur}) => {
 // ==================================================================== 23 · the fall, slow motion, camera falling with it (silent 9.6 s)
 const S23: React.FC<SceneProps> = ({f}) => {
   const t = f / 30, ts = speedRamp(t, [[-1, 7.3, 0.45]], 0.3), fs = ts * 30, w = woundsAt('eu', 23, t);
-  const cuts = [1.6, 3.0, 4.4, 5.8, 7.4];
+  const cuts = [2.4, 4.8, 7.4]; // three long tumbling angles (side, belly, back), a cloud wipe on each change, then the recovery
   const occ = (c: number) => bmp(t, c - 0.35, c - 0.05, c + 0.05, c + 0.35); // a foreground cloud wipes past each cut
   const cam = addCam(vcam(t, [[0, 960, 470, 80, -4, 4, 0], [3, 960, 480, 160, 4, 6, 0], [5.8, 960, 470, 120, -3, 4, 0], [7.4, 960, 470, 200, 0, 0, 0], [9.6, 980, 440, 60, 5, -3, 0]]),
     povShake('falling', t, t < 7.4 ? 0.45 : 0.15 * (1 - seg(t, 7.6, 8.4))));
   const tumble = (u: number) => Math.sin(u * 2.2) * 12; // small in-plane sway (within ±15°)
   let body: React.ReactNode;
-  if (t < cuts[0] || (t >= cuts[1] && t < cuts[2])) {
-    const flip = t >= cuts[1], u = t < cuts[0] ? ts : ts - 1;
-    const o = EU.struckWing(0.5 + (u % 0.4), fs);
-    body = <EUG m={{...o, dx: 0, dy: 0, sy: Math.cos(u * 3), rot: tumble(u)}} x={960} y={470} s={0.68} flip={flip} w={w} />;
+  if (t < cuts[0]) {
+    const o = EU.struckWing(0.5 + (ts % 0.4), fs);
+    body = <EUG m={{...o, dx: 0, dy: 0, sy: Math.cos(ts * 3), rot: tumble(ts)}} x={960} y={470} s={0.68} w={w} />;
   } else if (t < cuts[1]) {
     body = <g transform={`translate(960 470) rotate(${tumble(ts) * 0.8}) scale(0.36)`}><DragonBottom f={fs} flap={fs * 0.5} spread={0.7} ink="sketch" detail wounds={w} /></g>;
-  } else if (t < cuts[3]) {
+  } else if (t < cuts[2]) {
     body = <g transform={`translate(960 470) rotate(${-tumble(ts) * 0.8}) scale(0.36 -0.36)`}><DragonTop f={fs} flap={fs * 0.5} spread={0.7} ink="sketch" detail wounds={w} /></g>;
-  } else if (t < cuts[4]) {
-    body = null; // eye close-up below
   } else {
     // spreads the torn wings and catches the air: a great downstroke that stops the fall
-    const u = t - cuts[4], o = u < 0.3 ? {...R0, pose: fly(f, 0.22)} : EU.wingBuffet(u - 0.3, f, {air: true});
+    const u = t - cuts[2], o = u < 0.3 ? {...R0, pose: fly(f, 0.22)} : EU.wingBuffet(u - 0.3, f, {air: true});
     body = <EUG m={{...o, dy: o.dy - 120 * seg(u, 0.6, 1.4) + 120}} x={960} y={420} s={0.66} w={w} />;
   }
-  const eye = t >= cuts[3] && t < cuts[4];
-  const vy = t < cuts[4] ? -900 : -900 * (1 - seg(t, 7.6, 8.6));
+  const vy = t < cuts[2] ? -900 : -900 * (1 - seg(t, 7.6, 8.6));
   return (
-    <VShot cam={cam} vig={0.8} post={{chroma: eye ? 0 : 0.2 * (1 - seg(t, 7.6, 8.4))}}
-      fx={!eye && <SpeedLines k={0.6 * (1 - seg(t, 7.6, 8.6))} f={f} dir={-90} />} over={<Fight t={t} n={23} />}>
-      {eye ? (
-        <Plane z={0}><g transform={`translate(960 470) scale(${lerp(1.6, 1.8, seg(t, cuts[3], cuts[4]))})`}><DragonEye f={f} lid={1} narrow={0.08} refl="#fff0e0" /></g></Plane>
-      ) : (
-        <>
-          <SkyArenaBack f={f} cam={cam} />
-          <Plane z={-400}><Drift t={ts * 2.2} vy={vy * 0.5} n={14} seed={81} r={200} tone={1} /></Plane>
-          <Plane z={-150}><Drift t={ts * 2.2} vy={vy * 0.8} n={8} seed={83} r={240} tone={2} /></Plane>
-          <Plane z={0}>{body}</Plane>
-        </>
-      )}
+    <VShot cam={cam} vig={0.8} post={{chroma: 0.2 * (1 - seg(t, 7.6, 8.4))}}
+      fx={<SpeedLines k={0.6 * (1 - seg(t, 7.6, 8.6))} f={f} dir={-90} />} over={<Fight t={t} n={23} />}>
+      <SkyArenaBack f={f} cam={cam} />
+      <Plane z={-400}><Drift t={ts * 2.2} vy={vy * 0.5} n={14} seed={81} r={200} tone={1} /></Plane>
+      <Plane z={-150}><Drift t={ts * 2.2} vy={vy * 0.8} n={8} seed={83} r={240} tone={2} /></Plane>
+      <Plane z={0}>{body}</Plane>
       <Plane z={300} blur={8}>
         {cuts.map((c, i) => { const k = occ(c); return k > 0 && <Puff key={i} x={960 + (i % 2 ? 160 : -160)} y={lerp(1700, -600, (t - c + 0.4) / 0.8)} r={720} c={CL.c[3]} sh={CL.sh[3]} seed={90 + i} />; })}
       </Plane>
@@ -676,16 +668,7 @@ const Ground: React.FC<{f: number}> = ({f}) => (
 );
 const S25: React.FC<SceneProps> = ({f, subs, dur}) => {
   const t = f / 30, {b1, b2} = T25(subs), end = dur / 30, w = woundsAt('eu', 25, t);
-  const tE = b2 + 2.0; // after the eye: folds its wings and drops toward the ground
-  if (t >= b2 && t < tE) {
-    const u = t - b2, lid = lerp(1, 0.45, seg(u, 0.3, 1.2)), narrow = lerp(0.6, 0.97, seg(u, 0.2, 1.1));
-    const cam = vcam(u, [[0, 960, 470, 30, 3, 0, 0], [2, 960, 460, 200, -3, 0, -2]], [[1.2, 2]]);
-    return (
-      <VShot cam={cam} vig={0.85} over={<Score east={1} t={t} />}>
-        <Plane z={0}><g transform="translate(960 470) scale(1.65)"><DragonEye f={f} lid={lid} narrow={narrow} refl={<EastRefl f={f} />} /></g></Plane>
-      </VShot>
-    );
-  }
+  const tE = b2 + 2.0; // holds over the gap (the moor far below), then folds its wings and drops toward the ground
   const heavy = (o: Partial<DragonPose> = {}): MEU => ({...R0, pose: {...fly(f, 0.18), eye: 0.8, ...o}, dy: Math.sin(f * 0.18) * 24});
   // looking: up at the East (first line), then down through the gap at the moor (second line)
   const down = seg(t, b1 - 0.2, b1 + 0.5);
@@ -716,41 +699,39 @@ const S25: React.FC<SceneProps> = ({f, subs, dur}) => {
   );
 };
 
-// ==================================================================== 72 · thị uy (silent 6 s): face-off in the sky, one display each, eyes flash
-// cuts: wide two-shot -> EU close (wings up, roar, fire leaks, red eye) -> East close (arch, whiskers stream, roar ripples the
-// clouds, blue eye) -> wide again, both lean in. One focal action per cut.
+// ==================================================================== 72 · thị uy (silent 6 s): face-off in the sky, one display each
+// ONE camera move, no cuts: wide low-angle two-shot -> slow push onto the EU (wings up, roar, fire leaks, eyes flash red) ->
+// pan across to the East (arch, whiskers stream, roar ripples the clouds, eyes flash blue) -> pull back wide, both lean in.
+// Tiny birds far below give the scale.
+const Birds: React.FC<{t: number; x: number; y: number; n?: number; seed?: number}> = ({t, x, y, n = 7, seed = 0}) => (
+  <g stroke="#3a2a30" strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.7}>
+    {Array.from({length: n}, (_, i) => {
+      const bx = x + (rnd(seed + i) - 0.5) * 260 - t * 40, by = y + (rnd(seed + i + 9) - 0.5) * 90, w = 9 + rnd(seed + i + 3) * 5, fl = Math.sin(t * 9 + i * 1.7) * 5;
+      return <path key={i} d={`M${bx - w},${by - fl} Q${bx - w / 2},${by - 4} ${bx},${by} Q${bx + w / 2},${by - 4} ${bx + w},${by - fl}`} />;
+    })}
+  </g>
+);
 const S72: React.FC<SceneProps> = ({f}) => {
-  const t = f / 30, EUX = 1330, EAX = 600, Y = 470;
+  const t = f / 30, EUX = 1440, EAX = 470, Y = 470;
   const hud = <FightHud t={t} hits={[]} eu0={HP1[72][0]} east0={HP1[72][1]} round={1} k={seg(t, 4.4, 4.9)} />;
-  // eye flash inserts (0.4 s each)
-  if ((t >= 2.5 && t < 2.9) || (t >= 4.0 && t < 4.4)) {
-    const eu = t < 3, u = t - (eu ? 2.5 : 4.0), g = bmp(u, 0, 0.08, 0.25, 0.4);
-    const cam = vcam(u, [[0, 960, 470, 120, 0, 0, 0], [0.4, 960, 470, 200, 0, 0, 0]]);
-    return (
-      <VShot cam={cam} vig={0.9} over={<rect width={1920} height={1080} fill={eu ? '#ff3a1a' : '#3ab0ff'} opacity={0.18 * g} />}>
-        <Plane z={0}><g transform="translate(960 470) scale(1.6)">
-          {eu ? <DragonEye f={f} lid={0.75} narrow={0.92} glow={g} refl="#ff7a20" /> : <EastEye f={f} lid={0.85} narrow={0.5} glow={g} palette={PAL} refl="#bfe0ff" />}
-        </g></Plane>
-      </VShot>
-    );
-  }
-  const euRoar = seg(t, 1.6, 1.95) * (1 - seg(t, 2.35, 2.5)), eaRoar = seg(t, 3.2, 3.45) * (1 - seg(t, 3.85, 4.0));
+  const euRoar = seg(t, 1.6, 1.95) * (1 - seg(t, 2.35, 2.6)), eaRoar = seg(t, 3.2, 3.45) * (1 - seg(t, 3.95, 4.2));
+  const gE = bmp(t, 2.5, 2.58, 2.75, 2.95), gA = bmp(t, 4.0, 4.08, 4.25, 4.45); // eye flashes (on the puppets, no insert cut)
   const lean = seg(t, 5.3, 5.8);
-  const fp = fly(f, 0.22), euM: MEU = {...R0, pose: mixD(fp, {...roar(f), wingN: [-112, 30, 0.95], wingF: [-124, 30, 0.95]}, 0.75 * euRoar + 0.15 * lean), dy: Math.sin(f * 0.22) * 14, dx: 60 * lean};
+  const fp = fly(f, 0.18), euM: MEU = {...R0, pose: mixD(fp, {...roar(f), wingN: [-112, 30, 0.95], wingF: [-124, 30, 0.95]}, 0.75 * euRoar + 0.15 * lean), dy: Math.sin(f * 0.18) * 14, dx: 60 * lean};
   const eaM: MEA = {...R0, pose: eastPose(eaRoar > 0 ? 'rise' : 'swim', f, {jaw: 8 + 32 * eaRoar, whisk: 1.2 + 1.2 * eaRoar, wave: 1.2}), dx: 60 * lean};
   const euMouth = mapT(euM, EUX, Y, 0.44, false, 'eu', dragonMouth(euM.pose)), eaMouth = mapT(eaM, EAX, Y + 20, SE, false, 'east', eastPoint(eaM.pose, 'mouth'));
-  const keys: [number, number, number, number, number, number, number][] = t < 1.4 ? [[0, 960, 470, -20, -3, -2, 0], [1.4, 960, 470, 40, 2, -2, 0]]
-    : t < 2.5 ? [[1.4, euMouth[0] + 40, euMouth[1] + 40, 480, 4, -2, 0], [2.5, euMouth[0] + 20, euMouth[1] + 30, 540, 2, -2, -1]]
-    : t < 4.0 ? [[2.9, EAX + 120, Y + 10, 220, -4, -2, 0], [4.0, EAX + 140, Y, 280, -2, -2, 1]]
-    : [[4.4, 960, 470, 20, -2, -2, 0], [6.0, 960, 480, 160, 2, -2, 0]];
-  const cam = vcam(t, keys, [[1.65, 6], [3.25, 6]]);
+  const eaHead = mapT(eaM, EAX, Y + 20, SE, false, 'east', eastPoint(eaM.pose, 'head'));
+  const cam = vcam(t, [[0, 960, 520, -60, -3, -6, 0], [1.4, 1280, 500, 200, 2, -6, 0], [2.5, 1340, 480, 290, 2, -7, 0],
+    [3.3, 680, 500, 270, -2, -6, 0], [4.4, 620, 500, 290, -2, -6, 0], [6.0, 960, 510, 20, 0, -5, 0]], [[1.65, 6], [3.25, 6]], 0.6);
   const ripple = (k: number) => k <= 0 ? null : [0, 0.33, 0.66].map((d, i) => {
     const r = ((t * 0.9 + d) % 1);
     return <ellipse key={i} cx={eaMouth[0]} cy={eaMouth[1]} rx={80 + 520 * r} ry={30 + 190 * r} fill="none" stroke="#fff4ea" strokeWidth={10 * (1 - r)} opacity={k * (1 - r) * 0.8} />;
   });
+  const eyeGlow = (p: P, g: number, c: string) => g <= 0 ? null : <g><circle cx={p[0]} cy={p[1]} r={70} fill={c} opacity={0.35 * g} filter="url(#soft)" /><circle cx={p[0]} cy={p[1]} r={9 + 6 * g} fill="#fff6e8" opacity={g} /></g>;
   return (
-    <VShot cam={cam} over={hud}>
+    <VShot cam={cam} over={<>{hud}<rect width={1920} height={1080} fill={gE > 0 ? '#ff3a1a' : '#3ab0ff'} opacity={0.1 * Math.max(gE, gA)} /></>}>
       <SkyArenaBack f={f} cam={cam} />
+      <Plane z={-600}><Birds t={t} x={1050} y={760} seed={5} /></Plane>
       <Plane z={0}>
         {ripple(eaRoar)}
         <EAG m={eaM} x={EAX} y={Y + 20} s={SE} w={woundsAt('east', 72, t)} />
@@ -758,6 +739,8 @@ const S72: React.FC<SceneProps> = ({f}) => {
         {/* fire leaking from the EU's jaws while it roars */}
         {euRoar > 0 && <g><circle cx={euMouth[0]} cy={euMouth[1]} r={60 + 30 * euRoar} fill="url(#fireGlow)" opacity={euRoar} />
           <Flames x={euMouth[0] - 10} y={euMouth[1] + 20} w={70} h={60} f={f} k={euRoar} seed={7} /></g>}
+        {eyeGlow([euMouth[0] + 70, euMouth[1] - 40], gE, '#ff3a1a')}
+        {eyeGlow(eaHead, gA, '#3ab0ff')}
       </Plane>
       <SkyArenaFront f={f} cam={cam} />
     </VShot>
@@ -825,8 +808,8 @@ const Twister: React.FC<{x: number; y: number; h: number; f: number; k: number}>
 );
 const S73: React.FC<SceneProps> = ({f}) => {
   const t = f / 30, pt = hitstop(t, H73), L = L73(pt), w = woundsAt('eu', 73, t), we = woundsAt('east', 73, t);
-  const camF = (tt: number) => vcam(tt, [[0, 960, 470, 40, -3, -2, 0], [1.3, 940, 470, 170, 0, -2, 0], [3.7, 960, 480, 120, 3, -2, 0], [4.4, 1260, 330, 170, 2, -2, 0],
-    [5.5, 1150, 380, 110, -2, -2, 0], [6.3, 820, 590, 170, -3, -1, 0], [7.3, 920, 500, 40, 0, -2, 0], [8.3, 700, 470, 110, -3, -2, 0], [9.5, 1000, 460, 50, 2, -2, 0],
+  const camF = (tt: number) => vcam(tt, [[0, 960, 470, 40, -3, -2, 0], [1.3, 940, 470, 170, 0, -2, 0], [3.7, 960, 480, 120, 3, -2, 0], [4.4, 1260, 350, 170, 2, -8, 0],
+    [5.5, 1150, 390, 110, -2, -7, 0], [6.3, 820, 590, 170, -3, -1, 0], [7.3, 920, 500, 40, 0, -2, 0], [8.3, 680, 500, 130, -3, -8, 0], [9.5, 1000, 470, 50, 2, -6, 0],
     [10.3, 1330, 350, 130, 4, -2, 0], [11.4, 1260, 460, 30, 0, -2, 0], [14.4, 1060, 480, -50, -3, -2, 0]]);
   const H = toScr(H73.map((h) => {
     const l = L73(h.t), v = h.victim === 'eu' ? l.eu : l.ea;
@@ -840,6 +823,8 @@ const S73: React.FC<SceneProps> = ({f}) => {
   const charge = seg(t, 4.4, 5.5) * (t < 5.6 ? 1 : 0), fire = bmp(t, 5.55, 5.7, 6.3, 6.55);
   const tw = t < 8.3 ? 0 : t < 9.4 ? 0.25 + 0.45 * seg(t, 8.3, 9.4) : 1 - seg(t, 10.8, 11.6), twX = lerp(600, 1420, seg(t, 9.4, 10.0)), twY = lerp(700, 560, seg(t, 9.4, 10.0));
   const euN = <EUG m={L.eu.m} x={L.eu.x} y={L.eu.y} s={0.44} flip={L.eu.flip} w={w} />, eaN = <EAG m={L.ea.m} x={L.ea.x} y={L.ea.y} s={SE} flip={L.ea.flip} w={we} pk={(L.ea.m as {fx?: Record<string, number>}).fx?.pearl} />;
+  const rE = charge, rA = bmp(t, 7.8, 8.3, 9.6, 10.0);
+  const euR = rE > 0.01 ? <Rim dir="left" color="#ffc070" k={0.9 * rE}>{euN}</Rim> : euN, eaR = rA > 0.01 ? <Rim dir="right" color="#cfe8ff" k={0.9 * rA}>{eaN}</Rim> : eaN;
   const dc = t * 0.12 + 2.4 * seg(t, 1.3, 3.7); // cloud travel: fast while they fall locked together
   return (
     <VShot cam={cam} post={impactPost(t, H)} fx={t > 1.3 && t < 3.7 ? <SpeedLines k={0.35} f={f} dir={-90} /> : null}
@@ -849,7 +834,8 @@ const S73: React.FC<SceneProps> = ({f}) => {
       <Plane z={0}>
         {dim > 0 && <rect x={-1500} y={-1200} width={4900} height={3500} fill="#140a10" opacity={dim} />}
         <Twister x={twX} y={twY} h={520} f={f} k={tw} />
-        {L.euFront ? <>{eaN}{euN}</> : <>{euN}{eaN}</>}
+        {/* skill charge-ups: warm rim on the EU (fire dive), cold rim on the East (cloud twister) */}
+        {L.euFront ? <>{eaR}{euR}</> : <>{euR}{eaR}</>}
         {/* charge-up: fire swirling round the jaws, then the spiral dive stream */}
         {charge > 0 && <g><circle cx={mouth[0]} cy={mouth[1]} r={50 + 70 * charge} fill="url(#fireGlow)" opacity={charge} />
           {[0, 1].map((i) => { const a = f * 0.5 + i * Math.PI, r = 60 + 30 * charge; return <path key={i} d={`M${mouth[0] + Math.cos(a) * r},${mouth[1] + Math.sin(a) * r * 0.6} A${r} ${r * 0.6} 0 0 1 ${mouth[0] + Math.cos(a + 2) * r},${mouth[1] + Math.sin(a + 2) * r * 0.6}`} fill="none" stroke="#ffb040" strokeWidth={12 * charge} strokeLinecap="round" />; })}</g>}
@@ -886,8 +872,8 @@ export const CUES: Record<number, Cue[]> = {
     {name: 'whoosh_by', t: c21.b1 + 0.95, vol: 0.6}, {name: 'slowmo_whoosh', t: c21.b2, vol: 0.6}, {name: 'magic_glint', t: c21.b2 + 0.8, vol: 0.4}],
   22: [WIND, {name: 'tail_whip', t: c22.hit - 0.2, vol: 0.6}, {name: 'slowmo_whoosh', t: c22.hit - 0.2, vol: 0.6}, ...hitCues(H22(SUBS(22))),
     {name: 'roar_eu', t: c22.hit + 0.35, vol: 0.6}, {name: 'dive_wind', t: c22.b1 + 0.1, vol: 0.8}, {name: 'whoosh_by', t: c22.b1 + 1.2, vol: 0.6}],
-  23: [{name: 'dive_wind', t: 0, vol: 0.8}, {name: 'slowmo_whoosh', t: 0.1, vol: 0.6}, {name: 'whoosh_by', t: 1.55, vol: 0.5}, {name: 'whoosh_by', t: 2.95, vol: 0.5},
-    {name: 'whoosh_by', t: 4.35, vol: 0.5}, {name: 'heartbeat', t: 5.9, vol: 0.7}, {name: 'heartbeat', t: 6.7, vol: 0.7}, {name: 'wing_beats', t: 7.4 + 0.3 + 0.4, vol: 1}],
+  23: [{name: 'dive_wind', t: 0, vol: 0.8}, {name: 'slowmo_whoosh', t: 0.1, vol: 0.6}, {name: 'whoosh_by', t: 2.35, vol: 0.5}, {name: 'whoosh_by', t: 4.75, vol: 0.5},
+    {name: 'whoosh_by', t: 7.35, vol: 0.4}, {name: 'heartbeat', t: 5.9, vol: 0.7}, {name: 'heartbeat', t: 6.7, vol: 0.7}, {name: 'wing_beats', t: 7.4 + 0.3 + 0.4, vol: 1}],
   24: [WIND, {name: 'roar_east', t: c24.b0 + 0.3, vol: 0.8}, {name: 'pearl_glow', t: c24.b0 + 0.6, vol: 0.7}, {name: 'score_tick', t: c24.bump, vol: 0.9}, {name: 'magic_glint', t: c24.plate, vol: 0.6}],
   72: [WIND, {name: 'crowd_roar', t: 0, vol: 0.35}, {name: 'wing_beats', t: 0.1, vol: 0.6}, {name: 'roar_eu', t: 1.6, vol: 1}, {name: 'fire_roar', t: 1.75, vol: 0.4},
     {name: 'magic_glint', t: 2.5, vol: 0.6}, {name: 'whoosh_by', t: 2.88, vol: 0.5}, {name: 'roar_east', t: 3.2, vol: 1}, {name: 'magic_glint', t: 4.0, vol: 0.6},

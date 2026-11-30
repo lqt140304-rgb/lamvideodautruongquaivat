@@ -19,6 +19,7 @@ import {Footfall, HitFlash, flashAt, shake, hitStop, walkSteps} from '../../lib/
 import {Cull, project} from '../../lib/Cull';
 import {RuneStone, KnotBand, CineFrame} from '../../lib/Ornament';
 import {Isolate} from '../../lib/Focus';
+import {Rim} from '../../lib/Depth';
 import {addCam, povShake} from '../../lib/Pov';
 import {Hit, hitstop, withShake, impactPost, ImpactFx, FightHud, MoveCallout, hitCues} from '../../lib/Impact';
 
@@ -130,7 +131,7 @@ const Score01: React.FC<{t: number}> = ({t}) => <Scoreboard eu={0} east={1} t={t
 // HP [eu, east] at the START of each fight shot (27-36); each starts where the previous ended (self-check at the bottom).
 // shot ORDER in round 2: 74, 27, 28, 75, 29..36 (74/75 are the inserted silent shots); 37 = end state (verdict)
 const ORDER2 = [74, 27, 28, 75, 29, 30, 31, 32, 33, 34, 35, 36, 37];
-const HP2: Record<number, [number, number]> = {74: [100, 100], 27: [100, 100], 28: [100, 100], 75: [100, 100], 29: [92, 80], 30: [92, 80], 31: [92, 80],
+const HP2: Record<number, [number, number]> = {74: [100, 100], 27: [100, 100], 28: [100, 100], 75: [100, 100], 29: [92, 84], 30: [92, 80], 31: [92, 80],
   32: [92, 68], 33: [92, 43], 34: [73, 17], 35: [73, 11], 36: [73, 11], 37: [73, 11]};
 // hit lists hold STAGE coords (plane z 0) unless noted; toScr projects each through the shot camera at that hit's time
 const toScr = (H: Hit[], camF: (t: number) => Cam): Hit[] => H.map((h) => { const p = project(camF(h.t), 0, [h.x, h.y]) ?? [960, 540]; return {...h, x: p[0], y: p[1]}; });
@@ -224,40 +225,58 @@ const walkCues = (t0: number, t1: number) => {
 };
 
 // ============================================================ 29 · the pearl slips and rolls into a crevice
-const S29: React.FC<SceneProps> = ({f, subs}) => {
-  const t = f / 30, b1 = beat(subs, 1), b2 = beat(subs, 2), end = 8.224, W = b1 + 0.35;
-  const Xe = lerp(1350, 1000, seg(t, 0, W)), Ye = 500; // kept clear of the fight HUD
-  // East: drifting with the pearl -> jolted (whiplash) -> swoops down toward the crevice
+// The EU knocks it loose: claw swipe on the East's pearl-holding foreleg at W (b1 + 0.35, "Nếu nó tuột khỏi tay…").
+const W29 = (subs: Sub[]) => beat(subs, 1) + 0.35;
+const L29 = {UX: 1430, gy: 830};
+const H29 = (subs: Sub[]): Hit[] => [{t: W29(subs), power: 2, kind: 'claw', x: 0, y: 0, victim: 'east', dmg: 4}];
+const S29: React.FC<SceneProps> = ({f: fr, subs}) => {
+  const tr = fr / 30, b1 = beat(subs, 1), b2 = beat(subs, 2), end = 8.224, W = W29(subs);
+  const t = hitstop(tr, H29(subs)), f = t * 30; // puppet + pearl clock
+  // EU on the ground (right, facing left): stalks in, rears, swipes at the foreleg holding the pearl, then holds its ground
+  const eu = chainEU(t, f, [[-1, EU.rearGuard, {hold: 30}], [W - 0.4, EU.clawSwipe], [W + 0.6, EU.rearGuard, {hold: 30}]]);
+  const UX = L29.UX + 120 * (1 - seg(t, 0, W - 0.5));
+  const mW = EU.clawSwipe(0.4, W * 30), cp = at(mW, L29.UX, EU_Y, S, false, 'eu', euPoint(mW.pose, 'claw'));
+  // East faces the EU (heading right), hovering low with the pearl so that its fore claw sits exactly where the swipe lands at W
+  const sw0 = still(eastPose('swim', W * 30)), off = at(sw0, 0, 0, SE, false, 'east', eastPoint(sw0.pose, 'claw'));
+  const Xw = cp[0] - off[0], Yw = cp[1] - off[1];
+  const Xe = Xw - 260 * (1 - seg(t, 0, W)), Ye = Yw - 40 * (1 - seg(t, 0, W));
+  // East: drifting with the pearl -> claw struck (whiplash), flung back and up out of frame -> turns (unseen) and swoops
+  // down from the top right toward the crevice
   let m: MO<EastPose> = t < W ? still(eastPose('swim', f)) : EAST.whiplash(t - W, f);
-  let X = Xe, Y = Ye;
-  const sw = seg(t, b2 - 0.4, end);
+  const kb = 1 - Math.pow(1 - seg(t, W, W + 1.3), 2);
+  let X = Xe - 220 * kb, Y = Ye - 620 * kb, flip = false;
+  const sw = seg(t, b2 - 0.5, end);
   if (sw > 0) {
-    m = still(mixE(EAST.whiplash(t - W, f).pose, eastPose('strike', f), seg(t, b2 - 0.4, b2 + 0.2)), {dx: -85 * (1 - sw)});
-    X = lerp(Xe + 85 * SE, 820, sw); Y = lerp(Ye, 600, sw);
+    const e = 1 - Math.pow(1 - sw, 2);
+    m = still(mixE(eastPose('swim', f), eastPose('strike', f), seg(t, b2 - 0.5, b2 + 0.3)));
+    X = lerp(1350, 820, e); Y = lerp(-120, 600, e); flip = true;
   }
-  const claw = (mm: MO<EastPose>, x: number, y: number) => at(mm, x, y, SE, true, 'east', [eastPoint(mm.pose, 'claw')[0] + 40, eastPoint(mm.pose, 'claw')[1] + 30]);
-  const p0 = claw(still(eastPose('swim', f)), lerp(1350, 1000, 1), Ye);
-  // pearl path after release (s since W)
-  const u = t - W;
-  let pp: P = claw(m, X, Y), pk = 1, inHand = u < 0.03;
+  const claw = (mm: MO<EastPose>, x: number, y: number) => at(mm, x, y, SE, flip, 'east', eastPoint(mm.pose, 'claw'));
+  // pearl after the blow (s since W): knocked up and away from the swipe, falls, bounces, rolls into the crevice
+  const u = t - W, gy = L29.gy, G = 1800, v: P = [-430, -420];
+  const T0 = (-v[1] + Math.sqrt(v[1] * v[1] + 2 * G * (gy - cp[1]))) / G, xl = cp[0] + v[0] * T0; // landing time / x
+  let pp: P = claw(m, X, Y), pk = 1;
+  const inHand = u < 0;
   if (!inHand) {
-    const gy = 830, g = 2 * (gy - p0[1]) / 0.81;
-    if (u < 0.9) pp = [p0[0] - 120 * u, p0[1] + 0.5 * g * u * u];
-    else if (u < 1.4) pp = [p0[0] - 108 - 200 * (u - 0.9), gy - 60 * Math.sin(Math.PI * (u - 0.9) / 0.5)];
-    else if (u < 3.0) pp = [lerp(p0[0] - 208, CRX, seg(u, 1.4, 3.0)), gy];
-    else { pp = [CRX, lerp(gy, CRY + 14, seg(u, 3.0, 3.3))]; pk = 1 - seg(u, 3.1, 3.35); }
+    if (u < T0) pp = [cp[0] + v[0] * u, cp[1] + v[1] * u + 0.5 * G * u * u];
+    else if (u < T0 + 0.5) pp = [xl - 200 * (u - T0), gy - 60 * Math.sin(Math.PI * (u - T0) / 0.5)];
+    else if (u < 3.2) pp = [lerp(xl - 100, CRX, seg(u, T0 + 0.5, 3.2)), gy];
+    else { pp = [CRX, lerp(gy, CRY + 14, seg(u, 3.2, 3.5))]; pk = 1 - seg(u, 3.3, 3.55); }
   }
-  const cam = vcam(t, [[0, 1150, 400, 380, 3, -2, 0], [b1 + 0.2, 1010, 420, 300, 0, -2, 0], [b1 + 1.3, 820, 640, 160, -3, 4, 0],
-    [b1 + 3.0, 620, 780, 360, -5, 6, 0], [b2 + 0.4, 840, 560, 40, 0, 2, 0], [end, 800, 600, 120, 3, 3, 0]], [[W, 8], [W + 0.9, 4]]);
-  const iso = seg(t, 0, 0.4) * (1 - seg(t, b1 - 0.2, b1 + 0.3)), ps = project(cam, 0, pp) ?? [960, 540];
+  const camF = (tt: number) => vcam(tt, [[0, 1230, 560, 250, 3, -3, 0], [b1, 1180, 580, 200, 1, -3, 0], [W + 0.3, 1060, 620, 150, -1, -2, 0],
+    [W + 1.6, 820, 700, 170, -3, 2, 0], [W + 3.3, 640, 760, 300, -5, 4, 0], [b2 + 0.4, 820, 600, 60, -2, 2, 0], [end, 800, 610, 120, 2, 2, 0]], [], 0.8);
+  const H = toScr(H29(subs).map((h) => ({...h, x: cp[0], y: cp[1]})), camF), cam = withShake(camF(tr), tr, H);
+  const iso = seg(tr, 0, 0.4) * (1 - seg(tr, b1 - 0.2, b1 + 0.3)), ps = project(cam, 0, pp) ?? [960, 540];
   return (
-    <VShot cam={cam} over={<Fight t={t} n={29} />} fx={<Isolate k={iso * 0.9} x={ps[0]} y={ps[1]} rx={190} blur={6} dark={0.55} />}>
-      <Moor f={f} cam={cam} />
+    <VShot cam={cam} post={impactPost(tr, H)} over={<Fight t={tr} n={29} H={H} />} fx={<Isolate k={iso * 0.9} x={ps[0]} y={ps[1]} rx={190} blur={6} dark={0.55} />}>
+      <Moor f={fr} cam={cam} />
       <Plane z={0}>
-        <Crevice glow={seg(u, 3.0, 3.3)} f={f} />
-        <Ea m={m} X={X} Y={Y} flip w={woundsAt('east', 29, t)} pearl={inHand} pearlK={0.6 + 0.3 * Math.sin(f / 5)} />
+        <Crevice glow={seg(u, 3.2, 3.5)} f={fr} />
+        <ellipse cx={UX - 60} cy={GROUND_Y + 8} rx={300} ry={34} fill="#000" opacity={0.3} />
+        <Eu m={eu} X={UX} w={woundsAt('eu', 29, t)} flash={0} />
+        <Ea m={m} X={X} Y={Y} flip={flip} w={woundsAt('east', 29, t)} pearl={inHand} pearlK={0.6 + 0.3 * Math.sin(fr / 5)} />
         {!inHand && pk > 0 && <Pearl x={pp[0]} y={pp[1]} t={-pp[0] / 60} k={pk} />}
-        {u > 0.9 && u < 1.6 && <Footfall x={p0[0] - 108} y={830} weight={0.3} f={(u - 0.9) * 30} crack={false} />}
+        {u > T0 && u < T0 + 0.7 && <Footfall x={xl} y={gy} weight={0.3} f={(u - T0) * 30} crack={false} />}
       </Plane>
     </VShot>
   );
@@ -414,7 +433,7 @@ const S32: React.FC<SceneProps> = ({f: fr, subs}) => {
   );
 };
 
-// ============================================================ 33 · grapple montage (silent 14.4 s): hand-held fast cuts
+// ============================================================ 33 · grapple (silent 14.4 s): three long takes (A · B-E · F)
 // 8 exchanges, literal times (silent). Each beat: wind-up -> strike -> Impact hit -> reaction, every one a different move.
 const T33 = {A: 0.92, B: 4.0, C1: 4.98, C2: 6.0, D: 7.86, E1: 10.2, E2: 11.34, F: 12.6};
 const H33: Hit[] = [
@@ -435,60 +454,51 @@ const S33: React.FC<SceneProps> = ({f: fr}) => {
   if (t < 2.4) { // A: tail lash into the EU flank
     const ea = (tt: number) => chainEast(tt, hf(tt), [[-1, EAST.coilGuard, {hold: 1}], [0.5, EAST.tailLash]]);
     const eu = chainEU(pt, f, [[-1, EU.rearGuard, {hold: 0.2}], [T.A, EU.struckBody]]);
-    camF = (tt) => vcam(tt, [[0, 960, 600, 160, -5, -1, -3], [0.75, 1000, 610, 200, -2, -1, 0], [1.05, 1180, 620, 240, 4, -1, 4], [2.4, 1220, 640, 270, 6, -2, 6]], [], 2.2);
+    camF = (tt) => vcam(tt, [[0, 960, 600, 160, -5, -1, -3], [0.75, 1000, 610, 200, -2, -1, 0], [1.05, 1180, 620, 240, 4, -1, 4], [2.4, 1220, 640, 270, 6, -2, 6]], [], 1.2);
     const uA = chainEU(T.A, hf(T.A), [[-1, EU.rearGuard, {hold: 0.2}], [T.A, EU.struckBody]]);
     loc = [[0, at(uA, 1270, EU_Y, S, false, 'eu', euPoint(uA.pose, 'chest'))]]; // burst on the victim's flank (the lash curls the tail under at contact)
     body = <><Ea m={ea(pt)} X={820} Y={700} flip w={wA} flash={0} /><Eu m={eu} X={1270} w={wE} flash={0} />
       <DustRoll x={1270} y={GROUND_Y + 6} k={(t - T.A) / 1.4} w={0.8} /></>;
-  } else if (t < 4.6) { // B: East coils away, the claw comes down on the rock (claw chipped)
-    const eu = chainEU(pt, f, [[2.4, EU.rearGuard, {hold: 0.5}], [3.6, EU.clawSwipe]]);
-    const ea = chainEast(pt, f, [[2.4, EAST.coilGuard, {hold: 2}], [3.75, EAST.sDodge]]);
+  } else if (t < 12.0) { // B-E as ONE take (steady camera, no cuts): the dragons slide between their marks as they trade blows
+    // B East coils away, the claw comes down on the rock · C East rakes the chest, EU claws back · D wing buffet blasts it
+    // across the heath · E ram stopped by the wing shield, corkscrew over, tail whip slaps it down
+    const eaAt = (tt: number) => chainEast(tt, hf(tt), [[2.4, EAST.coilGuard, {hold: 2}], [3.75, EAST.sDodge], [4.6, EAST.clawRake], [T.C2, EAST.whiplash],
+      [7.0, EAST.coilGuard, {hold: 0.5}], [T.D, EAST.whiplash], [8.5, EAST.coilGuard, {hold: 0.8}], [9.6, EAST.ram], [10.84, EAST.corkscrew], [T.E2, EAST.pinnedWrithe, {hold: 3}]]);
+    const euAt = (tt: number) => chainEU(tt, hf(tt), [[2.4, EU.rearGuard, {hold: 0.5}], [3.6, EU.clawSwipe], [4.4, EU.rearGuard, {hold: 0.2}], [T.C1, EU.struckHigh],
+      [5.6, EU.clawSwipe], [6.8, EU.rearGuard, {hold: 0.3}], [7.4, EU.wingBuffet], [9.4, EU.rearGuard, {hold: 0.4}], [10.0, EU.wingShield, {hold: 0.5}], [10.9, EU.tailWhip]]);
+    // marks (smooth slides between the exchanges)
+    const ux = (tt: number) => 1150 - 90 * seg(tt, 4.3, 4.9) + 160 * seg(tt, 6.6, 7.3) + 30 * seg(tt, 9.0, 9.6);
+    const ep = (tt: number): P => {
+      const arc = seg(tt, 10.75, 11.3);
+      return [700 + 60 * seg(tt, 4.3, 4.8) - 80 * seg(tt, 6.8, 7.3) - 120 * seg(tt, 9.0, 9.6) + 860 * arc,
+        690 - 145 * seg(tt, 4.3, 4.8) + 175 * seg(tt, 6.8, 7.3) - 160 * Math.sin(Math.PI * arc) + 60 * seg(tt, T.E2, T.E2 + 0.2)];
+    };
+    const es = (tt: number) => SE * (1 + 0.3 * Math.sin(Math.PI * seg(tt, 10.6, 11.4)));
     const mh = EU.clawSwipe(0.4, hf(T.B)), cp = at(mh, 1150, EU_Y, S, false, 'eu', euPoint(mh.pose, 'claw'));
-    camF = (tt) => vcam(tt, [[2.4, cp[0] + 60, cp[1] - 60, 420, -6, -4, 0], [3.6, cp[0] + 20, cp[1] - 30, 470, -3, -2, 2], [4.6, cp[0] - 20, cp[1] - 20, 540, 2, -2, -3]], [], 2.2);
-    loc = [[1, [cp[0], GROUND_Y - 20]]];
-    const broke = t >= T.B;
+    camF = (tt) => vcam(tt, [[2.4, 1030, 640, 300, -5, -3, 0], [4.0, 1010, 650, 330, -3, -3, 1], [5.2, 940, 590, 270, -4, -3, 0], [6.5, 910, 590, 250, 3, -3, 0],
+      [7.9, 900, 620, 170, 2, -5, 0], [9.4, 880, 620, 150, -2, -5, 0], [10.4, 1000, 610, 190, -2, -3, 0], [11.4, 1320, 630, 200, 4, -2, 0], [12.0, 1380, 640, 220, 6, -2, 0]], [], 1.2);
+    const a1 = eaAt(T.C1), u2 = euAt(T.C2), a2 = eaAt(T.E2), p1 = ep(T.C1), p2 = ep(T.E2);
+    loc = [[1, [cp[0], GROUND_Y - 20]], [2, at(a1, p1[0], p1[1], SE, false, 'east', eastPoint(a1.pose, 'claw'))], [3, at(u2, ux(T.C2), EU_Y, S, false, 'eu', euPoint(u2.pose, 'claw'))],
+      [4, [720, 660]], [5, [1100, 600]], [6, at(a2, p2[0], p2[1], es(T.E2), false, 'east', eastPoint(a2.pose, 'body'))]];
+    const eu = euAt(pt), ea = eaAt(pt), e = ep(pt), g = eu.fx.gust ?? 0, broke = t >= T.B;
     body = <>
-      <Ea m={ea} X={700} Y={690} w={wA} flash={0} />
       <g transform={`translate(${cp[0] - 10} ${GROUND_Y + 6}) scale(1.2)`}>
         {broke ? [[-70, 0, -1], [40, -6, 1], [-10, -20, 0]].map(([dx, dy, d], i) => (
           <path key={i} transform={`translate(${dx + d * 60 * seg(t, T.B, T.B + 0.4)} ${dy})`} d="M-40,0 L-34,-40 L6,-58 L40,-20 L36,0 Z" fill="#6a6258" stroke={INK} strokeWidth={4} />))
           : <path d="M-110,0 L-96,-80 L-40,-130 L40,-126 L100,-70 L112,0 Z" fill="#6a6258" stroke={INK} strokeWidth={5} />}
       </g>
-      <Eu m={eu} X={1150} w={wE} flash={0} />
-    </>;
-  } else if (t < 7.2) { // C: East rakes the chest, EU claws back
-    const ea = (tt: number) => chainEast(tt, hf(tt), [[4.6, EAST.clawRake], [T.C2, EAST.whiplash]]);
-    const eu = (tt: number) => chainEU(tt, hf(tt), [[4.0, EU.rearGuard, {hold: 1}], [T.C1, EU.struckHigh], [5.6, EU.clawSwipe]]);
-    camF = (tt) => vcam(tt, [[4.6, 900, 560, 200, -8, -2, 0], [T.C1, 960, 540, 260, -4, -2, 0], [T.C2, 900, 560, 290, 6, -2, 0], [7.2, 880, 580, 250, 9, -3, 0]], [], 2.2);
-    const a1 = ea(T.C1), u2 = eu(T.C2);
-    loc = [[2, at(a1, 760, 545, SE, false, 'east', eastPoint(a1.pose, 'claw'))], [3, at(u2, 1060, EU_Y, S, false, 'eu', euPoint(u2.pose, 'claw'))]];
-    body = <><Ea m={ea(pt)} X={760} Y={545} w={wA} flash={0} /><Eu m={eu(pt)} X={1060} w={wE} flash={0} /></>;
-  } else if (t < 9.6) { // D: wing buffet blasts the East across the heath
-    const eu = chainEU(pt, f, [[6.8, EU.rearGuard, {hold: 0.3}], [7.4, EU.wingBuffet]]);
-    const ea = chainEast(pt, f, [[7.0, EAST.coilGuard, {hold: 0.5}], [T.D, EAST.whiplash], [8.5, EAST.coilGuard, {hold: 0.8}]]);
-    camF = (tt) => vcam(tt, [[7.2, 950, 600, 80, -4, -6, 8], [8.3, 900, 610, 120, 0, -7, 2], [9.6, 880, 620, 170, 4, -8, -6]], [], 2.2);
-    loc = [[4, [720, 660]]];
-    const g = eu.fx.gust ?? 0;
-    body = <><Ea m={ea} X={680} Y={720} w={wA} flash={0} /><Eu m={eu} X={1220} w={wE} flash={0} />
+      <Ea m={ea} X={e[0]} Y={e[1]} w={wA} flash={0} s={es(pt)} />
+      <Eu m={eu} X={ux(pt)} w={wE} flash={0} />
       <WindTrails pts={[[1100, 560], [900, 600], [700, 640], [450, 660]]} k={g} f={fr} n={4} spread={60} color="#e8dcc0" />
-      <DustRoll x={800} y={GROUND_Y} k={(t - T.D) / 1.8} w={1.2} /></>;
-  } else if (t < 12.0) { // E: ram blocked by the wing shield, corkscrew over, tail whip slaps it down
-    const ea = chainEast(pt, f, [[9.6, EAST.ram], [10.84, EAST.corkscrew], [T.E2, EAST.pinnedWrithe, {hold: 3}]]);
-    const eu = (tt: number) => chainEU(tt, hf(tt), [[9.4, EU.rearGuard, {hold: 0.4}], [10.0, EU.wingShield, {hold: 0.5}], [10.9, EU.tailWhip]]);
-    const ox = lerp(0, 860, seg(pt, 10.75, 11.3)), oy = -160 * Math.sin(Math.PI * seg(pt, 10.75, 11.3)) + lerp(0, 60, seg(pt, T.E2, T.E2 + 0.2));
-    camF = (tt) => vcam(tt, [[9.6, 880, 600, 120, -6, -3, 0], [T.E1, 1000, 600, 220, -2, -3, 0], [T.E2, 1360, 620, 200, 6, -2, 0], [12.0, 1420, 640, 240, 8, -2, 0]], [], 2.2);
-    // bursts on the victims: E1 on the shield in front of the EU, E2 on the East's body where the whip lands
-    const eaAt = (tt: number) => chainEast(tt, hf(tt), [[9.6, EAST.ram], [10.84, EAST.corkscrew], [T.E2, EAST.pinnedWrithe, {hold: 3}]]);
-    const a2 = eaAt(T.E2), ax2 = 560 + lerp(0, 860, seg(T.E2, 10.75, 11.3)), ay2 = 720 - 160 * Math.sin(Math.PI * seg(T.E2, 10.75, 11.3));
-    loc = [[5, [1100, 600]], [6, at(a2, ax2, ay2, SE, false, 'east', eastPoint(a2.pose, 'body'))]];
-    body = <><Eu m={eu(pt)} X={1250} w={wE} flash={0} /><Ea m={ea} X={560 + ox} Y={720 + oy} w={wA} flash={0} s={SE * (1 + 0.3 * Math.sin(Math.PI * seg(pt, 10.6, 11.4)))} />
-      <WindTrails pts={Array.from({length: 6}, (_, i) => [560 + 860 * i / 5, 640 - 160 * Math.sin(Math.PI * i / 5) + 50 * Math.sin(i * 2.2)] as P)} k={Math.sin(Math.PI * seg(pt, 10.75, 11.5))} f={fr} n={5} spread={70} width={6} color="#cfe8ff" /></>;
+      <DustRoll x={800} y={GROUND_Y} k={(t - T.D) / 1.8} w={1.2} />
+      <WindTrails pts={Array.from({length: 6}, (_, i) => [560 + 860 * i / 5, 640 - 160 * Math.sin(Math.PI * i / 5) + 50 * Math.sin(i * 2.2)] as P)} k={Math.sin(Math.PI * seg(pt, 10.75, 11.5))} f={fr} n={5} spread={70} width={6} color="#cfe8ff" />
+    </>;
   } else { // F: slammed down and pinned again, the jaws come down
     const eu = chainEU(pt, f, [[12.1, EU.pinSlam, {hold: 4}]]);
     const ea = chainEast(pt, f, [[11.9, EAST.pinnedWrithe, {hold: 4}]]);
     const jaw = seg(pt, 13.3, 14.0), pose = {...eu.pose, jaw: lerp(eu.pose.jaw, 40, jaw), maw: lerp(eu.pose.maw, 1, jaw)};
     const mC = EU.pinSlam(0.5, f), claw = at(mC, PIN.X, EU_Y, S, false, 'eu', euPoint(mC.pose, 'claw'));
-    camF = (tt) => vcam(tt, [[12.0, 960, 620, 120, 3, -2, 0], [12.6, 940, 660, 200, 0, 0, 0], [14.4, 760, 640, 420, -6, 8, 0]], [], 2.2);
+    camF = (tt) => vcam(tt, [[12.0, 960, 620, 120, 3, -2, 0], [12.6, 940, 660, 200, 0, 0, 0], [14.4, 760, 640, 420, -6, 8, 0]], [], 1.2);
     loc = [[7, [claw[0], GROUND_Y - 10]]];
     body = <><Cracks x={claw[0]} y={GROUND_Y - 4} k={seg(t, T.F, T.F + 1.5)} /><Ea m={ea} X={PIN.Xe} Y={PIN.Ye} flip w={wA} flash={0} /><Eu m={{...eu, pose}} X={PIN.X} w={wE} flash={0} />
       <DustRoll x={claw[0]} y={GROUND_Y + 6} k={(t - T.F) / 2} w={1.1} /></>;
@@ -509,15 +519,58 @@ const H34: Hit[] = [
   {t: 4.5, power: 1, kind: 'claw', x: 1380, y: 700, victim: 'east', dmg: 2},
   {t: 6.2, power: 1, kind: 'claw', x: 700, y: 760, victim: 'east', dmg: 2},
 ];
+// the pinned East's own foreleg pushing up into the POV (screen px, drawn in `over`): shoulder off-screen at S, talons at C
+const PovLeg: React.FC<{S: P; C: P; bend: number; curl: number; f: number; glow?: number}> = ({S: s0, C, bend, curl, f, glow = 0}) => {
+  const dx = C[0] - s0[0], dy = C[1] - s0[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+  const E: P = [(s0[0] + C[0]) / 2 + nx * bend, (s0[1] + C[1]) / 2 + ny * bend], d = Math.atan2(C[1] - E[1], C[0] - E[0]);
+  const arm = `M${s0[0]},${s0[1]} Q${E[0]},${E[1]} ${C[0]},${C[1]}`;
+  return (
+    <g style={{filter: `brightness(${0.78 + 0.5 * glow})`}}>
+      <path d={arm} stroke="#0b0807" strokeWidth={150} fill="none" strokeLinecap="round" />
+      <path d={arm} stroke="#163e7a" strokeWidth={134} fill="none" strokeLinecap="round" />
+      <path d={arm} stroke="#2a64b8" strokeWidth={90} fill="none" strokeLinecap="round" strokeDasharray="26 34" opacity={0.7} />
+      <path d={arm} stroke="#f2d478" strokeWidth={30} fill="none" strokeLinecap="round" transform={`translate(${nx * 44} ${ny * 44})`} opacity={0.9} />
+      {/* flame tuft at the elbow, streaming as it strains */}
+      {[0, 1, 2].map((i) => { const a = d + Math.PI + (i - 1) * 0.35 + Math.sin(f / 4 + i) * 0.12, r = 120 + i * 20;
+        return <path key={i} d={`M${E[0]},${E[1]} q${Math.cos(a + 0.5) * r * 0.5},${Math.sin(a + 0.5) * r * 0.5} ${Math.cos(a) * r},${Math.sin(a) * r} q${-Math.cos(a - 0.4) * r * 0.4},${-Math.sin(a - 0.4) * r * 0.4} ${-Math.cos(a) * r * 0.6 + 30},${-Math.sin(a) * r}`}
+          fill={i === 1 ? '#ffd060' : '#b06a10'} stroke="#0b0807" strokeWidth={4} />; })}
+      <ellipse cx={C[0]} cy={C[1]} rx={70} ry={62} transform={`rotate(${d * 180 / Math.PI} ${C[0]} ${C[1]})`} fill="#163e7a" stroke="#0b0807" strokeWidth={8} />
+      {/* four talons fanned along the reach, curling (scrabbling) */}
+      {[-0.75, -0.25, 0.25, 0.75].map((o, i) => {
+        const a = d + o * 1.0, l = 185 + (i % 3 === 0 ? -25 : 15), c = curl * (0.8 + 0.4 * rnd(i + 7));
+        const tip: P = [C[0] + Math.cos(a + c) * l, C[1] + Math.sin(a + c) * l], b: P = [C[0] + Math.cos(a) * 50, C[1] + Math.sin(a) * 50];
+        const mid: P = [b[0] + Math.cos(a - 0.4 * c) * l * 0.55, b[1] + Math.sin(a - 0.4 * c) * l * 0.55];
+        return <path key={i} d={`M${b[0] + nx * 22},${b[1] + ny * 22} Q${mid[0]},${mid[1]} ${tip[0]},${tip[1]} Q${mid[0] - nx * 10},${mid[1] - ny * 10} ${b[0] - nx * 22},${b[1] - ny * 22} Z`}
+          fill="#f4ead0" stroke="#0b0807" strokeWidth={6} strokeLinejoin="round" />;
+      })}
+    </g>
+  );
+};
+// struggle heaves (the body thrashing under the weight): roll + sideways jolt, decaying
+const HEAVE: [number, number][] = [[1.25, 1], [2.35, -1.3], [3.3, 1], [4.75, -1.5], [5.55, 1.3], [6.4, -1.6], [7.2, 1.8]];
+const heave = (t: number) => HEAVE.reduce((a, [t0, s]) => { const u = t - t0; return u < 0 || u > 0.9 ? a : a + s * Math.sin(u * 11) * Math.pow(1 - u / 0.9, 2); }, 0);
 const S34: React.FC<SceneProps> = ({f: fr}) => {
   const t = fr / 30, k = lerp(0.4, 1, seg(t, 0, 7)), f = hitstop(t, H34) * 30;
-  const base = vcam(t, [[0, 960, 540, 0, 0, 0, 0], [4, 960, 520, 120, 0, 0, -4], [8.4, 960, 500, 260, 0, 0, 5]], [[6.8, 12]]);
-  const cam = withShake(addCam(base, povShake('pinned', t, k)), t, H34);
+  // steadier base move; the motion comes from the East heaving under the claws
+  const base = vcam(t, [[0, 960, 540, 0, 0, 0, 0], [4, 960, 520, 120, 0, 0, -2], [8.4, 960, 500, 240, 0, 0, 2]], [[6.8, 12]]);
+  const hv = heave(t);
+  const cam = withShake(addCam(addCam(base, povShake('pinned', t, k)), {x: hv * 26, y: -Math.abs(hv) * 14, rz: hv * 2.6}), t, H34);
+  // forelegs: push up into frame (0.4-1.4 s), scrabble at the EU's chest, flinch back on every claw grind, then push again
+  const flinch = (side: number) => H34.reduce((a, h) => { const u = t - h.t; return (h.x < 960 ? -1 : 1) !== side || u < 0 || u > 0.8 ? a : Math.max(a, u < 0.12 ? u / 0.12 : 1 - (u - 0.12) / 0.68); }, 0);
+  const blueL = seg(t, 7.3, 8.1);
+  const leg = (side: number) => {
+    const inK = seg(t, side < 0 ? 0.35 : 0.7, side < 0 ? 1.3 : 1.6), fl = flinch(side), sc = 1 - fl;
+    const cx = 960 + side * 300 + Math.sin(t * 9.3 + side) * 34 * sc + Math.sin(t * 14 + side * 2) * 16 * sc, cy = lerp(1250, 640, inK) + 150 * fl + Math.sin(t * 7.1 + side) * 28 * sc - 50 * seg(t, 5.0, 6.6);
+    return <PovLeg S={[960 + side * 760, 1260]} C={[cx, cy]} bend={side * -110} curl={side * (0.5 + 0.45 * Math.sin(t * 12 + side * 1.7)) * sc + side * 0.9 * fl} f={fr} glow={blueL} />;
+  };
   const s = lerp(0.95, 1.5, seg(t, 0.3, 6.6)) + 0.15 * seg(t, 6.6, 7.0);
   const blue = seg(t, 7.3, 8.1);
   return (
     <VShot cam={cam} vig={0.85} pov={{state: 'pinned', k: k * (1 - blue * 0.6)}} flash={seg(t, 7.9, 8.15) * (1 - seg(t, 8.15, 8.4))} flashColor="#9ad8ff"
-      over={<Fight t={t} n={34} H={H34} />}>
+      over={<>
+        {leg(-1)}{leg(1)}
+        <Fight t={t} n={34} H={H34} />
+      </>}>
       <Plane z={-1100}><MoorSky f={f} /></Plane>
       <Plane z={-500} haze={{color: '#8a7a70', k: 0.4}}><RockSpires xs={[-200, 2150]} base={1500} h={1300} tone={0} seed={7} /></Plane>
       <Plane z={0}>
@@ -543,8 +596,8 @@ const S35: React.FC<SceneProps> = ({f, subs}) => {
   const ox = -lerp(0, 430, seg(t, S1 + 0.9, b2 - 0.2));
   const glow = seg(t, 0.6, 2.2) * (slip ? 1 - seg(t, S1 + 0.5, S1 + 0.8) : 1);
   const mouth = at(eu, PIN.X, EU_Y, S, false, 'eu', euPoint(eu.pose, 'mouth'));
-  const cam = vcam(t, up([[0, 620, 730, 420, -6, 3, 0], [b1 - 0.2, 660, 720, 470, -4, 2, 0], [b1 + 0.6, 780, 660, 170, 0, -2, 0], [b1 + 2.3, 560, 700, 210, -4, -2, 0],
-    [b2 + 0.2, 380, 760, 380, -6, -4, 0], [end, 340, 770, 440, -8, -4, 0]]), [[S1 + 0.4, 8], [S1 + 1.22, 10]]);
+  const cam = vcam(t, up([[0, 620, 730, 420, -6, 3, 0], [b1 - 0.2, 660, 720, 470, -4, 2, 0], [b1 + 0.6, 780, 660, 170, 0, -2, 0], [b1 + 2.3, 620, 700, 170, -4, -3, 0],
+    [b2 + 0.2, 570, 720, 190, -5, -4, 0], [end, 530, 730, 220, -6, -4, 0]]), [[S1 + 0.4, 8], [S1 + 1.22, 10]]);
   return (
     <VShot cam={cam} flash={(ea.fx.flash ?? 0) * 0.7} flashColor="#9ad8ff" over={<><Fight t={t} n={35} /><MoveCallout t={t} at={b1 - 0.5} name="HOÁ HÌNH" side="east" /></>}>
       <Moor f={f} cam={cam} />
@@ -680,8 +733,8 @@ const S38: React.FC<SceneProps> = ({f, subs}) => {
 };
 
 // ============================================================ 74 · thị uy (silent 6 s) on the moor
-// EU close: rakes the ground (dirt spray), tail smashes a rock, roars -> East close: coiled round a standing stone, hisses,
-// whiskers up -> wide face-off, HUD comes in. One focal action per cut.
+// one camera move: EU (low angle) rakes the ground, tail smashes a rock, roars -> pan to the East coiled round a standing stone,
+// hisses, whiskers up -> pull back to the wide face-off. One focal action at a time.
 const Pillar: React.FC<{x: number; y: number; s?: number; rot?: number}> = ({x, y, s = 1, rot = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <path d="M-60,0 L-52,-330 L-30,-372 L28,-380 L54,-336 L62,0 Z" fill="#6a6258" stroke={INK} strokeWidth={5} />
@@ -700,25 +753,24 @@ const S74: React.FC<SceneProps> = ({f}) => {
   const eaM = still(eastPose('coil', f, {claw: 1, jaw: 8 + 30 * hiss, whisk: 0.8 + 1.4 * hiss, head: -8}), {dx: 50 * lean});
   const claw = at(eu, EX, EU_Y, S, false, 'eu', euPoint(eu.pose, 'claw')), tail = at(eu, EX, EU_Y, S, false, 'eu', euPoint(eu.pose, 'tail'));
   const C1 = 0.55, C2 = 1.59; // claw in the dirt, tail on the rock
-  const keys: Key[] = t < 2.7 ? [[0, EX - 40, 640, 300, 4, -3, 0], [1.2, EX + 60, 660, 330, 2, -3, 0], [2.7, EX - 60, 600, 380, -2, -4, 0]]
-    : t < 4.6 ? [[2.7, AX + 40, 650, 340, -4, -3, 0], [4.6, AX + 20, 640, 400, -2, -3, 0]]
-    : [[4.6, 940, 600, 40, 0, -4, 0], [6.0, 940, 610, 150, 2, -4, 0]];
-  const cam = vcam(t, keys, [[C1, 5], [C2, 10], [2.05, 4]], t < 2.7 ? 1.4 : 0.6);
+  // one continuous move, no cuts: low on the EU (claw, tail, roar) -> slow pan across to the coiled East (hiss) -> pull back wide
+  const keys: Key[] = [[0, EX + 130, 640, 330, 4, -6, 0], [1.4, EX + 140, 640, 350, 2, -6, 0], [2.4, EX + 60, 610, 380, -1, -7, 0],
+    [3.6, AX + 80, 640, 340, -3, -5, 0], [4.6, AX + 120, 640, 330, -2, -5, 0], [6.0, 940, 600, 60, 1, -5, 0]];
+  const cam = vcam(t, keys, [[C1, 5], [C2, 10], [2.05, 4]], 0.6);
   const rock = seg(t, C2, C2 + 0.45);
   return (
     <VShot cam={cam} over={hud}>
       <Moor f={f} cam={cam} />
       <Plane z={0}>
         <Pillar x={PX} y={GROUND_Y + 6} s={0.9} />
-        {(t >= 2.7) && <Ea m={eaM} X={AX} Y={AY} flip={false} w={woundsAt('east', 74, t)} />}
+        <Ea m={eaM} X={AX} Y={AY} flip={false} w={woundsAt('east', 74, t)} />
         {/* the rock behind the EU that the tail smashes */}
         <g transform={`translate(${EX + 330} ${GROUND_Y + 6})`}>
           {t < C2 ? <path d="M-80,0 L-70,-70 L-20,-110 L40,-100 L84,-50 L90,0 Z" fill="#6a6258" stroke={INK} strokeWidth={4} />
             : [[-60, 0, -1], [30, -4, 1], [-10, -30, 0]].map(([dx, dy, d], i) => <path key={i} transform={`translate(${dx + d * 90 * rock} ${dy - 60 * Math.sin(Math.PI * rock) * (i === 2 ? 1 : 0.4)}) rotate(${d * 40 * rock})`}
               d="M-34,0 L-28,-36 L6,-50 L34,-18 L30,0 Z" fill="#6a6258" stroke={INK} strokeWidth={4} />)}
         </g>
-        {/* close-ups show one dragon only (no sliver of the other) */}
-        {(t < 2.7 || t >= 4.6) && <Eu m={euM} X={EX} w={woundsAt('eu', 74, t)} flash={0} />}
+        <Eu m={euM} X={EX} w={woundsAt('eu', 74, t)} flash={0} />
         <DustRoll x={claw[0]} y={GROUND_Y + 4} k={(t - C1) / 1.2} w={0.6} />
         <DustRoll x={tail[0]} y={GROUND_Y + 4} k={(t - C2) / 1.4} w={0.8} />
       </Plane>
@@ -733,7 +785,7 @@ const S74: React.FC<SceneProps> = ({f}) => {
 const H75: Hit[] = [
   {t: 3.98, power: 2, kind: 'claw', x: 0, y: 0, victim: 'eu', dmg: 8},
   {t: 5.04, power: 2, kind: 'tail', x: 0, y: 0, victim: 'east', dmg: 8},
-  {t: 9.3, power: 3, kind: 'slam', x: 0, y: GROUND_Y, victim: 'east', dmg: 12},
+  {t: 9.3, power: 3, kind: 'slam', x: 0, y: GROUND_Y, victim: 'east', dmg: 8},
 ];
 // the charge: walk into a shoulder-first lunge (u = s since 1.4)
 const charge75: Move<DragonPose> = (u, g) => ({...still(mixD(walk(g), lunge(g), seg(u, 0.6, 1.1))), events: [], dur: 0, phase: 'done'});
@@ -763,7 +815,7 @@ const S75: React.FC<SceneProps> = ({f: fr}) => {
   const t = fr / 30, pt = hitstop(t, H75), L = L75(pt), A = t < 6.0;
   const camF = (tt: number) => vcam(tt, tt < 6.0
     ? [[0, 800, 600, 60, -3, -4, 0], [1.4, 860, 640, 120, 0, -4, 0], [2.6, 900, 650, 160, 2, -4, 0], [3.5, 1250, 640, 140, 4, -4, 0], [5.0, 1300, 640, 200, 2, -4, 0], [6.0, 1300, 650, 220, 0, -4, 0]]
-    : [[6.0, 1060, 620, 60, -3, -5, 0], [7.4, 960, 640, 140, -2, -5, 0], [8.8, 1000, 640, 100, 0, -5, 0], [9.4, 1300, 600, 160, 3, -5, 0], [10.6, 1250, 640, 120, 2, -5, 0], [14.4, 1080, 640, 220, -2, -5, 0]],
+    : [[6.0, 1060, 620, 60, -3, -5, 0], [7.4, 880, 600, 220, -2, -10, 0], [8.8, 930, 620, 170, 0, -9, 0], [9.4, 1300, 600, 160, 3, -5, 0], [10.6, 1250, 640, 120, 2, -5, 0], [14.4, 1080, 640, 220, -2, -5, 0]],
     [[3.2, 12], [10.3, 10], ...(t > 7.0 && t < 8.3 ? [[7.3, 2], [7.7, 2], [8.1, 3]] as [number, number][] : [])]);
   const H = toScr(H75.map((h) => {
     const l = L75(h.t);
@@ -789,8 +841,10 @@ const S75: React.FC<SceneProps> = ({f: fr}) => {
         {/* ĐỊA CHẤN: dust lifting off the ground while it gathers, then the crack racing to the East */}
         {charge > 0 && Array.from({length: 8}, (_, i) => { const q = ((t * 0.8 + i / 8) % 1); return <circle key={i} cx={L.ux + (rnd(i) - 0.5) * 300} cy={GROUND_Y - q * 220 * charge} r={6 + rnd(i + 3) * 8} fill="#c8b494" opacity={charge * (1 - q)} />; })}
         {crack > 0 && <Cracks x={clawP[0]} y={GROUND_Y - 4} k={crack} L={Math.abs(L.ax - clawP[0]) * 1.1} />}
-        <Eu m={L.eu} X={L.ux} flip={L.euFlip} w={woundsAt('eu', 75, t)} flash={0} />
-        <Ea m={L.ea} X={L.ax} Y={L.ay} flip={L.aflip} w={woundsAt('east', 75, t)} flash={0} />
+        {/* ĐỊA CHẤN charge: low hero angle + warm rim light on the EU */}
+        {charge > 0.01 ? <Rim dir="right" color="#ffc070" k={0.9 * charge}><Eu m={L.eu} X={L.ux} flip={L.euFlip} w={woundsAt('eu', 75, t)} flash={0} /></Rim>
+          : <Eu m={L.eu} X={L.ux} flip={L.euFlip} w={woundsAt('eu', 75, t)} flash={0} />}
+        <Ea m={L.ea} X={L.ax} Y={L.ay} flip={L.aflip} w={woundsAt('east', 75, t)} flash={0} pearl pearlK={0.6 + 0.3 * Math.sin(fr / 5)} />
         {!A && <DustRoll x={L.ax} y={GROUND_Y + 6} k={(t - 10.3) / 1.6} w={1.1} />}
       </Plane>
     </VShot>
@@ -819,7 +873,7 @@ export const CUES: Record<number, Cue[]> = {
     {name: 'hit_heavy', t: L28.TL + 0.13, vol: 1}, {name: 'sub_thump', t: L28.TL + 0.13, vol: 1}, {name: 'shockwave', t: L28.TL + 0.13, vol: 0.5}, {name: 'rock_crumble', t: L28.TL + 0.25, vol: 0.7},
     {name: 'roar_eu', t: 3.85, vol: 1}, ...walkCues(5.9, 8.4)],
   29: [bed('dust_wind', 0.2), {name: 'pearl_glow', t: 0.1, vol: 0.6}, {name: 'whoosh_by', t: B(29, 1) + 0.35, vol: 0.5}, {name: 'magic_glint', t: B(29, 1) + 0.4, vol: 0.5},
-    {name: 'pearl_glow', t: B(29, 1) + 1.25, vol: 0.3}, {name: 'rock_crumble', t: B(29, 1) + 3.4, vol: 0.4}, {name: 'whoosh_by', t: B(29, 2), vol: 0.7}, {name: 'dive_wind', t: B(29, 2) + 0.3, vol: 0.5}],
+    {name: 'pearl_glow', t: B(29, 1) + 1.25, vol: 0.3}, {name: 'rock_crumble', t: B(29, 1) + 0.35 + 3.2, vol: 0.4}, ...hitCues(H29(SUBS(29))), {name: 'whoosh_by', t: B(29, 2), vol: 0.7}, {name: 'dive_wind', t: B(29, 2) + 0.3, vol: 0.5}],
   30: [{name: 'heartbeat', t: 0.2, vol: 0.5}, {name: 'pearl_glow', t: 0.6, vol: 0.4}, {name: 'heartbeat', t: 1.2, vol: 0.5}, {name: 'magic_glint', t: 2.25, vol: 0.35},
     {name: 'heartbeat', t: 2.4, vol: 0.6}, {name: 'heartbeat', t: 3.3, vol: 0.6}, {name: 'roar_eu', t: 4.4, vol: 0.3}, {name: 'footfall_heavy', t: 5.1, vol: 0.4}],
   31: [bed('dust_wind', 0.2), {name: 'whoosh_by', t: 0.1, vol: 0.6}, {name: 'wing_beats', t: B(31, 1) - 0.3, vol: 0.9}, {name: 'dive_wind', t: C31 - 0.9, vol: 0.7},
@@ -834,7 +888,7 @@ export const CUES: Record<number, Cue[]> = {
     ...mc(10.75, EAST.corkscrew(0, 0)), ...mc(10.9, EU.tailWhip(0, 0)), {name: 'rock_crumble', t: T33.F + 0.1, vol: 0.6}, {name: 'roar_eu', t: 13.3, vol: 0.7}, ...hitCues(H33)],
   34: [{name: 'heartbeat', t: 0.3, vol: 0.7}, {name: 'heartbeat', t: 1.1, vol: 0.7}, {name: 'heartbeat', t: 1.9, vol: 0.75},
     {name: 'heartbeat', t: 2.6, vol: 0.75}, {name: 'heartbeat', t: 3.3, vol: 0.8}, {name: 'heartbeat', t: 3.9, vol: 0.8}, {name: 'heartbeat', t: 4.5, vol: 0.85},
-    {name: 'roar_eu', t: 5.6, vol: 0.8}, ...hitCues(H34), {name: 'heartbeat', t: 6.6, vol: 0.9}, {name: 'magic_glint', t: 7.5, vol: 0.8}],
+    {name: 'roar_eu', t: 5.6, vol: 0.8}, {name: 'rock_crumble', t: 1.3, vol: 0.35}, {name: 'roar_east', t: 4.8, vol: 0.45}, {name: 'rock_crumble', t: 6.45, vol: 0.4}, ...hitCues(H34), {name: 'heartbeat', t: 6.6, vol: 0.9}, {name: 'magic_glint', t: 7.5, vol: 0.8}],
   35: [bed('dust_wind', 0.2), {name: 'heartbeat', t: 0.2, vol: 0.5}, {name: 'pearl_glow', t: 0.7, vol: 0.5}, ...mc(B(35, 1) + 0.1, EAST.shrinkSlip(0, 0)),
     {name: 'whoosh_by', t: B(35, 1) + 1.0, vol: 0.6}, {name: 'hit_bite', t: B(35, 1) + 1.32, vol: 0.5}, {name: 'rock_crumble', t: B(35, 1) + 1.32, vol: 0.6}, {name: 'roar_eu', t: B(35, 1) + 2.1, vol: 0.6}, {name: 'heartbeat', t: B(35, 2) + 0.3, vol: 0.4}],
   36: [bed('dust_wind', 0.2), {name: 'whoosh_by', t: 0.2, vol: 0.4}, {name: 'pearl_glow', t: 1.6, vol: 0.7}, {name: 'magic_glint', t: 3.3, vol: 0.9}, {name: 'whoosh_by', t: 4.65, vol: 1},
@@ -846,7 +900,7 @@ export const CUES: Record<number, Cue[]> = {
 
 // self-check: every round-2 fight shot starts from the previous shot's end HP (HP2 table vs the hit lists)
 {
-  const HITS2: Record<number, Hit[]> = {75: H75, 31: H31(SUBS(31)), 32: H32(SUBS(32)), 33: H33, 34: H34};
+  const HITS2: Record<number, Hit[]> = {75: H75, 29: H29(SUBS(29)), 31: H31(SUBS(31)), 32: H32(SUBS(32)), 33: H33, 34: H34};
   ORDER2.slice(0, -1).forEach((n, i) => {
     const H = HITS2[n] ?? [], d = (v: 'eu' | 'east') => H.filter((h) => h.victim === v).reduce((a, h) => a + h.dmg, 0), nx = HP2[ORDER2[i + 1]];
     if (HP2[n][0] - d('eu') !== nx[0] || HP2[n][1] - d('east') !== nx[1]) throw new Error(`Round2 HP2 table breaks after shot ${n}`);
