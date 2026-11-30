@@ -8,8 +8,10 @@ import {Episode} from './episode';
 import {EP001} from './ep001';
 import {EP002} from './ep002';
 import {EPVS01} from './epvs01';
+import {EPVS02} from './epvs02';
+import {CastVS02} from './epvs02/Cast';
 
-const EPISODES: Episode[] = [EP001, EP002, EPVS01];
+const EPISODES: Episode[] = [EP001, EP002, EPVS01, EPVS02];
 
 // built once at module load so component identities stay stable across Root re-renders
 const BUILT = EPISODES.map((ep) => ({ep, ...makeShort(ep)}));
@@ -33,6 +35,7 @@ export const Root: React.FC = () => (
     {BUILT.map((b) => <EpisodeComps key={b.ep.id} {...b} />)}
     <Composition id="Hoard" component={Hoard} durationInFrames={210} fps={30} width={1080} height={1920} />
     <Composition id="ThumbVS01" component={ThumbVS01} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
+    <Composition id="CastVS02" component={CastVS02} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{mode: 'sheet' as const}} />
     <Composition id="ImpactDemo" component={ImpactDemo} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{set: 0}} />
   </>
 );
