@@ -13,7 +13,8 @@ import {Plane} from '../../lib/Stage';
 import {Defs} from '../../lib/Defs';
 import {VShot, vcam} from '../../lib/VShot';
 import {LensDrops, MotionSmear} from '../../lib/CamFx';
-import {TidalWall, Bubbles, Geyser, speedRamp, EAST_K} from '../../lib/Combat';
+import {TidalWall, Bubbles, Geyser, Lightning, speedRamp, EAST_K} from '../../lib/Combat';
+import {Rim} from '../../lib/Depth';
 import {Hit, hitstop, withShake, impactPost, ImpactFx, FightHud, MoveCallout, hitCues} from '../../lib/Impact';
 import {FireStream} from '../../lib/Fire';
 import {Footfall} from '../../lib/Weight';
@@ -620,7 +621,8 @@ const S45: React.FC<SceneProps> = ({f}) => {
 
 // =================================================================== 46 · skill "PHUN THUỶ TIỄN" (silent 8.4 s): suction charge -> high-pressure water jet blasts the EU back
 const JET46 = 2.4, JEND46 = 4.3, EX46 = 470, EY46 = 600, ES46 = ES45 * 1.05;
-const K46: Key[] = [[0, 960, 540, -40, -4, 2, 0], [1.9, 700, 560, 150, -4, 0, 0], [JET46 + 0.05, 900, 540, 40, 2, 0, 0], [JEND46, 1450, 540, 0, 5, 1, 0], [6, 1640, 560, 60, 2, 1, 0], [8.4, 1560, 540, -40, -3, 2, 0]];
+// one slow push on the charge, one heavy pan with the EU as the jet shoves it, settling on the two-shot (no back-and-forth zooms)
+const K46: Key[] = [[0, 900, 560, 0, -3, 2, 0], [JET46, 820, 560, 100, -1, 1, 0], [JEND46 + 0.8, 1180, 550, 20, 3, 1, 0], [8.4, 1130, 550, -10, 2, 2, 0]];
 const east46 = (pt: number, pf: number) => {
   const charge = seg(pt, 0.4, JET46 - 0.1), fire = pt >= JET46, closing = seg(pt, JEND46, JEND46 + 0.6);
   const pose = !fire ? eastPose('swim', pf * (1 - 0.6 * charge), {head: -20 * charge, jaw: lerp(4, 30, charge), wave: 1 - 0.4 * charge})
@@ -628,9 +630,10 @@ const east46 = (pt: number, pf: number) => {
   return {pose, o: {...R0, dx: fire ? -40 * (1 - closing) : -20 * charge}};
 };
 const eu46 = (pt: number, pf: number) => {
-  const blast = (f: number): DragonPose => ({...swimStruggle(f * 0.2), pitch: -14, neck: [20, 10, 10], head: 20, eye: 0.2, jaw: 20, wingN: [20, 60, 0.85], wingF: [30, 60, 0.8]});
+  // pinned in the jet: wings blown back, but the legs scrabble and the head thrashes against the pressure
+  const blast = (f: number): DragonPose => ({...swimStruggle(f * 1.5), pitch: -14, neck: [20 + Math.sin(f / 2.2) * 8, 10, 10], head: 20 + Math.sin(f / 1.7) * 9, eye: 0.2, jaw: 24 + Math.sin(f / 2) * 8, wingN: [20, 60, 0.85], wingF: [30, 60, 0.8]});
   const m = chainEU(pt, pf, [[0, holdM(euIdle)], [H46[0].t, EU.struckBody, {air: true}], [H46[0].t + 0.5, holdM(blast)], [JEND46 + 0.3, holdM(euSink)], [6.2, holdM(euIdle)]], 8);
-  const push = 560 * (1 - Math.pow(1 - seg(pt, H46[0].t, JEND46 + 0.4), 2));
+  const push = 420 * (1 - Math.pow(1 - seg(pt, H46[0].t, JEND46 + 0.4), 2));
   return {m, X: 1330 + push, Y: 500 + 70 * seg(pt, H46[0].t, JEND46 + 1) + Math.sin(pt * 1.3) * 8};
 };
 const S46: React.FC<SceneProps> = ({f}) => {
@@ -663,36 +666,48 @@ const S46: React.FC<SceneProps> = ({f}) => {
 };
 
 // =================================================================== 47 · three distant Dragon Kings watch (a short tail lash in the foreground)
-const KINGS: [EastPalette, number, number, number][] = [['crimson', 520, 470, 0], ['silver', 980, 400, 1], ['ink', 1440, 480, 2]];
-const K47 = (b1: number, b2: number, D: number): Key[] => [[0, 600, 700, -40, 6, -3, 0], [b1, 900, 470, 180, 0, 0, 0], [b1 + 1.6, 620, 460, 230, -4, 1, 0], [b2, 1380, 470, 220, 4, 1, 0], [D, 1000, 560, -60, -2, 3, 0]];
+const KINGS: [EastPalette, number, number, number][] = [['crimson', 500, 440, 0], ['silver', 980, 380, 1], ['ink', 1460, 450, 2]];
+// one slow tilt up from the pair to the three distant Kings towering in the haze, then back down for the tail flick (no left-right swings)
+const K47 = (b1: number, b2: number, D: number, hit: number): Key[] => [[0, 960, 640, 30, 0, -2, 0], [b1 + 1.6, 980, 470, 50, 0, -8, 0], [b2, 980, 500, 60, 1, -7, 0],
+  [hit + 0.4, 980, 590, 100, 1, -4, 0], [D, 960, 590, 80, -1, -3, 0]];
+const EUX47 = 700, EUY47 = 600, SC47 = 0.36, ES47 = SC47 * EAST_K;
 const S47: React.FC<SceneProps> = ({f, subs}) => {
   const t = f / 30, D = DUR(47), b1 = beat(subs, 1), b2 = beat(subs, 2), lash = b2 + 0.3, hit = lash + 0.42;
-  const keys = K47(b1, b2, D), pt = hitstop(t, H47), pf = pt * 30;
-  // the East (mirrored, right of the EU) whips its tail back across the EU's chest
-  const chest0 = mp(R0, euPoint(swimStruggle(hit * 18), 'chest'), 720, 700, 0.3);
+  const keys = K47(b1, b2, D, hit), pt = hitstop(t, H47), pf = pt * 30;
+  // the EU (flipped, facing the East) hangs in the water; the East, turned away from it, flicks its tail back across the EU's chest
+  const euPose = (ff: number) => swimStruggle(ff * 0.6);
+  const chest0 = mp(R0, euPoint(euPose(hit * 30), 'chest'), EUX47, EUY47, SC47, true);
+  const hm0 = EAST.tailLash(0.42, hit * 30), tail0 = mp(hm0, eastPoint(hm0.pose, 'tail'), 0, 0, ES47, false, 'east');
+  // keep the East clear of the EU (placing it by the tail point stacked it on top); the hit lands where the tail actually is
+  const EX = chest0[0] - tail0[0] + 60, EY = chest0[1] - tail0[1] - 150; // body above and ahead, only the tail whips down onto it
   const hp = project(vcam(hit, keys), 120, chest0) ?? [960, 540];
   const H = [{...H47[0], t: hit, x: hp[0], y: hp[1]}];
   const cam = withShake(vcam(t, keys), t, H);
   const lm = pt > lash ? EAST.tailLash(pt - lash, pf) : null, hm = pt > hit ? EU.struckBody(pt - hit, pf, {air: true}) : null;
-  const ep = lm ? lm.pose : eastPose('coil', pf, {claw: 1, head: -16}), eo = lm ?? R0;
+  const ep = lm ? lm.pose : eastPose('swim', pf * 0.6, {wave: 0.7}), eo = lm ?? R0;
+  const thrash = hm ? Math.sin((pt - hit) * 22) * 6 * (1 - seg(pt, hit, hit + 0.9)) : 0;
   return (
     <VShot cam={cam} pov={{state: 'underwater', k: 0.6}} over={<><ImpactFx t={t} hits={H} /><Hud3 id={47} t={t} H={H} /></>}>
       <UnderwaterBack f={f} depth={0.6} cam={cam} />
-      <Plane z={-700} haze={{color: '#0e4a62', k: 0.6}}>
+      <Shafts f={f} k={0.5} />
+      <Plane z={-700} haze={{color: '#0e4a62', k: 0.5}}>
         {KINGS.map(([pal, x, y, i]) => {
-          const k = seg(t, b1 + i * 0.5, b1 + i * 0.5 + 1.1) * (0.55 - 0.1 * seg(t, b2, D) * (i === 1 ? 1 : 0)), pose = eastPose('rise', f * 0.35 + i * 40, {wave: 0.5, head: i === 1 ? lerp(0, 18, seg(t, b2, b2 + 1)) : 0});
-          const [ix, iy] = mp(R0, eastEye(pose), x, y, 0.3);
+          const k = seg(t, b1 + i * 0.5, b1 + i * 0.5 + 1.1) * (0.75 - 0.1 * seg(t, b2, D) * (i === 1 ? 1 : 0)), pose = eastPose('rise', f * 0.35 + i * 40, {wave: 0.5, head: i === 1 ? lerp(0, 18, seg(t, b2, b2 + 1)) : 0});
+          const [ix, iy] = mp(R0, eastEye(pose), x, y, 0.36);
           return k > 0 && (
             <g key={pal} opacity={k}>
-              <Ea pose={pose} X={x} Y={y} s={0.3} flip={i === 2} pal={pal} />
-              <circle cx={i === 2 ? 2 * x - ix : ix} cy={iy} r={14} fill="#f8f0a0" opacity={0.6 + 0.3 * Math.sin(f / 7 + i)} filter="url(#soft)" />
+              <Ea pose={pose} X={x} Y={y} s={0.36} flip={i === 2} pal={pal} />
+              <circle cx={i === 2 ? 2 * x - ix : ix} cy={iy} r={16} fill="#f8f0a0" opacity={0.6 + 0.3 * Math.sin(f / 7 + i)} filter="url(#soft)" />
             </g>
           );
         })}
       </Plane>
       <Plane z={120}>
-        <Ea pose={ep} o={eo} X={1010} Y={730} s={0.3} flip w={woundsAt('east', 47, t)} />
-        <Eu pose={hm ? hm.pose : swimStruggle(pf * 0.6)} o={hm ?? R0} X={720} Y={700} s={0.3} w={{...woundsAt('eu', 47, t), tear: 0.9}} />
+        <Ea pose={ep} o={eo} X={EX} Y={EY} s={ES47} w={woundsAt('east', 47, t)} />
+        <g transform={`rotate(${thrash} ${EUX47} ${EUY47})`}>
+          <Eu pose={hm ? {...hm.pose, jaw: 26} : euPose(pf)} o={hm ?? R0} X={EUX47} Y={EUY47} s={SC47} flip w={{...woundsAt('eu', 47, t), tear: 0.9}} />
+        </g>
+        <Bubbles x={0} y={0} w={0} h={260} f={f} n={14} from={chest0} big={1} k={seg(t, hit, hit + 0.2) * (1 - seg(t, hit + 1, hit + 1.8))} />
       </Plane>
       <UnderwaterFront f={f} cam={cam} />
     </VShot>
@@ -719,7 +734,8 @@ const S48: React.FC<SceneProps> = ({f, subs}) => {
   const up = pt >= b2;
   const pose = hm ? hm.pose : up ? {...swimStruggle(pf * 1.7), pitch: 14, neck: [10, -14, -30] as DragonPose['neck'], head: -26} : swimStruggle(pf * (pt > b1 ? 1.2 : 0.7));
   const o = hm ? {...hm, dx: hm.dx * 0.4} : up ? {...R0, rot: 12} : R0;
-  const keys: Key[] = [[0, 1100, 420, -40, -6, 2, 0], [b1 - 0.2, 980, 440, 40, 6, 3, 0], [b1 + 1.2, 960, 620, 60, 3, 10, 2], [b2, 960, 800, 80, -2, 12, 0], [b2 + 1.6, 940, 420, 40, 2, -6, 0], [D, 920, 120, 120, 0, -10, 0]];
+  // low hero angle while the East spins the whirlpool up (it looms over the lens), then one slow tilt down the funnel and one up with the EU
+  const keys: Key[] = [[0, 1060, 440, -20, -4, -8, 0], [b1 - 0.2, 980, 420, 50, 4, -7, 0], [b2, 960, 780, 70, -2, 10, 0], [D, 920, 140, 100, 0, -10, 0]];
   const hp = (() => { const q = path(scrape); return project(vcam(scrape, keys), 0, [q.X - 30, q.Y + 30]) ?? [960, 700]; })();
   const H = [{...H48[0], t: scrape, x: hp[0], y: hp[1]}];
   const cam = withShake(vcam(t, keys), t, H);
@@ -735,7 +751,7 @@ const S48: React.FC<SceneProps> = ({f, subs}) => {
         <Cull cam={cam} z={-120} box={[560, 600, 860, 1100]}><SunkenColumn x={700} y={1040} h={520} tilt={-10} s={0.8} /></Cull>
       </Plane>
       <Plane>
-        <Ea pose={sp.pose} o={sp} X={960} Y={300} s={0.56} w={woundsAt('east', 48, t)} />
+        <Rim dir="right" color="#cfefff" k={0.3 + 0.5 * whirl}><Ea pose={sp.pose} o={sp} X={960} Y={300} s={0.56} w={woundsAt('east', 48, t)} /></Rim>
         <DragLines pts={[[X + 60, Y - 40], [X + 120, Y + 30], [X + 40, Y + 80]]} f={f} k={pull} a={0} L={340} />
         <g transform={`translate(${X} ${Y}) scale(${fx || 0.05} 1) translate(${-X} ${-Y})`}><Eu pose={pose} o={o} X={X} Y={Y} s={s} w={we} /></g>
         <Bubbles x={0} y={0} w={0} h={500} f={f} n={up ? 30 : 12} from={[X, Y]} big={1.3} />
@@ -885,72 +901,74 @@ const S51: React.FC<SceneProps> = ({f, subs}) => {
   );
 };
 
-// =================================================================== 52 · time-lapse: black clouds gather; crane from the sea up into the clouds
+// =================================================================== 52 · time-lapse: black clouds gather over the EU on its sea rock (low hero angle, it stays in frame
+// the whole time); the camera tilts up slowly so the storm towers over it; the first bolt behind rim-lights its silhouette
 const S52: React.FC<SceneProps> = ({f}) => {
   const t = f / 30, D = DUR(52), dk = seg(t, 0, D * 0.8), lit = bmp(t, 8.3, 8.35, 8.45, 8.7) + 0.6 * bmp(t, 8.9, 8.93, 9.0, 9.2);
-  const cam = vcam(t, [[0, 1100, 820, 40, 4, -10, 0], [3, 1040, 620, 0, 2, -6, 0], [6.5, 980, 220, 60, -2, 2, 0], [D, 960, -120, 260, -5, 8, -2]]);
+  const cam = vcam(t, [[0, 1180, 640, 40, 4, -4, 0], [D, 1060, 420, 90, -3, -9, -1]]);
   const ff = f * 6; // time-lapse clock
+  const EX = 1420, ES = 0.34, top = 1150 - 560;
   return (
     <VShot cam={cam} flash={lit * 0.5}>
       <Plane z={-1100}><OceanSky f={ff} dark={dk} /><g opacity={seg(t, 0.5, 4)}><StormClouds f={ff} layer={0} lit={lit} litX={1200} vis={visBox(cam, -1100)} /></g></Plane>
       <Plane z={-700} haze={{color: '#3a4656', k: 0.3}}><OceanSea f={f * 3} y={560} dark={dk * 0.8} /></Plane>
-      <Plane z={-450} haze={{color: '#2a3444', k: 0.25}}><g opacity={seg(t, 1.5, 5)} transform="translate(0 -120)"><StormClouds f={ff * 1.2} layer={1} lit={lit} litX={1200} vis={visBox(cam, -450)} /></g></Plane>
-      <Plane z={-200}>
-        <Cull cam={cam} z={-200} box={[1300, 600, 2000, 1200]}>
-          <WetRock x={1650} base={1100} h={520} f={f} seed={17} />
-          <Eu pose={{...stand(f), wingN: [60, 100, 0.8], wingF: [70, 100, 0.75], neck: [74, -30, -30], head: -24, eye: 0.9}} X={1600} Y={600} s={0.16} w={woundsAt('eu', 52, t)} />
-        </Cull>
-        {Array.from({length: 14}, (_, i) => { const k = seg(t, 0.8 + i * 0.25, 3.6 + i * 0.25), a = rnd(i) * Math.PI * 2;
-          return k > 0 && k < 1 && <Gull key={i} x={1100 + Math.cos(a) * 1200 * k} y={500 + Math.sin(a) * 500 * k - 200 * k} f={f} s={lerp(0.3, 0.9, k)} seed={i} />; })}
+      <Plane z={-450} haze={{color: '#2a3444', k: 0.25}}><g opacity={seg(t, 1.5, 5)} transform="translate(0 -120)"><StormClouds f={ff * 1.2} layer={1} lit={lit} litX={1200} vis={visBox(cam, -450)} /></g>
+        <Lightning from={[1180, -300]} to={[1040, 560]} f={f} k={lit > 0.05 ? Math.min(1, lit * 1.4) : 0} seed={52} width={10} /></Plane>
+      <Plane z={-300}>
+        {Array.from({length: 10}, (_, i) => { const k = seg(t, 0.8 + i * 0.3, 4.2 + i * 0.3), a = rnd(i) * Math.PI - Math.PI;
+          return k > 0 && k < 1 && <Gull key={i} x={1300 + Math.cos(a) * 1300 * k} y={420 + Math.sin(a) * 300 * k} f={f} s={lerp(0.2, 0.45, k)} seed={i} />; })}
         {Array.from({length: 16}, (_, i) => { const x = ((rnd(i) * 3400 + f * 60) % 3400) - 700, y = rnd(i + 1) * 1200 - 200; return <path key={`w${i}`} d={`M${x},${y} q120,-20 260,6`} stroke="#c8d4e0" strokeWidth={3} fill="none" opacity={0.25 * seg(t, 1, 3)} />; })}
       </Plane>
-      <Plane z={160} blur={4}><g transform="translate(0 -760)" opacity={seg(t, 5, 8)}><StormClouds f={ff * 1.4} layer={2} lit={lit} litX={1000} vis={visBox(cam, 160)} /></g></Plane>
+      <Plane z={-60}>
+        <WetRock x={EX + 40} base={1150} h={560} f={f} seed={17} />
+        {(() => { const eu = <Eu pose={{...stand(f), wingN: [60 + 10 * Math.sin(t * 0.8), 100, 0.8], wingF: [70, 100, 0.75], neck: [74, -30, -30], head: -24, eye: 0.9}} X={EX} Y={top - 30 * ES + 58} s={ES} w={woundsAt('eu', 52, t)} />;
+          return lit > 0.02 ? <Rim dir="left" color="#dfeaff" k={Math.min(1, lit * 1.5)} w={9}>{eu}</Rim> : eu; })()}
+      </Plane>
     </VShot>
   );
 };
 
 // =================================================================== 76 · intimidation (silent 6 s): the East's head rises from the waves and roars a ring of
 // water up around it; cut: the EU spreads its wings on a sea rock and roars back, fire leaking between its teeth
+// one set, one slow heavy camera move (no cut): low angle on the East rising and roaring -> pan right to the EU, which
+// roars back -> settle on the two-shot. Gulls scattering far behind give the scale.
 const S76: React.FC<SceneProps> = ({f}) => {
-  const t = f / 30, cut = 2.7;
-  if (t < cut) {
-    const rise = seg(t, 0, 1.0), roarK = seg(t, 1.0, 1.35), flash = bmp(t, 1.7, 1.8, 2.1, 2.5);
-    const cam = vcam(t, [[0, 960, 600, 40, -3, -4, 0], [1.2, 960, 560, 110, 0, -3, 0], [cut, 960, 540, 170, 3, -2, 0]], [[1.1, 9]]);
-    const HX = 960, HY = lerp(980, 470, Math.pow(rise, 0.8)), sc = 0.5;
-    return (
-      <VShot cam={cam} vig={0.8} over={<Hud3 id={76} t={t} />}>
-        <Plane z={-1100}><OceanSky f={f} dark={0.55} /></Plane>
-        <Plane z={-700} haze={{color: '#6a8090', k: 0.35}}><OceanSea f={f} y={560} dark={0.5} /></Plane>
-        <Plane>
-          <g transform={`translate(${HX} ${HY}) scale(${sc})`}>
-            <EastFront f={f} palette={HERO} ink="sketch" detail jaw={lerp(6, 34, roarK)} whisk={1.2 + 0.8 * roarK + 0.2 * Math.sin(f / 3)} wounds={woundsAt('east', 76, t)} />
-          </g>
-          {[-48, 48].map((dx) => <circle key={dx} cx={HX + dx} cy={HY - 6} r={34} fill="#8ad8ff" opacity={0.85 * flash} filter="url(#soft)" />)}
-          <Surface y={720} f={f} />
-          {/* the roar shoves the water outward: three rings racing across the surface */}
-          {[0, 0.25, 0.5].map((d, i) => { const k = seg(t, 1.05 + d, 2.3 + d); return k > 0 && k < 1 && (
-            <ellipse key={i} cx={HX} cy={726} rx={lerp(160, 1100, k)} ry={lerp(18, 70, k)} fill="none" stroke="#eaf8ff" strokeWidth={lerp(16, 3, k)} opacity={1 - k} />); })}
-          <Droplets x={HX} y={720} u={t - 0.15} n={26} v={700} />
-        </Plane>
-      </VShot>
-    );
-  }
-  const u = t - cut, roarK = seg(u, 0.5, 0.85), flash = bmp(u, 1.4, 1.5, 1.8, 2.2);
-  const pose: DragonPose = mixD(rear(f), roar(f), roarK);
-  const X = 1000, Y = 640 - 30 * 0.5, s = 0.5, mouth = mp(R0, euPoint(pose, 'mouth'), X, Y, s), eye = mp(R0, dragonEye(pose), X, Y, s);
-  const cam = vcam(t, [[cut, 1000, 470, 60, 4, -5, 0], [6, 1000, 440, 160, -2, -4, 0]], [[cut + 0.55, 9]]);
+  const t = f / 30, tE = 2.7; // EU roar beat (roar_eu cue 3.15)
+  const rise = seg(t, 0, 1.0), roarA = seg(t, 1.0, 1.35) * (1 - 0.6 * seg(t, 2.6, 3.4)), flashA = bmp(t, 1.7, 1.8, 2.1, 2.5);
+  const HX = 560, HY = lerp(1060, 440, Math.pow(rise, 0.8)), sc = 0.44;
+  const u = t - tE, roarB = seg(u, 0.5, 0.85), flashB = bmp(u, 1.4, 1.5, 1.8, 2.2);
+  // the EU answers the challenge: it drops out of the sky onto the rock (lands as the camera arrives), then rears and roars
+  const land = seg(t, 1.4, 2.5), touch = seg(t, 2.25, 2.6);
+  const pose: DragonPose = mixD(mixD(fly(f), rear(f), touch), roar(f), roarB);
+  const X = lerp(1760, 1430, land), Y = lerp(-260, 625, 1 - Math.pow(1 - land, 2)), s = 0.48, mouth = mp(R0, euPoint(pose, 'mouth'), X, Y, s), eye = mp(R0, dragonEye(pose), X, Y, s);
+  const cam = vcam(t, [[0, 620, 600, 110, -3, -8, 0], [1.7, 600, 540, 160, -1, -7, 0], [3.2, 1360, 520, 140, 3, -6, 0], [6, 1000, 530, 0, 0, -5, 0]], [[1.1, 7], [2.5, 4], [tE + 0.55, 7]]);
   return (
     <VShot cam={cam} vig={0.8} over={<Hud3 id={76} t={t} />}>
       <Plane z={-1100}><OceanSky f={f} dark={0.5} /></Plane>
-      <Plane z={-700} haze={{color: '#8aa0b0', k: 0.35}}><OceanSea f={f} y={600} dark={0.45} /></Plane>
+      <Plane z={-700} haze={{color: '#7a90a0', k: 0.35}}><OceanSea f={f} y={560} dark={0.45} /></Plane>
+      <Plane z={-420}>
+        {Array.from({length: 7}, (_, i) => { const k = seg(t, 1.1 + i * 0.12, 4.6 + i * 0.12);
+          return k > 0 && k < 1 && <Gull key={i} x={lerp(520 + i * 40, i % 2 ? -200 : 2100, k)} y={lerp(380, 120 + i * 30, k)} f={f} s={0.22 + i * 0.02} seed={i} />; })}
+      </Plane>
       <Plane>
         {/* wave-cut sea rock with a flat top the EU stands on */}
-        <path d="M560,1400 L600,700 L680,650 L900,636 L1180,640 L1330,662 L1420,720 L1480,1400 Z" fill="#34363c" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-        <path d="M600,700 L680,650 L900,636 L1180,640 L1330,662" stroke="#9ab8c8" strokeWidth={4} fill="none" opacity={0.5} />
-        <Surface y={880} f={f} />
-        <Eu pose={pose} X={X} Y={Y} s={s} w={woundsAt('eu', 76, t)} />
-        <FireStream from={mouth} to={[mouth[0] - 150, mouth[1] + 20]} k={0.25 * roarK * (0.7 + 0.3 * Math.sin(f / 2))} f={f} width={50} />
-        <circle cx={eye[0]} cy={eye[1]} r={26} fill="#ff4020" opacity={0.85 * flash} filter="url(#soft)" />
+        <g transform="translate(430 0)">
+          <path d="M560,1400 L600,700 L680,650 L900,636 L1180,640 L1330,662 L1420,720 L1480,1400 Z" fill="#34363c" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M600,700 L680,650 L900,636 L1180,640 L1330,662" stroke="#9ab8c8" strokeWidth={4} fill="none" opacity={0.5} />
+        </g>
+        <g transform={`translate(${HX} ${HY}) scale(${sc})`}>
+          <EastFront f={f} palette={HERO} ink="sketch" detail jaw={lerp(6, 34, roarA)} whisk={1.2 + 0.8 * roarA + 0.2 * Math.sin(f / 3)} wounds={woundsAt('east', 76, t)} />
+        </g>
+        {[-42, 42].map((dx) => <circle key={dx} cx={HX + dx} cy={HY - 6} r={30} fill="#8ad8ff" opacity={0.85 * flashA} filter="url(#soft)" />)}
+        <Surface y={760} f={f} />
+        {/* the roar shoves the water outward: three rings racing across the surface */}
+        {[0, 0.25, 0.5].map((d, i) => { const k = seg(t, 1.05 + d, 2.3 + d); return k > 0 && k < 1 && (
+          <ellipse key={i} cx={HX} cy={766} rx={lerp(160, 1100, k)} ry={lerp(18, 70, k)} fill="none" stroke="#eaf8ff" strokeWidth={lerp(16, 3, k)} opacity={1 - k} />); })}
+        <Droplets x={HX} y={760} u={t - 0.15} n={26} v={700} />
+        {land > 0 && <Eu pose={pose} X={X} Y={Y} s={s} w={woundsAt('eu', 76, t)} />}
+        <Footfall x={X} y={640} weight={1.2} f={(t - 2.5) * 30} color="#9ab8c8" />
+        <FireStream from={mouth} to={[mouth[0] - 150, mouth[1] + 20]} k={0.25 * roarB * (0.7 + 0.3 * Math.sin(f / 2))} f={f} width={50} />
+        <circle cx={eye[0]} cy={eye[1]} r={24} fill="#ff4020" opacity={0.85 * flashB} filter="url(#soft)" />
       </Plane>
     </VShot>
   );
@@ -979,7 +997,10 @@ const S77: React.FC<SceneProps> = ({f}) => {
   const pts: P[] = H77.map((h, i) => { const e = eu77(h.t); return i === 0 ? [e.X, e.Y] : mp(e.m, euPoint(e.m.pose, i === 1 ? 'claw' : 'mouth'), e.X, e.Y, EUS77); });
   const H = H77.map((h, i) => { const p = project(vcam(h.t, keys), 0, pts[i]) ?? [960, 540]; return {...h, x: p[0], y: p[1]}; });
   const cam = withShake(vcam(t, keys), t, H);
-  const a = east77(t), e = eu77(t), aY = eY77(Math.min(t, 8.6));
+  const a0 = east77(t), e = eu77(t), aY = eY77(Math.min(t, 8.6));
+  // the raked coil flinches: head jerks back and the jaw gapes for a moment (claw hit at H77[1])
+  const fd = t - H77[1].t, fl = fd > 0 ? Math.exp(-fd * 5) * (1 - Math.exp(-fd * 40)) : 0;
+  const a = fl > 0.01 && t < SB77 ? {...a0, pose: {...a0.pose, head: (a0.pose.head ?? 0) - 16 * fl, jaw: a0.pose.jaw + 22 * fl}} : a0;
   const gather = seg(t, 9.0, 13.6), core = mp(a, eastPoint(a.pose, 'body'), EX77, aY, ES77, false, 'east');
   const ew = {...woundsAt('eu', 77, t), tear: 0.9};
   return (
@@ -989,8 +1010,10 @@ const S77: React.FC<SceneProps> = ({f}) => {
       <Shafts f={f} k={0.6 * (1 - gather)} />
       {gather > 0 && <Plane z={-200}><rect x={-900} y={-700} width={3800} height={2600} fill="#020a12" opacity={0.55 * gather} /></Plane>}
       <Plane>
+        {/* while it constricts, the coil is drawn OVER the EU so it reads as wrapped (head, wings and legs thrash out of it) */}
+        {e.pt < SB77 && <Eu pose={e.m.pose} o={e.m} X={e.X} Y={e.Y} s={EUS77} w={ew} />}
         <Ea pose={a.pose} o={a} X={EX77} Y={aY} s={ES77} w={woundsAt('east', 77, t)} />
-        <Eu pose={e.m.pose} o={e.m} X={e.X} Y={e.Y} s={EUS77} w={ew} />
+        {e.pt >= SB77 && <Eu pose={e.m.pose} o={e.m} X={e.X} Y={e.Y} s={EUS77} w={ew} />}
         <Bubbles x={0} y={0} w={0} h={420} f={f} n={14} from={[e.X, e.Y]} big={1.1} k={1 - seg(t, 7, 9)} />
         <Thicken x={core[0]} y={core[1]} f={f} k={gather} />
       </Plane>
@@ -1019,7 +1042,7 @@ export const CUES: Record<number, Cue[]> = {
   40: [c('sea_calm', 0, 0.25, true), c('wing_beats', 0.2, 0.7), c('footfall_heavy', B(40, 1) - 0.2, 0.8), c('water_surge', B(40, 1) + 0.1, 0.45),
     c('roar_eu', B(40, 2) + 0.55, 0.45), c('heartbeat', B(40, 2) + 0.3, 0.4)],
   41: [c('sea_calm', 0, 0.3), c('seabirds', 0.3, 0.55), c('seabirds', 3.6, 0.45), ...HB41.map((h, i) => c('heartbeat', h, 0.5 + i * 0.04))],
-  76: [c('sea_calm', 0, 0.3, true), c('water_surge', 0.2, 0.7), c('roar_east', 1.0, 0.9), c('splash_out', 1.1, 0.6), c('water_surge', 1.3, 0.5),
+  76: [c('sea_calm', 0, 0.3, true), c('water_surge', 0.2, 0.7), c('wing_beats', 1.6, 0.5), c('footfall_heavy', 2.5, 0.7), c('roar_east', 1.0, 0.9), c('splash_out', 1.1, 0.6), c('water_surge', 1.3, 0.5),
     c('roar_eu', 3.15, 0.9), c('fire_roar', 3.3, 0.45), c('magic_glint', 1.7, 0.35), c('magic_glint', 4.1, 0.35)],
   77: [c('underwater', 0, 0.32, true), c('tail_whip', 0.3, 0.5), ...hitCues(H77), c('bubbles', 0.8, 0.7), c('roar_eu', 2.0, 0.45), c('bubbles', 4.2, 0.5),
     c('roar_east', SB77 + 0.15, 0.5), c('whoosh_by', 6.0, 0.6), c('whirlpool', 9.0, 0.4), c('water_surge', 10.5, 0.5), c('heartbeat', 12.2, 0.5), c('magic_glint', 13.6, 0.5)],

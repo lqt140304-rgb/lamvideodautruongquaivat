@@ -9,7 +9,8 @@ import {VShot, vcam, VPlate} from '../../lib/VShot';
 import {Plane, Cam} from '../../lib/Stage';
 import {Cull, project, visBox} from '../../lib/Cull';
 import {EU, EAST, chainEast, moveT, euPoint, Move, MoveOut} from '../../lib/Moves';
-import {Dragon, DragonPose, fly, stand, DragonEye, dragonMouth} from '../../chars/Dragon';
+import {Dragon, DragonPose, fly, stand, DragonEye, dragonMouth, dragonEye} from '../../chars/Dragon';
+import {Rim} from '../../lib/Depth';
 import {EastDragonP, EastPose, EastPath, eastPose, eastHead, eastBump, eastBodyAt, eastGeom, EastEye, XichMocGlow} from '../../chars/EastDragonVS';
 import {woundsAt, ClawMarks, BurnStreak} from '../../lib/Wounds';
 import {Scoreboard, Crown, VoteIcons, GoldText} from '../../lib/VersusHud';
@@ -79,33 +80,13 @@ const Sepia: React.FC<{k: number; f: number}> = ({k, f}) => k <= 0 ? null : (
   </>
 );
 
-// round, calm Eastern pupil painted over EastEye's slit (same local frame as EastEye: origin = eye centre, R 165)
-const CalmPupil: React.FC<{f: number; lid?: number; glow?: number}> = ({f, lid = 1, glow = 0}) => {
-  const R = 165, L = Math.max(0.02, lid), dart = Math.sin(f / 41) * 8, id = 'cp' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
-  const eyeD = `M${-R},0 A${R} ${R * L} 0 1 1 ${R},0 A${R} ${R * L} 0 1 1 ${-R},0 Z`;
-  return (
-    <g>
-      <defs>
-        <clipPath id={`${id}c`}><path d={eyeD} /></clipPath>
-        <radialGradient id={`${id}g`}><stop offset="0" stopColor="#fff4b0" /><stop offset="0.55" stopColor="#e8b030" /><stop offset="0.9" stopColor="#9a6010" /><stop offset="1" stopColor="#3a2408" /></radialGradient>
-      </defs>
-      <g clipPath={`url(#${id}c)`}>
-        <circle cx={dart} cy={0} r={R * 0.8} fill={`url(#${id}g)`} />
-        {Array.from({length: 28}, (_, i) => { const a = (i / 28) * Math.PI * 2; return <line key={i} x1={dart + Math.cos(a) * 50} y1={Math.sin(a) * 50} x2={dart + Math.cos(a) * R * 0.76} y2={Math.sin(a) * R * 0.76} stroke="#a86a10" strokeWidth={3} opacity={0.4} />; })}
-        {glow > 0 && <circle cx={dart} cy={0} r={R * 0.8} fill="#8ad8ff" opacity={0.35 * glow} />}
-        <circle cx={dart} cy={0} r={R * 0.27} fill="#0a0604" />
-        <ellipse cx={dart - 50} cy={-52} rx={26} ry={16} fill="#fff" opacity={0.9} transform={`rotate(-30 ${dart - 50} -52)`} />
-        <circle cx={dart + 34} cy={38} r={8} fill="#fff" opacity={0.6} />
-      </g>
-    </g>
-  );
-};
 // ------------------------------------------------------------------ 65: big scoreboard 1-3, crown lands on the Eastern dragon
 const S65: React.FC<SceneProps> = ({f, dur, subs}) => {
   const t = T(f), D = dur / 30, b0 = beat(subs, 0), b1 = beat(subs, 1);
   const score = b0 + (b1 - b0) * 0.5; // "ba hiệp so với một": East's third win ticks up
   const land = b1 + 0.55; // crown lands on "chiến thắng"
-  const keys: Key[] = [[0, 900, 500, -90, -4, 2], [b1, 1150, 560, 20, 2, 0], [land + 0.2, 1250, 600, 90, 4, -2], [Math.max(D, land + 1), 1280, 610, 140, 6, -3]];
+  // low hero angle (the champion towers over the lens), one slow drift toward it, the crown landing at the end
+  const keys: Key[] = [[0, 920, 560, -90, -4, -6], [land + 0.2, 1240, 620, 90, 4, -8], [Math.max(D, land + 1), 1270, 630, 130, 6, -8]];
   const cam = vcam(t, keys, [[land, 7]]);
   const X = 1460, Y = 650, s = 0.38 * EAST_K; // keeps the tail clear of the subtitle band
   const m = chainEast(t, f, [[0, glide('rise')], [b1 - 0.1, EAST.summonStorm, {hold: 4}]], 8);
@@ -140,10 +121,10 @@ const S65: React.FC<SceneProps> = ({f, dur, subs}) => {
         </Cull>
       </Plane>
       <Plane z={0}>
-        <g transform={moveT(m, X, Y, s, false, 'east')}>
+        <Rim dir="left" color="#ffe6b0" k={0.5 + 0.4 * seg(t, land, land + 0.4)}><g transform={moveT(m, X, Y, s, false, 'east')}>
           <WindTrails pts={[0.15, 0.3, 0.45, 0.6, 0.75, 0.9].map((q) => eastBodyAt(m.pose, q, -1.8))} k={0.5} f={f} spread={50} />
           <EAD pose={m.pose} id={65} pearl pearlK={m.fx.pearl ?? 0} />
-        </g>
+        </g></Rim>
       </Plane>
       <Plane z={-180}><CloudFloor f={f * 1.6} y={1120} c="#fff0e0" shade="#c8a0a0" seed={9} vis={visBox(cam, -180)} /></Plane>
       <SkyArenaFront f={f} cam={cam} />
@@ -160,7 +141,7 @@ const S66: React.FC<SceneProps> = ({f, dur}) => {
   const m = lap66(t, f), [X, Y] = path66(t);
   // camera flies with it: focus samples the dragon's root along the lap (chase -> alongside -> lead)
   const foc = (u: number): P => { const mm = lap66(u, u * 30), [x, y] = path66(u); return [x + mm.dx * s + 160, y + mm.dy * s - 20]; };
-  const keys: Key[] = [0, 2.5, 5, 7.5, 9.3, D].map((u, i) => [u, foc(u)[0], foc(u)[1] + (i >= 4 ? 40 : 0), [60, 140, 40, 150, 20, 20][i], [-8, -2, 7, 3, -5, -2][i], [3, 1, -2, 0, -3, -5][i]]);
+  const keys: Key[] = [0, 2.5, 5, 7.5, 9.3, D].map((u, i) => [u, foc(u)[0], foc(u)[1] + (i >= 4 ? 40 : 0), [60, 140, 40, 150, 20, 20][i], [-8, -2, 7, 3, -5, -2][i], [-4, -5, -6, -5, -7, -8][i]]);
   const cam = vcam(t, keys, [[7.3, 4]]);
   const open = seg(t, 0.5, 9), sun = 0.4 + 0.6 * open;
   const half = (side: -1 | 1, el: React.ReactNode, push: number) => (
@@ -195,7 +176,7 @@ const S66: React.FC<SceneProps> = ({f, dur}) => {
         <g transform={moveT(m, X, Y, s, false, 'east')}>
           <WindTrails pts={[0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92].map((q) => eastBodyAt(m.pose, q, -1.9))} k={0.85} f={f} spread={46} n={3} />
           <WindTrails pts={[0.1, 0.3, 0.5, 0.7, 0.9].map((q) => eastBodyAt(m.pose, q, 2.2))} k={0.6} f={f + 7} spread={34} n={2} />
-          <EAD pose={m.pose} id={66} pearl pearlK={m.fx.pearl ?? 0.3} />
+          <Rim dir="left" color="#ffe6b0" k={0.4 + 0.4 * open}><EAD pose={m.pose} id={66} pearl pearlK={m.fx.pearl ?? 0.3} /></Rim>
         </g>
       </Plane>
       <SkyArenaFront f={f * 2} cam={cam} />
@@ -250,7 +231,7 @@ const S67: React.FC<SceneProps> = ({f, dur, subs}) => {
         )}
         <g transform={moveT(m, X, Y, s, false, 'east')}>
           {t > tSky && t < tSea && <WindTrails pts={[0.1, 0.3, 0.5, 0.7, 0.9].map((q) => eastBodyAt(m.pose, q, -1.8))} k={seg(t, tSky, tSky + 0.3)} f={f} spread={44} />}
-          <EAD pose={m.pose} id={67} pearl pearlK={m.fx.pearl ?? 0} />
+          <Rim dir="left" color="#ffe2a8" k={0.6}><EAD pose={m.pose} id={67} pearl pearlK={m.fx.pearl ?? 0} /></Rim>
         </g>
         {boltOn && <Lightning from={[mouth[0] + 260 + rnd(Math.floor(f / 9)) * 300, -300]} to={[mouth[0] + 30, mouth[1] - 40]} f={f} k={1} seed={Math.floor(f / 9)} width={12} />}
         {boltOn && <circle cx={mouth[0]} cy={mouth[1]} r={160} fill="url(#fireGlow)" opacity={0.5} />}
@@ -316,7 +297,7 @@ const S68: React.FC<SceneProps> = ({f, dur, subs}) => {
   }
   // C: "phá được xích mộc ngay từ đòn đầu tiên" — the first claw swipe shatters the xích mộc
   const sw = b2 + 0.1, hit = sw + 0.4;
-  const aS = 0.75 * EAST_K, aX = 560, aY = 560;
+  const aS = 0.52 * EAST_K, aX = 640, aY = 640; // smaller than before so both dragons fit inside the ornate frame (was cramped / cropped)
   const whip = t >= hit ? EAST.whiplash(t - hit, f) : null;
   const aP0 = eastPose('swim', f, {bump: t < hit ? 1 : 0, eye: 1, whisk: 0.6});
   const fall = seg(t, hit + 1.0, D + 0.5);
@@ -324,10 +305,10 @@ const S68: React.FC<SceneProps> = ({f, dur, subs}) => {
   const aM = whip ? {...whip, dy: whip.dy + fall * 140} : still();
   const bump0 = toW(still(), aX, aY, aS, false, 'east', eastBump(aP0));
   // place the West dragon so its swipe lands exactly on the xích mộc at `hit`
-  const s = 0.7, mh = EU.clawSwipe(0.4, Math.round(hit * 30)), c = euPoint(mh.pose, 'claw');
+  const s = 0.5, mh = EU.clawSwipe(0.4, Math.round(hit * 30)), c = euPoint(mh.pose, 'claw');
   const X = bump0[0] + mh.dx * s - s * c[0], Y = bump0[1] - mh.dy * s - s * c[1];
   const sm = EU.clawSwipe(t - sw, f);
-  const keys: Key[] = [[b2, 1000, 520, 60, -4, 1], [hit - 0.04, bump0[0] + 120, bump0[1] + 20, 150, 2, 0], [hit + 0.18, bump0[0] + 40, bump0[1] + 10, 380, 4, 0], [Math.max(D, hit + 1), bump0[0] - 120, bump0[1] + 80, 260, 6, 3]];
+  const keys: Key[] = [[b2, 1000, 560, 0, -4, -2], [hit - 0.04, bump0[0] + 260, bump0[1] - 20, 60, 2, -2], [hit + 0.18, bump0[0] + 220, bump0[1] - 10, 140, 3, -2], [Math.max(D, hit + 1), bump0[0] + 160, bump0[1] + 30, 90, 5, 0]];
   const cam = vcam(t, keys, [[hit, 14]]);
   const shards = t > hit ? seg(t, hit, hit + 1.2) : 0;
   return (
@@ -391,53 +372,29 @@ const eastOnCliff = (pose: EastPose, m: {dx: number; dy: number; rot: number; sx
   return moveT(m, EA_X, CLIFF_TOP - low * s, s, true, 'east');
 };
 
-// ------------------------------------------------------------------ 69 (silent 9.6 s): last face-off, rain stops, alternating extreme eye close-ups
+// ------------------------------------------------------------------ 69 (silent 9.6 s): last face-off on the carved cliffs, rain stops, light breaks through.
+// One continuous low-angle move (no eye close-up cuts): a slow push toward the gap between them, then both take their final stance.
 const S69: React.FC<SceneProps> = ({f, dur}) => {
   const t = T(f), D = dur / 30;
-  const cuts = [3.0, 4.2, 5.4, 6.3, 7.2]; // EU eye, East eye, EU eye (glow), East eye (glow), back to wide
   const rain = 1 - seg(t, 0.4, 4.8), clear = seg(t, 1.5, D);
-  const eyeShot = t >= cuts[0] && t < cuts[4] ? (t < cuts[1] ? 0 : t < cuts[2] ? 1 : t < cuts[3] ? 2 : 3) : -1;
-  if (eyeShot >= 0) {
-    const t0 = cuts[eyeShot], t1 = cuts[eyeShot + 1], u = seg(t, t0, t1), isEu = eyeShot % 2 === 0, late = eyeShot >= 2;
-    const keys: Key[] = [[t0, 960 + (isEu ? -30 : 30), 540, late ? 120 : 0, isEu ? -3 : 3, 1], [t1, 960, 540, late ? 260 : 110, isEu ? 2 : -2, -1]];
-    const cam = vcam(t, keys, [], 0.5);
-    return (
-      <VShot cam={cam} vig={0.85} fx={eyeShot === 0 ? <LensDrops kind="rain" k={rain * 0.8} f={f} n={14} /> : undefined}>
-        <Plane z={0}>
-          <rect x={-800} y={-600} width={3500} height={2300} fill="#0b0807" />
-          <g transform={`translate(960 540) scale(${isEu ? 1.7 : -1.7} 1.7)`}>
-            {isEu ? (
-              <>
-                <DragonEye f={f} lid={lerp(late ? 0.75 : 1, late ? 0.6 : 0.8, u)} narrow={late ? 0.92 : 0.7} refl="#4ab0ff" glow={late ? 0.5 * u : 0} />
-                <BurnStreak from={[-520, -260]} to={[-260, 260]} seed={3} w={14} />
-                <ClawMarks x={360} y={-250} L={180} a={24} />
-              </>
-            ) : (
-              <>
-                <EastEye f={f} lid={lerp(late ? 0.8 : 1, late ? 0.65 : 0.85, u)} narrow={late ? 0.8 : 0.4} refl="#ff7a30" glow={late ? 0.5 * u : 0} palette="azure-gold" />
-                <CalmPupil f={f} lid={lerp(late ? 0.8 : 1, late ? 0.65 : 0.85, u)} glow={late ? 0.4 * u : 0} />
-                <ClawMarks x={-380} y={220} L={200} a={-18} />
-              </>
-            )}
-          </g>
-        </Plane>
-      </VShot>
-    );
-  }
-  const wide = t >= cuts[4];
-  const keys: Key[] = wide ? [[cuts[4], 960, 560, 90, 4, 0], [D, 960, 470, -60, -3, -5]] : [[0, 960, 640, -80, -6, 3], [cuts[0], 960, 560, 70, 4, 0]];
   const ga = 7.6, gb = 7.9; // final stance: West rears with claws up, East coils with head raised
-  const em = wide && t > ga ? EU.rearGuard(t - ga, f, {hold: 3}) : null;
-  const am = wide && t > gb ? EAST.coilGuard(t - gb + 0.25, f, {hold: 3}) : null;
-  const ePose = em ? em.pose : stand(f), aPose = am ? am.pose : eastPose('coil', f, {head: -14, claw: 0.6});
+  const keys: Key[] = [[0, 960, 640, -100, -5, -7], [ga - 0.2, 960, 570, 30, 3, -6], [D, 960, 550, 0, -2, -7]];
+  const em = t > ga ? EU.rearGuard(t - ga, f, {hold: 3}) : null;
+  const am = t > gb ? EAST.coilGuard(t - gb + 0.25, f, {hold: 3}) : null;
+  const ePose = em ? em.pose : {...stand(f), head: 4 + 3 * Math.sin(t * 1.3), jaw: 6 + 6 * seg(t, 5.4, 6.3)};
+  const aPose = am ? am.pose : eastPose('coil', f, {head: -14, claw: 0.6});
   const s = 0.48;
-  const cam = vcam(t, keys, wide ? [[ga + 0.25, 4]] : []);
+  const cam = vcam(t, keys, [[ga + 0.25, 4]]);
+  // both eyes kindle as the heartbeats quicken (cues 3.0-6.3) — glow only, no close-up
+  const kin = seg(t, 3.0, 6.3);
+  const euEye = toW(em ?? still(), EU_X, CLIFF_TOP - 30 * s, s, true, 'eu', dragonEye(ePose));
   return (
     <VShot cam={cam} fx={<LensDrops kind="rain" k={rain * 0.6} f={f} n={18} />}>
       <CliffSet f={f} cam={cam} clear={clear} rain={rain} />
       <Plane z={0}>
-        <g transform={euOnCliff(em ?? still(), s)}><EUD pose={ePose} id={69} /></g>
-        <g transform={eastOnCliff(aPose, am ?? still(), s * EAST_K)}><EAD pose={aPose} id={69} /></g>
+        <Rim dir="right" color="#ffe2b0" k={0.6 * clear}><g transform={euOnCliff(em ?? still(), s)}><EUD pose={ePose} id={69} /></g></Rim>
+        <Rim dir="left" color="#ffe2b0" k={0.6 * clear}><g transform={eastOnCliff(aPose, am ?? still(), s * EAST_K)}><EAD pose={aPose} id={69} /></g></Rim>
+        {kin > 0 && <circle cx={euEye[0]} cy={euEye[1]} r={16 + 8 * kin} fill="url(#fireGlow)" opacity={0.7 * kin * (0.8 + 0.2 * Math.sin(f / 3))} />}
       </Plane>
       <Plane z={240} blur={3}><Rain f={f} k={rain * 0.8} s={1.6} n={50} vis={visBox(cam, 240)} /></Plane>
     </VShot>
@@ -565,8 +522,8 @@ export const CUES: Record<number, Cue[]> = {
     cue('whoosh_by', 7.25, 0.8), cue('pearl_glow', 9.7, 0.7), cue('magic_glint', 10.3, 0.6), cue('roar_east', 10.8, 0.7)],
   67: c67,
   68: c68,
-  69: [bed('storm_ambience', 0.25), cue('rain_hiss', 0, 0.5), cue('thunder', 0.8, 0.4), cue('heartbeat', 3.0, 0.6), cue('heartbeat', 4.2, 0.6), cue('slowmo_whoosh', 5.4, 0.5),
-    cue('heartbeat', 5.4, 0.7), cue('heartbeat', 6.3, 0.7), cue('whoosh_by', 7.2, 0.5), cue('roar_eu', 7.75, 0.8), cue('roar_east', 8.05, 0.8), cue('seabirds', 8.4, 0.3)],
+  69: [bed('storm_ambience', 0.25), cue('rain_hiss', 0, 0.5), cue('thunder', 0.8, 0.4), cue('heartbeat', 3.0, 0.6), cue('heartbeat', 4.2, 0.6),
+    cue('heartbeat', 5.4, 0.7), cue('heartbeat', 6.3, 0.7), cue('whoosh_by', 7.55, 0.5), cue('roar_eu', 7.75, 0.8), cue('roar_east', 8.05, 0.8), cue('seabirds', 8.4, 0.3)],
   70: c70,
   71: c71,
 };

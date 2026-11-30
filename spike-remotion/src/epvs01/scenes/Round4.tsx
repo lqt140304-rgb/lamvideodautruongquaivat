@@ -14,6 +14,7 @@ import {Hit, hitstop, withShake, impactPost, ImpactFx, FightHud, MoveCallout, hi
 import {HitFlash, shake} from '../../lib/Weight';
 import {addCam, povShake} from '../../lib/Pov';
 import {Isolate} from '../../lib/Focus';
+import {Rim} from '../../lib/Depth';
 import {woundsAt} from '../../lib/Wounds';
 import {EU, EAST, euPoint, eastPoint, moveT, chainEU, Move} from '../../lib/Moves';
 import {RoundTitle, Scoreboard, MiniStat} from '../../lib/VersusHud';
@@ -58,27 +59,6 @@ for (let i = 0; i < ORDER4.length - 1; i++) { // self-check: HP continuous shot 
 const at = (H: Hit[], p: P): Hit[] => H.map((h) => ({...h, x: p[0], y: p[1]}));
 const Hud4: React.FC<{id: number; t: number; H?: Hit[]}> = ({id, t, H = []}) => <FightHud t={t} hits={H} eu0={HP4[id][0]} east0={HP4[id][1]} round={4} />;
 const FX4: React.FC<{id: number; t: number; H: Hit[]}> = ({id, t, H}) => <><ImpactFx t={t} hits={H} /><Hud4 id={id} t={t} H={H} /></>;
-// round, calm Eastern pupil painted over EastEye's slit (same local frame as EastEye: origin = eye centre, R 165)
-const CalmPupil: React.FC<{f: number; lid?: number; glow?: number}> = ({f, lid = 1, glow = 0}) => {
-  const R = 165, L = Math.max(0.02, lid), dart = Math.sin(f / 41) * 8, id = 'cp' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
-  const eyeD = `M${-R},0 A${R} ${R * L} 0 1 1 ${R},0 A${R} ${R * L} 0 1 1 ${-R},0 Z`;
-  return (
-    <g>
-      <defs>
-        <clipPath id={`${id}c`}><path d={eyeD} /></clipPath>
-        <radialGradient id={`${id}g`}><stop offset="0" stopColor="#fff4b0" /><stop offset="0.55" stopColor="#e8b030" /><stop offset="0.9" stopColor="#9a6010" /><stop offset="1" stopColor="#3a2408" /></radialGradient>
-      </defs>
-      <g clipPath={`url(#${id}c)`}>
-        <circle cx={dart} cy={0} r={R * 0.8} fill={`url(#${id}g)`} />
-        {Array.from({length: 28}, (_, i) => { const a = (i / 28) * TAU; return <line key={i} x1={dart + Math.cos(a) * 50} y1={Math.sin(a) * 50} x2={dart + Math.cos(a) * R * 0.76} y2={Math.sin(a) * R * 0.76} stroke="#a86a10" strokeWidth={3} opacity={0.4} />; })}
-        {glow > 0 && <circle cx={dart} cy={0} r={R * 0.8} fill="#8ad8ff" opacity={0.35 * glow} />}
-        <circle cx={dart} cy={0} r={R * 0.27} fill="#0a0604" />
-        <ellipse cx={dart - 50} cy={-52} rx={26} ry={16} fill="#fff" opacity={0.9} transform={`rotate(-30 ${dart - 50} -52)`} />
-        <circle cx={dart + 34} cy={38} r={8} fill="#fff" opacity={0.6} />
-      </g>
-    </g>
-  );
-};
 // gusting sheets of rain sweeping across the frame (in front of the action)
 const Sheets: React.FC<{f: number; k: number}> = ({f, k}) => (
   <g opacity={k}>
@@ -170,7 +150,7 @@ const EyeGlow: React.FC<{p: P; k: number; r?: number; color?: string}> = ({p, k,
 const S53: React.FC<SceneProps> = ({f}) => {
   const t = f / 30, bk = boltK(t, 1.25, 0.4);
   const cam = vcam(t, [[0, 960, 540, 0], [2, 960, 540, 40]]);
-  const sh = shake(t, [[1.25, 14, 0.5]]), sc = lerp(1.07, 1, seg(t, 0, 1.9)), rz = lerp(-1.2, 0.4, seg(t, 0, 2));
+  const sh = shake(t, [[1.25, 8, 0.4]]), sc = lerp(1.03, 1, seg(t, 0, 1.9)), rz = 0; // level frame (a tilt showed crooked frame edges)
   return (
     <VShot cam={cam} vig={0.4} flash={bk * 0.6}
       over={
@@ -196,19 +176,20 @@ const S54: React.FC<SceneProps> = ({f, dur, subs}) => {
   const X = 960, Y = lerp(1500, 560, rise), es = ES * 1.05; // rises out of the cloud bank (lower body hidden, never in the subtitle band)
   const thunder = [tS + 1.4, b1 + 0.15, b1 + 1.3];
   const lit = litAt(t, thunder);
-  const cam = addCam(vcam(t, [[0, 960, 760, 0, -3, -9, 0], [tS, 960, 560, 90, 3, -5, 0], [b1, 960, 580, 60, -2, 1, 0], [D, 960, 600, -170, 5, 5, 2]], [[tS + 1.4, 8], [b1 + 0.15, 6]]), {});
+  // low hero angle throughout (the storm towers over the summoner), one slow rise then a slow pull-back to reveal the sea far below
+  const cam = vcam(t, [[0, 960, 760, 0, -3, -10, 0], [tS + 0.6, 960, 560, 90, 2, -8, 0], [D, 960, 620, -120, 4, -6, 1]], [[tS + 1.4, 6], [b1 + 0.15, 5]]);
   const eyeP = mp(m, X, Y, es, false, 'east', eastEye(m.pose));
   const pc = eastPoint(m.pose, 'claw'), pearlP = mp(m, X, Y, es, false, 'east', [pc[0] + 40, pc[1] + 30]);
   return (
     <VShot cam={cam} flash={lit * 0.45}
       fx={<LensDrops kind="rain" k={rain * 0.8} f={f} />} over={<><Hud4 id={54} t={t} H={H} /><MoveCallout t={t} at={tS + 0.6} name="GỌI BÃO" side="east" /></>}>
-      <StormSet f={f} cam={cam} lit={lit} litX={1300} rain={rain} calm={0.55 * (1 - Math.max(seg(t, tS, b1), storm))} />
+      <StormSet f={f} cam={cam} lit={lit} litX={1300} rain={rain} calm={0.55 * (1 - Math.max(seg(t, tS, b1), storm))} sea={1250} />
       <Plane z={-450}><Vortex x={960} y={120} k={Math.max(storm, seg(t, tS, b1))} f={f} /></Plane>
       <Plane z={-600}><Lightning from={[1380, -200]} to={[1240, 900]} f={f} k={boltK(t, thunder[0], 0.4)} seed={2} width={8} />
         <Lightning from={[420, -200]} to={[560, 1000]} f={f} k={boltK(t, thunder[1], 0.4)} seed={7} width={8} /><Lightning from={[1600, -300]} to={[1500, 900]} f={f} k={boltK(t, thunder[2])} seed={11} /></Plane>
       <Plane z={0}>
         {pearl > 0.3 && <circle cx={pearlP[0]} cy={pearlP[1]} r={330 * pearl} fill="url(#fireGlow)" opacity={0.9 * pearl} />}
-        <East m={m} X={X} Y={Y} s={es} shot={54} t={t} pearl={pearl} />
+        <Rim dir="right" color="#d8ecff" k={0.3 + 0.6 * Math.max(lit, pearl * 0.5)}><East m={m} X={X} Y={Y} s={es} shot={54} t={t} pearl={pearl} /></Rim>
         <EyeGlow p={eyeP} k={storm * 0.8} r={26} />
       </Plane>
       <Plane z={150}><g transform="translate(0 470)"><StormClouds f={f} layer={2} lit={lit} litX={1300} vis={visBox(cam, 150, 600)} /></g></Plane>
@@ -223,67 +204,39 @@ const S55: React.FC<SceneProps> = ({f, dur}) => {
   const m = EAST.summonStorm(t + 1.2, f, {hold: 20});
   const strikes = [1.1, 2.5, 3.5, 7.6, 8.3, 9.0];
   const lit = litAt(t, strikes);
-  if (t < 4) {
-    const cam = vcam(t, [[0, 900, 520, 40, -10, -4, 0], [2, 960, 480, 110, 0, -6, 0], [4, 1020, 470, 70, 10, -4, -2]]);
+  if (t < 4.4) {
+    const cam = vcam(t, [[0, 900, 540, 40, -8, -8, 0], [4.4, 1020, 500, 90, 8, -7, -2]]);
     const eyeP = mp(m, 960, 560, ES * 1.05, false, 'east', eastEye(m.pose));
     return (
       <VShot cam={cam} flash={lit * 0.35} over={<Hud4 id={55} t={t} />}>
-        <StormSet f={f} cam={cam} lit={lit} litX={strikes[1] < t ? 600 : 1300} drift={2} />
+        <StormSet f={f} cam={cam} lit={lit} litX={strikes[1] < t ? 600 : 1300} drift={2} sea={1100} />
         <Plane z={-450}><Vortex x={960} y={160} k={1} f={f + 120} r={900} /></Plane>
         <Plane z={-600}><Lightning from={[1400, -300]} to={[1300, 950]} f={f} k={boltK(t, 1.1)} seed={4} /><Lightning from={[500, -300]} to={[640, 950]} f={f} k={boltK(t, 2.5)} seed={9} /><Lightning from={[1500, -300]} to={[1650, 900]} f={f} k={boltK(t, 3.5)} seed={14} /></Plane>
         <Plane z={0}>
-          <East m={m} X={960} Y={560} s={ES * 1.05} shot={55} t={t} pearl={m.fx.pearl} />
+          <Rim dir={strikes[1] < t ? 'left' : 'right'} color="#cfe4ff" k={0.25 + 0.6 * lit}><East m={m} X={960} Y={560} s={ES * 1.05} shot={55} t={t} pearl={m.fx.pearl} /></Rim>
           <EyeGlow p={eyeP} k={0.6 + 0.3 * Math.sin(f / 5)} r={24} />
         </Plane>
         <RainFront f={f} cam={cam} k={1} />
       </VShot>
     );
   }
-  if (t < 7.2) {
-    // face to camera: pearl up, whiskers flaring, eyes kindling blue; then the eye itself
-    const u = t - 4, eyeIn = t >= 5.7;
-    const cam = eyeIn ? vcam(t, [[5.7, 960, 520, 0, 0, 0, -2], [7.2, 960, 520, 140, 0, 0, 3]]) : vcam(t, [[4, 960, 560, -40, -6, 2, 0], [5.7, 960, 500, 150, 4, -2, 2]]);
-    if (eyeIn) {
-      const g = seg(t, 5.9, 6.7);
-      return (
-        <VShot cam={cam} vig={0.8} flash={g > 0 && g < 0.2 ? 0.3 : 0} over={<Hud4 id={55} t={t} />}>
-          <Plane z={0}><rect x={-600} y={-500} width={3100} height={2100} fill="#0a1426" />
-            <g transform="translate(960 520) scale(1.75)"><EastEye f={f} lid={lerp(0.75, 1, seg(t, 5.7, 6))} narrow={lerp(0.3, 0.75, g)} glow={g} palette={PAL} ink="sketch" refl="#bfe0ff" />
-              <CalmPupil f={f} lid={lerp(0.75, 1, seg(t, 5.7, 6))} glow={g} /></g>
-            <circle cx={960} cy={520} r={290} fill="#5ab8ff" opacity={0.4 * g} style={{mixBlendMode: 'screen'}} /><EyeGlow p={[960, 520]} k={g * 0.7} r={60} />
-          </Plane>
-          <Plane z={200} blur={4}><Rain f={f} k={0.7} s={2} n={40} /></Plane>
-        </VShot>
-      );
-    }
-    return (
-      <VShot cam={cam} flash={litAt(t, [4.9]) * 0.4} over={<Hud4 id={55} t={t} />}>
-        <StormSet f={f} cam={cam} lit={litAt(t, [4.9])} litX={700} drift={2} />
-        <Plane z={-450}><Vortex x={960} y={-80} k={1} f={f + 120} r={1000} /></Plane>
-        <Plane z={0}>
-          <g transform={`translate(960 ${380 - u * 6}) scale(0.55)`}>
-            <EastFront f={f} palette={PAL} ink="sketch" detail jaw={lerp(8, 26, seg(t, 4.5, 5.4))} whisk={1.6 + 0.3 * Math.sin(f / 4)} pearl pearlK={0.8 + 0.2 * Math.sin(f / 5)} wounds={woundsAt('east', 55, t)} />
-          </g>
-          {[-48, 48].map((dx) => <EyeGlow key={dx} p={[960 + dx, 375 - u * 6]} k={0.3 + 0.6 * seg(t, 4.6, 5.4)} r={26} />)}
-        </Plane>
-        <RainFront f={f} cam={cam} k={1} />
-      </VShot>
-    );
-  }
-  // wide: the storm answers, bolts frame the summoner
-  const cam = vcam(t, [[7.2, 960, 420, 160, 4, -8, 0], [D, 960, 520, -90, -5, 3, 0]], [[7.6, 8], [8.3, 6], [9.0, 8]]);
+  // face to camera, one slow low-angle push: whiskers flaring, roar, the eyes kindle blue (no eye close-up), bolts crack behind the head
+  const u = t - 4.4, kindle = seg(t, 5.9, 6.7), litB = litAt(t, [4.9, 7.6, 8.3, 9.0]);
+  const cam = vcam(t, [[4.4, 960, 600, -60, -4, -8, 0], [D, 960, 470, 130, 3, -6, 1]], [[7.6, 5], [9.0, 5]]);
   return (
-    <VShot cam={cam} flash={lit * 0.5} over={<Hud4 id={55} t={t} />}>
-      <StormSet f={f} cam={cam} lit={lit} litX={t > 8.3 ? 1400 : 500} drift={2} sea={980} />
-      <Plane z={-450}><Vortex x={960} y={140} k={1} f={f + 120} r={1000} /></Plane>
+    <VShot cam={cam} flash={litB * 0.35 + (kindle > 0 && kindle < 0.2 ? 0.25 : 0)} over={<Hud4 id={55} t={t} />}>
+      <StormSet f={f} cam={cam} lit={litB} litX={t > 8.3 ? 1400 : 600} drift={2} />
+      <Plane z={-450}><Vortex x={960} y={-80} k={1} f={f + 120} r={1000} /></Plane>
       <Plane z={-300}>
         <Lightning from={[600, -400]} to={[520, 1100]} f={f} k={boltK(t, 7.6, 0.45)} seed={21} width={12} />
         <Lightning from={[1360, -400]} to={[1460, 1100]} f={f} k={boltK(t, 8.3, 0.45)} seed={25} width={12} />
         <Lightning from={[900, -400]} to={[300, 1100]} f={f} k={boltK(t, 9.0, 0.45)} seed={29} width={10} />
       </Plane>
       <Plane z={0}>
-        <East m={m} X={960} Y={520} s={ES} shot={55} t={t} pearl={m.fx.pearl} />
-        <EyeGlow p={mp(m, 960, 520, ES, false, 'east', eastEye(m.pose))} k={0.9} r={22} />
+        <g transform={`translate(960 ${400 - u * 4}) scale(0.55)`}>
+          <EastFront f={f} palette={PAL} ink="sketch" detail jaw={lerp(8, 28, seg(t, 4.5, 5.4))} whisk={1.6 + 0.3 * Math.sin(f / 4)} pearl pearlK={0.8 + 0.2 * Math.sin(f / 5)} wounds={woundsAt('east', 55, t)} />
+        </g>
+        {[-48, 48].map((dx) => <EyeGlow key={dx} p={[960 + dx, 395 - u * 4]} k={0.3 + 0.4 * seg(t, 4.6, 5.4) + 0.5 * kindle} r={26 + 10 * kindle} />)}
       </Plane>
       <RainFront f={f} cam={cam} k={1} />
     </VShot>
@@ -339,14 +292,17 @@ const S57: React.FC<SceneProps> = ({f, dur, subs}) => {
   const tR = b1 + 0.05, tW = b1 + 1.45, tL = b1 + 2.75; // roll, wing shield, look up
   const seq: [number, Move<DragonPose>, {air?: boolean; hold?: number}?][] = [[0, holdEU((ff) => fly(ff, 0.3))], [tR, EU.barrelRoll], [tW, EU.wingShield, {air: true, hold: 0.45}], [tL, holdEU((ff) => ({...fly(ff, 0.2), neck: [52, -8, -34], head: -14, jaw: 10, pitch: 6}))]];
   const m = chainEU(t, f, seq);
-  const X = lerp(1560, 980, seg(t, 0, tL)) + (t > tL ? -60 * seg(t, tL, D) : 0), Y = 560 - 40 * Math.sin(t * 1.3);
+  // the glancing bolt shoves it sideways and down; it shudders, then rights itself
+  const jd = t - H57[0].t, jolt = jd > 0 ? Math.exp(-jd * 4) * (1 - Math.exp(-jd * 30)) : 0;
+  const X = lerp(1560, 980, seg(t, 0, tL)) + (t > tL ? -60 * seg(t, tL, D) : 0) + 90 * jolt, Y = 560 - 40 * Math.sin(t * 1.3) + 70 * jolt + Math.sin(jd * 40) * 8 * jolt;
   const pos = (tt: number): P => [lerp(1560, 980, seg(tt, 0, tL)), 560];
   const strikes: [number, P][] = [[0.25, [700, 760]], [0.7, [1250, 820]], [1.15, [880, 780]], [tR + 0.35, [pos(tR)[0] + 60, 600]], [tW + 0.2, [pos(tW)[0] - 330, 640]], [tL + 0.7, [300, 820]]];
   const lit = litAt(t, strikes.map((s) => s[0]));
   const EX = 600, EY = 330; // the summoner, high in the clouds
   const em = EAST.summonStorm(t + 2, f, {hold: 20});
-  const cam0 = vcam(t, [[0, 960, 540, -70, -6, 0, 0], [b1, 1300, 540, 60, 0, -2, 0], [tW, 1080, 540, 130, 4, 0, -2], [tL, 1000, 500, 110, 0, -4, 0], [D, 820, 420, 90, -5, -8, 0]],
-    [...strikes.filter(([t0]) => Math.abs(t0 - H57[0].t) > 0.1).map(([t0]) => [t0, 3] as [number, number])]);
+  // one steady tracking move with the EU (no zoom pumping), tilting up to the summoner at the end; small kicks only
+  const cam0 = vcam(t, [[0, 1180, 540, -30, -4, -2, 0], [tW, 1060, 530, 90, 2, -3, 0], [D, 860, 450, 80, -4, -7, 0]],
+    [...strikes.filter(([t0]) => Math.abs(t0 - H57[0].t) > 0.1).map(([t0]) => [t0, 2] as [number, number])]);
   const H = at(H57, scr(cam0, 0, mp(m, X, Y, S, false, 'eu', [-260, -40]))), cam = withShake(cam0, t, H);
   return (
     <VShot cam={cam} flash={lit * 0.4} post={{...impactPost(t, H), chroma: lit * 0.3}}
@@ -361,7 +317,7 @@ const S57: React.FC<SceneProps> = ({f, dur, subs}) => {
       <Plane z={0}>
         {strikes.map(([t0, to], i) => <Lightning key={i} from={[to[0] + (rnd(i) - 0.5) * 300, -500]} to={to} f={f} k={boltK(t, t0, 0.5)} seed={i * 7 + 1} width={13} />)}
         <WindTrails pts={[mp(m, X, Y, S, false, 'eu', [300, 0]), mp(m, X, Y, S, false, 'eu', [600, -10]), mp(m, X, Y, S, false, 'eu', [900, 0])]} k={0.6} f={f} />
-        <Eu m={m} X={X} Y={Y} s={S} shot={57} t={t} />
+        <Eu m={m} X={X} Y={Y} s={S} shot={57} t={t} flash={jd > 0 && jd < 0.2 ? 0.6 : 0} />
       </Plane>
       <RainFront f={f} cam={cam} k={1} />
     </VShot>
@@ -371,44 +327,29 @@ const S57: React.FC<SceneProps> = ({f, dur, subs}) => {
 // ================================================================ 58 lightning dance (silent 14.4 s): wing cam -> side chase -> under-flight -> looks up at the target
 const S58: React.FC<SceneProps> = ({f, dur}) => {
   const t = f / 30, D = dur / 30;
-  if (t < 5) {
-    // camera riding its back: the wings fill the frame, bolts crack left and right
-    const strikes: [number, number][] = [[0.6, 330], [1.5, 1600], [2.3, 520], [3.2, 1450], [4.1, 260], [4.6, 1700]];
-    const bank = strikes.reduce((a, [t0, x]) => a + (x < 960 ? 1 : -1) * Math.exp(-Math.pow((t - t0 - 0.25) / 0.3, 2)) * 7, 0);
-    const lit = litAt(t, strikes.map((s) => s[0]));
-    const cam = vcam(t, [[0, 960, 520, 60, 0, -6, 0], [2.5, 960, 500, 120, 3, -8, 0], [5, 960, 480, 90, -3, -6, 0]], strikes.map(([t0]) => [t0, 9] as [number, number]));
-    cam.rz = (cam.rz ?? 0) + bank;
-    return (
-      <VShot cam={cam} flash={lit * 0.45} post={{chroma: lit * 0.6}} over={<Hud4 id={58} t={t} />}
-        fx={<SpeedLines k={0.55} f={f} cx={960} cy={360} clear={330} />}>
-        <StormSet f={f * 3} cam={cam} lit={lit} litX={600} drift={3} />
-        <Plane z={-300}>{strikes.map(([t0, x], i) => <Lightning key={i} from={[x + (rnd(i + 3) - 0.5) * 200, -400]} to={[x - 60, 1300]} f={f} k={boltK(t, t0, 0.35)} seed={i * 5 + 3} width={12} />)}</Plane>
-        <Plane z={0}>
-          <g transform={`translate(${960 - bank * 14} 760) scale(0.78) rotate(${-bank * 0.8})`}>
-            <DragonBack f={f} flap={f * 0.24} ink="sketch" detail wounds={woundsAt('eu', 58, t)} />
-          </g>
-        </Plane>
-        <RainFront f={f * 2} cam={cam} k={1} />
-      </VShot>
-    );
-  }
   if (t < 9.6) {
-    // side chase: roll over one bolt, drop under the next, shield from the last
-    const tR = 5.9, tD = 7.2, tW = 8.4;
+    // one long side-on chase (no rider cam, no cut): it threads the bolts right to left — an early roll, then roll over one bolt,
+    // drop under the next, shield from the last (the glancing hit shoves it down; it shudders and rights itself)
+    const tR0 = 2.1, tR = 5.9, tD = 7.2, tW = 8.4;
     const drop: Move<DragonPose> = (u, ff) => ({pose: mixD(fly(ff), dive(ff), Math.sin(Math.min(1, u / 0.9) * Math.PI)), dx: 120 * Math.min(1, u / 0.9), dy: 260 * Math.sin(Math.min(1, u / 0.9) * Math.PI), rot: -10 * Math.sin(Math.min(1, u / 0.9) * Math.PI), sx: 1, sy: 1, fx: {}, events: [], dur: 0.9, phase: 'action'});
-    const m = chainEU(t, f, [[5, holdEU((ff) => fly(ff, 0.3))], [tR, EU.barrelRoll], [tD, drop], [tW, EU.wingShield, {air: true, hold: 0.4}], [9.25, holdEU((ff) => fly(ff, 0.3))]]);
-    const X = lerp(1500, 700, seg(t, 5, 9.6)), Y = 520;
-    const strikes: [number, P][] = [[tR + 0.3, [X + 40, 760]], [tD + 0.25, [lerp(1500, 700, seg(tD, 5, 9.6)) - 160, 560]], [tW + 0.15, [lerp(1500, 700, seg(tW, 5, 9.6)) - 300, 700]]];
-    const lit = litAt(t, strikes.map((s) => s[0]));
-    const cam0 = vcam(t, [[5, 1250, 520, 40, 6, -2, 0], [7.2, 1050, 560, 130, 0, -3, 2], [9.6, 820, 520, 60, -6, -2, 0]], strikes.slice(0, 2).map(([t0]) => [t0, 4] as [number, number]));
+    const m = chainEU(t, f, [[0, holdEU((ff) => fly(ff, 0.3))], [tR0, EU.barrelRoll], [3.4, holdEU((ff) => fly(ff, 0.3))], [tR, EU.barrelRoll], [tD, drop], [tW, EU.wingShield, {air: true, hold: 0.4}], [9.25, holdEU((ff) => fly(ff, 0.3))]]);
+    const xAt = (tt: number) => lerp(2300, 700, seg(tt, 0, 9.6));
+    const jd = t - H58[0].t, jolt = jd > 0 ? Math.exp(-jd * 4) * (1 - Math.exp(-jd * 30)) : 0;
+    const X = xAt(t) + 60 * jolt, Y = 540 + Math.sin(t * 1.1) * 18 + 70 * jolt + Math.sin(jd * 40) * 8 * jolt;
+    // far bolts behind (the old rider-cam beats) + the three it dodges
+    const far: [number, number][] = [[0.6, -300], [1.5, 420], [2.3, -520], [3.2, 360], [4.1, -260], [4.6, 520]];
+    const strikes: [number, P][] = [[tR0 + 0.3, [xAt(tR0) + 40, 760]], [tR + 0.3, [xAt(tR) + 40, 760]], [tD + 0.25, [xAt(tD) - 160, 560]], [tW + 0.15, [xAt(tW) - 300, 700]]];
+    const lit = litAt(t, [...far.map((s) => s[0]), ...strikes.map((s) => s[0])]);
+    const cam0 = vcam(t, [[0, xAt(0) - 120, 520, 20, 5, -4, 0], [4.8, xAt(4.8) - 120, 520, 60, 1, -5, 0], [9.6, xAt(9.6) - 80, 520, 70, -4, -4, 0]], strikes.map(([t0]) => [t0, 3] as [number, number]));
     const H = at(H58, scr(cam0, 0, mp(m, X, Y, S, false, 'eu', [-250, -40]))), cam = withShake(cam0, t, H);
     return (
-      <VShot cam={cam} flash={lit * 0.4} post={{...impactPost(t, H), chroma: lit * 0.4}} fx={<LensDrops kind="rain" k={0.8} f={f} />} over={<FX4 id={58} t={t} H={H} />}>
+      <VShot cam={cam} flash={lit * 0.4} post={{...impactPost(t, H), chroma: lit * 0.3}} fx={<LensDrops kind="rain" k={0.7} f={f} />} over={<FX4 id={58} t={t} H={H} />}>
         <StormSet f={f * 2} cam={cam} lit={lit} litX={X} sea={1000} drift={2} />
+        <Plane z={-350}>{far.map(([t0, dx], i) => <Lightning key={i} from={[xAt(t0) + dx + (rnd(i + 3) - 0.5) * 200, -500]} to={[xAt(t0) + dx - 60, 1200]} f={f} k={boltK(t, t0, 0.35)} seed={i * 5 + 3} width={11} />)}</Plane>
         <Plane z={0}>
           {strikes.map(([t0, to], i) => <Lightning key={i} from={[to[0] + 120, -500]} to={to} f={f} k={boltK(t, t0, 0.4)} seed={i * 9 + 2} width={12} />)}
           <WindTrails pts={[mp(m, X, Y, S, false, 'eu', [300, -10]), mp(m, X, Y, S, false, 'eu', [650, 0]), mp(m, X, Y, S, false, 'eu', [950, 10])]} k={0.8} f={f} />
-          <Eu m={m} X={X} Y={Y} s={S} shot={58} t={t} />
+          <Eu m={m} X={X} Y={Y} s={S} shot={58} t={t} flash={jd > 0 && jd < 0.2 ? 0.6 : 0} />
         </Plane>
         <RainFront f={f * 2} cam={cam} k={1} />
       </VShot>
@@ -423,7 +364,7 @@ const S58: React.FC<SceneProps> = ({f, dur}) => {
         <StormSet f={f * 2} cam={cam} lit={lit} litX={960} drift={2} />
         <Plane z={-300}><Lightning from={[1100, -500]} to={[800, 1300]} f={f} k={boltK(t, 10.7, 0.5)} seed={40} width={14} /></Plane>
         <Plane z={0}>
-          <g transform={`translate(${lerp(1000, 900, u)} ${lerp(1200, 340, u)}) scale(${lerp(0.4, 0.75, u)})`}>
+          <g transform={`translate(${lerp(1000, 900, u)} ${lerp(1250, 470, u)}) scale(${lerp(0.4, 0.6, u)})`}>
             <DragonBottom f={f} flap={f * 0.24} ink="sketch" detail wounds={woundsAt('eu', 58, t)} />
           </g>
         </Plane>
@@ -516,12 +457,13 @@ const S60: React.FC<SceneProps> = ({f, dur, subs}) => {
     // "Và nó nhớ ra." — rain on its face, the eye narrows and lifts toward the summoner
     const k = seg(t, 0.3, b1 - 0.2);
     const pose = {...fly(f, 0.2), neck: [lerp(10, -24, k), -12, -16] as [number, number, number], head: lerp(-2, -16, k), eye: lerp(1, 0.55, seg(t, 0.6, 1.0)), jaw: 6};
-    const eye = mp(R0, 1500, 640, 1.05, false, 'eu', dragonEye(pose));
-    const cam = vcam(t, [[0, eye[0] + 120, eye[1] + 60, 80, -5, 0, 0], [b1, eye[0] + 40, eye[1] + 20, 230, 3, 0, -3]]);
+    // head-and-shoulders, not another eye close-up (59, just before, is round 4's one eye close-up)
+    const eye = mp(R0, 1400, 620, 0.7, false, 'eu', dragonEye(pose));
+    const cam = vcam(t, [[0, eye[0] + 220, eye[1] + 120, 20, -5, -3, 0], [b1, eye[0] + 160, eye[1] + 90, 110, 3, -4, -2]]);
     return (
       <VShot cam={cam} over={<Hud4 id={60} t={t} />}>
         <StormSet f={f} cam={cam} lit={litAt(t, [0.9]) * 0.6} litX={300} />
-        <Plane z={0}><Eu m={{...R0, pose}} X={1500} Y={640} s={1.05} shot={60} t={t} />
+        <Plane z={0}><Eu m={{...R0, pose}} X={1400} Y={620} s={0.7} shot={60} t={t} />
           <EyeGlow p={eye} k={seg(t, 0.7, 1.1) * 0.7} r={16} color="#ffb050" /></Plane>
         <RainFront f={f} cam={cam} k={1} />
       </VShot>
@@ -583,24 +525,25 @@ const S61: React.FC<SceneProps> = ({f, dur, subs}) => {
     const m = EU.clawSwipe(Math.max(0, 0.4 + graze), f / 2, {air: true});
     const em0 = EAST.coilGuard(Math.max(0, graze + 0.2), f / 2, {hold: 3});
     const em = {...em0, pose: {...eastPose('swim', f / 2, {head: lerp(-4, 18, seg(graze, -0.2, 0.1))}), jaw: lerp(4, 24, seg(graze, 0, 0.4)), eye: lerp(1, 0.4, seg(graze, -0.1, 0.1))}, dy: 0, rot: 0, sx: 1, sy: 1, dx: Math.min(0, em0.dx)};
-    const EX = 560, EY = 760, es = ES * 1.9;
+    // medium two-shot (was a cluttered extreme close-up cropping the EU's head): the East's head low left, the EU swooping in from the upper right
+    const EX = 620, EY = 640, es = ES * 1.25;
     const bump = mp(em, EX, EY, es, false, 'east', eastBump(em.pose));
-    const s = 0.95, claw = euPoint(m.pose, 'claw');
+    const s = 0.5, claw = euPoint(m.pose, 'claw');
     // the claw path passes just above the bump at the graze (a hair's breadth)
-    const cx = bump[0] - 700 * graze, cy = bump[1] - 46 + 300 * graze * graze;
+    const cx = bump[0] - 420 * graze, cy = bump[1] - 34 + 200 * graze * graze;
     const o = mp(m, 0, 0, s, false, 'eu', claw), X = cx - o[0], Y = cy - o[1];
-    const cam0 = vcam(t, [[0, bump[0] + 40, bump[1] + 10, 560, 5, 0, 0], [tg, bump[0], bump[1] + 20, 680, 0, 0, -2], [b1, bump[0] - 60, bump[1] + 30, 620, -5, 0, -3]]);
+    const cam0 = vcam(t, [[0, bump[0] + 260, bump[1] - 60, 160, 4, -3, 0], [b1, bump[0] + 120, bump[1] - 30, 240, -3, -3, -2]]);
     const H = at(H61, scr(cam0, 0, [bump[0], bump[1] - 40])), cam = withShake(cam0, t, H);
     return (
       <VShot cam={cam} over={<FX4 id={61} t={t} H={H} />}>
         <StormSet f={ta * 30} cam={cam} lit={0} />
         <Plane z={0}>
           <East m={em} X={EX} Y={EY} s={es} shot={61} t={t} lit={{bump: 1}} />
-          <XichMocGlow x={bump[0]} y={bump[1]} k={0.8} f={f} r={30} />
-          {graze > 0 && graze < 0.5 && <g opacity={1 - graze * 2}>{Array.from({length: 8}, (_, i) => <circle key={i} cx={bump[0] - 60 + i * 30 - graze * 300} cy={bump[1] - 50 - rnd(i) * 30} r={4 + rnd(i + 2) * 5} fill="#ffe8a0" />)}</g>}
+          <XichMocGlow x={bump[0]} y={bump[1]} k={0.8} f={f} r={22} />
+          {graze > 0 && graze < 0.5 && <g opacity={1 - graze * 2}>{Array.from({length: 8}, (_, i) => <circle key={i} cx={bump[0] - 40 + i * 20 - graze * 200} cy={bump[1] - 34 - rnd(i) * 20} r={3 + rnd(i + 2) * 4} fill="#ffe8a0" />)}</g>}
           <Eu m={m} X={X} Y={Y} s={s} shot={61} t={t} />
           {graze > -0.15 && graze < 0.6 && <g opacity={Math.min(1, (0.6 - graze) * 2)} fill="none" strokeLinecap="round">
-            {[0, 1, 2].map((i) => <path key={i} d={`M${bump[0] + 260},${bump[1] - 70 - i * 22} Q${bump[0]},${bump[1] - 40 - i * 24} ${bump[0] - 280},${bump[1] - 60 - i * 22}`} stroke="#f4f8ff" strokeWidth={7 - i * 1.5} strokeDasharray="600" strokeDashoffset={600 * (1 - Math.min(1, (graze + 0.15) * 3))} opacity={0.85} />)}
+            {[0, 1, 2].map((i) => <path key={i} d={`M${bump[0] + 170},${bump[1] - 50 - i * 15} Q${bump[0]},${bump[1] - 28 - i * 16} ${bump[0] - 180},${bump[1] - 42 - i * 15}`} stroke="#f4f8ff" strokeWidth={6 - i * 1.4} strokeDasharray="400" strokeDashoffset={400 * (1 - Math.min(1, (graze + 0.15) * 3))} opacity={0.85} />)}
           </g>}
         </Plane>
         <Plane z={260} blur={3}><Rain f={ta * 30} k={0.8} s={1.8} n={60} vis={visBox(cam, 260)} /></Plane>
@@ -639,7 +582,8 @@ const S62: React.FC<SceneProps> = ({f, dur, subs}) => {
   if (t < b1) {
     // "Và ai chạm vào nghịch lân sẽ phải trả giá." — face to camera, eyes blaze, throat burning, bolts crawling round it
     const blaze = seg(t, b1 - 1.3, b1 - 0.7);
-    const cam = vcam(t, [[0, 960, 560, -40, -5, 3, 0], [b1 - 1.0, 960, 540, 110, 2, 0, -3], [b1, 960, 560, 140, 4, -2, -7]], [[b1 - 1.0, 6]]);
+    // low hero angle, one slow heavy push: the enraged dragon looms over the lens, bolts crawling behind it
+    const cam = vcam(t, [[0, 960, 600, -40, -4, -9, 0], [b1, 960, 560, 120, 3, -8, -4]], [[b1 - 1.0, 5]]);
     const crawl = [0.6, 1.4, 2.1, 2.6, 3.0];
     const lit = litAt(t, crawl);
     return (
@@ -648,9 +592,9 @@ const S62: React.FC<SceneProps> = ({f, dur, subs}) => {
         <Plane z={-450}><Vortex x={960} y={0} k={1} f={f * 2} r={1100} /></Plane>
         <Plane z={-150}>{crawl.map((t0, i) => <Lightning key={i} from={[960 + (i % 2 ? 1 : -1) * (300 + i * 60), 100 + i * 70]} to={[960 + (i % 2 ? 1 : -1) * (700 + i * 50), 760 - i * 40]} f={f} k={boltK(t, t0, 0.35)} seed={i * 3 + 30} width={6} branches={2} />)}</Plane>
         <Plane z={0}>
-          <g transform="translate(960 320) scale(0.6)">
+          <Rim dir="left" color="#cfe4ff" k={0.35 + 0.6 * lit}><g transform="translate(960 320) scale(0.6)">
             <EastFront f={f} palette={PAL} ink="sketch" detail jaw={lerp(8, 30, seg(t, b1 - 1.0, b1))} eye={1} whisk={1.8 + 0.3 * Math.sin(f / 3)} throat={0.7 + 0.3 * Math.sin(f / 4)} wounds={woundsAt('east', 62, t)} />
-          </g>
+          </g></Rim>
           <EyeGlow p={[960 - 52, 315]} k={blaze} r={26} />
           <EyeGlow p={[960 + 52, 315]} k={blaze} r={26} />
         </Plane>
@@ -669,7 +613,7 @@ const S62: React.FC<SceneProps> = ({f, dur, subs}) => {
   const X = 1380 + fall * 60, Y = 600 + fall * fall * 80;
   const chest = mp(euM, X, Y, S, false, 'eu', euPoint(euM.pose, 'chest'));
   const boltOn = t >= tb - 0.02 && t < tb + 0.65 ? (t - tb < 0.45 ? 1 : (Math.floor(f) % 2)) : 0;
-  const cam0 = vcam(t, [[b1, 760, 460, -20, -5, -4, 0], [tb, 980, 500, -60, 0, 0, 0], [tb + 1.2, 1200, 600, 40, 4, 3, -2], [D, 1420, 930, 110, 6, 6, -4]], [[tb + 0.85, 6]]);
+  const cam0 = vcam(t, [[b1, 760, 500, -20, -5, -7, 0], [tb, 980, 520, -60, 0, -5, 0], [D, 1380, 860, 80, 5, 3, -3]], [[tb + 0.85, 6]]);
   const H = at(H62, scr(cam0, 0, chest)), cam = withShake(cam0, t, H);
   return (
     <VShot cam={cam} flash={boltOn * 0.45 + (em.fx.glow ?? 0) * 0.15} post={impactPost(t, H)}
@@ -780,38 +724,30 @@ const S64: React.FC<SceneProps> = ({f, dur, subs}) => {
 
 // ================================================================ 78 intimidation (silent 6 s): the East roars in the storm, lightning behind its back;
 // cut: the EU roars back, fire flaring in its throat through the rain
+// one set, one slow heavy move (no cut): low angle on the East roaring with the bolt behind it -> pan right to the EU,
+// which roars back -> settle on the two-shot over the sea far below.
 const S78: React.FC<SceneProps> = ({f}) => {
-  const t = f / 30, cut = 2.8;
-  if (t < cut) {
-    const roarK = seg(t, 0.9, 1.3), flash = bmp(t, 1.5, 1.6, 1.9, 2.4), bolt = boltK(t, 1.15, 0.5);
-    const cam = vcam(t, [[0, 960, 520, 0, -3, -3, 0], [cut, 960, 480, 150, 2, -2, 0]], [[1.15, 9]]);
-    return (
-      <VShot cam={cam} flash={bolt * 0.45} over={<Hud4 id={78} t={t} />}>
-        <StormSet f={f} cam={cam} lit={litAt(t, [1.15])} litX={960} drift={2} />
-        <Plane z={-300}><Lightning from={[700, -400]} to={[820, 1100]} f={f} k={bolt} seed={81} width={16} /><Lightning from={[1250, -400]} to={[1100, 1100]} f={f} k={bolt * 0.8} seed={83} width={10} /></Plane>
-        <Plane z={0}>
-          <g transform="translate(960 380) scale(0.55)">
-            <EastFront f={f} palette={PAL} ink="sketch" detail jaw={lerp(8, 34, roarK)} whisk={1.4 + 0.8 * roarK + 0.3 * Math.sin(f / 3)} wounds={woundsAt('east', 78, t)} />
-          </g>
-          {[-48, 48].map((dx) => <EyeGlow key={dx} p={[960 + dx, 375]} k={flash} r={26} />)}
-        </Plane>
-        <RainFront f={f} cam={cam} k={1} />
-      </VShot>
-    );
-  }
-  const u = t - cut, roarK = seg(u, 0.4, 0.75), flash = bmp(u, 1.3, 1.4, 1.7, 2.2);
-  const pose: DragonPose = {...mixD(fly(f), roar(f), roarK * 0.8), wingN: fly(f).wingN, wingF: fly(f).wingF};
-  const X = 1060, Y = 520, s = 0.62, mouth = mp(R0, X, Y, s, false, 'eu', dragonMouth(pose)), eye = mp(R0, X, Y, s, false, 'eu', dragonEye(pose));
-  const cam = vcam(t, [[cut, 1000, 470, 40, 4, -3, 0], [6, 980, 450, 150, -2, -3, 0]], [[cut + 0.45, 9]]);
+  const t = f / 30, tE = 2.8; // EU roar beat (roar_eu cue 3.15)
+  const roarA = seg(t, 0.9, 1.3) * (1 - 0.5 * seg(t, 2.6, 3.4)), flashA = bmp(t, 1.5, 1.6, 1.9, 2.4), bolt = boltK(t, 1.15, 0.5);
+  const u = t - tE, roarB = seg(u, 0.4, 0.75), flashB = bmp(u, 1.3, 1.4, 1.7, 2.2);
+  const AX = 560, AY = 400, as = 0.5;
+  const pose: DragonPose = {...mixD(fly(f), roar(f), roarB * 0.8), wingN: fly(f).wingN, wingF: fly(f).wingF};
+  // it sweeps in from the right as the camera pans over (was parked half out of frame at the start)
+  const arrive = seg(t, 1.2, 2.7), X = lerp(2150, 1440, 1 - Math.pow(1 - arrive, 2)), Y = 520 - 60 * (1 - arrive), s = 0.5, mouth = mp(R0, X, Y, s, false, 'eu', dragonMouth(pose)), eye = mp(R0, X, Y, s, false, 'eu', dragonEye(pose));
+  const cam = vcam(t, [[0, 600, 500, 100, -3, -8, 0], [1.7, 590, 470, 150, -1, -7, 0], [3.1, 1380, 480, 130, 3, -6, 0], [6, 1000, 480, 0, 0, -5, 0]], [[1.15, 7], [tE + 0.45, 7]]);
   return (
-    <VShot cam={cam} over={<Hud4 id={78} t={t} />}>
-      <StormSet f={f} cam={cam} lit={0} sea={1000} />
+    <VShot cam={cam} flash={bolt * 0.45} over={<Hud4 id={78} t={t} />}>
+      <StormSet f={f} cam={cam} lit={litAt(t, [1.15])} litX={AX} drift={2} sea={1000} />
+      <Plane z={-300}><Lightning from={[400, -400]} to={[480, 1100]} f={f} k={bolt} seed={81} width={16} /><Lightning from={[820, -400]} to={[700, 1100]} f={f} k={bolt * 0.8} seed={83} width={10} /></Plane>
       <Plane z={0}>
+        <g transform={`translate(${AX} ${AY}) scale(${as})`}>
+          <EastFront f={f} palette={PAL} ink="sketch" detail jaw={lerp(8, 34, roarA)} whisk={1.4 + 0.8 * roarA + 0.3 * Math.sin(f / 3)} wounds={woundsAt('east', 78, t)} />
+        </g>
+        {[-44, 44].map((dx) => <EyeGlow key={dx} p={[AX + dx, AY - 4]} k={flashA} r={24} />)}
         <Eu m={{...R0, pose}} X={X} Y={Y} s={s} shot={78} t={t} />
-        <circle cx={mouth[0]} cy={mouth[1]} r={50 + 40 * roarK} fill="url(#fireGlow)" opacity={roarK * (0.8 + 0.2 * Math.sin(f / 2))} />
-        <FireStream from={mouth} to={[mouth[0] - 200, mouth[1] + 30]} k={0.35 * roarK} f={f} width={60} />
-        <Steam x={mouth[0] - 120} y={mouth[1] - 20} f={f} k={0.3 * roarK} w={140} h={200} />
-        <EyeGlow p={eye} k={flash} r={16} color="#ff4020" />
+        <circle cx={mouth[0]} cy={mouth[1]} r={40 + 34 * roarB} fill="url(#fireGlow)" opacity={roarB * (0.8 + 0.2 * Math.sin(f / 2))} />
+        <FireStream from={mouth} to={[mouth[0] - 170, mouth[1] + 26]} k={0.35 * roarB} f={f} width={52} />
+        <EyeGlow p={eye} k={flashB} r={14} color="#ff4020" />
       </Plane>
       <RainFront f={f} cam={cam} k={1} />
     </VShot>
@@ -836,8 +772,9 @@ const S79: React.FC<SceneProps> = ({f}) => {
   const flipX = lerp(-1, 1, turn), exT = ex - 260 * turn; // -1 = mirrored (facing left); it backs off as it turns to face the EU
   const es = ES * 1.05, body = mp(eo, ex, EY, es, flipX < 0, 'east', eastPoint(epose, 'body'));
   const mouth = mp(eu, eux, EUY, S, false, 'eu', dragonMouth(eu.pose));
-  const cam0 = vcam(t, [[0, 1250, 520, 0, -4, 0, 0], [HN79, pos79(HN79).ex + 380, 520, 30, 0, -2, 0], [HN79 + 0.7, eux - 100, 520, 160, 3, -2, 0], [BL79 + 0.2, ex + 280, 520, 60, -2, 0, 0],
-    [9.4, ex + 140, 540, 120, 2, 0, 0], [11.2, ex + 160, 500, 200, -3, -2, 0], [14.4, ex + 300, 500, 120, 3, -3, 0]], [[0.9, 3], [2.0, 3], [3.1, 3], [11.15, 8]]);
+  // HOẢ NGỤC: low hero angle on the EU while it charges, then one smooth pull-out to the two-shot as the white fire lands (no whip pan)
+  const cam0 = vcam(t, [[0, 1250, 520, 0, -4, -2, 0], [HN79, pos79(HN79).ex + 380, 540, 40, 0, -5, 0], [HN79 + 0.8, eux - 60, 560, 130, 3, -9, 0], [H79[0].t + 0.5, ex + 360, 540, 20, -1, -5, 0],
+    [9.4, ex + 160, 540, 90, 2, -3, 0], [11.2, ex + 160, 500, 170, -3, -6, 0], [14.4, ex + 300, 500, 110, 3, -4, 0]], [[0.9, 3], [2.0, 3], [3.1, 3], [11.15, 8]]);
   const H = at(H79, scr(cam0, 0, body)), cam = withShake(cam0, t, H);
   const strikes: [number, P][] = [[0.9, [pos79(0.9).eux - 260, 760]], [2.0, [pos79(2.0).eux + 80, 700]], [3.1, [pos79(3.1).ex + 340, 800]], [11.15, [ex - 300, 900]], [11.35, [ex + 520, 900]]];
   const lit = litAt(t, strikes.map((s) => s[0]));
@@ -857,7 +794,8 @@ const S79: React.FC<SceneProps> = ({f}) => {
         </g>
         {pt >= H79[0].t && <Steam x={body[0]} y={body[1] - 40} f={f} k={0.5 * (1 - seg(t, H79[0].t + 1.2, 8.5))} w={220} h={300} />}
         {roarK > 0 && <EyeGlow p={mp(R0, exT, EY, es, false, 'east', eastEye(epose))} k={roarK} r={18} />}
-        <Eu m={eu} X={eux} Y={EUY} s={S} shot={79} t={t} />
+        {charge > 0 || fire > 0.02 ? <Rim dir="left" color="#fff6e0" k={0.4 + 0.5 * Math.max(charge * (pt < BL79 ? 1 : 0), fire)} w={9}><Eu m={eu} X={eux} Y={EUY} s={S} shot={79} t={t} /></Rim>
+          : <Eu m={eu} X={eux} Y={EUY} s={S} shot={79} t={t} />}
         {charge > 0 && pt < BL79 && <circle cx={mouth[0]} cy={mouth[1]} r={20 + 70 * charge} fill="#fffaf0" opacity={0.85 * charge} filter="url(#soft)" />}
         {fire > 0.02 && <g style={{filter: 'saturate(0.15) brightness(1.7)'}}><FireStream from={mouth} to={to} k={fire} f={f} width={120} /></g>}
       </Plane>
@@ -889,7 +827,7 @@ export const CUES: Record<number, Cue[]> = {
     {name: 'whoosh_by', t: B(57, 1) + 0.2, vol: 0.8}, {name: 'thunder', t: B(57, 1) + 0.4, vol: 0.8}, {name: 'wing_beats', t: B(57, 1) + 1.55, vol: 0.7},
     {name: 'thunder', t: B(57, 1) + 3.45, vol: 0.5}, ...hitCues(H57)],
   58: [bed('storm_ambience', 0.3), {name: 'wing_beats', t: 0.1, vol: 0.6}, ...[0.6, 1.5, 2.3, 3.2, 4.1, 4.6].map((t, i) => ({name: i % 2 ? 'thunder' : 'lightning_sizzle', t, vol: 0.7})),
-    {name: 'whoosh_by', t: 6.05, vol: 0.8}, {name: 'thunder', t: 6.2, vol: 0.8}, {name: 'dive_wind', t: 7.2, vol: 0.7}, {name: 'lightning_sizzle', t: 7.45, vol: 0.8},
+    {name: 'whoosh_by', t: 2.15, vol: 0.7}, {name: 'whoosh_by', t: 6.05, vol: 0.8}, {name: 'thunder', t: 6.2, vol: 0.8}, {name: 'dive_wind', t: 7.2, vol: 0.7}, {name: 'lightning_sizzle', t: 7.45, vol: 0.8},
     {name: 'wing_beats', t: 8.45, vol: 0.7}, {name: 'thunder', t: 8.55, vol: 0.8}, {name: 'whoosh_by', t: 10.4, vol: 0.8}, {name: 'thunder', t: 10.7, vol: 0.8}, {name: 'magic_glint', t: 13.3, vol: 0.6}, ...hitCues(H58)],
   59: [{name: 'rain_hiss', t: 0, vol: 0.2}, {name: 'magic_glint', t: 0.3, vol: 0.5}, ...HB.map((t) => ({name: 'heartbeat', t, vol: 0.9})), {name: 'slowmo_whoosh', t: 6.4, vol: 0.7}],
   60: [{name: 'rain_hiss', t: 0, vol: 0.2}, {name: 'heartbeat', t: 0.3, vol: 0.6}, {name: 'magic_glint', t: B(60, 1) + 0.2, vol: 0.8}, {name: 'slowmo_whoosh', t: B(60, 2), vol: 0.9},
