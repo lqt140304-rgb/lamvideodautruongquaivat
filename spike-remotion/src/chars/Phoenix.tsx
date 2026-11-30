@@ -394,3 +394,63 @@ export const PhoenixFront: React.FC<SymProps> = (p) => <Sym kind="front" {...p} 
 export const PhoenixBack: React.FC<SymProps> = (p) => <Sym kind="back" {...p} />;
 export const PhoenixTop: React.FC<SymProps> = (p) => <Sym kind="top" {...p} />;
 export const PhoenixBottom: React.FC<SymProps> = (p) => <Sym kind="bottom" {...p} />;
+
+const ThreeQuarter: React.FC<SymProps & {back: boolean}> = ({
+  back, f, fire = 1, detail = true, wounds = {}, flap = 0, spread = 1, tuck = 0, beak = 0, halo = 1,
+}) => {
+  const ash = cl(ashOf(fire) + (wounds.soaked ?? 0) * 0.35), fl = cl(fire, 0, 1.4) * (1 - (wounds.soaked ?? 0) * 0.7);
+  const wing = (seed: number, a1: number) => WingParts({a1: a1 + flap, a2: -20, a3: -22,
+    spread, trail: 1, f: f + seed, fire: fl, ash, lost: wounds.lost, seed});
+  const near = wing(0, -30), far = wing(20, -24);
+  const head: P = [back ? 35 : 56, -338];
+  const plume = crest([head[0] - 32, head[1] - 35], [-159, -144, -128, -113, -100], f, 0.45, fl, ash);
+  const tail = tailParts([-56, 99], [75, 94, 112, 133, 152], [510, 550, 580, 545, 485], f, 0.57, fl, ash, 0.05);
+  const wFar = 'translate(63 -95) scale(.60 .91)', wNear = 'translate(-99 -74) scale(-.95 1)';
+  const pieces = [
+    <g key="tail">{tail.body}{tail.tips}</g>,
+    <g key="far" transform={wFar} opacity={0.88}>{far.body}</g>,
+    <g key="legs">{legs([[-63, 114], [56, 106]], tuck, ash, [-30, 18])}</g>,
+    <path key="neck" d="M-64,-54 C-71,-166 -28,-283 22,-342 L112,-320 C62,-222 94,-123 69,-53Z"
+      fill={C(back ? PHX.crimson : PHX.amber, ash)} stroke={PHX.ink} strokeWidth={OLW} />,
+    <path key="chest" d="M-146,25 C-164,-65 -106,-144 -8,-145 C91,-147 149,-66 140,27 C124,114 70,157 -13,155 C-93,147 -131,101 -146,25Z"
+      fill={C(PHX.crimson, ash)} stroke={PHX.ink} strokeWidth={OLW} />,
+    back
+      ? <path key="detail" d="M-61,-57 Q12,-12 90,-44 M-62,-11 Q12,43 91,1 M-56,39 Q15,93 76,53"
+          fill="none" stroke={C(PHX.orange, ash)} strokeWidth={5} />
+      : <g key="detail">{scaleRows([[56,-76],[87,-63],[36,-39],[69,-26],[101,-30],[34,4],[70,15],[94,35],[34,52],[64,70]], ash, 24)}</g>,
+    <g key="plume">{plume.body}</g>,
+    <g key="head" transform={`translate(${head.join(' ')})`}>
+      <path d="M-79,-21 C-82,-67 -32,-83 23,-69 C58,-63 75,-33 68,-9 C62,26 37,59 -7,54 C-52,51 -78,20 -79,-21Z"
+        fill={C(back ? PHX.crimson : PHX.orange, ash)} stroke={PHX.ink} strokeWidth={OLW} />
+      {back
+        ? <path d="M-64,-31 Q-16,20 43,-16 Q14,28 -48,24Z" fill={C(PHX.orange, ash)} />
+        : <>
+          <path d={`M33,-7 C73,-16 103,-5 105,22 Q108,${43 + 12 * beak} 91,${55 + 10 * beak} Q92,32 66,28 L30,23Z`}
+            fill={C(PHX.gold, ash)} stroke={PHX.ink} strokeWidth={OLW} />
+          <path d="M-34,-23 Q-3,-48 31,-24 Q3,-6 -34,-23Z M38,-26 Q51,-39 65,-24 Q54,-14 38,-26Z"
+            fill="#fff4d8" stroke={PHX.ink} strokeWidth={3} />
+          <ellipse cx={9} cy={-27} rx={6} ry={9} fill={PHX.ink} /><ellipse cx={57} cy={-27} rx={3} ry={5} fill={PHX.ink} />
+          <path d="M-38,-37 Q3,-53 35,-30 Q-3,-40 -38,-37Z" fill={PHX.ink} />
+        </>}
+    </g>,
+    <g key="near" transform={wNear}>{near.body}</g>,
+  ];
+  return <g>
+    {halo > 0 && <Halo p={head} r={150} ash={ash} k={halo} />}
+    <Rig parts={pieces} />
+    {detail && <><g transform={wFar}>{far.pins}</g><g transform={wNear}>{near.pins}</g><Pin p={[-56, 99]} /></>}
+    <g transform={wFar}>{far.flames}</g><g transform={wNear}>{near.flames}</g>{tail.flames}{plume.fl}
+  </g>;
+};
+
+export const PhoenixThreeQuarterFront: React.FC<SymProps> = (p) => <ThreeQuarter {...p} back={false} />;
+export const PhoenixThreeQuarterBack: React.FC<SymProps> = (p) => <ThreeQuarter {...p} back />;
+
+const LOOKS = ['front', 'threeQuarterFront', 'side', 'threeQuarterBack', 'back',
+  'threeQuarterBack', 'side', 'threeQuarterFront'] as const;
+
+// 0 faces the viewer; positive yaw turns the beak toward screen right.
+export const phoenixView = (yaw: number) => {
+  const direction = ((Math.round(yaw / 45) % 8) + 8) % 8;
+  return {view: LOOKS[direction], flip: direction > 4};
+};

@@ -5,6 +5,7 @@ import {ImpactDemo} from './lib/ImpactDemo';
 import {AnimeDemo} from './lib/AnimeDemo';
 import {FxDemo, FX_DEMO_DURATION} from './lib/FxDemo';
 import {SignatureDemo, SIGNATURE_DURATION} from './epvs02/SignatureDemo';
+import {PanoDemo} from './env/GreecePano';
 import {FloorDemo} from './lib/FloorDemo';
 import {ThumbVS01} from './thumbs/ThumbVS01';
 import {makeShort, frames, FPS} from './Short';
@@ -44,6 +45,7 @@ export const Root: React.FC = () => (
     <Composition id="AnimeDemo" component={AnimeDemo} durationInFrames={120} fps={30} width={1920} height={1080} />
     <Composition id="FxDemo" component={FxDemo} durationInFrames={FX_DEMO_DURATION} fps={30} width={1920} height={1080} defaultProps={{enabled: true}} />
     <Composition id="SignatureDemo" component={SignatureDemo} durationInFrames={SIGNATURE_DURATION} fps={30} width={1920} height={1080} defaultProps={{enabled: true}} />
+    <Composition id="PanoDemo" component={PanoDemo} durationInFrames={660} fps={30} width={1920} height={1080} />
     <Composition id="FloorDemo" component={FloorDemo} durationInFrames={120} fps={30} width={1920} height={1080} />
     <Composition id="SetsVS02" component={SetsVS02} durationInFrames={150} fps={30} width={1920} height={1080} />
     <Composition id="ImpactDemo" component={ImpactDemo} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{set: 0}} />

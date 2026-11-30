@@ -432,3 +432,15 @@ Trong mã, tận dụng `Moves.ts` cho pose và tín hiệu, `Shots.ts` cho máy
 - **Tắt rối:** nền tự đứng được như một bức tranh có chiều sâu.
 - **Phát cú máy:** thị sai rõ, không lớp nào trượt lệch hay lộ mép.
 - **So với bản phẳng:** đặt cạnh nhau cùng khung hình, người xem phải chỉ ra được ngay bản nào "có không gian".
+
+## Bảng nhân vật nhiều góc và quy tắc khớp nối (bổ sung 2026-12-01)
+- Mỗi quái vật cần một tờ mẫu nền xám trơn, không bối cảnh: cạnh, trước, sau, trên (nếu nhiều cổ), cận đầu, vật phẩm riêng (gậy, rìu), bản thể phụ. Bối cảnh vẽ riêng sau.
+- Checklist một nhân vật SVG trước khi duyệt:
+  1. Khớp nối liền (cổ, vai, hông, gối): không viền cứng, không hình tròn dán.
+  2. Thứ tự lớp đúng; phần xa tối hơn; mỗi bộ phận là một `<g id>`.
+  3. Đầu nhỏ vừa, gai góc; mắt đỏ; răng; sừng cong thon.
+  4. Màu và họa tiết đúng nguồn gốc (Hy Lạp: ô liu, hồi văn; Trung Hoa: chàm lam, chu sa, vân văn; Minoa: đỏ cột, xanh Ai Cập; kinh kịch: vàng đồng, đỏ, đen).
+  5. Tia phun đi dọc trục đầu; không máu.
+  6. So cạnh nhau với mẫu ở độ phóng đại thật, không chỉ ảnh thu nhỏ.
+- Quy trình chi tiết và lỗi hay gặp: `docs/KINH-NGHIEM.md` mục "Tạo hình nhân vật SVG theo bảng nhân vật nhiều góc".
+
