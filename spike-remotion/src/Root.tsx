@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {Hoard} from './Hoard';
 import {ImpactDemo} from './lib/ImpactDemo';
+import {ThumbVS01} from './thumbs/ThumbVS01';
 import {makeShort, frames, FPS} from './Short';
 import {Episode} from './episode';
 import {EP001} from './ep001';
@@ -31,6 +32,7 @@ export const Root: React.FC = () => (
   <>
     {BUILT.map((b) => <EpisodeComps key={b.ep.id} {...b} />)}
     <Composition id="Hoard" component={Hoard} durationInFrames={210} fps={30} width={1080} height={1920} />
+    <Composition id="ThumbVS01" component={ThumbVS01} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
     <Composition id="ImpactDemo" component={ImpactDemo} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{set: 0}} />
   </>
 );
