@@ -126,9 +126,8 @@ const BioLines: React.FC<{x: number; y: number; w: number; side: 'west' | 'east'
 };
 
 // ================================================================== the roster: 12 tiles (silhouettes are our own simple drawings)
-type Kind = 'kraken' | 'griffin' | 'eu' | 'hydra' | 'phoenix' | 'lock' | 'basilisk' | 'minotaur' | 'kirin' | 'east' | 'wyvern';
+export type Kind = 'kraken' | 'griffin' | 'eu' | 'hydra' | 'phoenix' | 'lock' | 'basilisk' | 'minotaur' | 'kirin' | 'east' | 'wyvern';
 const ROSTER: Kind[] = ['kraken', 'griffin', 'eu', 'hydra', 'phoenix', 'lock', 'basilisk', 'minotaur', 'kirin', 'east', 'wyvern', 'lock'];
-const EU_I = 2, EAST_I = 9;
 const NAME: Record<Kind, string> = {kraken: 'KRAKEN', griffin: 'SƯ TỬ ĐẦU CHIM', eu: 'RỒNG CHÂU ÂU', hydra: 'HYDRA', phoenix: 'PHƯỢNG HOÀNG', lock: '???',
   basilisk: 'BASILISK', minotaur: 'MINOTAUR', kirin: 'KỲ LÂN', east: 'RỒNG PHƯƠNG ĐÔNG', wyvern: 'WYVERN'};
 const TONE: Record<Kind, [string, string]> = {kraken: ['#1e5a66', '#08161c'], griffin: ['#8a6a34', '#1e140a'], eu: ['#9a2a16', '#240806'], hydra: ['#2e6a2a', '#0a180a'],
@@ -249,12 +248,38 @@ const Tile: React.FC<{kind: Kind; x: number; y: number; w: number; f: number; ho
 };
 
 // big fighter portrait panel (screen space): slides in from its side (k), puppet clipped to the panel, ornate frame, name plate
+// kind (optional, not eu/east): any roster fighter in the dragon slot of `side` (left/right); art = its puppet, centred at 0,0 of the panel
+// (default: the tile silhouette). Western frame + knot motif for these.
 const Portrait: React.FC<{side: 'eu' | 'east'; f: number; x: number; y: number; w: number; h: number; k: number; roar?: number; name?: number; w8?: Wounds;
-  pose?: DP | EP; children?: React.ReactNode}> = ({side, f, x, y, w, h, k, roar: rk = 0, name = 1, w8 = {}, pose, children}) => {
+  pose?: DP | EP; children?: React.ReactNode; kind?: Kind; art?: React.ReactNode}> = ({side, f, x, y, w, h, k, roar: rk = 0, name = 1, w8 = {}, pose, children, kind, art}) => {
   const id = 'pt' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   if (k <= 0) return null;
   const eu = side === 'eu', dx = (1 - k) * (eu ? -(x + w + 60) : 1920 - x + 60);
   const s = w / 1150;
+  if (kind && kind !== 'eu' && kind !== 'east') {
+    const [a, b] = TONE[kind];
+    return (
+      <g transform={`translate(${dx} 0)`}>
+        <defs>
+          <radialGradient id={`${id}g`} cx="0.5" cy="0.4" r="0.85"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></radialGradient>
+          <clipPath id={`${id}c`}><rect x={x} y={y} width={w} height={h} /></clipPath>
+        </defs>
+        <rect x={x} y={y} width={w} height={h} fill={`url(#${id}g)`} />
+        <g clipPath={`url(#${id}c)`}>
+          <g opacity={0.16}><OrnDefs /><Triquetra x={x + w / 2} y={y + h * 0.42} r={w * 0.42} look="carve" /></g>
+          {Array.from({length: 7}, (_, i) => <path key={i} d={`M${x + i * w / 5 - w * 0.3},${y + h} L${x + i * w / 5 + w * 0.1},${y}`} stroke={eu ? P1C : P2C} strokeWidth={14} opacity={0.08} />)}
+          <g transform={`translate(${x + w / 2} ${y + h * 0.46}) scale(${1 + 0.04 * rk})`}>{art ?? <g transform={`scale(${eu ? -3.2 : 3.2} 3.2)`}><Art kind={kind} f={f} /></g>}</g>
+          {children}
+        </g>
+        <OrnateFrame x={x} y={y} w={w} h={h} side="west" band={16} />
+        {name > 0 && <g opacity={name} transform={`translate(0 ${(1 - name) * 40})`}>
+          <rect x={x + 24} y={y + h - 118} width={w - 48} height={82} fill="#0b0807" opacity={0.82} stroke={eu ? P1C : P2C} strokeWidth={3} />
+          <GoldText x={x + w / 2} y={y + h - 60} size={44 * Math.min(1, w / 520)} spacing={1}>{NAME[kind]}</GoldText>
+        </g>}
+        <Badge x={eu ? x + 70 : x + w - 70} y={y + 50} p={eu ? 1 : 2} />
+      </g>
+    );
+  }
   return (
     <g transform={`translate(${dx} 0)`}>
       <defs>
@@ -487,37 +512,36 @@ const spinTicks = ([t0, t1]: P, N: number) => Array.from({length: N}, (_, j) => 
 const GX = 639, GY = 214, TW = 150, GAP = 14;
 const tileXY = (i: number): P => [GX + (i % 4) * (TW + GAP), GY + Math.floor(i / 4) * (TW + GAP)];
 
-const Shot4: React.FC<SceneProps> = ({f, subs, dur}) => {
-  const t = f / 30, D = dur / 30, B = s4beats(subs);
-  const ui = t >= B.sel - 0.15;
-  const cam = vcam(t, [[0, 960, 380, -260, 0, 8, 0], [B.slam, 960, 470, -60, -2, 4, 0], [B.b1, 980, 500, 20, -4, 3, 0], [B.sel, 900, 520, 110, 3, 2, 0], [D, 960, 520, 150, 0, 2, 0]], [[B.slam, 12]]);
-  const hype = seg(t, B.slam, B.slam + 0.4) * 0.6 + 0.4 * (flick(t, B.lock1, 0.8) + flick(t, B.lock2, 0.8) + flick(t, B.vs, 0.9));
-  // title slam, then it rides up out of the way
-  const tk = seg(t, B.slam - 0.3, B.slam), up = seg(t, B.b1 + 0.2, B.b1 + 0.7), tOut = 1 - seg(t, B.sel - 0.3, B.sel);
-  // roulette state
+// ------------------------------------------------------------------ the select screen (screen space, for VShot `over`): roulette locks p1 then p2, VS slam.
+// sel = when the UI fades in; lockAt = [P1 lock, P2 lock] (s). shadow: a fighter's shadow sweeps over the screen while its roulette spins.
+// art = puppets for the two portraits (non-dragon kinds; default = tile silhouette). Shot4 of vs01 calls it with eu / east.
+export const rouletteN = (p1: Kind, p2: Kind): P => { const a = ROSTER.indexOf(p1), b = ROSTER.indexOf(p2); return [24 + a, 12 + ((b - a + 12) % 12)]; };
+export const selectBeats = (sel: number, [lock1, lock2]: P) => ({s1: [sel + 0.3, lock1] as P, s2: [lock1 + 0.45, lock2] as P, lock1, lock2, vs: lock2 + 0.3});
+export {spinTicks};
+export const SelectScreen: React.FC<{f: number; t: number; sel: number; lockAt: P; p1: Kind; p2: Kind; shadow?: {p1?: 'necks'; p2?: 'wings'}; art?: [React.ReactNode?, React.ReactNode?]}> =
+  ({f, t, sel, lockAt, p1: k1, p2: k2, shadow = {}, art = []}) => {
+  if (t < sel - 0.15) return null;
+  const B = selectBeats(sel, lockAt), [N1, N2] = rouletteN(k1, k2), I1 = ROSTER.indexOf(k1), I2 = ROSTER.indexOf(k2);
+  const uiK = seg(t, sel - 0.15, sel + 0.2);
   const p1 = spinP(t, B.s1, N1), p2 = spinP(t, B.s2, N2);
   const locked1 = t >= B.lock1, locked2 = t >= B.lock2;
-  const cur1 = locked1 ? EU_I : Math.floor(p1) % 12, cur2 = locked2 ? EAST_I : (EU_I + Math.floor(p2)) % 12;
+  const cur1 = locked1 ? I1 : Math.floor(p1) % 12, cur2 = locked2 ? I2 : (I1 + Math.floor(p2)) % 12;
   const spinning2 = t >= B.s2[0];
   const hot = spinning2 ? cur2 : cur1;
-  const uiK = seg(t, B.sel - 0.15, B.sel + 0.2);
-  const [jx, jy] = jolt(t, [[B.slam, 16], [B.lock1, 10], [B.lock2, 10], [B.vs, 26]]);
   const vsK = seg(t, B.vs - 0.12, B.vs), vsBurst = seg(t, B.vs, B.vs + 0.5);
   const ghost = (k: Kind, side: 1 | 2) => (<g>
     <circle cx={side === 1 ? 300 : 1620} cy={470} r={230} fill={TONE[k][0]} opacity={0.55} filter="url(#softer)" />
     <g opacity={0.5} transform={`translate(${side === 1 ? 300 : 1620} 470) scale(${(side === 1) !== (k === 'east') ? -3.1 * artS(k) : 3.1 * artS(k)} ${3.1 * artS(k)})`}><Art kind={k} f={f} /></g>
   </g>);
   const lockK1 = seg(t, B.lock1, B.lock1 + 0.3), lockK2 = seg(t, B.lock2, B.lock2 + 0.3);
+  // shadow sweep: crosses the screen during its roulette, gone at the lock
+  const sw1 = shadow.p1 && !locked1 ? seg(t, B.s1[0] - 0.4, B.lock1) : 0, sw2 = shadow.p2 && !locked2 && spinning2 ? seg(t, B.s2[0] - 0.2, B.lock2) : 0;
+  const side = (kind: Kind, i: 0 | 1) => (kind === 'eu' || kind === 'east' ? {} : {kind, art: art[i]});
   return (
-    <VShot cam={cam} flash={flick(t, B.slam, 0.25) * 0.5 + flick(t, B.vs, 0.3) * 0.8} flashColor="#fff2d8" post={ui ? {blur: 7 * uiK, gray: 0.3 * uiK} : undefined}
-      over={<g transform={`translate(${jx} ${jy})`}>
-        <GD />
-        {tOut > 0 && <g opacity={tk * tOut} transform={`translate(960 ${lerp(420, 150, up)}) scale(${lerp(2.6, 1, tk) * lerp(1, 0.62, up)})`}>
-          <GoldText x={0} y={0} size={120} spacing={10}>ĐẤU TRƯỜNG</GoldText>
-          <GoldText x={0} y={118} size={92} spacing={14}>QUÁI VẬT</GoldText>
-        </g>}
-        {ui && <g opacity={uiK}>
+    <g opacity={uiK}>
           <rect width={1920} height={1080} fill="#06040a" opacity={0.55} />
+      {sw1 > 0 && <g opacity={0.6 * Math.sin(sw1 * Math.PI)} filter="url(#soft)"><g transform={`translate(${lerp(-500, 2400, sw1)} 620) scale(-9 9)`}><Art kind={k1} f={f} /></g></g>}
+      {sw2 > 0 && <g opacity={0.6 * Math.sin(sw2 * Math.PI)} filter="url(#soft)"><g transform={`translate(${lerp(2500, -500, sw2)} ${lerp(300, 520, sw2)}) scale(11)`}><Art kind={k2} f={f} /></g></g>}
           {/* header: spinning roulette wheel + title */}
           <g transform={`translate(600 128) rotate(${(spinning2 ? p2 : p1) * 30})`}>
             <circle r={30} fill="#1a1008" stroke="url(#hudGold)" strokeWidth={5} />
@@ -527,8 +551,8 @@ const Shot4: React.FC<SceneProps> = ({f, subs, dur}) => {
           {/* grid */}
           {ROSTER.map((k, i) => {
             const [x, y] = tileXY(i), isHot = i === hot && !(locked2 && t > B.vs);
-            const mark = (i === EU_I && locked1 ? 1 : i === EAST_I && locked2 ? 2 : undefined) as 1 | 2 | undefined;
-            const fl = i === EU_I ? flick(t, B.lock1, 0.3) : i === EAST_I ? flick(t, B.lock2, 0.3) : 0;
+            const mark = (i === I1 && locked1 ? 1 : i === I2 && locked2 ? 2 : undefined) as 1 | 2 | undefined;
+            const fl = i === I1 ? flick(t, B.lock1, 0.3) : i === I2 ? flick(t, B.lock2, 0.3) : 0;
             return <Tile key={i} kind={k} x={x} y={y} w={TW} f={f} hot={isHot && !mark ? (spinning2 ? 2 : 1) : undefined} mark={mark} flash={fl} dim={vsBurst * 0.5} />;
           })}
           {/* hovered name bar */}
@@ -543,8 +567,8 @@ const Shot4: React.FC<SceneProps> = ({f, subs, dur}) => {
           {!locked2 && <g><rect x={1360} y={120} width={520} height={740} fill="#060a14" opacity={0.75} /><OrnateFrame x={1360} y={120} w={520} h={740} side="east" band={16} />
             {spinning2 && ghost(ROSTER[cur2], 2)}<Badge x={1810} y={170} p={2} />
             {!spinning2 && <text x={1620} y={500} textAnchor="middle" fontFamily="Times New Roman" fontWeight={700} fontSize={160} fill="#2a4a7a" opacity={0.6}>?</text>}</g>}
-          <Portrait side="eu" f={f} x={40} y={120} w={520} h={740} k={lockK1} roar={flick(t, B.lock1 + 0.1, 1.2)} name={seg(t, B.lock1 + 0.2, B.lock1 + 0.45)} w8={woundsAt('eu', 4)} />
-          <Portrait side="east" f={f} x={1360} y={120} w={520} h={740} k={lockK2} roar={flick(t, B.lock2 + 0.1, 1.0)} name={seg(t, B.lock2 + 0.2, B.lock2 + 0.45)} w8={woundsAt('east', 4)} />
+          <Portrait {...side(k1, 0)} side="eu" f={f} x={40} y={120} w={520} h={740} k={lockK1} roar={flick(t, B.lock1 + 0.1, 1.2)} name={seg(t, B.lock1 + 0.2, B.lock1 + 0.45)} w8={woundsAt('eu', 4)} />
+          <Portrait {...side(k2, 1)} side="east" f={f} x={1360} y={120} w={520} h={740} k={lockK2} roar={flick(t, B.lock2 + 0.1, 1.0)} name={seg(t, B.lock2 + 0.2, B.lock2 + 0.45)} w8={woundsAt('east', 4)} />
           {locked1 && t < B.lock1 + 0.5 && <text x={300} y={250 + 40 * seg(t, B.lock1, B.lock1 + 0.5)} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={46} fill={P1C} stroke={INK} strokeWidth={6} paintOrder="stroke" opacity={1 - seg(t, B.lock1 + 0.3, B.lock1 + 0.5)}>ĐÃ CHỌN!</text>}
           {locked2 && t < B.lock2 + 0.5 && <text x={1620} y={250 + 40 * seg(t, B.lock2, B.lock2 + 0.5)} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={46} fill={P2C} stroke={INK} strokeWidth={6} paintOrder="stroke" opacity={1 - seg(t, B.lock2 + 0.3, B.lock2 + 0.5)}>ĐÃ CHỌN!</text>}
           {/* VS slam over the grid */}
@@ -552,7 +576,27 @@ const Shot4: React.FC<SceneProps> = ({f, subs, dur}) => {
             {Array.from({length: 18}, (_, i) => { const a = (i / 18) * Math.PI * 2; return <path key={i} d={`M${960 + Math.cos(a) * 120},${450 + Math.sin(a) * 120} L${960 + Math.cos(a) * (200 + 500 * vsBurst)},${450 + Math.sin(a) * (200 + 500 * vsBurst)}`} stroke={i % 2 ? P1C : P2C} strokeWidth={10} opacity={0.8 * (1 - vsBurst)} />; })}
             <VsMark x={960} y={430} s={lerp(3, 1.15, vsK)} k={vsK} />
           </g>}
+        </g>
+  );
+};
+
+const Shot4: React.FC<SceneProps> = ({f, subs, dur}) => {
+  const t = f / 30, D = dur / 30, B = s4beats(subs);
+  const ui = t >= B.sel - 0.15, uiK = seg(t, B.sel - 0.15, B.sel + 0.2);
+  const cam = vcam(t, [[0, 960, 380, -260, 0, 8, 0], [B.slam, 960, 470, -60, -2, 4, 0], [B.b1, 980, 500, 20, -4, 3, 0], [B.sel, 900, 520, 110, 3, 2, 0], [D, 960, 520, 150, 0, 2, 0]], [[B.slam, 12]]);
+  const hype = seg(t, B.slam, B.slam + 0.4) * 0.6 + 0.4 * (flick(t, B.lock1, 0.8) + flick(t, B.lock2, 0.8) + flick(t, B.vs, 0.9));
+  // title slam, then it rides up out of the way
+  const tk = seg(t, B.slam - 0.3, B.slam), up = seg(t, B.b1 + 0.2, B.b1 + 0.7), tOut = 1 - seg(t, B.sel - 0.3, B.sel);
+  const [jx, jy] = jolt(t, [[B.slam, 16], [B.lock1, 10], [B.lock2, 10], [B.vs, 26]]);
+  return (
+    <VShot cam={cam} flash={flick(t, B.slam, 0.25) * 0.5 + flick(t, B.vs, 0.3) * 0.8} flashColor="#fff2d8" post={ui ? {blur: 7 * uiK, gray: 0.3 * uiK} : undefined}
+      over={<g transform={`translate(${jx} ${jy})`}>
+        <GD />
+        {tOut > 0 && <g opacity={tk * tOut} transform={`translate(960 ${lerp(420, 150, up)}) scale(${lerp(2.6, 1, tk) * lerp(1, 0.62, up)})`}>
+          <GoldText x={0} y={0} size={120} spacing={10}>ĐẤU TRƯỜNG</GoldText>
+          <GoldText x={0} y={118} size={92} spacing={14}>QUÁI VẬT</GoldText>
         </g>}
+        <SelectScreen f={f} t={t} sel={B.sel} lockAt={[B.lock1, B.lock2]} p1="eu" p2="east" />
       </g>}>
       <ArenaSet f={f} t={t} cam={cam} hype={Math.min(1, hype)} marks={seg(t, B.b1 + 0.1, B.b1 + 0.5) * (1 - uiK)} />
       <Plane z={260} blur={6}>{[0, 1].map((i) => <ellipse key={i} cx={lerp(i ? 2300 : -400, i ? -500 : 2300, seg(t, 0, B.sel))} cy={i ? 960 : 120} rx={520} ry={150} fill="#f0d8c8" opacity={0.5 * (1 - seg(t, B.slam, B.b1))} />)}</Plane>

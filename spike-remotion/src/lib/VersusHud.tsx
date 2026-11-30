@@ -9,7 +9,7 @@ import {Dragon, stand} from '../chars/Dragon';
 import {EastDragonP, eastPose, eastHead} from '../chars/EastDragonVS';
 import {place} from '../scenes/types';
 import {EAST_K} from './Combat';
-import {OrnateFrame, KnotBand, MeanderBand, RuneBand, Triquetra, DrumSun, OrnDefs} from './Ornament';
+import {OrnateFrame, KnotBand, MeanderBand, RuneBand, Triquetra, DrumSun, OrnDefs, Side} from './Ornament';
 
 const GOLD = '#f6e2a8', TNR = 'Times New Roman';
 export const VS_STATS_LABELS = ['Sức mạnh thể chất', 'Phòng thủ', 'Cơ động', 'Tấn công', 'Trí tuệ', 'Năng lực siêu nhiên', 'Sức tàn phá'];
@@ -55,6 +55,32 @@ export const EastEmblem: React.FC<{x: number; y: number; r: number}> = ({x, y, r
   </g>
 );
 
+// vs02 emblems: three snake heads on long necks (centre one gold-rimmed = the immortal head); winged sun disc
+export const HydraEmblem: React.FC<{x: number; y: number; r: number}> = ({x, y, r}) => (
+  <g transform={`translate(${x} ${y}) scale(${r / 100})`}>
+    <circle r={100} fill="#1e4a22" stroke="url(#hudGold)" strokeWidth={10} />
+    {[-1, 1].map((d) => <g key={d} transform={`scale(${d} 1)`}>
+      <path d="M-6,70 C-20,30 -64,20 -52,-30" stroke="url(#hudGold)" strokeWidth={16} fill="none" strokeLinecap="round" />
+      <path d="M-52,-30 C-70,-34 -78,-50 -66,-60 C-54,-66 -38,-56 -40,-40 Z" fill="url(#hudGold)" stroke={INK} strokeWidth={3} />
+    </g>)}
+    <path d="M0,70 L0,-34" stroke="url(#hudGold)" strokeWidth={18} strokeLinecap="round" />
+    <path d="M-16,-36 C-18,-60 18,-60 16,-36 L8,-24 L-8,-24 Z" fill="#fff4c8" stroke="#e8a020" strokeWidth={5} />
+    <circle cx={-6} cy={-44} r={3.5} fill={INK} /><circle cx={6} cy={-44} r={3.5} fill={INK} />
+  </g>
+);
+export const PhoenixEmblem: React.FC<{x: number; y: number; r: number}> = ({x, y, r}) => (
+  <g transform={`translate(${x} ${y}) scale(${r / 100})`}>
+    <circle r={100} fill="#8a2a10" stroke="url(#hudGold)" strokeWidth={10} />
+    {[-1, 1].map((d) => <path key={d} transform={`scale(${d} 1)`} d="M-26,-6 C-50,-30 -76,-34 -90,-22 C-74,-20 -70,-10 -78,0 C-62,-6 -54,2 -58,14 C-44,4 -34,8 -26,16 Z" fill="url(#hudGold)" stroke={INK} strokeWidth={3} />)}
+    <circle cy={-2} r={28} fill="url(#hudGold)" stroke={INK} strokeWidth={3} />
+    <circle cy={-2} r={16} fill="#ffd27a" stroke="#a8541c" strokeWidth={3} />
+    {[-1, 0, 1].map((i) => <path key={i} d={`M${i * 12},30 C${i * 18},50 ${i * 26 - 6},64 ${i * 30},80`} stroke="url(#hudGold)" strokeWidth={8} fill="none" strokeLinecap="round" />)}
+  </g>
+);
+// one side of a match-up for the HUD: label under the emblem (Scoreboard, VoteIcons, Verdict)
+export type VsSide = {label: string; emblem: React.FC<{x: number; y: number; r: number}>; color?: string};
+const DEF_SIDES: [VsSide, VsSide] = [{label: 'CHÂU ÂU', emblem: EuEmblem, color: '#e8c890'}, {label: 'P. ĐÔNG', emblem: EastEmblem, color: '#a8e0c8'}];
+
 // ------------------------------------------------------------------ two stat cards side by side; bars fill row by row (both cards together),
 // then the higher bar of each row glows. hl = [row, from s, to s][] highlights rows on both cards while narrated.
 // fills = second each row starts filling (default 0.4 + 0.6 i). Cards are scaled 0.74 (top y=50, bottom ~880: clear of subtitles).
@@ -92,14 +118,22 @@ export const TwoCards: React.FC<{t: number; fills?: number[]; hl?: [number, numb
 };
 
 // ------------------------------------------------------------------ full-screen round title (gold engraving, terrain icon)
-export type RoundIcon = 'sky' | 'ground' | 'sea' | 'storm';
+export type RoundIcon = 'sky' | 'ground' | 'sea' | 'storm' | 'plains' | 'swamp' | 'poison' | 'ash' | 'dawn';
 const ICON: Record<RoundIcon, React.ReactNode> = {
   sky: <g><path d="M-70,30 C-90,30 -90,0 -66,-4 C-64,-34 -24,-40 -10,-16 C4,-40 50,-34 50,-4 C80,-4 84,30 56,30 Z" /><path d="M-30,-40 C-10,-70 30,-74 60,-60 C40,-56 26,-46 20,-30 C10,-40 -10,-44 -30,-40 Z" /></g>,
   ground: <g><path d="M-90,50 L-50,-30 L-30,0 L0,-70 L30,-10 L50,-40 L90,50 Z" /><path d="M-10,-50 L0,-70 L12,-46 Z" fill="#fff4c8" /></g>,
   sea: <g><path d="M-90,0 C-60,-40 -30,-40 -10,-10 C10,20 40,20 60,-10 C70,-26 80,-30 90,-28 L90,50 L-90,50 Z" /><path d="M-30,-34 C-10,-60 30,-64 40,-40 C20,-50 0,-44 -10,-24 Z" /></g>,
+  plains: <g><path d="M-90,50 C-60,22 -30,14 0,18 C34,22 64,30 90,50 Z" /><path d="M-62,20 L-62,-8 M-40,14 L-40,-12 M-18,12 L-18,-14 M-66,-2 L-14,-8 M-66,8 L-14,2" stroke="url(#hudGold)" strokeWidth={6} strokeLinecap="round" />
+    <path d="M14,16 C14,0 22,-8 40,-8 L62,-8 C70,-8 74,-14 74,-22 L84,-18 C82,-8 80,0 76,4 L76,18 L68,18 L66,6 L28,6 L26,18 L18,18 Z" /><path d="M72,-20 C66,-30 62,-34 54,-34 M78,-20 C82,-32 86,-34 92,-32" fill="none" stroke="url(#hudGold)" strokeWidth={5} strokeLinecap="round" />
+    {[-80, 4, 88].map((x, i) => <path key={i} d={`M${x - 10},48 L${x - 6},28 L${x},46 L${x + 4},24 L${x + 8},46 L${x + 12},30 L${x + 14},48 Z`} />)}</g>,
+  swamp: <g><path d="M-90,30 C-60,20 -30,40 0,30 C30,20 60,40 90,30 L90,50 L-90,50 Z" />{[-50, -30, 20, 44, 62].map((x, i) => <g key={i}><path d={`M${x},30 L${x + (i % 2 ? 4 : -4)},${-50 + i * 6}`} strokeWidth={6} stroke="url(#hudGold)" /><ellipse cx={x + (i % 2 ? 4 : -4)} cy={-56 + i * 6} rx={6} ry={16} /></g>)}<path d="M-20,30 C-24,10 -10,-6 4,-2 C-4,6 -6,18 -2,30 Z" /></g>,
+  poison: <g><path d="M-80,40 C-90,0 -50,-20 -20,-6 C10,8 40,-6 30,-30 C20,-50 -10,-44 -10,-24 C-10,-10 10,-8 14,-20" fill="none" stroke="url(#hudGold)" strokeWidth={14} strokeLinecap="round" /><path d="M-70,60 C-30,40 30,70 80,44" fill="none" stroke="url(#hudGold)" strokeWidth={10} strokeLinecap="round" /><circle cx={50} cy={-40} r={10} /><circle cx={70} cy={-10} r={7} /></g>,
+  ash: <g><path d="M-80,50 C-60,20 -30,12 0,12 C30,12 60,20 80,50 Z" /><path d="M0,10 C-30,-10 -26,-40 -6,-56 C-10,-36 6,-36 4,-56 C26,-36 30,-10 0,10 Z" /><path d="M0,0 C-10,-12 -8,-24 0,-32 C8,-24 10,-12 0,0 Z" fill="#fff4c8" /></g>,
+  dawn: <g><circle cx={0} cy={10} r={36} /><path d="M-90,50 L-40,-10 L-10,20 L30,-30 L90,50 Z" />{Array.from({length: 7}, (_, i) => { const a = Math.PI * (1.08 + i * 0.14); return <path key={i} d={`M${Math.cos(a) * 46},${10 + Math.sin(a) * 46} L${Math.cos(a) * 74},${10 + Math.sin(a) * 74}`} stroke="url(#hudGold)" strokeWidth={7} strokeLinecap="round" />; })}</g>,
   storm: <g><path d="M-80,0 C-100,0 -100,-30 -76,-34 C-74,-64 -34,-70 -20,-46 C-6,-70 40,-64 40,-34 C70,-34 74,0 46,0 Z" /><path d="M-6,0 L-30,50 L-6,44 L-20,86 L24,22 L0,28 L14,0 Z" /></g>,
 };
-export const RoundTitle: React.FC<{n: number; name: string; icon: RoundIcon; t: number}> = ({n, name, icon, t}) => {
+// side 'west' (vs02): western frame, knot motif on both sides instead of the Đông Sơn drum
+export const RoundTitle: React.FC<{n: number; name: string; icon: RoundIcon; t: number; side?: Side}> = ({n, name, icon, t, side = 'mix'}) => {
   const k = pop(t, 0), m = pop(t, 0.15), shine = seg(t, 0.5, 1.3);
   const id = 'rt' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
@@ -111,8 +145,8 @@ export const RoundTitle: React.FC<{n: number; name: string; icon: RoundIcon; t: 
       </defs>
       <rect width={1920} height={1080} fill={`url(#${id}bg)`} />
       {Array.from({length: 24}, (_, i) => <line key={i} x1={960} y1={330} x2={960 + Math.cos(i / 24 * Math.PI * 2) * 1400} y2={330 + Math.sin(i / 24 * Math.PI * 2) * 1400} stroke="#e8b44a" strokeWidth={i % 2 ? 2 : 6} opacity={0.06 * k} />)}
-      <OrnateFrame x={60} y={60} w={1800} h={960} side="mix" band={30} k={k} />
-      <g opacity={m * 0.9}><Triquetra x={470} y={505} r={44} /><DrumSun x={1450} y={505} r={48} spin={t * 0.2} /></g>
+      <OrnateFrame x={60} y={60} w={1800} h={960} side={side} band={30} k={k} />
+      <g opacity={m * 0.9}><Triquetra x={470} y={505} r={44} />{side === 'west' ? <Triquetra x={1450} y={505} r={44} /> : <DrumSun x={1450} y={505} r={48} spin={t * 0.2} />}</g>
       <g opacity={m} transform={`translate(960 290) scale(${lerp(1.5, 1, m) * 0.92}) rotate(${(1 - m) * -30})`}>
         <circle r={130} fill="#1a0e08" stroke="url(#hudGold)" strokeWidth={10} />
         <circle r={112} fill="none" stroke="#8a5a1c" strokeWidth={3} strokeDasharray="6 8" />
@@ -133,7 +167,9 @@ export const RoundTitle: React.FC<{n: number; name: string; icon: RoundIcon; t: 
 
 // ------------------------------------------------------------------ top-right score tally (clear of the centred header at y~34).
 // bump = [side, time]: before `time` that side shows one less, then pops +1 with a glow.
-export const Scoreboard: React.FC<{eu: number; east: number; t: number; bump?: ['eu' | 'east', number]; x?: number; y?: number}> = ({eu, east, t, bump, x = 1470, y = 22}) => {
+// sides: labels + emblems of the two fighters (default vs01: CHÂU ÂU / P. ĐÔNG). eu / east = left / right score.
+export const Scoreboard: React.FC<{eu: number; east: number; t: number; bump?: ['eu' | 'east', number]; x?: number; y?: number; sides?: [VsSide, VsSide]}> = ({eu, east, t, bump, x = 1470, y = 22, sides = DEF_SIDES}) => {
+  const [L, R] = sides;
   const b = bump ? seg(t, bump[1], bump[1] + 0.35) : 1, before = bump && t < bump[1];
   const shown = {eu: bump?.[0] === 'eu' && before ? eu - 1 : eu, east: bump?.[0] === 'east' && before ? east - 1 : east};
   const num = (side: 'eu' | 'east', cx: number) => {
@@ -151,13 +187,13 @@ export const Scoreboard: React.FC<{eu: number; east: number; t: number; bump?: [
       <rect x={x} y={y} width={420} height={86} rx={14} fill="#0b0807" opacity={0.72} stroke="url(#hudGold)" strokeWidth={3} />
       <OrnDefs />
       <KnotBand x={x + 14} y={y + 92} w={190} h={14} /><MeanderBand x={x + 216} y={y + 92} w={190} h={14} />
-      <EuEmblem x={x + 46} y={y + 36} r={26} />
-      <text x={x + 46} y={y + 79} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={13} fill="#e8c890" letterSpacing={1}>CHÂU ÂU</text>
+      <L.emblem x={x + 46} y={y + 36} r={26} />
+      <text x={x + 46} y={y + 79} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={13} fill={L.color ?? '#e8c890'} letterSpacing={1}>{L.label}</text>
       {num('eu', x + 150)}
       <text x={x + 210} y={y + 58} textAnchor="middle" fontFamily={TNR} fontWeight={700} fontSize={44} fill={GOLD}>–</text>
       {num('east', x + 270)}
-      <EastEmblem x={x + 374} y={y + 36} r={26} />
-      <text x={x + 374} y={y + 79} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={13} fill="#a8e0c8" letterSpacing={1}>P. ĐÔNG</text>
+      <R.emblem x={x + 374} y={y + 36} r={26} />
+      <text x={x + 374} y={y + 79} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={13} fill={R.color ?? '#a8e0c8'} letterSpacing={1}>{R.label}</text>
     </g>
   );
 };
@@ -193,7 +229,8 @@ export const MiniStat: React.FC<{label: string; from: number; to: number; t: num
 };
 
 // ------------------------------------------------------------------ two vote buttons for the closing question (centred, above subtitles)
-export const VoteIcons: React.FC<{t: number; labels?: [string, string]; y?: number}> = ({t, labels = ['RỒNG CHÂU ÂU', 'RỒNG PHƯƠNG ĐÔNG'], y = 560}) => (
+// sides (vs02): emblems from sides, western frames on both
+export const VoteIcons: React.FC<{t: number; labels?: [string, string]; y?: number; sides?: [VsSide, VsSide]}> = ({t, labels = ['RỒNG CHÂU ÂU', 'RỒNG PHƯƠNG ĐÔNG'], y = 560, sides}) => (
   <g>
     <HudDefs />
     {[0, 1].map((i) => {
@@ -201,8 +238,8 @@ export const VoteIcons: React.FC<{t: number; labels?: [string, string]; y?: numb
       return k > 0 && (
         <g key={i} opacity={k} transform={`translate(${x} ${y}) scale(${(0.6 + 0.4 * k) * beat})`}>
           <circle r={190} fill="#0b0807" opacity={0.6} />
-          <OrnateFrame x={-215} y={-230} w={430} h={460} side={i ? 'east' : 'west'} band={18} />
-          {i ? <EastEmblem x={0} y={-20} r={130} /> : <EuEmblem x={0} y={-20} r={130} />}
+          <OrnateFrame x={-215} y={-230} w={430} h={460} side={i && !sides ? 'east' : 'west'} band={18} />
+          {sides ? React.createElement(sides[i].emblem, {x: 0, y: -20, r: 130}) : i ? <EastEmblem x={0} y={-20} r={130} /> : <EuEmblem x={0} y={-20} r={130} />}
           <circle cx={120} cy={-130} r={40} fill="url(#hudGold)" stroke={INK} strokeWidth={4} />
           <text x={120} y={-116} textAnchor="middle" fontFamily={TNR} fontWeight={700} fontSize={44} fill={INK}>{i ? 'B' : 'A'}</text>
           <text x={0} y={175} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={40} letterSpacing={3} fill={GOLD} stroke={INK} strokeWidth={6} paintOrder="stroke">{labels[i]}</text>
@@ -222,32 +259,37 @@ export const Crown: React.FC<{x: number; y: number; s?: number; k?: number}> = (
     {[-40, 0, 40].map((cx, i) => <circle key={`g${i}`} cx={cx} cy={35} r={7} fill={i === 1 ? '#c8302a' : '#2a8a6a'} stroke={INK} strokeWidth={2} />)}
   </g>
 );
-export const Verdict: React.FC<{winner: 'eu' | 'east'; t: number; f: number; score?: [number, number]; line?: string}> =
-  ({winner, t, f, score = [1, 3], line = 'Rồng châu Âu chỉ lật kèo nếu: đánh trên đất khô xa nước, và phá xích mộc ngay từ đầu'}) => {
+// vs02+: fighters = the two puppets (left, right; drawn as given, loser dimmed), crownAt = crown spot over the winner,
+// labels = full names, sides = emblems, frame = 'west'. Without fighters it draws the vs01 dragons exactly as before.
+export const Verdict: React.FC<{winner: 'eu' | 'east'; t: number; f: number; score?: [number, number]; line?: string;
+  fighters?: [React.ReactNode, React.ReactNode]; crownAt?: [number, number]; labels?: [string, string]; sides?: [VsSide, VsSide]}> =
+  ({winner, t, f, score = [1, 3], line = 'Rồng châu Âu chỉ lật kèo nếu: đánh trên đất khô xa nước, và phá xích mộc ngay từ đầu', fighters, crownAt, labels = ['RỒNG CHÂU ÂU', 'RỒNG PHƯƠNG ĐÔNG'], sides}) => {
   const a = pop(t, 0), sc = pop(t, 0.4), cr = seg(t, 1.0, 1.5), ln = pop(t, 1.8);
   const S = 0.5, eW = winner === 'eu', drop = (1 - cr) * -300 + Math.sin(cr * Math.PI) * 20;
   const ep = eastPose('swim', f, {wave: 0.6}), [hx, hy] = place(eastHead(ep), 1400, 520, S * EAST_K, true);
   const euX = 470, euY = 560;
+  const [cx, cy] = crownAt ?? (eW ? [euX - 80, 260] : [hx, hy - 150]), rayX = crownAt ? cx : eW ? euX : hx, rayY = crownAt ? cy + 40 : eW ? 300 : hy;
+  const dim = {filter: 'brightness(0.5) saturate(0.6)'};
   return (
     <g>
       <HudDefs />
       <defs><radialGradient id="vdBg" cx="0.5" cy="0.4" r="0.8"><stop offset="0" stopColor="#3a2a14" /><stop offset="1" stopColor="#070504" /></radialGradient></defs>
       <rect width={1920} height={1080} fill="url(#vdBg)" />
-      <OrnateFrame x={28} y={28} w={1864} h={1024} side="mix" band={24} k={a * 0.85} />
-      {Array.from({length: 18}, (_, i) => <path key={i} d={`M${eW ? euX : hx},${eW ? 300 : hy} L${(eW ? euX : hx) + Math.cos(i / 18 * Math.PI * 2 + t * 0.2) * 1600},${(eW ? 300 : hy) + Math.sin(i / 18 * Math.PI * 2 + t * 0.2) * 1600} L${(eW ? euX : hx) + Math.cos(i / 18 * Math.PI * 2 + t * 0.2 + 0.08) * 1600},${(eW ? 300 : hy) + Math.sin(i / 18 * Math.PI * 2 + t * 0.2 + 0.08) * 1600} Z`} fill="#ffd27a" opacity={0.07 * sc} />)}
-      <g opacity={a}>
+      <OrnateFrame x={28} y={28} w={1864} h={1024} side={fighters ? 'west' : 'mix'} band={24} k={a * 0.85} />
+      {Array.from({length: 18}, (_, i) => <path key={i} d={`M${rayX},${rayY} L${rayX + Math.cos(i / 18 * Math.PI * 2 + t * 0.2) * 1600},${rayY + Math.sin(i / 18 * Math.PI * 2 + t * 0.2) * 1600} L${rayX + Math.cos(i / 18 * Math.PI * 2 + t * 0.2 + 0.08) * 1600},${rayY + Math.sin(i / 18 * Math.PI * 2 + t * 0.2 + 0.08) * 1600} Z`} fill="#ffd27a" opacity={0.07 * sc} />)}
+      {fighters ? <g opacity={a}><g style={eW ? undefined : dim}>{fighters[0]}</g><g style={eW ? dim : undefined}>{fighters[1]}</g></g> : <g opacity={a}>
         <g transform={`translate(${euX} ${euY}) scale(${-S} ${S})`} style={{filter: eW ? undefined : 'brightness(0.5) saturate(0.6)'}}><Dragon pose={stand(f)} ink="sketch" detail /></g>
         <g transform={`translate(1400 520) scale(${-S * EAST_K} ${S * EAST_K})`} style={{filter: eW ? 'brightness(0.5) saturate(0.6)' : undefined}}><EastDragonP pose={ep} palette="azure-gold" ink="sketch" detail /></g>
-      </g>
-      {cr > 0 && <Crown x={eW ? euX - 80 : hx} y={(eW ? 260 : hy - 150) + drop} s={0.9} k={cr} />}
+      </g>}
+      {cr > 0 && <Crown x={cx} y={cy + drop} s={0.9} k={cr} />}
       <g opacity={sc} transform={`translate(960 160) scale(${1.4 - 0.4 * sc})`}>
         <GoldText x={-190} y={30} size={110} spacing={0}>{`${score[0]}`}</GoldText>
         <GoldText x={0} y={22} size={90} spacing={0}>–</GoldText>
         <GoldText x={190} y={30} size={110} spacing={0}>{`${score[1]}`}</GoldText>
-        <EuEmblem x={-340} y={-8} r={50} /><EastEmblem x={340} y={-8} r={50} />
+        {sides ? <>{React.createElement(sides[0].emblem, {x: -340, y: -8, r: 50})}{React.createElement(sides[1].emblem, {x: 340, y: -8, r: 50})}</> : <><EuEmblem x={-340} y={-8} r={50} /><EastEmblem x={340} y={-8} r={50} /></>}
       </g>
       <g opacity={ln}>
-        <GoldText x={960} y={790} size={64} spacing={4}>{`CHIẾN THẮNG: ${eW ? 'RỒNG CHÂU ÂU' : 'RỒNG PHƯƠNG ĐÔNG'}`}</GoldText>
+        <GoldText x={960} y={790} size={64} spacing={4}>{`CHIẾN THẮNG: ${labels[eW ? 0 : 1]}`}</GoldText>
         <text x={960} y={858} textAnchor="middle" fontFamily="Arial" fontWeight={700} fontSize={32} fill="#e8d8b0" stroke={INK} strokeWidth={5} paintOrder="stroke">{line}</text>
       </g>
       {Array.from({length: 30}, (_, i) => <circle key={i} cx={rnd(i) * 1920} cy={1080 - ((rnd(i + 1) * 1100 + f * (1 + rnd(i + 2))) % 1100)} r={2 + rnd(i + 3) * 3} fill="#ffd27a" opacity={0.5} />)}

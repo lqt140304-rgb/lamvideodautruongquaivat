@@ -3,9 +3,10 @@
 import React from 'react';
 import {Cue} from '../episode';
 import {SceneProps} from '../scenes/types';
+import * as Open from './scenes/Open';
 
 type Part = {SCENES: Record<number, React.FC<SceneProps>>; CUES: Record<number, Cue[]>};
-export const PARTS: Part[] = [];
+export const PARTS: Part[] = [Open];
 export const SFX: Record<number, Cue[]> = Object.assign({}, ...PARTS.map((p) => p.CUES));
 
 const r = (a: number, b: number) => Array.from({length: b - a + 1}, (_, i) => a + i);
