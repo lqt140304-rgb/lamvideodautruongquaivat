@@ -50,3 +50,5 @@
 - Đòn nặng = dừng hình + rung + 1 hiệu ứng theo loại đòn + tiếng đòn PUNCH (không SOFTEN) + sub_thump tổng hợp bằng ffmpeg. Thanh máu bị bỏ theo ý người dùng.
 - Ảnh "trước" để so pixel có thể bị lỗi vẽ ngẫu nhiên: luôn so với `out/base/` gốc và chụp lại 2 lần trước khi kết luận có thay đổi.
 - Studio giật chủ yếu do React dev-mode trên 4–9 nghìn node SVG mỗi khung, không phải filter. Mây `Puff` (~54 node/đám) là thủ phạm lớn nhất; memo hình mây theo toạ độ cục bộ nâng S73 từ 10 lên ~16 fps. Render bản cuối không bị ảnh hưởng.
+- Render vs01 (17.048 khung): mặc định Chrome vẽ bằng CPU (~1,3 s/khung, ~4 giờ). `--gl=angle` dùng card RTX 3050: ~0,13 s/khung, cả video ~37 phút, hình giống hệt (chỉ lệch khử răng cưa). Chạy 2 tiến trình song song CHẬM hơn (card 6 GB đầy bộ nhớ) → render 1 tiến trình.
+- Từng phần: `h264-mkv` + `pcm-16` (tiếng không nén) rồi ghép `-c:v copy`, nén AAC một lần → chỗ nối không hở tiếng. Tiếng trộn chạm 0 dB ở đòn nặng → khi nén thêm `alimiter=limit=0.79` (đỉnh -1,4 dB, độ to trung bình không đổi). Script: `spike-remotion/render_vs01.sh`.

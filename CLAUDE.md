@@ -8,6 +8,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 
 ## Luật cứng
 - KHÔNG chạy `remotion render`, cả video lẫn chỉ tiếng, khi người dùng chưa duyệt.
+  - Render luôn thêm `--gl=angle` (dùng card đồ hoạ: nhanh ~10 lần so với mặc định, hình giống hệt).
   - Người dùng tự xem trong Studio: `cd D:\lamvideoquaivat\spike-remotion; npx remotion studio src/index.ts`
   - Khi đã duyệt, render từng phần bằng `--frame-range`, rồi ghép bằng ffmpeg `-f concat -c copy`. Không quay màn hình Studio.
 - KHÔNG đọc hay in `D:\lamvideoquaivat\.env` (khoá ElevenLabs). `src/eleven.py` tự đọc file này.
