@@ -17,7 +17,9 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - Không tạo lại giọng đọc đã có; giọng mới chỉ tạo cho câu mới. Tiếng động và nhạc: mỗi file chỉ tạo 1 lần.
   - Các lệnh này đều bỏ qua file đã tồn tại.
 - Không cài thêm npm. Đã có: `remotion`, `@remotion/noise`, `@remotion/transitions`, đều bản 4.0.300. Không nâng cấp Remotion.
-- Không phải git repo: không commit.
+- Git repo CỤC BỘ (nhánh `main`, không có remote, không push đi đâu). `.gitignore` đã loại `.env`, `node_modules`, `out/`, `sfx_raw/`.
+  - Có thể có 2 phiên Claude (2 tài khoản) cùng làm: trước khi sửa, xem `git status` / `git log -5`; chia việc theo file, không sửa file phiên kia đang sửa.
+  - Commit sau mỗi phần việc xong, message ngắn bằng tiếng Việt không dấu hoặc tiếng Anh. Không `reset --hard`, không `stash`, không viết lại lịch sử.
 - Chạy Python với `PYTHONIOENCODING=utf-8`.
 
 ## Quy trình một tập
