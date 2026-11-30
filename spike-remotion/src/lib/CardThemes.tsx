@@ -72,7 +72,8 @@ const Body: React.FC<CardProps & {look: Look; bar: (v: number, k: number, BW: nu
 // --------------------------------------------------------------- HYDRA · "Bia đá đầm lầy"
 const SnakeHead: React.FC<{x: number; y: number; a: number; s?: number; gold?: boolean; open?: number; f?: number}> = ({x, y, a, s = 1, gold, open = 0.3, f = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${a + 6 * Math.sin(f / 9 + x)}) scale(${s})`}>
-    <path d={`M-6,-14 C14,-20 34,-14 44,-${4 + 8 * open} L22,-2 L44,${4 + 8 * open} C34,14 14,20 -6,14 Z`} fill={gold ? '#e8b84a' : '#4f8a2c'} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+    <path d={`M-6,-14 C14,-20 34,-14 44,-${4 + 8 * open} L22,-2 L44,${4 + 8 * open} C34,14 14,20 -6,14 Z`} fill={gold ? '#e8b84a' : '#4f8a2c'} stroke={INK} strokeWidth={4.4} strokeLinejoin="round" />
+    <path d="M-5,11 Q9,13 25,8 Q14,17 -5,14Z" fill={INK} />
     {open > 0.4 && <path d={`M22,-2 L44,-${4 + 8 * open} L44,${4 + 8 * open} Z`} fill="#7a1a1a" />}
     <circle cx={16} cy={-7} r={3.6} fill={gold ? '#fff4c8' : '#e8f070'} stroke={INK} strokeWidth={1.5} />
   </g>
@@ -96,7 +97,7 @@ const HydraRim: React.FC<{id: string; t: number; f: number}> = ({id, t, f}) => {
       <path d={`M${X0 + 80},0 L${X0 + 120},70 L${X0 + 96},130 M${-X0 - 60},${CH} L${-X0 - 110},${CH - 90} L${-X0 - 80},${CH - 150} M${X0},560 L${X0 + 30},590`} stroke="#1a2216" strokeWidth={4} fill="none" />
       {Array.from({length: 14}, (_, i) => <ellipse key={i} cx={X0 + 30 + i * 58} cy={CH - 18 - rnd(i) * 14} rx={40 + rnd(i + 3) * 20} ry={16 + rnd(i + 5) * 10} fill={i % 2 ? '#4a7a2a' : '#5e8e34'} opacity={0.85} />)}
       {/* coiled snake body around the slab */}
-      <rect x={X0 + 6} y={6} width={CW - 12} height={CH - 12} rx={30} fill="none" stroke={INK} strokeWidth={40} />
+      <rect x={X0 + 6} y={6} width={CW - 12} height={CH - 12} rx={30} fill="none" stroke={INK} strokeWidth={43} />
       <rect x={X0 + 6} y={6} width={CW - 12} height={CH - 12} rx={30} fill="none" stroke={`url(#${id}sc)`} strokeWidth={32} />
       <rect x={X0 + 6} y={6} width={CW - 12} height={CH - 12} rx={30} fill="none" stroke="#a8d870" strokeWidth={3} opacity={0.5} transform="translate(0 -9)" />
       {/* the coil crosses itself at two corners */}
@@ -168,11 +169,12 @@ const PhoenixRim: React.FC<{id: string; t: number; f: number}> = ({id, t, f}) =>
         {Array.from({length: 6}, (_, j) => <Feather key={j} x={0} y={0} a={20 + j * 14} l={170 - j * 12} c={j % 2 ? '#f07a1a' : '#c62028'} f={f} seed={j + d * 9} />)}
         {Array.from({length: 4}, (_, j) => <Feather key={`g${j}`} x={0} y={0} a={30 + j * 16} l={90} c="#f2c230" f={f} seed={j + 30} />)}
       </g>)}
-      <rect x={X0} y={0} width={CW} height={CH} rx={20} fill={`url(#${id}bg)`} stroke="#3a1a0a" strokeWidth={6} />
+      <rect x={X0} y={0} width={CW} height={CH} rx={20} fill={`url(#${id}bg)`} stroke="#3a1a0a" strokeWidth={8} />
       <rect x={X0} y={0} width={CW} height={CH} rx={20} fill={`url(#${id}tx)`} />
       {/* sun rays from the top of the slab */}
       <g opacity={0.35} clipPath={`url(#${id}cl)`}>{Array.from({length: 13}, (_, i) => { const a = (Math.PI * (i + 0.5)) / 13; return <path key={i} d={`M0,0 L${Math.cos(a - 0.04) * 1300},${Math.sin(a - 0.04) * 1300} L${Math.cos(a + 0.04) * 1300},${Math.sin(a + 0.04) * 1300} Z`} fill="#ffe8a0" />; })}</g>
-      <rect x={X0 + 16} y={16} width={CW - 32} height={CH - 32} rx={12} fill="none" stroke="#f2c230" strokeWidth={4} />
+      <rect x={X0 + 16} y={16} width={CW - 32} height={CH - 32} rx={12} fill="none" stroke="#f2c230" strokeWidth={2.5} />
+      <path d={`M${X0 + 26},${CH - 17} Q0,${CH - 8} ${-X0 - 26},${CH - 17} Q0,${CH - 1} ${X0 + 26},${CH - 17}Z`} fill="#3a1a0a" />
       {/* Heliopolis sun disc on top */}
       <g transform="translate(0 -6)">
         {Array.from({length: 16}, (_, i) => { const a = (i / 16) * Math.PI * 2 + t * 0.3; return <path key={i} d={`M${Math.cos(a) * 60},${Math.sin(a) * 60} L${Math.cos(a) * (84 + (i % 2) * 14)},${Math.sin(a) * (84 + (i % 2) * 14)}`} stroke="#ffd24a" strokeWidth={6} strokeLinecap="round" />; })}

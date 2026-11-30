@@ -9,7 +9,8 @@ const R = Math.PI / 180;
 const v = (len: number, a: number): P => [len * Math.cos(a * R), len * Math.sin(a * R)];
 const add = (a: P, b: P): P => [a[0] + b[0], a[1] + b[1]];
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const OLW = 3.5; // per-piece ink outline (local units), continuous, no dashes
+const OLW = 4.2; // outer edge of each cut-paper piece, in local units
+const ILW = 2.2; // etched marks inside the piece
 
 export const PHX = {crimson: '#c62028', orange: '#f07a1a', amber: '#f5a623', gold: '#f2c230', pale: '#f7dc6f', gem: '#2a5aa8', pin: '#b5651d', ink: '#3a1a0a', flame: '#ffb02a', flameHi: '#ffe07a'};
 const ASH = [110, 102, 96];
@@ -80,14 +81,14 @@ const WingParts = ({a1, a2, a3, spread, trail, f, fire, ash, under = false, lost
   for (let i = 0; i < 9; i++) { // primaries fan from the bone tip back toward the trailing side
     if (lost > 0 && i % 3 === 1 && i / 9 < lost) continue;
     const a = b3 + trail * 78 * fan * (i / 8), l = 330 - i * 11, root = add(W, v(i * 6, b3 + trail * 90));
-    prim.push(<g key={`p${i}`} transform={`translate(${root[0]} ${root[1]}) rotate(${a - 90})`}><path d={featherD(l, 44)} fill={cP} /><path d={`M0,10 L0,${l - 24}`} stroke={cP2} strokeWidth={7} strokeLinecap="round" /></g>);
+    prim.push(<g key={`p${i}`} transform={`translate(${root[0]} ${root[1]}) rotate(${a - 90})`}><path d={featherD(l, 44)} fill={cP} stroke={PHX.ink} strokeWidth={OLW} strokeLinejoin="round" /><path d={`M-2,10 Q-3,${l * 0.53} 0,${l - 24} Q3,${l * 0.5} 2,10Z`} fill={cP2} /></g>);
     const tip = add(root, v(l, a));
     flames.push(<Flame key={`pf${i}`} x={tip[0]} y={tip[1]} a={a} s={fire * 2} f={f} seed={seed + i} />);
   }
   for (let i = 0; i < 8; i++) { // secondaries hang off the forearm
     const t = i / 7, root: P = [E[0] + (W[0] - E[0]) * t, E[1] + (W[1] - E[1]) * t];
     const a = b2 + trail * (100 - 22 * t) * (0.55 + 0.45 * fan), l = 235 - 20 * t;
-    sec.push(<g key={`s${i}`} transform={`translate(${root[0]} ${root[1]}) rotate(${a - 90})`}><path d={featherD(l, 46)} fill={cS} /><path d={`M0,12 L0,${l - 30}`} stroke={cS2} strokeWidth={6} strokeLinecap="round" /></g>);
+    sec.push(<g key={`s${i}`} transform={`translate(${root[0]} ${root[1]}) rotate(${a - 90})`}><path d={featherD(l, 46)} fill={cS} stroke={PHX.ink} strokeWidth={OLW} strokeLinejoin="round" /><path d={`M0,12 L0,${l - 30}`} stroke={cS2} strokeWidth={ILW} strokeLinecap="round" /></g>);
     const tip = add(root, v(l, a));
     flames.push(<Flame key={`sf${i}`} x={tip[0]} y={tip[1]} a={a} s={fire * 1.5} f={f} seed={seed + 20 + i} />);
   }
@@ -246,7 +247,7 @@ export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> 
       <ellipse cx={35} cy={-22} rx={2} ry={5.6} fill={PHX.ink} />
       <circle cx={31} cy={-25} r={2} fill="#fff" />
       </g>
-      <path d="M4,-30 C24,-42 48,-38 64,-22" stroke={PHX.ink} strokeWidth={7} strokeLinecap="round" fill="none" />
+      <path d="M4,-30 C24,-46 49,-42 65,-20 C47,-32 27,-36 4,-30Z" fill={PHX.ink} />
       <circle cx={80} cy={-12} r={2.5} fill={PHX.ink} />
       {detail && <path d="M68,8 C84,8 98,12 108,18" stroke={PHX.ink} strokeWidth={1.6} fill="none" opacity={0.6} />}
     </g>
@@ -271,7 +272,7 @@ export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> 
   return (
     <g transform={`scale(${scale})`}>
       {halo > 0 && <Halo p={H} r={170} ash={ash} k={halo} />}
-      <Rig parts={parts} ink={ink} />
+      <Rig parts={parts} outline={ink === 'solid'} />
       {headTop}
       {detail && <g><g transform={`translate(${S[0]} ${S[1]})`}>{near.pins}</g><Pin p={[-130, 55]} /><Pin p={[-30, 125]} r={7} /><Pin p={[20, 130]} r={7} /></g>}
       {singe > 0 && <g opacity={singe * 0.7} fill="#2a1a12"><circle cx={S[0] - 60} cy={S[1] - 200} r={40} /><circle cx={S[0] - 110} cy={S[1] - 120} r={30} /></g>}
@@ -343,14 +344,14 @@ const Sym: React.FC<ViewProps & {kind: SymKind; flap?: number; spread?: number; 
   return (
     <g>
       {halo > 0 && <Halo p={H} r={level ? 110 : 150} ash={ash} k={halo} />}
-      <Rig parts={parts.filter(Boolean)} ink={ink} />
+      <Rig parts={parts.filter(Boolean)} outline={ink === 'solid'} />
       {face && <g transform={`translate(0 ${headY}) scale(1.3)`}>
         {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 28} -16) scale(${s} 1) rotate(-14)`}>
           <path d="M-14,0 C-6,-8 10,-8 16,0 C10,6 -6,6 -14,0Z" fill="#fff8e0" stroke={PHX.ink} strokeWidth={2} />
           <ellipse cx={2} cy={0} rx={5} ry={5} fill={fire > 0.05 ? '#ffb400' : '#8a8078'} /><ellipse cx={2} cy={0} rx={1.8} ry={4.4} fill={PHX.ink} />
           <circle cx={-1} cy={-2} r={1.6} fill="#fff" />
         </g>)}
-        <path d="M-60,-40 L-6,-12 M60,-40 L6,-12" stroke={PHX.ink} strokeWidth={7} strokeLinecap="round" />
+        <path d="M-60,-40 Q-31,-37 -6,-12 Q-23,-15 -60,-40Z M60,-40 Q31,-37 6,-12 Q23,-15 60,-40Z" fill={PHX.ink} />
       </g>}
       {detail && <g>
         <g transform={`translate(${SH} -80)`}>{wR.pins}</g><g transform={`translate(${-SH} -80) scale(-1 1)`}>{wL.pins}</g>

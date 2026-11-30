@@ -273,7 +273,7 @@ const CycWall = React.memo<{from: [number, number]; ctl: [number, number]; to: [
           <g key={i}>
             <path d={`M${xa},${ya + 3} L${xb},${yb + 3} L${xb - hb * 0.9},${yb + 3 + hb * 0.12} L${xa - ha * 0.9},${ya + 3 + ha * 0.12} Z`} fill="#4a3a50" opacity={0.3} />
             <path d={`${top} L${xb},${yb} L${xa},${ya} Z`} fill={i % 2 ? '#a8946e' : '#988460'} stroke={INK} strokeWidth={3 * w} />
-            <path d={`M${lerp(xa, xb, 0.45)},${lerp(ya - ha, yb - hb, 0.45)} L${lerp(xa, xb, 0.55) + j(4)},${lerp(ya, yb, 0.55)}`} stroke={INK} strokeWidth={2.4 * w} />
+            <path d={`M${lerp(xa, xb, 0.45)},${lerp(ya - ha, yb - hb, 0.45)} L${lerp(xa, xb, 0.55) + j(4)},${lerp(ya, yb, 0.55)}`} stroke={INK} strokeWidth={1.35 * w} strokeLinecap="round" />
             <path d={top} stroke="#fff0c8" strokeWidth={5 * w} fill="none" opacity={0.7} />
           </g>
         );
@@ -372,7 +372,9 @@ export const PlainsBack: React.FC<{f: number; cam?: Cam; burn?: number; herd?: n
         {burn > 0 && [[500, 900, 220], [1350, 960, 260], [900, 1080, 320], [1800, 880, 180]].map(([x, y, r], i) => (
           <g key={i} opacity={Math.min(1, burn * 2 - i * 0.3)}>
             <ellipse cx={x} cy={y} rx={r * burn} ry={r * 0.16 * burn} fill="#2a1a10" opacity={0.85} />
-            <ellipse cx={x} cy={y} rx={r * burn} ry={r * 0.16 * burn} fill="none" stroke="#ff7a1a" strokeWidth={5} strokeDasharray="14 10" opacity={0.8} />
+            <path transform={`translate(${x} ${y}) scale(${r * burn})`}
+              d="M-0.93,0.055 C-0.57,0.196 0.56,0.195 0.96,0.041 C0.52,0.167 -0.44,0.165 -0.93,0.055Z"
+              fill="#ff7a1a" opacity={0.7} />
           </g>
         ))}
       </Plane>
@@ -640,7 +642,8 @@ const Summit = React.memo<{rim: string; face: string; dark: string; top: string;
     {boulder && <g transform={`translate(1720 ${DAWN_SUMMIT + 30})`}>
       <ellipse cx={0} cy={0} rx={190} ry={20} fill="#000" opacity={0.45} />
       <path d="M-180,0 C-200,-120 -120,-250 10,-260 C140,-262 210,-150 190,-20 C150,10 -120,14 -180,0 Z" fill={face} stroke={INK} strokeWidth={6} />
-      <path d="M-120,-60 C-100,-140 -40,-190 30,-200 M40,-120 l80,30" stroke={dark} strokeWidth={5} fill="none" />
+      <path d="M-120,-60 C-100,-140 -40,-190 30,-200 M40,-120 l80,30" stroke={dark} strokeWidth={2.6} strokeLinecap="round" fill="none" />
+      <path d="M-156,-1 C-78,2 81,8 165,-10 C112,13 -76,16 -156,-1Z" fill={dark} />
       <path d="M-170,-90 C-150,-180 -80,-250 10,-260 C140,-262 210,-150 196,-60" stroke={rim} strokeWidth={8} fill="none" />
     </g>}
   </g>
