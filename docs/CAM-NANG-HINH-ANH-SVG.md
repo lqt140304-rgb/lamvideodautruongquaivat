@@ -4,6 +4,25 @@ Tổng hợp ngày 01-12-2026. Dùng để chọn góc máy, dựng cảnh và d
 
 **Ưu tiên theo thứ tự:** nền có phối cảnh và bóng tiếp xúc → diễn xuất và điểm nhìn rõ → ánh sáng, tiền cảnh và hoa văn → hiệu ứng mạnh ở các nhịp quyết định.
 
+Dùng ở bước 4 (dựng cảnh) và bước 5 (kiểm tra) của "Quy trình một tập" trong CLAUDE.md. Luật trong CLAUDE.md luôn thắng cẩm nang này.
+
+## Checklist nhanh cho người dựng cảnh
+
+Đọc phần này trước. Các phần sau là tài liệu tham khảo. Ngưỡng dưới đây là mức khởi đầu, chưa dựng thử: chỉnh lại sau 3 bài thử và ghi kết quả vào `docs/KINH-NGHIEM.md`.
+
+- **Không đổi tập đã duyệt.** Mọi kiểu mới (sàn phối cảnh, sắc độ, ánh sáng cục bộ, nét) là prop hoặc cờ, mặc định tắt. Sửa file dùng chung xong thì so pixel với `spike-remotion/out/base/` như CLAUDE.md quy định.
+- **Hạn mức cắt.** Người dùng ghét cắt liên tục. Mỗi cảnh quay trung bình ≥ 3–4 s trong tập đối đầu. Ưu tiên di máy trong cùng cảnh (tiến, lùi, bám) hơn là cắt. Các kiểu cắt ở mục 6 dùng cho nhịp lớn, không rải đều.
+- **Cỡ chủ thể.** Khoảnh khắc lớn: sinh vật chính chiếm ≥ 50% bề ngang (16:9) hoặc bề cao (9:16). Cảnh toàn định vị được nhỏ hơn nhưng phải có vật làm chuẩn.
+- **Bóng tiếp xúc.** Sinh vật chạm đất, nước hoặc đá có bóng dưới chân hay bụng (`Shadow` trong `lib/Depth.tsx`).
+- **Sàn phối cảnh, cách rẻ.** Một `Plane` xoay `rotateX` khoảng 75–85° để nằm ngang, vẽ đá lát, vết nứt, bóng lên đó, CSS 3D tự kéo về điểm tụ. Rối vẫn là tấm đứng (giữ ±15°). **Rủi ro:** `lib/Cull.tsx` tính theo `Plane` dựng đứng (co giãn theo `z`), nên sàn nằm ngang phải đi ngoài `Cull` hoặc có phép tính riêng, không thì bị bỏ vẽ sai. Góc đổi lớn vẫn dùng nền vẽ phối cảnh riêng.
+- **Giới hạn chi phí.** Mỗi cảnh tối đa 1 lớp `blur`/`Focus` và 2 `mask` mềm. Thời gian chụp still của cùng một frame không tăng quá ~20% so với bản cũ. Tránh vật ngoài khung (`Cull`).
+- **Khựng hình đã có sẵn.** `lib/Impact.tsx` dùng `FREEZE` = 2/3/5 frame theo lực đòn, có bù trễ để khớp lời. Dùng `hitstop()`, không làm lại.
+- **Tối đa 2 hiệu ứng mạnh cùng lúc**, hiệu ứng hợp bối cảnh (trời, đất, nước, bão).
+- **Màu theo cả tập.** Ngoài ba khung màu mỗi cảnh, mỗi tập có một kịch bản màu: mỗi hiệp một tông, đổi theo diễn biến (ai đang thắng, bước ngoặt), không chỉ theo địa hình.
+- **Kiến trúc phương Đông, dấu hiệu torii cần tránh:** hai cột đỏ son, xà ngang dài chìa ra hai bên, khoảng trống giữa các cột, mái treo không có tường đỡ. Tam quan Việt cần gian bên xây kín (tường vôi, ô cửa tròn, hồi văn), cột gỗ hoặc đá, mái đặt trên tường. Lỗi này đã gặp ở `Gate` trong `epvs01/scenes/Round3.tsx` (cảnh 40, 41, 50).
+- **Duyệt nhanh bằng ảnh tĩnh:** ảnh xám còn tách được 3 lớp; tô đen cả rối ở 3 nhịp chuẩn bị, ra đòn, trúng đòn vẫn tách được đầu, móng, đuôi; thu nhỏ cỡ điện thoại vẫn đọc được mặt.
+- **Ảnh tham chiếu ở `docs/ref-frames/` chỉ để trên máy** (đã chặn trong `.gitignore`, repo công khai). Link tới các ảnh đó trên GitHub sẽ không mở được.
+
 ## Bài học từ nguồn tham khảo
 
 | Nguồn và mốc | Điều quan sát được | Mẫu dùng lại |
@@ -30,7 +49,7 @@ Năm nguồn đầu đã được xem bằng ảnh mẫu và dải frame chọn 
 | P1 · Dễ–vừa | **Hé lộ và đổi góc** | Lá, cột, cánh hoặc mây làm lớp che gần. Dùng `clipPath` cho biên cứng và `mask` cho sương. Đổi sang dáng SVG riêng ở góc nhìn trên, dưới hoặc sau lưng. |
 | P1 · Dễ | **Nguồn sáng cục bộ và đổi nét** | Cắt gradient theo tay, mặt hoặc vảy. Dùng `Focus` để đưa mắt từ nhân vật sang vật chứng. Đổi tông môi trường khi tình thế đã thay đổi. |
 | P1 · Vừa | **Hoa văn kể chuyện** | Dùng `Ornament` làm viền, phù điêu và đường dẫn mắt. Cắt từ vòng khắc sang miệng xoáy hoặc cho sinh vật bước qua mép tranh bằng thứ tự lớp. |
-| P2 · Vừa | **Khựng, rung và vệt động** | Dùng `Impact` và `CamFx` ở nhịp chính. Thử khựng 2–3 frame rồi chỉnh theo chuyển động thực tế. Dùng `Cull` với biên đủ cho rung, mờ và bóng. |
+| P2 · Vừa | **Khựng, rung và vệt động** | Dùng `Impact` và `CamFx` ở nhịp chính. Khựng đã có sẵn: `hitstop()` với `FREEZE` 2/3/5 frame theo lực đòn. Dùng `Cull` với biên đủ cho rung, mờ và bóng. |
 
 Góc thấp hợp để đọc trọng lượng. Góc ngang giữ máy hợp để đọc đòn, né và chân trụ. Góc qua vai hoặc qua sừng nối ánh nhìn với mục tiêu. Góc trên hợp để giải thích đường bay, vòng vây và vùng tác động.
 
@@ -42,7 +61,7 @@ Góc thấp hợp để đọc trọng lượng. Góc ngang giữ máy hợp đ�
 
 ## Ba bài thử Studio trước khi dùng rộng
 
-1. **Sinh vật bước ra khỏi sương.** Mắt ló qua tiền cảnh, đảo góc sang vật làm chuẩn, rồi lùi toàn. So cùng chuyển động máy trên nền hiện có và nền bổ sung mặt sàn phối cảnh cùng bóng chân.
+1. **Sinh vật bước ra khỏi sương.** Mắt ló qua tiền cảnh, đảo góc sang vật làm chuẩn, rồi lùi toàn. So cùng chuyển động máy trên nền hiện có và nền bổ sung mặt sàn phối cảnh cùng bóng chân. Thử cả sàn `Plane` xoay `rotateX` và kiểm tra `Cull` không bỏ vẽ sàn khi máy di chuyển.
 2. **Năng lực làm đổi ánh sáng.** Giữ một góc trung. So quầng sáng đơn thuần với quầng cộng ánh sáng cắt theo mặt, vảy hoặc móng. Kiểm tra có nhìn ra nguồn phát và hướng sáng ở cỡ điện thoại.
 3. **Một đòn để lại dấu vết.** Cho thấy chuẩn bị, tiếp xúc và phản ứng. So bản cơ sở với bản thêm một FX chính. So frame tiếp xúc với tiếng động và frame vết thương xuất hiện, sau đó đổi góc để kiểm tra vết thương giữ đúng vị trí.
 
@@ -111,7 +130,7 @@ Các mốc thời gian bên dưới dẫn về ví dụ đã xem. Các cách tri
 - **Cắt từ phản ứng sang nguyên nhân.** Dải Llamigos quanh 00:36.8 có chín frame cận chuyển động của đầu và thân, rồi ba frame đầu của góc đường ray. Mấu chốt là hướng chú ý và phối cảnh của góc mới. Có thể dùng cho mắt nhìn → viên ngọc, hoặc gầm ngắt → thấy đối thủ đã vào tầm.
 - **Cắt qua dấu vết.** Dải HERO quanh 01:22.5 giữ mây và vệt sáng vài frame sau khi chân rời khung rồi đổi góc. Làm bằng hai bản vẽ và một lớp bụi, mây hoặc vệt bay. So frame cuối và frame đầu để tránh đảo hướng vô cớ.
 - **Cắt bằng thay đổi thời tiết.** Bụi đời vườn chuối đổi từ thân nằm dưới lá sang toàn trời giông. Giữ vật mốc hoặc màu chủ đạo trước khi quay về nhân vật. Cú cắt có nhiệm vụ báo một thay đổi lớn cho cảnh.
-- **Dựng pha đòn theo thứ tự.** Xác lập cự ly → dịch trọng tâm để chuẩn bị → tung đòn → chạm → đối phương giãy, đạp hoặc quẫy → lộ hậu quả → ổn định hoặc đổi thế. Thử phát bản chỉ có rối và camera. Khi chuỗi đã rõ, thêm tối đa hai FX mạnh đồng thời. Nếu thử hit-stop, bắt đầu với 2–3 frame và kiểm tra tiếng tại mốc chạm thật.
+- **Dựng pha đòn theo thứ tự.** Xác lập cự ly → dịch trọng tâm để chuẩn bị → tung đòn → chạm → đối phương giãy, đạp hoặc quẫy → lộ hậu quả → ổn định hoặc đổi thế. Thử phát bản chỉ có rối và camera. Khi chuỗi đã rõ, thêm tối đa hai FX mạnh đồng thời. Khựng hình dùng `hitstop()` có sẵn trong `lib/Impact.tsx`, kiểm tra tiếng tại mốc chạm thật.
 - **Gắn FX với môi trường.** Không trung dùng mây rách và vệt gió, đất dùng bụi hoặc đá nứt ở chân, dưới nước dùng vòng áp lực và bong bóng, bão dùng mưa, sét và hơi nước. So khung tĩnh trước, tại và sau đòn để bắt lỗi lệch tọa độ.
 
 ### 7. Một phân đoạn, một hiệp và toàn tập
@@ -121,7 +140,7 @@ Các mốc thời gian bên dưới dẫn về ví dụ đã xem. Các cách tri
 | Một phân đoạn giải thích năng lực | Cái gì kích hoạt, nó làm được gì, điều kiện nào làm nó yếu đi? | Giữ bố cục qua các trạng thái trước, sau và ngoại lệ. Với Hydra, ghim cùng vùng cổ để đếm một đầu biến mất rồi hai đầu mới xuất hiện. Dành đúng nhịp lời cho mỗi thay đổi bằng mốc từ `beat(subs, i)`. |
 | Một hiệp đối đầu | Ai muốn làm gì, địa hình giúp ai, kết quả đến từ đâu? | Mở định vị, thị uy khác dáng theo loài, dẫn đến chiêu đặc biệt với nhịp gồng rõ, có phản ứng và hậu quả, rồi mới cập nhật tỉ số. Dùng bảng tỉ số giữa hiệp, giữ `SHOW_HP = false`. |
 | Một Short | Móc câu đã cho xem đặc điểm nào và cuối tập người xem nhớ gì? | Mở bằng hành động hoặc dấu hiệu đặc trưng, định vị quy mô, minh họa quy luật, cho thấy giới hạn, chốt thẻ. Tổ chức bố cục dọc ngay từ phác thảo. |
-| Một video Đấu trường | Điều gì làm trận này khác trận trước và vì sao trận đi đến kết quả đó? | Vào trận khoảng phút đầu sau màn chọn và thông tin thiết yếu. Cho mỗi hiệp một vấn đề riêng, đổi nhịp và môi trường theo diễn biến. Dành cận mắt và POV cho lần chúng thực sự cung cấp thông tin mới. Kết thúc với phán quyết có liên hệ tới diễn biến đã thấy. |
+| Một video Đấu trường | Điều gì làm trận này khác trận trước và vì sao trận đi đến kết quả đó? | Vào trận khoảng phút đầu sau màn chọn và thông tin thiết yếu. Cho mỗi hiệp một vấn đề riêng, đổi nhịp, môi trường và tông màu theo diễn biến (kịch bản màu cả tập). Dành cận mắt và POV cho lần chúng thực sự cung cấp thông tin mới. Kết thúc với phán quyết có liên hệ tới diễn biến đã thấy. |
 | Một series | Tập mới có còn nhận ra cùng kênh và có góc nhìn mới về loài không? | Lặp ngôn ngữ hoa văn, vùng chữ, nhịp thị uy và cách hiển thị chứng cứ. Đổi màu theo câu chuyện, loại điểm nhìn và chuyển động đặc trưng theo từng sinh vật. |
 
 ### 8. Soát từ frame tới bản preview
@@ -167,7 +186,7 @@ Duyệt theo bốn lượt **bóng dáng → khớp và phối cảnh → màu, 
 3. **Khớp và lớp.** Nhóm thân, cổ, đầu, hàm, mắt, chi, cánh và đuôi. Đặt gốc quay tại khớp, cho hình vẽ chồng đủ ở gốc chi để khi kéo hết biên độ vẫn kín. Viền mực bao dáng, đường bên trong mô tả khối hoặc vật liệu. Cần bản thay cho hàm há rộng, cánh nhìn từ dưới hoặc chi bị rút ngắn mạnh do góc nhìn.
 4. **Hình học SVG.** Dùng đường Bézier ít nút ở má, bụng và đuôi. Đặt nút tại điểm đổi cong, đầu nhọn và vị trí nối. Ưu tiên path kín cho khối màu. Nếu chuyển hình bằng nội suy, chỉ dùng giữa các path có cấu trúc điểm tương thích và kiểm tra trạng thái giữa. Góc thay đổi lớn dùng bản vẽ riêng và một chuyển động che hoặc cú cắt.
 5. **Màu và chất liệu.** Chốt mảng sáng, trung và tối trước. Vảy trông như vảy nhờ cụm mép sáng và vùng xương, màng cánh nhờ mảng căng giữa gân, sừng nhờ hình khối thuôn và vài gờ. Chỉ giữ vảy dày ở cận, dùng cụm vảy chọn lọc ở trung và ưu tiên đường bao ở toàn.
-6. **Điểm gắn.** Đặt mốc mắt, miệng, móng, chân chạm đất, ngọc, xích mộc và các vùng bị thương trong tọa độ rối. Tính vị trí hiệu ứng sau biến đổi của rối. Kiểm tra cả lúc lật hướng và đổi góc. Ví dụ mã hiện có trong `Dragon.tsx` đã có `dragonMouth`, `dragonEye`, các dáng trước/sau/trên/dưới và tùy chọn `ink`, `detail`, `wounds`.
+6. **Điểm gắn.** Đặt mốc mắt, miệng, móng, chân chạm đất, ngọc, xích mộc và các vùng bị thương trong tọa độ rối. Tính vị trí hiệu ứng sau biến đổi của rối. Kiểm tra cả lúc lật hướng và đổi góc. Ví dụ mã hiện có trong `chars/Dragon.tsx` đã có `dragonMouth`, `dragonEye`, các dáng trước/sau/trên/dưới và tùy chọn `ink`, `detail`, `wounds`.
 
 **Ví dụ Hydra.** Chốt đầu trung tâm và điểm phân nhánh trên thân, vẽ các lớp cổ gần, giữa và xa để các đầu có khoảng trống. Ở cận tái sinh, dùng bản cổ nguyên, cổ sau đòn và bản hai nhánh mới cùng chung điểm gắn. Giữ các đầu bên ngoài vùng trọng tâm chuyển động ít hơn để mắt đếm được thay đổi.
 

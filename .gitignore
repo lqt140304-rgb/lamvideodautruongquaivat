@@ -9,3 +9,5 @@ spike-remotion/.remotion/
 *.log
 # raw ElevenLabs downloads (the processed copies in sfx/ are kept)
 spike-remotion/public/*/sfx_raw/
+# frames cut from other people's videos: local reference only, repo is public
+docs/ref-frames/
