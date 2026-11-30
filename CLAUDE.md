@@ -62,7 +62,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
   - đường tốc độ nhẹ khi bổ nhào, không phủ kín màn;
   - tính cách thể hiện qua dáng diễn và lời dẫn, nhân vật không nói;
   - các hiệu ứng này tính vào hạn mức 2 hiệu ứng mạnh; khung gồng và khung va chạm không trùng khung hình;
-  - thư viện dự kiến `lib/Anime.tsx` (`ChargeFrame`, `MoveName`, `printFrame`, `EyeFlash`), xem kế hoạch vs02.
+  - thư viện `lib/Anime.tsx` (`ChargeFrame`, `MoveName`, `moveNameCues`, `printFrame`, `EyeFlash`), xem mẫu ở composition `AnimeDemo` và kế hoạch vs02.
 - Rồng phương Đông (vs01: `chars/EastDragonVS.ts`) luôn uốn chữ S hoặc vòng xoắn, đầu nhìn thẳng về đối thủ. Không bao giờ thẳng đơ, ngửa mặt lên trời.
 - Hoa văn trên khung và kiến trúc (`lib/Ornament.tsx`): phương Tây là knotwork, rune; phương Đông là vân mây, sóng, hồi văn, trống đồng. Không dùng cổng torii Nhật (hai cột đỏ + xà ngang + khoảng trống giữa cột là ra torii; tam quan cần gian bên xây kín, mái đặt trên tường).
 - Không vẽ vật ngoài khung (`lib/Cull.tsx`).

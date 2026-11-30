@@ -277,9 +277,9 @@ Giữ nét rối cắt giấy, không đổi sang nét vẽ anime. Danh sách v�
 | Smear | `MotionSmear` trong `lib/CamFx.tsx` |
 | Ảnh dư | `Afterimage` trong `lib/Weight.tsx` |
 | Nét tốc độ | `SpeedLines` trong `lib/CamFx.tsx` |
-| Khung va chạm | `ImpactFrame` trong `lib/CamFx.tsx`; bản tranh in `printFrame` trong `lib/Anime.tsx` (đang dựng cho vs02) |
+| Khung va chạm | `ImpactFrame` trong `lib/CamFx.tsx`; bản tranh in `printFrame` trong `lib/Anime.tsx` |
 | Giật tiến | `crashZoom` trong `lib/Shots.ts` |
-| Gồng chiêu, tên chiêu, cận mắt loé | `ChargeFrame`, `MoveName`, `EyeFlash` trong `lib/Anime.tsx` (đang dựng cho vs02) |
+| Gồng chiêu, tên chiêu, cận mắt loé | `ChargeFrame`, `MoveName` (+ `moveNameCues` cho tiếng gồng và tiếng đập chữ), `EyeFlash` trong `lib/Anime.tsx`; xem mẫu ở composition `AnimeDemo` |
 
 ### 1. Lấy quy trình của anime làm mẫu
 
