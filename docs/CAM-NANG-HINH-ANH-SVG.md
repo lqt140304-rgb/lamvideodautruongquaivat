@@ -337,7 +337,7 @@ Trong mã, tận dụng `Moves.ts` cho pose và tín hiệu, `Shots.ts` cho máy
 
 - **Máy quay đa lớp của Disney.** Nền được vẽ trên nhiều lớp kính để thay đổi vị trí tương đối theo độ sâu. Chuyển sang SVG bằng cách chỉ tách những mặt cần dịch khác nhau hoặc che nhau. Cột và hoa văn trên cùng mặt đá nên đi cùng một nhóm. [Walt Disney Family Museum](https://www.waltdisney.org/blog/machine-imagination-walt-disneys-pinocchio-and-multiplane-camera).
 - **Thiết kế bối cảnh và camera theo Pixar.** Bối cảnh, cách đặt đạo cụ và khung máy truyền tải tình huống, diễn biến và cảm xúc. Quy đổi thành sơ đồ địa điểm có tuyến hành động, điểm chắn máy và vật chuẩn cho tỷ lệ. [The Science Behind Pixar](https://sciencebehindpixar.org/pipeline/sets-and-cameras).
-- **Tạo lớp và lặp họa tiết trong SVG.** Dùng pattern cho nhịp lặp nằm trên cùng mặt. Dùng clip cho ranh giới kiến trúc và mask cho bụi, sương hoặc vùng chuyển sáng. Khi mặt sàn thu về xa, phối cảnh cần được vẽ vào hình hoặc biến đổi cả mặt sàn. [MDN về pattern](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/pattern) · [MDN về clip và mask](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Clipping_and_masking).
+- **Tạo lớp và lặp họa tiết trong SVG.** Dùng pattern cho nhịp lặp nằm trên cùng mặt. Dùng clip cho ranh giới kiến trúc và mask cho bụi, sương hoặc vùng chuyển sáng. Khi mặt sàn thu về xa, phối cảnh cần được vẽ vào hình hoặc biến đổi cả mặt sàn. Biến đổi mặt sàn cần prop `rx` cho `Plane` (chưa có, thêm tuỳ chọn và chạy pixguard trước) và `Cull` chưa tính đúng cho sàn nằm ngang: xem Checklist nhanh. [MDN về pattern](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/pattern) · [MDN về clip và mask](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Clipping_and_masking).
 - **Khung phim đã đối chiếu.** HERO khoảng 02:12 cho thấy máy lùi và lộ mặt đứng của vách đá. Spring khoảng 05:44 chuyển từ sương gần sang toàn thung lũng sáng, cho thấy phạm vi tác động. Hai thủ pháp này phù hợp để thiết kế phần địa hình sẽ lộ và phần môi trường sẽ đổi. [Phân tích và mốc hình](PHAN-TICH-KHUNG-HINH-THAM-KHAO.md).
 
 ### Dựng từ một chi tiết đến cả địa điểm
@@ -354,7 +354,7 @@ Trong mã, tận dụng `Moves.ts` cho pose và tín hiệu, `Shots.ts` cho máy
 ### Ba loại chuyển động của bối cảnh
 
 1. **Chuyển động do máy.** Tiền cảnh đi nhanh hơn hậu cảnh khi trượt máy. Dùng một vật lướt sát ống kính để lộ thêm không gian. Chừa phần nền ngoài khung theo tuyến máy thực tế, nhất là cuối cú lùi và lúc rung.
-2. **Chuyển động tự nhiên.** Khi giữ máy, một lớp vẫn cho biết nơi này đang sống. Rong uốn từ gốc với độ trễ ở ngọn, cỏ chạy theo cụm gió, mây lớn trôi chậm và lớp sương nhỏ đổi hình nhẹ. Lệch pha giữa các cụm để hạn chế cảm giác cả nền lặp cùng nhịp.
+2. **Chuyển động tự nhiên.** Khi giữ máy, một lớp vẫn cho biết nơi này đang sống. Rong uốn từ gốc với độ trễ ở ngọn, cỏ chạy theo cụm gió, mây lớn trôi chậm và lớp sương nhỏ đổi hình nhẹ. Lệch pha giữa các cụm để hạn chế cảm giác cả nền lặp cùng nhịp. **Chi phí:** loại chuyển động này từng làm Studio giật ở vs01 (mây `Puff` ~54 node một đám; memo hình theo toạ độ cục bộ nâng S73 từ 10 lên ~16 fps). Memo hình mỗi cụm, chỉ cho vài cụm gần chuyển động riêng, cụm xa đứng yên hoặc trôi cả khối.
 3. **Phản ứng có nguyên nhân.** Khi đáp đất, bụi bung tại chân chịu lực, sỏi gần bật sau và vết nứt có thể còn ở cảnh sau. Khi gọi xoáy, rong nghiêng về tâm trước, sau đó bọt chạy theo vòng, cuối cùng vụn đá lắng xuống. Khi có lời, neo sự kiện vào câu đang mô tả nó. Ưu tiên mỗi lúc một vùng chuyển động chính và giữ tối đa hai FX mạnh.
 
 ### Bốn mẫu địa điểm cho series
@@ -371,13 +371,15 @@ Trong mã, tận dụng `Moves.ts` cho pose và tín hiệu, `Shots.ts` cho máy
 - **0–2 giây.** Giữ máy thấp sau mảng trụ. Nhìn thấy vệt mưa trên một vùng sáng, vài gợn ở vũng và đường gạch kéo vào khoảng trống. Trụ mở ra khỏi góc khung để lộ vòm gãy.
 - **2–4 giây.** Sinh vật bước vào. Bóng lướt qua hoa văn trước khi thấy thân. Máy dừng đủ lâu để chân trụ, vũng nước và khoảng cách với vòm đều đọc được.
 - **4–6 giây.** Chân đáp. Nước bật từ điểm tiếp xúc và lan trên sàn. Một vài sỏi trượt xuống rãnh. Chọn bụi hoặc nước làm hiệu ứng chính theo tình trạng bề mặt.
-- **6–8 giây.** Vệt nước yên dần, sỏi nằm ở vị trí mới. Lùi toàn để thấy sinh vật, vòm và phần sàn vừa đổi. Mốc giây là gợi ý cho một cảnh thử không lời.
+- **6–8 giây.** Vệt nước yên dần, sỏi nằm ở vị trí mới. Lùi toàn để thấy sinh vật, vòm và phần sàn vừa đổi. Mốc giây là gợi ý cho một cảnh thử không lời. Trong tập đối đầu, 8 s không lời hợp với đoạn mở hiệp, không chen giữa pha đánh.
 
 **Bản dọc** cho máy vén từ vũng nước lên chân và đầu, giữ vòm ở một mép. **Bản ngang** trượt qua trụ, dành phần giữa cho dáng và phía đối diện cho đường thoát. Hai bản dùng chung sơ đồ, màu và tài sản kiến trúc.
 
 ### Đưa vào Remotion và kiểm tra
 
 - `env/Versus.tsx` đã có các nhóm trời, đồng hoang, biển, dưới nước và bão. Có thể tận dụng các lớp trước/sau cùng tham số `cam`, `recede`, `depth`, `lit`, `litX` ở những thành phần hỗ trợ. Bước bổ sung quan trọng là gắn sự kiện vào đúng vị trí và giữ trạng thái môi trường qua các cảnh liền nhau.
+- `env/Greece.tsx` (vs02) là ví dụ đã áp dụng cẩm nang: `Wash` (màu loang), `LongShadow` (bóng đổ dài), `OliveTree` với `burnt` (cây cháy dần), `SteamColumn`, `Embers`, `PoisonFog`, `lightLevel` (ánh lửa đổi độ sáng). Dùng lại trước khi viết mới.
+- **Giữ trạng thái bằng danh sách sự kiện, không bằng biến nhớ.** Remotion tính mỗi khung độc lập và có thể render không theo thứ tự, nên `useState` hay biến đếm sẽ hỏng khi render. Ghi một danh sách sự kiện cố định (cảnh, mốc, vị trí, loại: nứt, vỡ, cháy, ngập…) rồi viết hàm kiểu `envAt(cảnh, t)` trả về những gì đã xảy ra tới thời điểm đó, theo mẫu `woundsAt(side, shot, t)` trong `lib/Wounds.tsx`. Cảnh sau gọi cùng hàm nên vết nứt, sỏi trượt, cây cháy giữ đúng chỗ.
 - Với cảnh thử, tách nhóm nền tĩnh, chuyển động nền và phản ứng theo sự kiện. Vẽ chi tiết lớn trước, thêm chi tiết cận sau. Gắn vân giấy vào mặt trang, họa tiết vào mặt khối. Cắt node ngoài khung với biên đủ cho bóng, blur và rung. Mọi thời điểm tính theo frame.
 - **Duyệt khung tĩnh.** Tắt chuyển động và xem thu nhỏ. Đọc được địa điểm, mốc tỷ lệ, vùng hành động và nguồn sáng.
 - **Duyệt chuyển động.** Xem một lượt chỉ có máy, một lượt thêm nhịp nền, một lượt thêm phản ứng ở mốc chạm. Sau mỗi lượt xác định thông tin mới người xem thấy. Nếu họ chỉ thấy nhiều thứ cùng động, giảm lớp cạnh tranh với chủ thể.
