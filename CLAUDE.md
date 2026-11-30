@@ -14,10 +14,14 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - KHÔNG đọc hay in `D:\lamvideoquaivat\.env` (khoá ElevenLabs). `src/eleven.py` tự đọc file này.
 - Tập đã duyệt không được đổi: #001 (Short001 = 2828 khung), #002 (Short002 = 2747 khung).
   - Mọi kiểu mới phải là tuỳ chọn bật thêm (prop / cờ), mặc định giữ nguyên.
-  - Sửa file dùng chung xong thì so pixel ảnh chụp trước và sau. Ví dụ: `E002S7` khung 150, `E001S5` khung 200.
+  - Sửa file dùng chung xong thì so pixel ảnh chụp trước và sau với `spike-remotion/out/base/` (chụp lại bằng 4.0.547). Ví dụ: `E002S7` khung 150, `E001S5` khung 200. Ảnh cũ của 4.0.300 nằm ở `out/base_4.0.300/`.
 - Không tạo lại giọng đọc đã có; giọng mới chỉ tạo cho câu mới. Tiếng động và nhạc: mỗi file chỉ tạo 1 lần.
   - Các lệnh này đều bỏ qua file đã tồn tại.
-- Không cài thêm npm. Đã có: `remotion`, `@remotion/noise`, `@remotion/transitions`, đều bản 4.0.300. Không nâng cấp Remotion.
+- Không cài thêm npm ngoài các gói đã có: `remotion`, `@remotion/cli`, `@remotion/noise`, `@remotion/transitions`, đều bản 4.0.547 (nâng cấp từ 4.0.300 ngày 2026-11-30).
+  - Muốn nâng cấp tiếp: làm trên nhánh riêng. Trên Windows `npx remotion upgrade` lỗi (spawn npm ENOENT), nên dùng `npm install --save-exact` cho TẤT CẢ gói `@remotion/*` cùng một bản.
+  - Trước và sau khi nâng cấp phải so ảnh chụp #001, #002 và vs01, so tiếng một đoạn và đo thời gian render.
+  - KHÔNG lên Remotion 5 khi chưa kiểm tra (tự premount, buffering mặc định…).
+  - `<Audio>` từ 'remotion' vẫn chạy ở 4.0.547; không đổi sang `@remotion/media` khi chưa thử.
 - Git repo, nhánh `main`, remote `origin` = https://github.com/lqt140304-rgb/lamvideodautruongquaivat (CÔNG KHAI: không bao giờ đưa khoá, `.env` hay thông tin riêng tư lên). `.gitignore` đã loại `.env`, `node_modules`, `out/`, `sfx_raw/`.
   - 2 tài khoản Claude dùng chung repo này làm kho luật + dữ liệu chung: BẮT ĐẦU phiên bằng `git pull`, KẾT THÚC mỗi phần việc bằng commit + `git push`. Chia việc theo file; bị xung đột thì merge, không ghi đè phần của bên kia.
   - Commit sau mỗi phần việc xong, message ngắn bằng tiếng Việt không dấu hoặc tiếng Anh. Không `reset --hard`, không `stash`, không viết lại lịch sử.
