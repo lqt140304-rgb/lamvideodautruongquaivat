@@ -10,17 +10,19 @@ Dùng ở bước 4 (dựng cảnh) và bước 5 (kiểm tra) của "Quy trình
 
 Đọc phần này trước. Các phần sau là tài liệu tham khảo. Ngưỡng dưới đây là mức khởi đầu, chưa dựng thử: chỉnh lại sau 3 bài thử và ghi kết quả vào `docs/KINH-NGHIEM.md`.
 
-- **Không đổi tập đã duyệt.** Mọi kiểu mới (sàn phối cảnh, sắc độ, ánh sáng cục bộ, nét) là prop hoặc cờ, mặc định tắt. Sửa file dùng chung xong thì so pixel với `spike-remotion/out/base/` như CLAUDE.md quy định.
+- **Không đổi tập đã duyệt.** Mọi kiểu mới (sàn phối cảnh, sắc độ, ánh sáng cục bộ, nét) là prop hoặc cờ, mặc định tắt. Sửa file dùng chung xong thì chạy `bash pixguard.sh check` (so với `spike-remotion/out/base/`) như CLAUDE.md quy định.
 - **Hạn mức cắt.** Người dùng ghét cắt liên tục. Mỗi cảnh quay trung bình ≥ 3–4 s trong tập đối đầu. Ưu tiên di máy trong cùng cảnh (tiến, lùi, bám) hơn là cắt. Các kiểu cắt ở mục 6 dùng cho nhịp lớn, không rải đều.
 - **Cỡ chủ thể.** Khoảnh khắc lớn: sinh vật chính chiếm ≥ 50% bề ngang (16:9) hoặc bề cao (9:16). Cảnh toàn định vị được nhỏ hơn nhưng phải có vật làm chuẩn.
 - **Bóng tiếp xúc.** Sinh vật chạm đất, nước hoặc đá có bóng dưới chân hay bụng (`Shadow` trong `lib/Depth.tsx`).
-- **Sàn phối cảnh, cách rẻ.** Một `Plane` xoay `rotateX` khoảng 75–85° để nằm ngang, vẽ đá lát, vết nứt, bóng lên đó, CSS 3D tự kéo về điểm tụ. Rối vẫn là tấm đứng (giữ ±15°). **Rủi ro:** `lib/Cull.tsx` tính theo `Plane` dựng đứng (co giãn theo `z`), nên sàn nằm ngang phải đi ngoài `Cull` hoặc có phép tính riêng, không thì bị bỏ vẽ sai. Góc đổi lớn vẫn dùng nền vẽ phối cảnh riêng.
+- **Sàn phối cảnh, cách rẻ.** Một `Plane` xoay `rotateX` khoảng 75–85° để nằm ngang, vẽ đá lát, vết nứt, bóng lên đó, CSS 3D tự kéo về điểm tụ. Rối vẫn là tấm đứng (giữ ±15°). **Chưa có sẵn:** `Plane` trong `lib/Stage.tsx` hiện chỉ nhận `z, s, view, blur, haze`, chưa xoay được; phải thêm prop `rx` tuỳ chọn (mặc định 0, chạy pixguard) trước khi dùng. **Rủi ro:** `lib/Cull.tsx` tính theo `Plane` dựng đứng (co giãn theo `z`), nên sàn nằm ngang phải đi ngoài `Cull` hoặc có phép tính riêng, không thì bị bỏ vẽ sai. Góc đổi lớn vẫn dùng nền vẽ phối cảnh riêng.
 - **Giới hạn chi phí.** Mỗi cảnh tối đa 1 lớp `blur`/`Focus` và 2 `mask` mềm. Thời gian chụp still của cùng một frame không tăng quá ~20% so với bản cũ. Tránh vật ngoài khung (`Cull`).
 - **Khựng hình đã có sẵn.** `lib/Impact.tsx` dùng `FREEZE` = 2/3/5 frame theo lực đòn, có bù trễ để khớp lời. Dùng `hitstop()`, không làm lại.
 - **Tối đa 2 hiệu ứng mạnh cùng lúc**, hiệu ứng hợp bối cảnh (trời, đất, nước, bão).
 - **Màu theo cả tập.** Ngoài ba khung màu mỗi cảnh, mỗi tập có một kịch bản màu: mỗi hiệp một tông, đổi theo diễn biến (ai đang thắng, bước ngoặt), không chỉ theo địa hình.
-- **Kiến trúc phương Đông, dấu hiệu torii cần tránh:** hai cột đỏ son, xà ngang dài chìa ra hai bên, khoảng trống giữa các cột, mái treo không có tường đỡ. Tam quan Việt cần gian bên xây kín (tường vôi, ô cửa tròn, hồi văn), cột gỗ hoặc đá, mái đặt trên tường. Lỗi này đã gặp ở `Gate` trong `epvs01/scenes/Round3.tsx` (cảnh 40, 41, 50).
+- **Kiến trúc phương Đông, dấu hiệu torii cần tránh:** hai cột đỏ son, xà ngang dài chìa ra hai bên, khoảng trống giữa các cột, mái treo không có tường đỡ. Tam quan Việt cần gian bên xây kín (tường vôi, ô cửa tròn, hồi văn), cột gỗ hoặc đá, mái đặt trên tường. Lỗi này đã gặp ở `Gate` trong `epvs01/scenes/Round3.tsx` (cảnh 40, 41, 50). vs01 đã duyệt: chỉ ghi để tham khảo, không sửa.
 - **Duyệt nhanh bằng ảnh tĩnh:** ảnh xám còn tách được 3 lớp; tô đen cả rối ở 3 nhịp chuẩn bị, ra đòn, trúng đòn vẫn tách được đầu, móng, đuôi; thu nhỏ cỡ điện thoại vẫn đọc được mặt.
+- **Nét mực (từ vs02).** Mỗi mảnh rối một nét liền, sắc; viền ngoài đậm hơn nét trong; không nét đứt. Viền `sketch` chỉ còn ở vs01. Kiểm bằng still `--scale=2`.
+- **Dàn dựng anime (từ vs02).** Gồng chiêu, chữ tên chiêu, khung va chạm tranh in, cận mắt loé, màn biến hình: danh sách và hạn mức ở CLAUDE.md mục Phong cách. Mỗi lần gồng khoảng 1–1,5 s; khung in và cận mắt mỗi thứ tối đa 1 lần mỗi hiệp.
 - **Ảnh tham chiếu ở `docs/ref-frames/` chỉ để trên máy** (đã chặn trong `.gitignore`, repo công khai). Link tới các ảnh đó trên GitHub sẽ không mở được.
 
 ## Bài học từ nguồn tham khảo
@@ -88,7 +90,7 @@ Các mốc thời gian bên dưới dẫn về ví dụ đã xem. Các cách tri
 
 | Quan sát | Quyết định dựng | Kiểm tra |
 |---|---|---|
-| Một nét đứt ở viền làm hình có chất mực. Nếu mọi mép đều tối và đậm như nhau, mắt đọc hoa văn ngang hàng với hình dáng. | Giữ một viền ngoài nhận diện rối. Cho nét vảy, gân cánh và chạm khắc mảnh hoặc nhạt hơn. Dồn nét hạt, xước và nét đứt vào vùng cận. | Thu nhỏ như trên điện thoại. Nếu mặt mất trước khi hoa văn mất, hạ tương phản họa tiết hoặc tăng khác biệt giữa mặt và nền. |
+| Nét mực liền làm hình rõ ở cỡ nhỏ; nét đứt (`sketch`) trông mờ khi rối thu nhỏ (người dùng đã chê ở vs02). Nếu mọi mép đều tối và đậm như nhau, mắt đọc hoa văn ngang hàng với hình dáng. | Mỗi mảnh rối có nét liền riêng. Viền ngoài đậm hơn; nét vảy, gân cánh và chạm khắc mảnh hơn. Dồn nét hạt và xước vào vùng cận. Không dùng nét đứt. | Thu nhỏ như trên điện thoại. Nếu mặt mất trước khi hoa văn mất, hạ tương phản họa tiết hoặc tăng khác biệt giữa mặt và nền. |
 | Cạnh mềm và cạnh rõ có thể phân lớp ngay cả trong ảnh tĩnh. Ảnh nền The Reward cho thấy đá gần sắc hơn núi xa. | Cho vật gần có cạnh rõ ở phần lọt vào tiêu điểm. Nền xa ít chi tiết, nhạt theo sương. Dùng mảng màu và độ tương phản trước khi thêm blur. | Chuyển still sang xám trong bước duyệt. Ba lớp còn phân biệt được bằng sắc độ thì hiệu quả ít phụ thuộc vào màu. |
 | Ánh sáng có hướng làm khối dễ đọc. Trong Spring 03:50–03:54, nguồn cam sáng lên ở phía tay và mặt gần vật. | Dùng quầng nhỏ cho ánh phát ra và gradient có mặt nạ cho ánh rơi lên bề mặt. Nếu vật chuyển vị trí, điểm sáng trên rối phải đổi theo. | So frame trước và sau khi kích hoạt. Chỉ đúng nguồn phát, phía nhận sáng và phần vẫn khuất. |
 
@@ -173,7 +175,7 @@ Trước khi tô chi tiết, làm một bảng cho mỗi tài sản gồm **vai 
 | Ý muốn | Quyết định hình ảnh | Mốc duyệt |
 |---|---|---|
 | Hùng vĩ, nặng | Khối ngực rõ, tư thế có trụ, silhouette lớn ở khoảnh khắc chính, vật làm chuẩn đủ rõ. | So hai bản bóng đen trên cùng nền trước khi vẽ vảy. |
-| Có nét vẽ tay | Viền ngoài có nhịp đậm nhạt, vài đoạn ngắt có chủ đích, nét trong mảnh. | Cận vẫn thấy nét mực, bản thu nhỏ vẫn liền dáng. |
+| Nét mực rõ | Mỗi mảnh một nét liền, viền ngoài đậm hơn nét trong, không đoạn ngắt. | Still `--scale=2` thấy nét sắc; bản thu nhỏ vẫn liền dáng. |
 | Cổ kính, mang bản sắc | Một họa tiết chính ở cổng hoặc vách, một dải phụ ở khung, vùng nghỉ quanh mặt và chữ. | Duyệt hình kiến trúc và vị trí họa tiết trên khối trước khi thêm rêu, bụi và ánh sáng. |
 | Biểu cảm rõ | Dáng đầu, mí và khóe miệng cùng diễn một ý. Tạo dáng chờ, dọa, ra chiêu và bị bất ngờ. | Xem các dáng trên nền trung tính ở đúng cỡ xuất hiện trong video. |
 

@@ -2,7 +2,7 @@
 
 Kênh video về sinh vật huyền thoại:
 - Tập lẻ khổ dọc 9:16: #001 rồng châu Âu, #002 rồng phương Đông.
-- Chuỗi đối đầu "ĐẤU TRƯỜNG QUÁI VẬT" khổ ngang 16:9, 8–9+ phút. vs01 là rồng châu Âu vs rồng phương Đông.
+- Chuỗi đối đầu "ĐẤU TRƯỜNG QUÁI VẬT" khổ ngang 16:9, 8–9+ phút. vs01 là rồng châu Âu vs rồng phương Đông (đã duyệt). vs02 là Hydra vs phượng hoàng (đang dựng; Hydra dùng lại rối của Short #003).
 
 Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 
@@ -14,7 +14,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - KHÔNG đọc hay in `D:\lamvideoquaivat\.env` (khoá ElevenLabs). `src/eleven.py` tự đọc file này.
 - Tập đã duyệt không được đổi: #001 (Short001 = 2828 khung), #002 (Short002 = 2747 khung).
   - Mọi kiểu mới phải là tuỳ chọn bật thêm (prop / cờ), mặc định giữ nguyên.
-  - Sửa file dùng chung xong thì so pixel ảnh chụp trước và sau với `spike-remotion/out/base/` (chụp lại bằng 4.0.547). Ví dụ: `E002S7` khung 150, `E001S5` khung 200. Ảnh cũ của 4.0.300 nằm ở `out/base_4.0.300/`.
+  - Sửa file dùng chung xong thì so pixel với ảnh gốc ở `spike-remotion/out/base/` (chụp bằng 4.0.547): chạy `bash pixguard.sh check` trong spike-remotion (7 khung của #001, #002, vs01; báo `DIFF` thì dừng lại xem). `pixguard.sh base` chỉ chụp ảnh gốc còn thiếu, không ghi đè. Ảnh cũ của 4.0.300 nằm ở `out/base_4.0.300/`.
 - Không tạo lại giọng đọc đã có; giọng mới chỉ tạo cho câu mới. Tiếng động và nhạc: mỗi file chỉ tạo 1 lần.
   - Các lệnh này đều bỏ qua file đã tồn tại.
 - Không cài thêm npm ngoài các gói đã có: `remotion`, `@remotion/cli`, `@remotion/noise`, `@remotion/transitions`, đều bản 4.0.547 (nâng cấp từ 4.0.300 ngày 2026-11-30).
@@ -28,8 +28,8 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - Chạy Python với `PYTHONIOENCODING=utf-8`.
 
 ## Quy trình một tập
-1. Kịch bản `KICH-BAN-<id>-*.md`: bảng `| số | tên | hình | lời đọc |`. Số hàng = số file giọng (`vo/NN.mp3`).
-   - Cảnh không lời ghi "(không lời, N s)". vs01 kéo dài cảnh này ×1,2; thẻ hiệp 2 s giữ nguyên.
+1. Kịch bản `KICH-BAN-<id>-*.md`: bảng `| số | tên | hình | lời đọc |`. Số hàng = số thứ tự file giọng (`vo/NN.mp3`); cảnh không lời không có file giọng nhưng vẫn giữ số.
+   - Cảnh không lời ghi "(không lời, N s)". vs01 và vs02 kéo dài cảnh này ×1,2 (`SILENT_STRETCH` trong `timing_v2.py`); thẻ hiệp 2 s giữ nguyên.
    - Cảnh bỏ: cột hình bắt đầu bằng "(BỎ)". Giữ hàng để số không lệch.
    - Cảnh thêm sau: nối cuối bảng, ghi "[chèn sau N]" để sắp vào đúng chỗ.
 2. `python src/eleven.py --ep <id> vo|sfx|music`: tạo giọng đọc ElevenLabs (Nhật Phong), tiếng động, nhạc.
@@ -43,14 +43,26 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
    - Ảnh chụp: `./stills.sh out/x.png EVS01S15:30 EVS01S15:120` (bash, trong spike-remotion). Mở PNG ra xem.
 
 ## Phong cách
-- Con rối cắt giấy có khớp, một viền mực ngoài. vs01 dùng viền nét đứt vẽ tay (`ink="sketch"`) và `detail`.
+- Con rối cắt giấy có khớp.
+  - vs01: một viền mực ngoài, nét đứt vẽ tay (`ink="sketch"`) và `detail`. Giữ nguyên vì đã duyệt.
+  - Từ vs02: nét mực LIỀN, sắc cho TỪNG mảnh (`ink="solid"` + `stroke` riêng mỗi mảnh: lông, vảy, mỏ, mắt, chân), không nét đứt. Người dùng chê viền `sketch` trông mờ và đứt khi rối thu nhỏ. Kiểm độ nét bằng still `--scale=2`, không nhìn ảnh crop phóng to.
+  - Nhân vật mới làm tờ mẫu nhiều góc trước (ảnh mẫu ở `docs/ref/`, ví dụ `vs02-phuong-hoang-6-goc.webp`), rồi mới chuyển sang rối.
 - Không dây treo, không máu. Vết thương: vết cào, vảy mất, cháy xém, rách màng cánh, cộng dồn qua các hiệp.
 - 2.5D: `Stage` / `Plane` và camera `camAt` / `vcam`. Lớp rối phẳng không xoay quá ±15°; dùng góc nhìn trước / sau / trên / dưới.
 - Mọi nhịp có lời lấy mốc từ `beat(subs, i)`, không đặt giờ cứng. Hình phải khớp từng câu.
 - Phụ đề ở đáy. Giữ hành động trên y ≈ 900 (16:9) hoặc y ≈ 1450 (9:16).
 - Đòn đánh dùng `lib/Impact.tsx`:
-  - dừng hình, rung màn hình, hiệu ứng riêng theo loại đòn, thanh máu, tiếng đòn có tiếng trầm;
+  - dừng hình, rung màn hình, hiệu ứng riêng theo loại đòn, tiếng đòn có tiếng trầm (không thanh máu, xem Tiêu chí);
   - có lực cả tiếng lẫn hình nhưng KHÔNG rối: mỗi lúc một hành động chính, tối đa 2 hiệu ứng mạnh, hiệu ứng hợp bối cảnh.
+- Dàn dựng mượn từ anime (từ vs02). Giữ nét rối cắt giấy, KHÔNG đổi sang nét vẽ anime:
+  - chiêu đặc biệt: gồng (tối màn, đường tốc độ toả ra từ nhân vật, hào quang màu nhân vật) → chữ tên chiêu lớn đập ngang màn kèm dấu triện và tiếng hô → tung chiêu;
+  - khung va chạm kiểu tranh in: 2–3 khung giản màu thành nét mực, cho đòn quyết định, tối đa 1 lần mỗi hiệp;
+  - cận mắt loé sáng trước đòn lớn, tối đa 1 lần mỗi hiệp;
+  - màn biến hình cho khoảnh khắc lớn nhất tập (ví dụ phượng hoàng tái sinh), có nhạc riêng;
+  - đường tốc độ nhẹ khi bổ nhào, không phủ kín màn;
+  - tính cách thể hiện qua dáng diễn và lời dẫn, nhân vật không nói;
+  - các hiệu ứng này tính vào hạn mức 2 hiệu ứng mạnh; khung gồng và khung va chạm không trùng khung hình;
+  - thư viện dự kiến `lib/Anime.tsx` (`ChargeFrame`, `MoveName`, `printFrame`, `EyeFlash`), xem kế hoạch vs02.
 - Rồng phương Đông (vs01: `chars/EastDragonVS.ts`) luôn uốn chữ S hoặc vòng xoắn, đầu nhìn thẳng về đối thủ. Không bao giờ thẳng đơ, ngửa mặt lên trời.
 - Hoa văn trên khung và kiến trúc (`lib/Ornament.tsx`): phương Tây là knotwork, rune; phương Đông là vân mây, sóng, hồi văn, trống đồng. Không dùng cổng torii Nhật (hai cột đỏ + xà ngang + khoảng trống giữa cột là ra torii; tam quan cần gian bên xây kín, mái đặt trên tường).
 - Không vẽ vật ngoài khung (`lib/Cull.tsx`).
@@ -63,11 +75,11 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
   - chiêu đặc biệt màu mè: tối màn, hiện tên chiêu, gồng chiêu rồi mới tung.
 - Đòn đánh rõ nhịp: chuẩn bị → ra đòn → trúng → phản ứng. Bên trúng đòn PHẢI phản ứng: giãy, đạp chân, quẫy thân, kể cả trong góc nhìn chủ quan.
 - Mọi sự kiện phải có nguyên nhân thấy được. Ví dụ: ngọc rơi vì bị đối thủ đánh trúng tay, không tự nhiên rơi.
-- Hai con rồng phải trông hùng vĩ:
+- Hai quái vật phải trông hùng vĩ, dáng thần thú uy nghiêm, không hiền, không ngáo (đầu góc cạnh, thân to, cổ và chân khoẻ):
   - dáng to, viền sáng, góc máy thấp ở khoảnh khắc lớn;
   - có vật cho thấy tầm vóc (mây, chim, mặt đất xa bên dưới);
   - chuyển động nặng.
-- Góc chính diện và sau lưng phải ra thân rắn rồng dài uốn lượn, không cụt, không ngáo.
+- Góc chính diện và sau lưng phải ra đúng hình khối của loài: thân rồng dài uốn lượn, các cổ Hydra tách lớp đủ để đếm, cánh và đuôi phượng hoàng xoè. Không cụt, không ngáo.
 - KHÔNG thanh máu (`SHOW_HP = false` trong `lib/Impact.tsx`). Giữ bảng tỉ số giữa các hiệp.
 - Hạn chế cắt cảnh liên tục, vì gây mệt mắt. Cận cảnh mắt chỉ thỉnh thoảng, không lạm dụng. Góc nhìn chủ quan (POV) dễ chán: dùng ít.
 - Hiệu ứng hợp bối cảnh, không rải lung tung. Trên trời: gió, mây rách. Mặt đất: bụi, đá vỡ, nứt đất. Dưới nước: vòng áp lực, bong bóng. Bão: mưa, sét, hơi nước.
@@ -77,7 +89,8 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 ## Tài liệu chi tiết
 - `docs/KINH-NGHIEM.md`: bài học từng tập. Đọc trước khi làm, và ghi thêm bài học khi xong.
 - `docs/CAM-NANG-HINH-ANH-SVG.md`: cẩm nang hình ảnh. Đọc mục "Checklist nhanh" trước khi dựng cảnh (sàn phối cảnh, bóng chân, cỡ chủ thể, hạn mức cắt, kịch bản màu). Ngưỡng trong đó đang thử ở tập mới (từ 2026-12-01), chưa phải luật cứng: so kết quả rồi ghi vào KINH-NGHIEM.
-- `docs/superpowers/specs/*`, `docs/superpowers/plans/*`: thiết kế và kế hoạch từng tập.
+- `docs/superpowers/specs/*`, `docs/superpowers/plans/*`: thiết kế và kế hoạch từng tập (vs02: `2026-11-30-vs02-hydra-vs-phuong-hoang*`).
+- `docs/ref/`: ảnh mẫu nhân vật tự tạo (đưa lên repo được). Khác `docs/ref-frames/` (ảnh cắt từ video người khác, chỉ để trên máy).
 - `docs/vs01-v2-design.md`: bản làm lại vs01 theo góp ý người dùng (đấu trường, menu chọn, đòn nặng, cảnh thêm 72–79).
 - `docs/vs01-lib-api.md`: API thư viện dùng chung (East v2, Impact v2, Moves, Wounds, Ornament, VShot…).
 - `MASTER-PROMPT.md`: định hướng chung của kênh.

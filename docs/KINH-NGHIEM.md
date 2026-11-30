@@ -69,4 +69,15 @@ Hai video: short hoạt hình "tên trộm chỉ dịch đồ đạc" (9:16, 58 
   - Cảnh toàn mở đầu mỗi hiệp cho thấy cả đấu trường và tầm vóc, rồi mới vào cận.
   - Góc khó (nhìn từ trên xuống, ngã nằm) vẽ hình rối riêng như 6 góc phượng hoàng, không cố xoay rối cũ.
 - Không theo: diễn xuất vẽ tay (rút ngắn phối cảnh, đổi hình liên tục) và 3D thật (three.js/Blender: phải thêm gói npm, mất chất cắt giấy, render nặng).
-- Cần kiểm: một khung vs01 hiệp ba trên biển ("chiến thắng áp đảo") có cổng hai trụ trông như torii, trái luật CLAUDE.md. Chưa tìm ra cảnh.
+- Cổng giống torii ở vs01 đã tìm ra: `Gate` trong `epvs01/scenes/Round3.tsx` (cảnh 40, 41, 50). vs01 đã duyệt nên chỉ ghi lại, không sửa; tập sau tránh dáng này.
+- Sàn `rotateX`: `Plane` (`lib/Stage.tsx`) chưa có prop xoay; muốn thử phải thêm prop `rx` tuỳ chọn trước.
+
+## #VS02 (2026-11-30/12-01: kịch bản, âm thanh, rối phượng hoàng)
+- Ý tưởng "bất tử đấu bất tử": luật mọc cổ phải chốt từ đầu (xé thì mọc hai, lửa đốt thì không mọc) và có một bảng số đầu duy nhất; người đọc thử bắt lỗi số cổ mâu thuẫn ngay ở bản thiết kế đầu.
+- Kịch bản bản đầu chỉ ~6,9 phút: thêm 13 pha đánh bằng "[chèn sau N]" (chèn nối tiếp được, ví dụ 71 chèn sau 70), không kéo giãn cảnh cũ. Giọng thật ngắn hơn ước lượng (247 s so với 280 s): tổng 8:11.
+- `eleven.py vo` trước gửi chuỗi rỗng lên ElevenLabs với cảnh không lời; nay bỏ qua cảnh không có lời.
+- Tiếng động dùng chung (menu, cồng, đòn đánh) chép từ `public/epvs01/sfx/` sang tập mới thay vì tạo lại: rẻ hơn và giữ cùng chất tiếng.
+- Rối phượng hoàng: người dùng chê bản đầu "hiền, như con gà" (đầu tròn, mỏ tam giác, chân que) và viền `sketch` "mờ, đứt". Sửa: đầu chim ưng góc cạnh, cổ dày có bờm, thân to, chân giáp lông vuốt đen đứng trước sau, nét mực liền cho từng mảnh. Bắt đầu nhân vật mới từ dáng uy nghiêm và nét liền ngay bản đầu.
+- Ảnh mẫu 6 góc tạo bằng ChatGPT (người dùng tự tạo) rất hợp làm khuôn cho rối cắt giấy; dùng prompt có "flat cut-paper puppet, visible joint pins", ghi thông số rút từ ảnh vào thiết kế.
+- Đánh giá độ nét bằng still `--scale=2`; ảnh crop phóng to từ bảng nhỏ luôn trông mờ.
+- `pixguard.sh check`: so 7 khung #001/#002/vs01 với `out/base/` sau mỗi lần sửa file dùng chung.

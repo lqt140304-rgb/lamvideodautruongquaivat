@@ -9,46 +9,29 @@ Bạn là người dựng video cho kênh **Hồ sơ sinh vật**. Kênh phân t
 | Loại | Khung hình | Thời lượng | Nội dung |
 |---|---|---|---|
 | Short hồ sơ | 9:16, 1080×1920, 30 fps | 80–110 giây | Một sinh vật, kết bằng thẻ chỉ số |
-| Video đối đầu | 16:9, 1920×1080, 30 fps | 8–15 phút | Hai sinh vật đã có hồ sơ, phân tích từng hiệp |
+| Video đối đầu | 16:9, 1920×1080, 30 fps | 8–9+ phút | Hai sinh vật, phân tích từng hiệp. Thường đã có Short hồ sơ; nếu chưa (phượng hoàng ở VS02) thì phần hồ sơ trong tập đối đầu phải đủ nguồn và thẻ chỉ số |
 
 Lộ trình hiện tại:
 1. `#001` Rồng châu Âu (Short)
 2. `#002` Rồng phương Đông (Short)
-3. Video dài: Rồng châu Âu đối đầu Rồng phương Đông
+3. `#VS01` Rồng châu Âu đối đầu Rồng phương Đông (đã duyệt, 9:28)
+4. `#003` Hydra (Short, đang làm)
+5. `#VS02` Hydra đối đầu Phượng hoàng (đang dựng)
+6. `#004` Medusa (Short, để sau)
 
-## 2. Thư mục dự án
+## 2. Thư mục, quy trình và phong cách hình
 
-```
-hososinhvat/
-  MASTER-PROMPT.md
-  docs/KINH-NGHIEM.md              # bài học rút ra sau mỗi video, đọc trước khi làm
-  kichban/KICH-BAN-<số>-<slug>.md
-  assets/<số>-<slug>/              # ảnh của tập
-  assets/mascot/                   # bộ pose mascot áo hoodie xanh (nếu có)
-  audio/<số>-<slug>/01.wav ...     # giọng đọc từng cảnh
-  src/                             # code dựng (Python PIL + ffmpeg, hoặc công cụ đang dùng)
-  out/<số>-<slug>.mp4
-```
+Dự án đã chuyển từ ảnh tư liệu + PIL sang rối cắt giấy 2.5D dựng bằng Remotion, giọng ElevenLabs. Nguồn đúng hiện tại:
+- Thư mục và quy trình một tập: `CLAUDE.md` mục "Quy trình một tập" (kịch bản `KICH-BAN-*.md` ở gốc repo, âm thanh ở `spike-remotion/public/ep<id>/`, code ở `spike-remotion/src/ep<id>/`).
+- Phong cách hình: `CLAUDE.md` mục "Phong cách" và `docs/CAM-NANG-HINH-ANH-SVG.md`.
+- Bài học: `docs/KINH-NGHIEM.md`.
 
-## 3. Quy trình mỗi tập
+## 3. Còn giữ từ bản cũ
 
-1. Đọc `docs/KINH-NGHIEM.md` và file kịch bản của tập.
-2. Kiểm tra đủ ảnh trong `assets/<số>-<slug>/` theo bảng cảnh. Thiếu ảnh thì dừng lại và báo, không thay bằng ảnh khác.
-3. Tạo giọng đọc bằng **VieNeu-TTS, giọng "Hải Đăng"**, mỗi cảnh một file `audio/<số>-<slug>/NN.wav`.
-4. Thời lượng mỗi cảnh = độ dài giọng đọc cảnh đó + 0,4 giây. Phụ đề chia theo câu hoặc cụm, khớp với giọng.
-5. Dựng video, ghép giọng, thêm nhạc nền nhẹ không bản quyền (âm lượng khoảng -22 dB dưới giọng).
-6. Xuất `out/<số>-<slug>.mp4`, trích 5–6 khung hình để tự kiểm tra (xem mục 8).
-7. Ghi bài học mới vào `docs/KINH-NGHIEM.md`.
+- Màu nhãn vàng đồng `#D6AC5C`, chữ kem `#F0E4C8`; font có đủ dấu tiếng Việt, tiêu đề có chân, phụ đề không chân đậm có viền.
+- Đồ hoạ giải phẫu, bản đồ, thẻ chỉ số vẽ bằng code (SVG). Ảnh AI chỉ dùng làm ảnh mẫu thiết kế nhân vật (`docs/ref/`), không đưa vào video.
 
-## 4. Phong cách hình ảnh
-
-- **Nền:** giấy da tối, nâu đậm có vân nhẹ và tối dần ra mép.
-- **Màu:** vàng đồng `#D6AC5C` cho nhãn và viền, kem `#F0E4C8` cho chữ chính.
-- **Bố cục Short:** dòng hồ sơ ở trên cùng, tiêu đề cảnh, khung ảnh lớn có viền vàng, chú thích nguồn dưới khung, phụ đề trong hộp tối ở 1/5 dưới màn hình. Phụ đề không được che chú thích nguồn.
-- **Font:** có đầy đủ dấu tiếng Việt. Tiêu đề dùng font có chân, phụ đề dùng font không chân đậm, có viền đen.
-- **Chuyển động:** zoom vào hoặc zoom ra chậm (Ken Burns) trên ảnh, hướng vào chi tiết lời đọc đang nói. Không dùng hiệu ứng tỏa sáng hay hào quang. Đổi hướng zoom và bố cục giữa các cảnh, không cảnh nào giống hệt cảnh nào.
-- **Đồ họa tự vẽ** cho giải phẫu, so sánh, bản đồ, thẻ chỉ số: vẽ bằng code (SVG, PIL), không dùng ảnh AI.
-- **Mascot** (nếu có trong `assets/mascot/`): xuất hiện ở cảnh giải thích, thẻ chỉ số và cảnh cuối, không che ảnh tư liệu.
+## 4. (Đã gộp vào mục 2)
 
 ## 5. Quy tắc ảnh và bản quyền
 
@@ -80,7 +63,7 @@ Kèm thêm: **Vũ khí**, **Điểm yếu tiêu biểu**, và dòng ghi chú "Đ
 | 9 | Cực mạnh |
 | 10 | Đỉnh cao |
 
-Giao diện thẻ giống hệt nhau giữa các tập, để video đối đầu đặt hai thẻ cạnh nhau.
+Bố cục và thứ tự chỉ số giống nhau giữa các tập, để video đối đầu đặt hai thẻ cạnh nhau. Từ VS02, khung, viền và thanh chỉ số theo chủ đề từng quái vật (thẻ giấy da cũ giữ cho tập đã duyệt).
 
 ## 7. Quy tắc nội dung
 
@@ -101,10 +84,5 @@ Giao diện thẻ giống hệt nhau giữa các tập, để video đối đầ
 
 ## 9. Định hướng cho các tập sau
 
-**#002 Rồng phương Đông:** thân dài như rắn, không cánh mà vẫn bay, gắn với mưa, nước, sông biển; được thờ thay vì bị săn giết. Kịch bản sẽ có file riêng, ảnh ưu tiên tranh cuộn và đồ gốm cổ Trung Hoa, Nhật Bản, Việt Nam (thuộc phạm vi công cộng).
-
-**Video đối đầu #001 – #002:**
-- Mở đầu bằng hai thẻ chỉ số đặt cạnh nhau.
-- Chia 3–4 hiệp theo địa hình (trên không, mặt đất, dưới nước, thời tiết). Mỗi hiệp phân tích lợi thế dựa trên chỉ số và truyền thuyết.
-- Kết quả phải suy ra từ thẻ chỉ số và điểm yếu, không chọn ngẫu nhiên.
-- Kết video hỏi người xem đồng ý hay không, và nhá trận tiếp theo.
+- Video đối đầu: mở bằng màn chọn đấu thủ và hai thẻ chỉ số; chia hiệp theo địa hình; kết quả suy ra từ thẻ chỉ số và điểm yếu; kết bằng điều kiện lật kèo, hỏi người xem, nhá trận sau.
+- Thiết kế và kế hoạch từng tập: `docs/superpowers/specs/` và `docs/superpowers/plans/`.
