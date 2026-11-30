@@ -11,6 +11,7 @@ import {EP002} from './ep002';
 import {EPVS01} from './epvs01';
 import {EPVS02} from './epvs02';
 import {CastVS02} from './epvs02/Cast';
+import {SetsVS02} from './epvs02/Sets';
 
 const EPISODES: Episode[] = [EP001, EP002, EPVS01, EPVS02];
 
@@ -38,6 +39,7 @@ export const Root: React.FC = () => (
     <Composition id="ThumbVS01" component={ThumbVS01} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
     <Composition id="CastVS02" component={CastVS02} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{mode: 'sheet' as const}} />
     <Composition id="AnimeDemo" component={AnimeDemo} durationInFrames={120} fps={30} width={1920} height={1080} />
+    <Composition id="SetsVS02" component={SetsVS02} durationInFrames={150} fps={30} width={1920} height={1080} />
     <Composition id="ImpactDemo" component={ImpactDemo} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{set: 0}} />
   </>
 );

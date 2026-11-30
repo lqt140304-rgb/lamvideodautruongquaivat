@@ -181,6 +181,7 @@ export type Post = {
   impact?: number; impactMode?: ImpactMode; // impact > 0.5 = impact frame on
   gray?: number; // 0..1 desaturate (freeze frames, flashbacks)
   blur?: number; // px
+  bright?: number; // CSS brightness multiplier (vs02 firelight: env/Greece lightLevel); unset = untouched
 };
 
 // apply a Post to whatever it wraps (VShot wraps the Stage with it)
@@ -193,6 +194,7 @@ export const PostFx: React.FC<{post?: Post; f: number; children: React.ReactNode
   if ((post.chroma ?? 0) > 0.01) { defs.push(chromaDef(id + 'c', post.chroma!)); css.push(`url(#${id}c)`); }
   if ((post.gray ?? 0) > 0.01) css.push(`grayscale(${post.gray}) contrast(${1 + 0.2 * post.gray!})`);
   if ((post.blur ?? 0) > 0.05) css.push(`blur(${post.blur}px)`);
+  if (post.bright !== undefined && Math.abs(post.bright - 1) > 0.005) css.push(`brightness(${post.bright})`);
   if ((post.impact ?? 0) > 0.5) css.push(impactCss(post.impactMode ?? 'invert'));
   const inner = <ZoomBlur k={post.zoom ?? 0} cx={post.zoomAt?.[0]} cy={post.zoomAt?.[1]}>{children}</ZoomBlur>;
   if (!css.length) return inner;
