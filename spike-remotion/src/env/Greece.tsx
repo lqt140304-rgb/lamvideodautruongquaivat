@@ -19,9 +19,10 @@ const Sky: React.FC<{id: string; stops: [number, string][]}> = ({id, stops}) => 
   </g>
 );
 const mix = (a: string, b: string, k: number) => {
-  // accepts #rrggbb or rgb(r,g,b) (so mixes can be chained)
+  // Plane haze reads hex channels directly when building its SVG colour matrix.
   const n = (h: string) => (h[0] === '#' ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) : (h.match(/\d+/g) ?? []).slice(0, 3).map(Number)), A = n(a), B = n(b);
-  return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], Math.max(0, Math.min(1, k))))).join(',')})`;
+  const amount = Math.max(0, Math.min(1, k));
+  return '#' + A.map((v, i) => Math.round(lerp(v, B[i], amount)).toString(16).padStart(2, '0')).join('');
 };
 // ridge line across the whole plate: y0 base, amp height, seed
 const ridge = (y0: number, amp: number, seed: number, n = 18, sharp = false) =>

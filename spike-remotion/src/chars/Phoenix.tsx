@@ -106,15 +106,22 @@ const WingParts = ({a1, a2, a3, spread, trail, f, fire, ash, under = false, lost
   return {body: <g>{prim}{sec}{arm}{cov}</g>, flames: <g>{flames}</g>, pins: <g><Pin p={[0, 0]} r={9} /><Pin p={E} /><Pin p={W} r={6} /></g>};
 };
 
+const SIDE_TAIL_BASE: P = [-130, 55];
+const SIDE_TAIL_DIRS = [148, 158, 168, 178, 188];
+const SIDE_TAIL_LENGTHS = [450, 500, 540, 500, 460];
+const streamerPoint = (base: P, d: number, len: number, f: number, sway: number, droop: number, i: number, u: number): P => {
+  const w = Math.sin(f * 0.09 + i * 1.3 - u * 2.4) * 60 * sway * u;
+  const p = add(add(base, v(len * u, d)), v(w, d + 90));
+  return [p[0], p[1] + droop * len * u * u * 0.6];
+};
+
 // five streamers from a base point; dirs in deg, sway = amplitude
 const tailParts = (base: P, dirs: number[], lens: number[], f: number, sway: number, fire: number, ash: number, droop = 0.25) => {
   const body: React.ReactNode[] = [], tips: React.ReactNode[] = [];
   dirs.forEach((d, i) => {
     const L = lens[i], pts: P[] = [];
     for (let k = 0; k <= 6; k++) {
-      const u = k / 6, w = Math.sin(f * 0.09 + i * 1.3 - u * 2.4) * 60 * sway * u;
-      const p = add(add(base, v(L * u, d)), v(w, d + 90));
-      pts.push([p[0], p[1] + droop * L * u * u * 0.6]);
+      pts.push(streamerPoint(base, d, L, f, sway, droop, i, k / 6));
     }
     const dPath = 'M' + pts.map((p, k) => (k === 0 ? `${p[0]},${p[1]}` : `Q${p[0]},${p[1]} ${(p[0] + (pts[k + 1] ?? p)[0]) / 2},${(p[1] + (pts[k + 1] ?? p)[1]) / 2}`)).join(' ');
     body.push(<g key={i}>
@@ -213,12 +220,31 @@ export const phoenixPoint = (p: PhoenixPose, at: 'beak' | 'claw' | 'wing' | 'tai
     claw: (p.tuck < 0 ? [10 + 195 * k, 130 + 265 - 110 * k] : [60 - 130 * k, 130 + 270 - 190 * k]) as P}[at];
 };
 
-export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> = ({pose: p, f, fire = 1, ink = 'solid', detail = true, wounds = {}, scale = 1, halo = 1}) => {
+export const phoenixSignaturePoints = (p: PhoenixPose, f: number) => {
+  const {E, W, b2, b3} = wingGeom(p.wing, p.elbow, p.wrist);
+  const fan = 0.3 + 0.7 * p.spread;
+  const inner = [0, 2, 4, 6].map((i) => {
+    const u = i / 7, root: P = [E[0] + (W[0] - E[0]) * u, E[1] + (W[1] - E[1]) * u - 110];
+    return add(root, v(235 - 20 * u, b2 - (100 - 22 * u) * (0.55 + 0.45 * fan)));
+  });
+  const outer = [8, 6, 4, 2, 0].map((i) =>
+    add(add([W[0], W[1] - 110], v(i * 6, b3 - 90)), v(330 - i * 11, b3 - 78 * fan * i / 8)));
+  const gems = SIDE_TAIL_DIRS.map((d, i) => {
+    const len = SIDE_TAIL_LENGTHS[i];
+    const end = streamerPoint(SIDE_TAIL_BASE, d, len, f, p.tail, 0.25, i, 1);
+    const before = streamerPoint(SIDE_TAIL_BASE, d, len, f, p.tail, 0.25, i, 5 / 6);
+    return add(end, v(16 * 1.7, Math.atan2(end[1] - before[1], end[0] - before[0]) / R));
+  });
+  return {feathers: [...inner, ...outer], gems};
+};
+
+export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number; flames?: boolean}> =
+  ({pose: p, f, fire = 1, ink = 'solid', detail = true, wounds = {}, scale = 1, halo = 1, flames = true}) => {
   const ash = cl(ashOf(fire) + (wounds.soaked ?? 0) * 0.35), fl = cl(fire, 0, 1.4) * (1 - (wounds.soaked ?? 0) * 0.7);
   const S: P = [0, -110];
   const far = WingParts({a1: p.wing + 8, a2: p.elbow, a3: p.wrist, spread: p.spread, trail: -1, f, fire: fl, ash: cl(ash + 0.12), seed: 100});
   const near = WingParts({a1: p.wing, a2: p.elbow, a3: p.wrist, spread: p.spread, trail: -1, f, fire: fl, ash, lost: wounds.lost, seed: 0});
-  const tail = tailParts([-130, 55], [148, 158, 168, 178, 188], [450, 500, 540, 500, 460], f, p.tail, fl, ash);
+  const tail = tailParts(SIDE_TAIL_BASE, SIDE_TAIL_DIRS, SIDE_TAIL_LENGTHS, f, p.tail, fl, ash);
   const {B, H} = neckHead(p);
   const C1: P = [B[0] + 70, B[1] - 80], C2: P = [H[0] - 60, H[1] + 120];
   const neckD = `M${B[0]},${B[1]} C${C1[0]},${C1[1]} ${C2[0]},${C2[1]} ${H[0]},${H[1]}`;
@@ -276,8 +302,9 @@ export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> 
       {headTop}
       {detail && <g><g transform={`translate(${S[0]} ${S[1]})`}>{near.pins}</g><Pin p={[-130, 55]} /><Pin p={[-30, 125]} r={7} /><Pin p={[20, 130]} r={7} /></g>}
       {singe > 0 && <g opacity={singe * 0.7} fill="#2a1a12"><circle cx={S[0] - 60} cy={S[1] - 200} r={40} /><circle cx={S[0] - 110} cy={S[1] - 120} r={30} /></g>}
-      {tail.flames}{cr.fl}
-      <g transform={`translate(${S[0]} ${S[1]})`}>{near.flames}</g>
+      {flames && <>{tail.flames}{cr.fl}
+        <g transform={`translate(${S[0]} ${S[1]})`}>{near.flames}</g>
+      </>}
     </g>
   );
 };
