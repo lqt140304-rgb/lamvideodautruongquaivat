@@ -213,7 +213,7 @@ const S55: React.FC<SceneProps> = ({f, dur}) => {
         <Plane z={-450}><Vortex x={960} y={160} k={1} f={f + 120} r={900} /></Plane>
         <Plane z={-600}><Lightning from={[1400, -300]} to={[1300, 950]} f={f} k={boltK(t, 1.1)} seed={4} /><Lightning from={[500, -300]} to={[640, 950]} f={f} k={boltK(t, 2.5)} seed={9} /><Lightning from={[1500, -300]} to={[1650, 900]} f={f} k={boltK(t, 3.5)} seed={14} /></Plane>
         <Plane z={0}>
-          <Rim dir={strikes[1] < t ? 'left' : 'right'} color="#cfe4ff" k={0.25 + 0.6 * lit}><East m={m} X={960} Y={560} s={ES * 1.05} shot={55} t={t} pearl={m.fx.pearl} /></Rim>
+          <Rim dir={strikes[1] < t ? 'left' : 'right'} color="#e0eeff" k={0.6 + 0.4 * lit} w={12}><East m={m} X={960} Y={560} s={ES * 1.05} shot={55} t={t} pearl={m.fx.pearl} /></Rim>
           <EyeGlow p={eyeP} k={0.6 + 0.3 * Math.sin(f / 5)} r={24} />
         </Plane>
         <RainFront f={f} cam={cam} k={1} />
@@ -559,7 +559,8 @@ const S61: React.FC<SceneProps> = ({f, dur, subs}) => {
   const flare = Math.max(em.fx?.throat ?? 0, seg(t, tc + 0.3, tc + 0.8));
   const k = seg(t, b1, tc + 0.6);
   const eum = {...R0, pose: mixD(dive(f), {...fly(f), wingN: [-20, 40, 0.3], wingF: [-30, 40, 0.3]}, k)};
-  const X = lerp(1500, throat[0] - 120, k) + (t > tc ? -(t - tc) * 260 : 0), Y = lerp(380, throat[1] + 230, k) + (t > tc ? (t - tc) * 120 : 0);
+  // swoops down on the right first, then cuts left low under the jaw (it no longer starts in front of the East's mouth)
+  const X = lerp(1750, throat[0] - 120, Math.pow(k, 1.8)) + (t > tc ? -(t - tc) * 260 : 0), Y = lerp(-180, throat[1] + 230, Math.sqrt(k)) + (t > tc ? (t - tc) * 120 : 0);
   const cam0 = vcam(t, [[b1, 1000, 520, 60, 6, 0, 0], [tc, throat[0], throat[1] + 40, 220, 0, 2, 0], [D, throat[0] - 20, throat[1], 330, -5, 2, 2]]);
   const ts = scr(cam0, 0, throat), H = at(H61, [ts[0], ts[1] + 20]), cam = withShake(cam0, t, H);
   return (

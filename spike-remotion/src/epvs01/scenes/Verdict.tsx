@@ -121,7 +121,7 @@ const S65: React.FC<SceneProps> = ({f, dur, subs}) => {
         </Cull>
       </Plane>
       <Plane z={0}>
-        <Rim dir="left" color="#ffe6b0" k={0.5 + 0.4 * seg(t, land, land + 0.4)}><g transform={moveT(m, X, Y, s, false, 'east')}>
+        <Rim dir="left" color="#fff0c8" k={0.75 + 0.25 * seg(t, land, land + 0.4)} w={12}><g transform={moveT(m, X, Y, s, false, 'east')}>
           <WindTrails pts={[0.15, 0.3, 0.45, 0.6, 0.75, 0.9].map((q) => eastBodyAt(m.pose, q, -1.8))} k={0.5} f={f} spread={50} />
           <EAD pose={m.pose} id={65} pearl pearlK={m.fx.pearl ?? 0} />
         </g></Rim>

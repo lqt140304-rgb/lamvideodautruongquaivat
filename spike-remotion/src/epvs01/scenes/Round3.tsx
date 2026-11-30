@@ -735,7 +735,7 @@ const S48: React.FC<SceneProps> = ({f, subs}) => {
   const pose = hm ? hm.pose : up ? {...swimStruggle(pf * 1.7), pitch: 14, neck: [10, -14, -30] as DragonPose['neck'], head: -26} : swimStruggle(pf * (pt > b1 ? 1.2 : 0.7));
   const o = hm ? {...hm, dx: hm.dx * 0.4} : up ? {...R0, rot: 12} : R0;
   // low hero angle while the East spins the whirlpool up (it looms over the lens), then one slow tilt down the funnel and one up with the EU
-  const keys: Key[] = [[0, 1060, 440, -20, -4, -8, 0], [b1 - 0.2, 980, 420, 50, 4, -7, 0], [b2, 960, 780, 70, -2, 10, 0], [D, 920, 140, 100, 0, -10, 0]];
+  const keys: Key[] = [[0, 1060, 440, -20, -4, -8, 0], [b1 - 0.2, 980, 420, 50, 4, -7, 0], [b2, 960, 600, -30, -2, 6, 0], [D, 920, 140, 100, 0, -10, 0]];
   const hp = (() => { const q = path(scrape); return project(vcam(scrape, keys), 0, [q.X - 30, q.Y + 30]) ?? [960, 700]; })();
   const H = [{...H48[0], t: scrape, x: hp[0], y: hp[1]}];
   const cam = withShake(vcam(t, keys), t, H);
@@ -751,7 +751,7 @@ const S48: React.FC<SceneProps> = ({f, subs}) => {
         <Cull cam={cam} z={-120} box={[560, 600, 860, 1100]}><SunkenColumn x={700} y={1040} h={520} tilt={-10} s={0.8} /></Cull>
       </Plane>
       <Plane>
-        <Rim dir="right" color="#cfefff" k={0.3 + 0.5 * whirl}><Ea pose={sp.pose} o={sp} X={960} Y={300} s={0.56} w={woundsAt('east', 48, t)} /></Rim>
+        <Rim dir="right" color="#e4f8ff" k={0.7 + 0.25 * whirl} w={12}><Ea pose={sp.pose} o={sp} X={960} Y={300} s={0.56} w={woundsAt('east', 48, t)} /></Rim>
         <DragLines pts={[[X + 60, Y - 40], [X + 120, Y + 30], [X + 40, Y + 80]]} f={f} k={pull} a={0} L={340} />
         <g transform={`translate(${X} ${Y}) scale(${fx || 0.05} 1) translate(${-X} ${-Y})`}><Eu pose={pose} o={o} X={X} Y={Y} s={s} w={we} /></g>
         <Bubbles x={0} y={0} w={0} h={500} f={f} n={up ? 30 : 12} from={[X, Y]} big={1.3} />
