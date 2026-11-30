@@ -134,3 +134,62 @@ Các mốc thời gian bên dưới dẫn về ví dụ đã xem. Các cách tri
 - **Thử từng biến:** A/B nền vẽ phối cảnh, ánh sáng cục bộ và pha đòn có dấu vết. Mỗi lần đổi một yếu tố. Ghi kết quả trước khi lấy làm mẫu cho cả series.
 
 Các bảng ảnh trong cẩm nang là tư liệu đối chiếu của bản làm việc địa phương. Tài liệu này ghi phương pháp và tiêu chí, các đề xuất SVG chưa được dựng thử trong lượt biên tập này.
+
+## Thiết kế nhân vật và bối cảnh SVG từ ý tưởng đến tài sản dựng phim
+
+Phần này bổ sung tài liệu kỹ thuật vector, quy trình rối cắt giấy, thiết kế bối cảnh và tư liệu bảo tàng. Các ví dụ dưới đây là đề xuất mỹ thuật cho tài sản mới của dự án.
+
+| Nguồn | Nguyên tắc áp dụng | Phạm vi |
+|---|---|---|
+| [Toon Boom — Rig rối cắt giấy](https://docs.toonboom.com/help/harmony-21/advanced/getting-started/character-building.html) và [dáng thay thế](https://docs.toonboom.com/help/harmony-21/essentials/cut-out-animation/about-swap-drawing.html) | Tách phần chuyển động theo cây khớp, vẽ dư ở khớp và chuẩn bị bản thay khi hình dạng thay đổi lớn. | Áp dụng vào SVG/React bằng nhóm và điểm xoay. |
+| [W3C — Hệ tọa độ SVG](https://www.w3.org/TR/SVG/latest/coords.html) và [MDN — Clip và mask](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Clipping_and_masking) | Tách tọa độ khung, rối và chi tiết. Phân biệt tọa độ gradient trên từng phần với tọa độ dùng chung của nguồn sáng. | Quy tắc kỹ thuật cho path, ánh sáng và lớp che của SVG. |
+| [Pixar — Sets and Cameras](https://sciencebehindpixar.org/pipeline/sets-and-cameras) và [Blender Studio — Lighting](https://studio.blender.org/tools/pipeline-overview/shot-production/lighting) | Chọn bối cảnh theo cách quay và hành động. Dùng một số khung màu chủ đạo để giữ liên tục giữa các góc. | Chuyển nguyên tắc bố cục và ánh sáng sang các lớp SVG. |
+| [Bảo tàng Lịch sử Quốc gia — Rồng và lá đề thời Lý](https://vnmh.com.vn/vi/Articles/2001/65412/kham-pha-hinh-tuong-rong-va-la-bo-dje-trong-djieu-khac-thoi-ly.html), [trang trí ngói](https://vnmh.com.vn/vi/Articles/3101/71209/trang-tri-tren-ngoi-thoi-ly.html) và [trống Ngọc Lũ](https://vnmh.com.vn/en/Articles/1004/73640/national-treasures-the-ngoc-lu-drum.html) | Tham khảo nhịp uốn của bờm và thân, vị trí phù điêu trên mái và bố cục hoa văn theo vòng. | Chất liệu thiết kế Việt cho sinh vật và kiến trúc giả tưởng. Ghi rõ thời kỳ của mỗi nguồn. |
+| [Getty — Medieval Beasts](https://www.getty.edu/art/exhibitions/medieval_beasts/) | Đối chiếu cách dùng tư thế, đường bao và khung trang trí để một sinh vật nổi bật trong trang minh họa. | Tư liệu hình ảnh trung cổ phương Tây. Chọn hiện vật theo vùng và thời kỳ khi áp dụng vào một bối cảnh cụ thể. |
+
+### 1. Chuyển ý tưởng thành bảng duyệt hình
+
+Trước khi tô chi tiết, làm một bảng cho mỗi tài sản gồm **vai trò trong cảnh, cảm giác cần đạt, đặc điểm bắt buộc, nguồn tham chiếu, cỡ cảnh và phần cần chuyển động**. Chọn ảnh riêng cho giải phẫu, chất liệu, ánh sáng và văn hóa. Ví dụ lấy nhịp uốn từ phù điêu, cơ chế gập cánh từ động vật tham chiếu và bố cục phản sáng từ khung phim. Ghi phần nào là chi tiết truyền thuyết và phần nào là sáng tạo của series.
+
+| Ý muốn | Quyết định hình ảnh | Mốc duyệt |
+|---|---|---|
+| Hùng vĩ, nặng | Khối ngực rõ, tư thế có trụ, silhouette lớn ở khoảnh khắc chính, vật làm chuẩn đủ rõ. | So hai bản bóng đen trên cùng nền trước khi vẽ vảy. |
+| Có nét vẽ tay | Viền ngoài có nhịp đậm nhạt, vài đoạn ngắt có chủ đích, nét trong mảnh. | Cận vẫn thấy nét mực, bản thu nhỏ vẫn liền dáng. |
+| Cổ kính, mang bản sắc | Một họa tiết chính ở cổng hoặc vách, một dải phụ ở khung, vùng nghỉ quanh mặt và chữ. | Duyệt hình kiến trúc và vị trí họa tiết trên khối trước khi thêm rêu, bụi và ánh sáng. |
+| Biểu cảm rõ | Dáng đầu, mí và khóe miệng cùng diễn một ý. Tạo dáng chờ, dọa, ra chiêu và bị bất ngờ. | Xem các dáng trên nền trung tính ở đúng cỡ xuất hiện trong video. |
+
+Duyệt theo bốn lượt **bóng dáng → khớp và phối cảnh → màu, chất liệu → chuyển động cùng bối cảnh**. Mỗi lượt ghi một hình được chọn và vài đặc điểm cần giữ qua các góc. Như vậy người dựng có thể sửa đúng phần lệch ý tưởng trước khi mất công trang trí.
+
+### 2. Dựng nhân vật từ khối lớn đến nét nhỏ
+
+1. **Đường lực và khối.** Phác đường từ đầu qua cổ, ngực, hông tới đuôi, sau đó đặt khối đầu, ngực và hông. Rồng châu Âu có ngực nặng, cánh đọc được xương ngón và các chân trụ. Rồng phương Đông giữ đường thân dài chữ S hoặc xoắn. Dáng chính diện và sau lưng chừa chỗ cho khúc thân xa để chiều dài vẫn đọc được.
+2. **Tờ mẫu nhiều góc.** Dùng cùng đường chuẩn mắt, vai, gốc cánh và vị trí vật phẩm cho nghiêng, ba phần tư, trước và sau. Thêm trên hoặc dưới theo nhu cầu cảnh. Vẽ cả mặt khuất có thể lộ khi há hàm, bung cánh hoặc lật cảnh. Thử từng mẫu cạnh silhouette gốc để nhận ra cùng một con.
+3. **Khớp và lớp.** Nhóm thân, cổ, đầu, hàm, mắt, chi, cánh và đuôi. Đặt gốc quay tại khớp, cho hình vẽ chồng đủ ở gốc chi để khi kéo hết biên độ vẫn kín. Viền mực bao dáng, đường bên trong mô tả khối hoặc vật liệu. Cần bản thay cho hàm há rộng, cánh nhìn từ dưới hoặc chi bị rút ngắn mạnh do góc nhìn.
+4. **Hình học SVG.** Dùng đường Bézier ít nút ở má, bụng và đuôi. Đặt nút tại điểm đổi cong, đầu nhọn và vị trí nối. Ưu tiên path kín cho khối màu. Nếu chuyển hình bằng nội suy, chỉ dùng giữa các path có cấu trúc điểm tương thích và kiểm tra trạng thái giữa. Góc thay đổi lớn dùng bản vẽ riêng và một chuyển động che hoặc cú cắt.
+5. **Màu và chất liệu.** Chốt mảng sáng, trung và tối trước. Vảy trông như vảy nhờ cụm mép sáng và vùng xương, màng cánh nhờ mảng căng giữa gân, sừng nhờ hình khối thuôn và vài gờ. Chỉ giữ vảy dày ở cận, dùng cụm vảy chọn lọc ở trung và ưu tiên đường bao ở toàn.
+6. **Điểm gắn.** Đặt mốc mắt, miệng, móng, chân chạm đất, ngọc, xích mộc và các vùng bị thương trong tọa độ rối. Tính vị trí hiệu ứng sau biến đổi của rối. Kiểm tra cả lúc lật hướng và đổi góc. Ví dụ mã hiện có trong `Dragon.tsx` đã có `dragonMouth`, `dragonEye`, các dáng trước/sau/trên/dưới và tùy chọn `ink`, `detail`, `wounds`.
+
+**Ví dụ Hydra.** Chốt đầu trung tâm và điểm phân nhánh trên thân, vẽ các lớp cổ gần, giữa và xa để các đầu có khoảng trống. Ở cận tái sinh, dùng bản cổ nguyên, cổ sau đòn và bản hai nhánh mới cùng chung điểm gắn. Giữ các đầu bên ngoài vùng trọng tâm chuyển động ít hơn để mắt đếm được thay đổi.
+
+### 3. Dựng bối cảnh theo hình khối, tuyến hành động và cỡ máy
+
+1. **Vẽ sơ đồ nhìn từ trên.** Đặt lối vào, mặt sàn, vật mốc, vị trí hai sinh vật, đích nhìn và vùng camera đi qua. Ghi chỗ cần để trống cho cánh vươn, đường bay hoặc thân ngã. Khi đổi sang góc đối, dùng sơ đồ để giữ vòm đá, mực nước và hướng sáng đúng vị trí.
+2. **Dựng khối xám trước.** Đặt chân trời theo độ cao máy, dùng đường tụ cho sàn, kiến trúc và đạo cụ có cùng hướng. Rút ngắn khoảng gạch dần về xa. Cho chân cột có mặt trên của bệ và mặt đứng. Chốt bóng chân, mép nước hoặc vùng tiếp xúc của vật với nền để khung tĩnh đã đọc ra chiều sâu.
+3. **Tách theo công việc của từng lớp.** Lớp xa định nơi chốn và ánh sáng, lớp giữa chứa sàn và hành động, lớp gần làm vật che hoặc mốc quãng đường của máy. Vẽ phần nền sẽ lộ khi pan và lùi theo đường camera thật. So các đầu mút máy để tránh mép trống.
+4. **Lắp tài sản có biến thể.** Vẽ một họ đá, cột, gờ mái hoặc bụi cây cùng ngôn ngữ. Dùng lại hình gốc với vài biến thể vỡ, lệch và sứt theo câu chuyện. Một vật mốc lớn và vài cụm phụ cho người xem định hướng tốt hơn nền phủ hoa văn đều.
+5. **Khắc hoa văn theo bề mặt.** Vẽ trên mặt nhìn thấy của cột hoặc bậc. Cho hướng và độ thu của họa tiết theo mặt đá. Chạm nổi dùng một cạnh hứng sáng và một cạnh chìm đối diện. Tham khảo lá đề, hoa sen hay vân mây cho gờ và mảng phụ. Dùng bố cục vòng đồng tâm gợi trống Ngọc Lũ cho phù hiệu hoặc khung tròn. Kết hợp nhiều nguồn thì ghi rõ thiết kế giả tưởng lấy cảm hứng, tránh trình bày như phục dựng cùng một thời kỳ. Kiến trúc Đông theo quy ước đã chốt, tránh cổng torii.
+6. **Khóa ánh sáng theo cảnh.** Duyệt ba khung màu gồm trước sự kiện, lúc năng lực phát ra và sau tác động. Giữ vị trí nguồn sáng xuyên qua các góc. Cho nền xa giảm tương phản theo sương. Khi tia sét hay ngọc xuất hiện, chiếu rõ lên mặt đá và phần rối xung quanh trước khi làm cả khung sáng lên.
+
+**Ví dụ sân đền dưới nước.** Dùng một mặt sàn nghiêng vẽ theo góc, chân cột và lát đá chia rõ mặt. Một phù điêu lá đề hoặc sóng đặt ở lớp giữa làm mốc. Cho rong tối ở gần che mép, cột xa nhạt trong nước. Xếp rồng và đường xoáy ở khoảng trống giữa cột. Góc từ trên dùng nền mới dựa trên sơ đồ cột, giữ vị trí cửa và tâm xoáy quen thuộc.
+
+### 4. Ghép rối với nền và kiểm tra SVG
+
+| Kiểm tra | Cách thử |
+|---|---|
+| Màu và nét cùng một thế giới | Đặt rối vào nền sáng, nền ẩm tối và một cảnh ngược sáng. So hướng bóng, độ đậm viền và độ nét ở kích thước thật. |
+| Tọa độ và viền cắt | Giữ hệ tọa độ cục bộ cho từng phần rối. Dùng `objectBoundingBox` cho gradient bám riêng một mảng, `userSpaceOnUse` khi cần tọa độ cụ thể trong cùng hệ. Kiểm tra định nghĩa clip, mask và gradient có ID riêng khi hai bản rối cùng xuất hiện. |
+| Tỷ lệ khung | Chốt bố cục 9:16 và 16:9 riêng. Dùng `viewBox` để kiểm soát tỷ lệ nội tại, kiểm tra phần cắt khi dùng `slice`. Đặt mốc hành động và phụ đề theo từng khổ. |
+| Độ nhẹ của tài sản | Duy trì ba mức chi tiết gần, trung, xa. Loại họa tiết không còn đọc được ở cỡ phát và vật ngoài khung. Chừa vùng cho bóng, quầng và hiệu ứng còn lọt hình. So cùng một frame nặng trên cùng cấu hình. |
+| Đúng ý tưởng xuyên suốt | Duyệt tờ mẫu nhân vật, bảng màu, sơ đồ và một khung ghép. Sau đó xem chuyển động trong Studio, ưu tiên lỗi lộ khớp, đổi bên vết thương, đổ sai hướng sáng và đè chữ. |
+
+Tài sản mẫu tối thiểu để thử quy trình gồm **một rối có ba dáng biểu cảm, một góc phụ, một nền có phối cảnh, một vật mốc và một khung ghép ở mỗi tỷ lệ**. Sau khi các mẫu đạt yêu cầu, tăng dần mức chi tiết cho cảnh cận và bổ sung các góc theo kịch bản.
