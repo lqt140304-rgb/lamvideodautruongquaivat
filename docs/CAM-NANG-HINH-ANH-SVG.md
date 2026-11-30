@@ -266,3 +266,53 @@ Tài sản mẫu tối thiểu để thử quy trình gồm **một rối có ba
 | D | Có và không có vân giấy nhẹ (chỉ thử trên thẻ hồ sơ đứng yên) | Vân có tăng chất giấy ở cận, có rung hoặc thành lưới ở khung thu nhỏ không? |
 
 Duyệt ba khung đầu, giữa và cuối, rồi phát cả cảnh ở tốc độ thật. Ghi nhận hướng nhìn đầu tiên, độ rõ của mắt và thân, sự ổn định của vân khi máy chạy, và thời gian chụp cùng một khung. Các lựa chọn nét, màu và filter trên là giả thuyết nên thử. Lượt nghiên cứu này chưa dựng mẫu chuyển động hay đo hiệu năng.
+
+## Kỹ thuật anime chuyển được sang rối SVG
+
+### 1. Lấy quy trình của anime làm mẫu
+
+Toei mô tả việc định bố cục và động tác chủ chốt bằng storyboard và bản vẽ chính trước khi ghép nền, hiệu ứng và các lớp hình. Bảng thời gian của anime ghi riêng thời điểm diễn xuất, thoại, máy và hiệu ứng. Áp dụng vào repo bằng cách chốt ba hình **chuẩn bị, tiếp xúc và phản ứng**, rồi ghi frame cho từng lớp. Ở cảnh có lời, neo cả nhóm vào `beat(subs, i)` và chỉ đặt độ lệch tương đối trong nhóm. [Quy trình Toei](https://corp.toei-anim.co.jp/en/company/animation_production.html) · [Bảng thời gian anime](https://animego.erosakuga.com/benkyou/timesheet/).
+
+Shinsaku Kôzuma mô tả Yoshinori Kanada thay đổi số frame giữ mỗi bản vẽ để tạo lực cho động tác. Bài học áp dụng cho SVG là dành thời gian cho dáng người xem cần đọc, rồi tăng khoảng cách vị trí mỗi frame ở pha bùng nổ. Đây là một cách diễn xuất trong anime và có nhiều biến thể. Số frame dưới đây là điểm bắt đầu thử ở 30 fps. [Phỏng vấn Kôzuma](https://fullfrontal.moe/shinsaku-kozuma/) · [Nghiên cứu nhịp và lực căng trong diễn hoạt Kanada](https://iopn.library.illinois.edu/journals/jams/article/download/1195/1175).
+
+### 2. Cách quay và cắt
+
+| Kỹ thuật | Dùng để kể gì | Phiên bản SVG |
+|---|---|---|
+| **Máy giữ trên dáng có lực** | Tạo căng thẳng trước khi lao hoặc lúc đối thủ đứng thủ. | Giữ máy và thân chính. Cho chân dồn lực, đồng tử lệch nhẹ, bờm, hơi thở hay mưa vẫn chạy. |
+| **Pan trên bố cục vẽ dài** | Hé dần con vật hoặc dẫn từ vật chứng tới chủ thể. | Vẽ dư nền theo đúng tuyến máy. Dịch máy theo chiều dài thân ở 16:9 hoặc từ chân lên đầu ở 9:16. Chừa điểm dừng có thông tin mới. |
+| **Máy thấp với vật gần che mép** | Tạo uy thế khi sinh vật đáp hoặc trỗi dậy. | Vẽ dáng nhìn từ dưới và một vật nhỏ làm chuẩn. Cho lớp cột hoặc đá lướt sát máy. Nền có phối cảnh ngay trong path. |
+| **Cắt theo hướng nhìn** | Kể nhân vật vừa phát hiện điểm yếu. | Cho mắt hoặc đầu đổi hướng, cắt sang mục tiêu rồi sang góc trung thấy cự ly thực. Đặt mục tiêu gần vùng mắt người xem đang nhìn. |
+| **Cắt theo đà qua vật che** | Đổi góc trong pha đuổi bắt. | Cho cánh hoặc mây phủ khung trong lúc chuyển giữa hai dáng riêng. Giữ hướng bay của chủ thể trước và sau cú cắt. |
+| **Giật tiến một nhịp** | Nhấn phát hiện hoặc báo khoảng cách đột ngột thu hẹp. | Thử tiến nhanh trong vài frame rồi giữ ở bố cục đích. Chốt trước nơi sẽ nhìn và vùng chữ. |
+| **Tương phản toàn và cận** | Cho thấy sức mạnh qua cả phạm vi lẫn chi tiết. | Toàn đặt nguồn và mục tiêu. Trung đọc hành động. Cận vào chân trụ, đá nứt, cánh rách hoặc vật rơi. Trở về toàn khi vị trí hai bên thay đổi. |
+
+### 3. Hiệu ứng và nhịp diễn xuất
+
+| Kỹ thuật | Cách dựng | Dấu hiệu cần sửa |
+|---|---|---|
+| **Giữ dáng có chuyển động phụ** | Chọn một dáng rõ, giữ thân lâu hơn đầu, râu, khói và môi trường. Máy có thể đứng yên hoặc trôi nhẹ. | Mọi lớp cùng đứng hoặc trôi cùng tốc độ, cảnh có vẻ treo. |
+| **Nhịp thưa rồi dồn** | Dồn trọng tâm chậm, lên tốc nhanh, cho vài dáng biểu cảm rõ. Tính riêng đồng hồ của pose và camera để máy vẫn trượt mượt nếu giữ dáng trong 2–3 frame. | Chuyển sang dáng chính trước khi người xem thấy hướng lực. Rung đều ngoài ý muốn. |
+| **Smear** | Vẽ một dáng kéo dài hoặc một mảng nét thuôn nối hai vị trí trong 1–2 frame thử. Đặt theo hướng đầu, móng hay cánh quét rồi trả về dáng rõ. | Bóng kéo dài ngược hướng, tồn tại lâu hoặc làm mất điểm chạm. |
+| **Ảnh dư** | Lấy một hoặc hai bóng dáng ở frame trước, giảm sắc độ và đặt sau thân hiện tại. | Người xem đọc thành nhiều con khi cảnh cần đọc góc và cự ly. |
+| **Nét tốc độ** | Dùng ít nét đồng hướng với đường lao. Mảng ngoài rìa hỗ trợ thị giác ngoại vi. Tách lớp trước và sau sinh vật khi cần. | Nét chĩa nhiều phía hoặc chạy ngang phụ đề và mắt. |
+| **Khung va chạm** | Thử giữ một pose chạm, đổi sang bóng tương phản hoặc mảng mực trong 1–2 frame. Sau đó trở về màu và lộ phản ứng. | Nổi bật hơn cú chạm hoặc thành chuỗi chớp gắt. Ưu tiên thay đổi vùng nhỏ quanh điểm trúng. |
+| **Hit-stop** | Thử giữ pose chạm 2–3 frame. Cho một số hạt, hơi hoặc âm thanh chạy theo thời gian thật nếu phù hợp. | Trùng động tác nhiều lần, tiếng tới sai frame hoặc có cảm giác toàn video bị lag. |
+| **Theo đà và hiệu ứng môi trường** | Thân, đuôi hoặc cánh nhận lực trước khi ổn định. Cho nét cứng của cú trúng tan thành bụi, bọt hoặc hơi loang. | Đối thủ chỉ trượt một khối. Hiệu ứng nổ xa chỗ trúng hoặc diễn ra trước nguyên nhân. |
+
+Giữ **mỗi lúc một hành động chính, tối đa hai FX mạnh**. Một smear nhẹ ở pha lao có thể kết thúc trước khi bật khung va chạm. Khi có thương tích, giữ vết ở đúng bộ phận qua các góc sau. Cận mắt, POV và góc nghiêng dùng khi chúng tiết lộ thông tin mới. Góc thay đổi lớn dùng dáng vẽ riêng để rối phẳng giữ trong giới hạn ±15°.
+
+### 4. Bảng thời gian thử cho một pha ở 30 fps
+
+Ví dụ một sinh vật quật đuôi khiến đối thủ mất vật đang giữ. F0 là **frame tiếp xúc**, quy đổi từ đồng hồ của cảnh.
+
+| Frame tương đối | Rối và máy | Hiệu ứng, tiếng và vật chứng |
+|---|---|---|
+| −24 đến −12 | Giữ góc trung thấy hai con và vật đang cầm. Bên ra đòn chuyển trọng tâm, bên thủ nhận ra chuyển động. | Môi trường chạy nhẹ. |
+| −11 đến −3 | Đuôi thu lại rồi bật. Máy bám đủ để thấy đường lao và vùng sẽ chạm. | Gió hoặc bụi bắt đầu ở nơi có chuyển động. |
+| −2 đến −1 | Thử một dáng smear cùng hướng đuôi quét. | Vệt kết thúc trước khi lộ tiếp xúc. |
+| 0 đến +2 | Giữ điểm đuôi chạm tay và thân bên trúng bắt đầu phản ứng. | Tiếng chạm tại F0. Chọn khung va chạm hoặc vòng lực theo bối cảnh. |
+| +3 đến +14 | Tay bật mở, đối thủ lùi. Máy để vật rời tay còn đọc được. | Vật tiếp tục theo đà. Vết xước bám trên tay. |
+| +15 trở đi | Mở khung nếu cần đọc cự ly mới, hoặc cắt cận vật khi nó quyết định nhịp tiếp theo. | Cho môi trường dịu xuống rồi mới nhấn pha mới. |
+
+Trong mã, tận dụng `Moves.ts` cho pose và tín hiệu, `Shots.ts` cho máy, `Impact.tsx` cho nhịp chạm, `CamFx.tsx` cho lớp hình nếu thích hợp. Khi sắp lại khung thời gian, giữ một mốc chạm chung cho tiếng, pose, hiệu ứng và thương tích. Kiểm tra bản cơ sở ở tốc độ thật trước, rồi bật lần lượt smear, hit-stop hoặc khung va chạm để xem kỹ thuật nào thực sự tăng độ rõ và sức nặng. Phần này nghiên cứu từ tài liệu sản xuất, phỏng vấn và bài phân tích. Bảng thời gian mẫu chưa chạy thử trong Studio.
