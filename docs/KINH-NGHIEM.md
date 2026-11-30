@@ -43,3 +43,10 @@
 - Chớp trúng đòn phủ trắng cả con rối trông xấu: giảm còn ~0,35. Duyệt bằng contact sheet 640×360 chỉ bắt lỗi thô; lỗi tinh (phản chiếu mắt, vuốt sượt xích mộc) phải xem still 1920×1080.
 - Subagent duyệt ở mức "low" hay dừng sớm sau vài sửa: giao rõ "kiểm hết cảnh X–Y, báo khi xong" và nối tiếp bằng SendMessage.
 - Render bản cuối theo từng phần (`--frame-range` trên ShortVS01) rồi ghép ffmpeg; không quay màn hình Studio (rớt khung, lệch tiếng).
+
+## #VS01 v2 (2026-11-30/12-01: đấu trường, đòn nặng, 9:28)
+- Người dùng chê bản đầu: mở đầu dài, rồng phương Đông thẳng đơ ngửa trời, đòn không lực, dưới nước không hiểu đang làm gì, cắt cảnh và cận mắt quá nhiều. Tiêu chí đã ghi vào CLAUDE.md.
+- Bỏ cảnh mà không lệch số file giọng: "(BỎ)" ở cột hình; thêm cảnh: nối cuối bảng + "[chèn sau N]" (timing_v2 sắp lại). Phụ đề tách sai chỗ không có khoảng lặng: `SUB_T0` trong timing_v2.
+- Đòn nặng = dừng hình + rung + 1 hiệu ứng theo loại đòn + tiếng đòn PUNCH (không SOFTEN) + sub_thump tổng hợp bằng ffmpeg. Thanh máu bị bỏ theo ý người dùng.
+- Ảnh "trước" để so pixel có thể bị lỗi vẽ ngẫu nhiên: luôn so với `out/base/` gốc và chụp lại 2 lần trước khi kết luận có thay đổi.
+- Studio giật chủ yếu do React dev-mode trên 4–9 nghìn node SVG mỗi khung, không phải filter. Mây `Puff` (~54 node/đám) là thủ phạm lớn nhất; memo hình mây theo toạ độ cục bộ nâng S73 từ 10 lên ~16 fps. Render bản cuối không bị ảnh hưởng.
