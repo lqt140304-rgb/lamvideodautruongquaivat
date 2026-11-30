@@ -2,6 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, useVideoConfig} from 'remotion';
 import {Defs} from './Defs';
+import {PF} from './PerfFlags';
 
 export type Cam = {x?: number; y?: number; z?: number; rx?: number; ry?: number; rz?: number};
 
@@ -30,7 +31,7 @@ export const Plane: React.FC<{z?: number; s?: number; children: React.ReactNode;
   const svg = (
     <svg width={W} height={H} viewBox={view ?? `0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
       <Defs />
-      {haze && haze.k > 0 ? (
+      {haze && haze.k > 0 && !PF('nohaze') ? (
         <>
           <filter id={`hz${hid}`} x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
             <feColorMatrix type="matrix" values={hex(haze.color).map((c, i) =>
@@ -43,7 +44,7 @@ export const Plane: React.FC<{z?: number; s?: number; children: React.ReactNode;
   );
   return (
     <div style={{position: 'absolute', inset: 0, transform: `translateZ(${z}px) scale(${scale})`, transformStyle: 'preserve-3d'}}>
-      {blur ? <div style={{position: 'absolute', inset: 0, filter: `blur(${blur}px)`}}>{svg}</div> : svg}
+      {blur && !PF('noblur') ? <div style={{position: 'absolute', inset: 0, filter: `blur(${blur}px)`}}>{svg}</div> : svg}
     </div>
   );
 };

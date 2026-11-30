@@ -7,6 +7,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Stage, Vignette, Cam} from './Stage';
 import {Defs} from './Defs';
+import {PF} from './PerfFlags';
 import {camAt, Key, Kick} from '../scenes/types';
 import {PostFx, Post, SW, SH} from './CamFx';
 import {Pov, PovState, povPost} from './Pov';
@@ -25,7 +26,7 @@ export const VShot: React.FC<{
   const p: Post = {...(pov ? povPost(pov.state, pov.k) : {}), ...post};
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <PostFx post={p} f={f}>
+      <PostFx post={PF('nopost') ? {} : p} f={f}>
         <AbsoluteFill style={whip > 0.02 ? {filter: `blur(${(whip * 16).toFixed(1)}px)`} : undefined}>
           <Stage cam={cam} bg={bg}>{children}</Stage>
         </AbsoluteFill>
@@ -34,7 +35,7 @@ export const VShot: React.FC<{
       {flash > 0 && <AbsoluteFill style={{background: flashColor, opacity: Math.min(1, flash) * 0.6}} />}
       {pov && <Pov state={pov.state} k={pov.k} f={f} cx={pov.cx} cy={pov.cy} />}
       {fx}
-      {over && <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`} style={{position: 'absolute', inset: 0}}><Defs />{over}</svg>}
+      {over && !PF('noover') && <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`} style={{position: 'absolute', inset: 0}}><Defs />{over}</svg>}
     </AbsoluteFill>
   );
 };
