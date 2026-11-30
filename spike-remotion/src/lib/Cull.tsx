@@ -1,4 +1,6 @@
 // View culling for Stage/Plane shots (perf): skip painting what the camera cannot see.
+// For Plane rx !== 0, bypass Cull/onScreen and leave vis undefined (skip visBox).
+// project() also assumes an unrotated Plane.
 // Same math as Stage + Plane: perspective 1200 about the frame centre; Stage applies
 // translateZ(cam.z) rotateX(rx) rotateY(ry) rotateZ(rz) translate(-cam.x, -cam.y); a Plane at depth z is scaled by (1200 - z)/1200 about the centre.
 import React from 'react';

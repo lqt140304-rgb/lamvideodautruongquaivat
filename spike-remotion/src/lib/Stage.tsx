@@ -26,8 +26,9 @@ const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) 
 // one painted layer: an svg in screen coords (1080x1920 portrait, 1920x1080 landscape: the composition size) pushed back by z and scaled to cover.
 // blur = depth of field (px, CSS blur on an inner wrapper so the layer keeps its 3D placement);
 // haze = aerial perspective, tints the painted pixels toward the sky colour by k (0..1), transparent areas stay clear.
-export const Plane: React.FC<{z?: number; s?: number; children: React.ReactNode; view?: string; blur?: number; haze?: Haze}> =
-  ({z = 0, s, children, view, blur, haze}) => {
+// rx rotates the painted layer about its centre in degrees. Keep rotated layers outside Cull.
+export const Plane: React.FC<{z?: number; s?: number; rx?: number; children: React.ReactNode; view?: string; blur?: number; haze?: Haze}> =
+  ({z = 0, s, rx = 0, children, view, blur, haze}) => {
   const {width: W, height: H} = useVideoConfig();
   const scale = s ?? (1200 - z) / 1200; // keeps the layer filling the frame at rest
   const hid = React.useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -47,7 +48,7 @@ export const Plane: React.FC<{z?: number; s?: number; children: React.ReactNode;
     </svg>
   );
   return (
-    <div style={{position: 'absolute', inset: 0, transform: `translateZ(${z}px) scale(${scale})`, transformStyle: 'preserve-3d'}}>
+    <div style={{position: 'absolute', inset: 0, transform: `translateZ(${z}px) scale(${scale})${rx === 0 ? '' : ` rotateX(${rx}deg)`}`, transformStyle: 'preserve-3d'}}>
       {blur ? <div style={{position: 'absolute', inset: 0, filter: `blur(${blur}px)`}}>{svg}</div> : svg}
     </div>
   );
