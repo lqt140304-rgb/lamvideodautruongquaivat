@@ -82,3 +82,16 @@ Hai video: short hoạt hình "tên trộm chỉ dịch đồ đạc" (9:16, 58 
 - Đánh giá độ nét bằng still `--scale=2`; ảnh crop phóng to từ bảng nhỏ luôn trông mờ.
 - `pixguard.sh check`: so 10 khung #001/#002/vs01 với `out/base/` sau mỗi lần sửa file dùng chung.
 - Hiệu ứng sáng anime: dùng radial gradient cho quầng và khói, dùng gradient dọc cho dải lửa và chỉ giữ hình lửa theo nhịp hai frame. Đo `FxDemo` bật/tắt trên cùng khung và cùng Chromium đã khởi động để tách chi phí hiệu ứng khỏi thời gian khởi động.
+
+## Tạo hình nhân vật SVG theo bảng nhân vật nhiều góc (2026-12-01, Hydra / Cửu Anh / Minotaur / Ngưu Ma Vương)
+- **Đừng chép tranh có dáng động và có bối cảnh.** Ảnh tham khảo xoay 3/4, tay giơ gậy, có núi và mây khiến nhiều bộ phận bị che, rất khó vẽ đúng (Ngưu Ma Vương vòng 1–2 hỏng vì thế). Nhờ ChatGPT tạo **bảng nhân vật nhiều góc trên nền xám trơn** (cạnh, trước, sau, cận đầu, vật phẩm) rồi vẽ từng góc: dễ hơn và dựng khớp được. Prompt mẫu: `docs/ref/` (ảnh mẫu) và đoạn "phong cách chung + tranh chính + bảng nhân vật" cho từng con.
+- Quy trình vẽ một góc: cắt ảnh mẫu → phủ lưới toạ độ → dò toạ độ → vẽ SVG theo toạ độ nguồn → xuất PNG → **so cạnh nhau với mẫu** (hoặc phủ mẫu 45% để căn). Một vòng vài chục phút; cần 3–6 vòng cho mỗi con.
+- **Cổ, chân, đuôi là khối thon liền** (ribbon theo đường cong, bề rộng đổi dần), không phải nét bút dày đầu tròn: nét bút dày luôn lộ mép ở khớp. Gốc cổ giấu SAU thân hoặc chuyển màu mờ dần vào thân; KHÔNG đặt viền cứng ở chỗ nối, KHÔNG dùng hình tròn dán che khớp. Bỏ viền mép ở chỗ nối nhìn liền hơn nhiều.
+- **Thứ tự lớp trước/sau**: chân xa → thân → cổ xa → cổ gần → chân gần; mỗi đầu vẽ ngay sau cổ của nó; phần xa tối hơn. Khối cơ, vảy, bóng PHẢI cắt trong từng bộ phận (`clipPath`), không dùng nền mờ đục nửa trong suốt (nhìn xuyên, lòi ra ngoài).
+- Nhiều đầu (Hydra, Cửu Anh): đầu xanh/vàng phải **nhỏ vừa phải, gai góc, mắt đỏ**; đầu to dễ chồng nhau và trông ngáo. Giãn cổ để đếm được từng đầu.
+- **Tia phun đi dọc trục đầu**, bắt đầu từ giữa hai hàm; mỗi đầu quay về mục tiêu (hàm `aim`). Đầu thẳng ngang mà tia lệch là lỗi người dùng chê.
+- Lông Minotaur/Ngưu Ma Vương vẽ bằng nét tóc ngắn theo hướng (`fur.py`); **lông không được dính vào mõm**: mõm là khối da có nếp, lông chỉ ở gáy. Khối cơ vẽ có hình riêng, làm mềm và cắt trong chi, không tăng độ đậm (thành vết bẩn).
+- **Mõm bò phải nhô dài, chúc xuống**, mũi phình, vòng mũi treo từ lỗ mũi, hàm dưới bản lề há rộng. Làm sọ thành hình nêm dài; quả cầu sọ + mõm ngắn trông như hai vật rời.
+- Hạn chế còn lại: mẫu AI có cơ bắp, vảy từng chiếc và bờm lọn lớn; SVG viết bằng mã mới đạt ~60–70%. Vảy lặp, bờm đen trên nền đen, lọn bờm dạng dải gãy khúc là điểm yếu chung.
+- Giao việc cho phiên con: giao theo con/góc, nói rõ luật khớp nối và lớp, buộc xem PNG kết quả. Giới hạn 5 giờ API có thể cắt giữa chừng (2 trong 3 phiên con dừng); luôn lưu từng vòng ra file nên không mất việc.
+
