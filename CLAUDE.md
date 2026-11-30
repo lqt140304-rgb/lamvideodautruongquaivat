@@ -3,6 +3,7 @@
 Kênh video về sinh vật huyền thoại:
 - Tập lẻ khổ dọc 9:16: #001 rồng châu Âu, #002 rồng phương Đông.
 - Chuỗi đối đầu "ĐẤU TRƯỜNG QUÁI VẬT" khổ ngang 16:9, 8–9+ phút. vs01 là rồng châu Âu vs rồng phương Đông (đã duyệt). vs02 là Hydra vs phượng hoàng (đang dựng; Hydra dùng lại rối của Short #003).
+- Đề xuất tiếp (chưa duyệt, ĐỪNG nhầm số tập): vs03 Hydra vs Cửu Anh và vs04 Minotaur vs Ngưu Ma Vương, cùng 3 short giới thiệu (Cửu Anh, Minotaur, Ngưu Ma Vương). Xem `docs/de-xuat-vs03-vs04/README.md`.
 
 Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 
@@ -47,6 +48,8 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
   - vs01: một viền mực ngoài, nét đứt vẽ tay (`ink="sketch"`) và `detail`. Giữ nguyên vì đã duyệt.
   - Từ vs02: nét mực LIỀN, sắc cho TỪNG mảnh (`ink="solid"` + `stroke` riêng mỗi mảnh: lông, vảy, mỏ, mắt, chân), không nét đứt. Người dùng chê viền `sketch` trông mờ và đứt khi rối thu nhỏ. Kiểm độ nét bằng still `--scale=2`, không nhìn ảnh crop phóng to.
   - Nhân vật mới làm tờ mẫu nhiều góc trước (ảnh mẫu ở `docs/ref/`, ví dụ `vs02-phuong-hoang-6-goc.webp`), rồi mới chuyển sang rối.
+  - Tờ mẫu là BẢNG NHÂN VẬT NỀN XÁM TRƠN (cạnh, trước, sau, cận đầu, vật phẩm), KHÔNG phải tranh có bối cảnh hay dáng động: dáng động bị che nhiều bộ phận, rất khó vẽ đúng.
+  - Khớp nối (cổ, vai, hông) phải liền: gốc cổ giấu sau thân hoặc chuyển màu mờ, không viền cứng, không hình tròn dán che khớp. Thứ tự lớp đúng, phần xa tối hơn. Đòn phun (lửa, nước, độc) đi dọc trục đầu, đầu quay về mục tiêu.
 - Không dây treo, không máu. Vết thương: vết cào, vảy mất, cháy xém, rách màng cánh, cộng dồn qua các hiệp.
 - 2.5D: `Stage` / `Plane` và camera `camAt` / `vcam`. Lớp rối phẳng không xoay quá ±15°; dùng góc nhìn trước / sau / trên / dưới.
 - Mọi nhịp có lời lấy mốc từ `beat(subs, i)`, không đặt giờ cứng. Hình phải khớp từng câu.
@@ -89,6 +92,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 ## Tài liệu chi tiết
 - `docs/KINH-NGHIEM.md`: bài học từng tập. Đọc trước khi làm, và ghi thêm bài học khi xong.
 - `docs/CAM-NANG-HINH-ANH-SVG.md`: cẩm nang hình ảnh. Đọc mục "Checklist nhanh" trước khi dựng cảnh (sàn phối cảnh, bóng chân, cỡ chủ thể, hạn mức cắt, kịch bản màu). Ngưỡng trong đó đang thử ở tập mới (từ 2026-12-01), chưa phải luật cứng: so kết quả rồi ghi vào KINH-NGHIEM.
+- `docs/de-xuat-vs03-vs04/`: đề xuất cặp 2 và cặp 3 (kịch bản, kiểu hook, đặc tả thư viện, bản đồ cảnh); chỉ là đặc tả, đánh số lại khi duyệt.
 - `docs/superpowers/specs/*`, `docs/superpowers/plans/*`: thiết kế và kế hoạch từng tập (vs02: `2026-11-30-vs02-hydra-vs-phuong-hoang*`).
 - `docs/ref/`: ảnh mẫu nhân vật tự tạo (đưa lên repo được). Khác `docs/ref-frames/` (ảnh cắt từ video người khác, chỉ để trên máy).
 - `docs/vs01-v2-design.md`: bản làm lại vs01 theo góp ý người dùng (đấu trường, menu chọn, đòn nặng, cảnh thêm 72–79).
