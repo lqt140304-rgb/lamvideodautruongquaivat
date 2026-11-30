@@ -342,9 +342,10 @@ export const PlainsBack: React.FC<{f: number; cam?: Cam; burn?: number; herd?: n
       {/* 4 mid-near: cyclopean field wall to the vanishing point, the herd beside it */}
       <Plane z={-330} haze={{color: ARGOS.ambient, k: 0.06}}>
         <Ground3D y0={AH + 40} seed={33} n={14} tones={['#a88438', '#d4b46a', '#9a8a48', '#c89a44']} base="#bc9a4a" track />
+        {/* the herd grazes beyond the wall; drawn first so the wall hides their legs when they stampede left behind it */}
+        {Array.from({length: 8}, (_, i) => { const x = 560 + (i % 4) * 90 + rnd(i) * 40 - herd * 1600 * (0.8 + rnd(i + 4) * 0.4), y = 712 + (i >> 2) * 18;
+          return inVis(v(-330), x, 80) && <g key={i}><ellipse cx={x - 30} cy={y + 2} rx={38} ry={5} fill="#2a2018" opacity={0.45} /><Cow x={x} y={y} s={0.48} flip={herd > 0} f={f} run={herd > 0 ? 1 : 0} /></g>; })}
         <CycWall from={[-260, 980]} ctl={[260, 760]} to={[700, 752]} h0={120} h1={48} seed={3} />
-        {Array.from({length: 8}, (_, i) => { const x = 760 + (i % 4) * 110 + rnd(i) * 50 - herd * 1600 * (0.8 + rnd(i + 4) * 0.4), y = 744 + (i >> 2) * 26;
-          return inVis(v(-330), x, 80) && <g key={i}><ellipse cx={x - 30} cy={y + 2} rx={50} ry={6} fill="#2a2018" opacity={0.45} /><Cow x={x} y={y} s={0.62} flip={herd > 0} f={f} run={herd > 0 ? 1 : 0} /></g>; })}
         {[[2050, 770], [2230, 800]].map(([x, y], i) => inVis(v(-330), x, 160) && <OliveTree key={i} x={x} y={y} s={1.0} L={ARGOS} />)}
       </Plane>
       {/* 5 action ground: big boulders, tall grass, burn patches */}
