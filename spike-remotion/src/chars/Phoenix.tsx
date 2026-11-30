@@ -154,8 +154,8 @@ const Halo: React.FC<{p: P; r: number; ash: number; k?: number}> = ({p, r, ash, 
   </g>
 );
 
-const scaleRows = (pts: P[], ash: number, r = 13) => pts.map((p, i) => (
-  <path key={i} d={`M${p[0] - r},${p[1]} C${p[0] - r},${p[1] + r * 1.3} ${p[0] + r},${p[1] + r * 1.3} ${p[0] + r},${p[1]}`} fill={C(PHX.gold, ash)} stroke={PHX.ink} strokeWidth={1.8} />
+const scaleRows = (pts: P[], ash: number, r = 13, fill: string = PHX.gold) => pts.map((p, i) => (
+  <path key={i} d={`M${p[0] - r},${p[1]} C${p[0] - r},${p[1] + r * 1.3} ${p[0] + r},${p[1] + r * 1.3} ${p[0] + r},${p[1]}`} fill={C(fill, ash)} stroke={PHX.ink} strokeWidth={2.4} />
 ));
 
 // blade feather (along +y), used for hackles, cheeks, thigh "trousers" and the neck ruff
@@ -240,17 +240,19 @@ export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> 
   );
   const headTop = ( // eye, brow, nostril over the outline
     <g transform={`translate(${H[0]} ${H[1]}) rotate(${p.head}) scale(${HS})`}>
+      <g transform="translate(34 -22) scale(1.45) translate(-34 22)">
       <path d="M14,-22 C24,-31 42,-31 52,-22 C42,-15 24,-13 14,-22Z" fill="#fff8e0" stroke={PHX.ink} strokeWidth={2} />
       <ellipse cx={34} cy={-22} rx={6.5} ry={6.2} fill={fire > 0.05 ? '#ffb400' : '#8a8078'} />
       <ellipse cx={35} cy={-22} rx={2} ry={5.6} fill={PHX.ink} />
       <circle cx={31} cy={-25} r={2} fill="#fff" />
+      </g>
       <path d="M4,-30 C24,-42 48,-38 64,-22" stroke={PHX.ink} strokeWidth={7} strokeLinecap="round" fill="none" />
       <circle cx={80} cy={-12} r={2.5} fill={PHX.ink} />
       {detail && <path d="M68,8 C84,8 98,12 108,18" stroke={PHX.ink} strokeWidth={1.6} fill="none" opacity={0.6} />}
     </g>
   );
   const chest = scaleRows([[96, -72], [114, -40], [120, -6], [112, 28], [92, 60], [66, -84], [82, -50], [90, -16], [84, 18], [66, 50], [42, 78]], ash, 20);
-  const neckScales = scaleRows([0.2, 0.33, 0.46, 0.59, 0.72, 0.85].map((t): P => { const q = bez(t); return [q[0] + 30, q[1] + 8]; }), ash, 22);
+  const neckScales = scaleRows([0.2, 0.33, 0.46, 0.59, 0.72, 0.85].map((t): P => { const q = bez(t); return [q[0] + 30, q[1] + 8]; }), ash, 22, PHX.amber);
   const parts = [
     <g key="far" opacity={0.92} transform={`translate(${S[0] - 14} ${S[1] - 6})`}>{far.body}</g>,
     <g key="tail">{tail.body}{tail.tips}</g>,
