@@ -28,7 +28,8 @@ SOFTEN = "treble=g=-7:f=5000,lowpass=f=10000"
 # vs01 heavy hits: opt-in per name, NOT softened -- bass boost + compression so hits land with weight (treble kept)
 PUNCH = "bass=g=6:f=90,acompressor=threshold=-18dB:ratio=4:attack=5:release=120:makeup=4,alimiter=limit=0.95"
 FILTERS = {n: PUNCH for n in ("hit_heavy", "hit_claw", "hit_bite", "hit_tail", "hit_water", "shockwave", "water_jet",
-                              "ui_tick", "ui_lock", "vs_slam", "crowd_roar")}
+                              "ui_tick", "ui_lock", "vs_slam", "crowd_roar",
+                              "hit_burn", "hit_peck", "impact_frame", "meteor_dive", "boulder_slam")}
 FILTERS["hit_bite"] = "volume=8dB," + PUNCH  # the generated crunch came out ~8 dB quieter than the other hits
 API = "https://api.elevenlabs.io/v1"
 # eleven_v3 reads Vietnamese; its stability only accepts 0.0 / 0.5 / 1.0
@@ -178,6 +179,38 @@ SFX = {"001": {
     "ui_lock": ("arcade fighting game character select confirm sound, punchy metallic lock-in hit with whoosh", 1.2),
     "vs_slam": ("epic versus screen slam, huge metallic impact with sub bass boom and reverb tail", 2),
     "crowd_roar": ("huge arena crowd roaring and cheering wildly, thousands of people, stadium", 6),
+}, "vs02": {  # shared UI / hit sounds were copied from epvs01/sfx, not regenerated
+    "plains_wind": ("hot dry wind over open grassland, cicadas, ambience", 10),
+    "swamp_amb": ("murky swamp ambience at dusk, frogs, insects, bubbling mud, reeds in wind", 10),
+    "swamp_night": ("eerie night swamp ambience, thick fog, distant frogs, very quiet", 10),
+    "forest_fire": ("forest burning, roaring flames, trees cracking and falling, ambience", 10),
+    "mountain_dawn": ("cold wind on a mountain peak at dawn, open and vast, ambience", 10),
+    "hydra_hiss": ("many giant snake heads hissing out of sync, layered menacing hisses", 3),
+    "hydra_roar": ("huge multi-headed serpent monster roar, wet guttural and layered, echoing", 3),
+    "hydra_roar_hoarse": ("exhausted giant serpent roaring hoarsely, rasping, defiant", 2.5),
+    "neck_regrow": ("organic creaking growth, scales snapping into place, two serpent heads hissing as they emerge, no gore", 2.5),
+    "phoenix_cry": ("majestic giant firebird scream, high piercing eagle-like call with fire crackle, echoing", 3),
+    "phoenix_cry_weak": ("weak hoarse bird cry fading out, tired", 2),
+    "flame_wings": ("giant wings of fire flapping, heavy whooshes with roaring flames", 3),
+    "fire_dive": ("fireball diving at high speed, roaring flame whoosh growing louder", 2.5),
+    "fire_out": ("flames extinguished in water, sharp hiss and fizzle, steam", 2),
+    "ember_crackle": ("dying embers softly crackling in silence, tiny pops", 6),
+    "ash_swirl": ("magical ash swirling upward into a column, rising whirl with low rumble", 4),
+    "egg_crack_fire": ("large egg cracking open then a blazing burst of fire", 3),
+    "rebirth_swell": ("huge magical fire swell rising into a blazing triumphant roar of flame", 4),
+    "poison_breath": ("thick poisonous gas exhaled from many mouths, long hissing exhale, eerie", 4),
+    "cattle_stampede": ("herd of cattle stampeding away in panic, mooing and hooves, distant", 3),
+    "grass_fire": ("dry grass catching fire, fast crackling spread", 4),
+    "reeds_rustle": ("tall reeds rustling as something big moves through shallow water", 3),
+    "drag_under": ("large bird dragged under water, wings thrashing, big splashes then muffled bubbles", 4),
+    "sun_flare": ("blinding sun flare, bright rising shimmering tone into a whoosh", 2.5),
+    "power_charge": ("power-up charging aura, rising energy hum with swirling wind, anime style", 3),
+    "title_slam": ("dramatic title slam, big taiko hit with a metallic ring", 1.5),
+    "hit_burn": ("heavy fiery impact on scales, deep thud with sharp burning sizzle, fighting game", 1.2),
+    "hit_peck": ("sharp beak strike on hard scales, fast crack with a heavy thump, fighting game", 1),
+    "impact_frame": ("sharp anime impact frame hit, crack with a reversed boom, punchy", 1),
+    "meteor_dive": ("fiery meteor diving and exploding on impact, huge boom with fire roar", 3),
+    "boulder_slam": ("huge boulder rolling down a slope then slamming to a stop, deep crash", 4),
 }}
 
 # ---- music cues per episode: name -> (prompt, scenes covered)
@@ -201,6 +234,17 @@ MUSIC = {"001": {
     "m5_sea": ("deep dark underwater score, slow ominous synth pads and low cello, pressure and dread, no vocals", [39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]),
     "m6_storm": ("epic storm climax score, choir-less orchestral fury, taiko and strings, thunderous, East Asian erhu accents, no vocals", [53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]),
     "m7_verdict": ("triumphant resolving cinematic score turning reflective, warm strings and East Asian flute, open questioning end, no vocals", [65, 66, 67, 68, 69, 70, 71]),
+}, "vs02": {
+    "m1_open": ("explosive epic cinematic opening hit, huge drums and brass, fire and serpent, then a suspended tense drone, ancient Greek mood, no vocals", [1, 2, 3]),
+    "m2_profiles": ("curious tense cinematic underscore, low strings pulse and lyre plucks, ancient Greek mystery, restrained under narration, no vocals", [4, 5, 6, 7, 8, 9]),
+    "m3_plains": ("fast heroic battle score, driving strings and brass, bright and fiery, anime fight energy, no vocals", [10, 11, 12, 65, 13, 66, 14, 15, 16, 67, 17, 68, 18, 19]),
+    "m4_swamp": ("murky menacing battle score, low brass, deep drums, creeping strings, ambush tension, no vocals", [20, 21, 22, 69, 23, 24, 25, 26, 27, 70, 71, 28]),
+    "m5_poison": ("dark suffocating score, slow heavy pulse, dissonant strings fading into silence, tragic, no vocals", [29, 30, 31, 32, 33, 72, 34, 35, 36]),
+    "m6_ashes": ("quiet mournful underscore, sparse piano and low strings, hope barely glowing, no vocals", [73, 37, 38, 39, 40, 41]),
+    "m7_rebirth": ("anime transformation theme, rising choir-less orchestra building into a blazing triumphant brass climax, no vocals", [42, 43, 44]),
+    "m8_firestorm": ("fierce triumphant battle score, pounding drums and fiery brass ostinato, relentless, no vocals", [74, 45, 46, 47, 75, 48, 49]),
+    "m9_dawn": ("epic final duel score at sunrise, huge drums and soaring strings, climactic hero theme, no vocals", [50, 51, 52, 76, 53, 54, 55, 56, 77, 57, 58]),
+    "m10_verdict": ("triumphant resolving cinematic score turning reflective, warm strings and brass, open questioning end, no vocals", [59, 60, 61, 62, 63, 64]),
 }}
 
 

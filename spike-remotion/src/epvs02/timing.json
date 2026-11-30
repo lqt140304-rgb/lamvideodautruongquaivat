@@ -1,0 +1,1240 @@
+[
+ {
+  "id": 1,
+  "audio": "vo/01.mp3",
+  "voice": 2.72,
+  "dur": 3.22,
+  "design": 3.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.72,
+    "text": "Xé đứt một cái đầu, hai cái đầu mới mọc ra."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "audio": "vo/02.mp3",
+  "voice": 7.76,
+  "dur": 8.26,
+  "design": 9.397,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.215,
+    "text": "Một con không chết vì móng vuốt."
+   },
+   {
+    "t0": 2.215,
+    "t1": 5.201,
+    "text": "Một con không chết hẳn ngay cả khi đã chết."
+   },
+   {
+    "t0": 5.201,
+    "t1": 7.76,
+    "text": "Vậy con nào sẽ gục xuống mà không đứng dậy được nữa?"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "audio": "vo/03.mp3",
+  "voice": 10.56,
+  "dur": 11.06,
+  "design": 12.086,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.142,
+    "text": "Chào mừng trở lại Đấu trường Quái vật."
+   },
+   {
+    "t0": 2.142,
+    "t1": 4.895,
+    "text": "Vòng quay hôm nay dừng ở… Hydra,"
+   },
+   {
+    "t0": 4.895,
+    "t1": 7.172,
+    "text": "quái vật chín đầu của đầm lầy Lerna."
+   },
+   {
+    "t0": 7.172,
+    "t1": 10.56,
+    "text": "Và đối thủ của nó: phượng hoàng, con chim lửa của mặt trời."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "audio": "vo/04.mp3",
+  "voice": 8.08,
+  "dur": 8.58,
+  "design": 8.776,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.89,
+    "text": "Phía trái: Hydra."
+   },
+   {
+    "t0": 0.89,
+    "t1": 3.444,
+    "text": "Chín cái đầu, hơi thở độc,"
+   },
+   {
+    "t0": 3.444,
+    "t1": 5.811,
+    "text": "và một cái đầu ở giữa không bao giờ chết."
+   },
+   {
+    "t0": 5.811,
+    "t1": 8.08,
+    "text": "Xé đứt một cổ, hai cổ mới mọc ra."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "audio": "vo/05.mp3",
+  "voice": 14.0,
+  "dur": 14.5,
+  "design": 15.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.926,
+    "text": "Phía phải: phượng hoàng."
+   },
+   {
+    "t0": 1.926,
+    "t1": 4.881,
+    "text": "Sử gia Herodotus kể rằng năm trăm năm nó mới"
+   },
+   {
+    "t0": 4.881,
+    "t1": 8.386,
+    "text": "bay đến đền Mặt Trời ở Heliopolis một lần."
+   },
+   {
+    "t0": 8.386,
+    "t1": 10.892,
+    "text": "Và theo những truyền thuyết về sau, khi chết,"
+   },
+   {
+    "t0": 10.892,
+    "t1": 14.0,
+    "text": "nó cháy thành tro, rồi tái sinh từ chính đống tro ấy."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "audio": "vo/06.mp3",
+  "voice": 8.08,
+  "dur": 8.58,
+  "design": 8.983,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.525,
+    "text": "Đặt hai thẻ cạnh nhau."
+   },
+   {
+    "t0": 1.525,
+    "t1": 4.802,
+    "text": "Cơ động: chín so với ba, phượng hoàng vượt xa."
+   },
+   {
+    "t0": 4.802,
+    "t1": 8.08,
+    "text": "Nhưng phòng thủ: chín so với sáu, Hydra lì hơn nhiều."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "audio": "vo/07.mp3",
+  "voice": 9.92,
+  "dur": 10.42,
+  "design": 11.19,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.642,
+    "text": "Năng lực siêu nhiên: mười so với tám,"
+   },
+   {
+    "t0": 2.642,
+    "t1": 4.297,
+    "text": "nghiêng về phượng hoàng."
+   },
+   {
+    "t0": 4.297,
+    "t1": 6.341,
+    "text": "Sức mạnh: bảy so với năm, nghiêng về Hydra."
+   },
+   {
+    "t0": 6.341,
+    "t1": 9.92,
+    "text": "Nếu bị quấn chặt, phượng hoàng sẽ rất khó thoát."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "audio": "vo/08.mp3",
+  "voice": 6.48,
+  "dur": 6.98,
+  "design": 7.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.669,
+    "text": "Hãy nhớ hai điểm yếu."
+   },
+   {
+    "t0": 1.669,
+    "t1": 4.511,
+    "text": "Cổ Hydra bị lửa đốt thì không mọc lại được."
+   },
+   {
+    "t0": 4.511,
+    "t1": 6.48,
+    "text": "Còn lửa của phượng hoàng sợ nhất là nước."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "audio": "vo/09.mp3",
+  "voice": 7.76,
+  "dur": 8.26,
+  "design": 9.672,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.51,
+    "text": "Và hai chi tiết nhỏ: cái đầu giữa"
+   },
+   {
+    "t0": 1.51,
+    "t1": 3.88,
+    "text": "của Hydra không thể bị giết,"
+   },
+   {
+    "t0": 3.88,
+    "t1": 6.648,
+    "text": "còn tro của phượng hoàng chưa chắc đã là kết thúc."
+   },
+   {
+    "t0": 6.648,
+    "t1": 7.76,
+    "text": "Cả hai sẽ quay lại."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 11,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 12,
+  "audio": "vo/12.mp3",
+  "voice": 4.16,
+  "dur": 4.66,
+  "design": 5.81,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.647,
+    "text": "Phượng hoàng ra đòn trước."
+   },
+   {
+    "t0": 1.647,
+    "t1": 4.16,
+    "text": "Nó lao xuống nhanh hơn bất kỳ cái đầu nào kịp táp."
+   }
+  ]
+ },
+ {
+  "id": 65,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 13,
+  "audio": "vo/13.mp3",
+  "voice": 4.24,
+  "dur": 4.74,
+  "design": 5.397,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.842,
+    "text": "Móng vuốt xé đứt một cái cổ."
+   },
+   {
+    "t0": 1.842,
+    "t1": 4.24,
+    "text": "Nhưng từ vết đứt, hai cái đầu mới trồi ra."
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "audio": null,
+  "voice": 0,
+  "dur": 7.2,
+  "design": 7.2,
+  "subs": []
+ },
+ {
+  "id": 14,
+  "audio": "vo/14.mp3",
+  "voice": 4.08,
+  "dur": 4.58,
+  "design": 5.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.148,
+    "text": "Móng vuốt không giết được Hydra."
+   },
+   {
+    "t0": 2.148,
+    "t1": 4.08,
+    "text": "Muốn thắng, phượng hoàng phải dùng lửa."
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "audio": "vo/15.mp3",
+  "voice": 1.2,
+  "dur": 1.7,
+  "design": 1.328,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.2,
+    "text": "Bổ nhào lửa!"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "audio": "vo/16.mp3",
+  "voice": 3.68,
+  "dur": 4.18,
+  "design": 4.5,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.762,
+    "text": "Cái cổ bị đốt cháy đen."
+   },
+   {
+    "t0": 1.762,
+    "t1": 3.68,
+    "text": "Lần này, không có đầu nào mọc lại."
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "audio": "vo/67.mp3",
+  "voice": 5.04,
+  "dur": 5.54,
+  "design": 6.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.299,
+    "text": "Hydra đáp trả bằng một cú quật đuôi."
+   },
+   {
+    "t0": 2.299,
+    "t1": 5.04,
+    "text": "Phượng hoàng lộn nhào trên mặt đất, nhưng bật dậy ngay."
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "audio": null,
+  "voice": 0,
+  "dur": 7.2,
+  "design": 7.2,
+  "subs": []
+ },
+ {
+  "id": 68,
+  "audio": null,
+  "voice": 0,
+  "dur": 12.0,
+  "design": 12.0,
+  "subs": []
+ },
+ {
+  "id": 18,
+  "audio": "vo/18.mp3",
+  "voice": 5.28,
+  "dur": 5.78,
+  "design": 6.5,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.71,
+    "text": "Hiệp một thuộc về phượng hoàng."
+   },
+   {
+    "t0": 1.71,
+    "t1": 5.28,
+    "text": "Cơ động chín so với ba, và ngọn lửa đánh đúng điểm yếu."
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "audio": "vo/19.mp3",
+  "voice": 3.84,
+  "dur": 4.34,
+  "design": 5.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.964,
+    "text": "Nhưng Hydra không cần đuổi theo."
+   },
+   {
+    "t0": 1.964,
+    "t1": 3.84,
+    "text": "Nó chỉ cần kéo đối thủ về nhà của mình."
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 21,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 22,
+  "audio": "vo/22.mp3",
+  "voice": 3.2,
+  "dur": 3.7,
+  "design": 3.948,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.475,
+    "text": "Hydra lặn xuống."
+   },
+   {
+    "t0": 1.475,
+    "t1": 3.2,
+    "text": "Mặt đầm lặng như chưa từng có gì."
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 23,
+  "audio": "vo/23.mp3",
+  "voice": 6.32,
+  "dur": 6.82,
+  "design": 7.534,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.091,
+    "text": "Nhưng từ trên cao có thể thấy:"
+   },
+   {
+    "t0": 2.091,
+    "t1": 4.333,
+    "text": "một cái cổ đang trườn dưới nước,"
+   },
+   {
+    "t0": 4.333,
+    "t1": 6.32,
+    "text": "về đúng chỗ phượng hoàng sắp sà xuống."
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 25,
+  "audio": "vo/25.mp3",
+  "voice": 6.16,
+  "dur": 6.66,
+  "design": 6.707,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.516,
+    "text": "Chín cổ siết! Một cái cổ vọt"
+   },
+   {
+    "t0": 2.516,
+    "t1": 4.172,
+    "text": "lên quấn chặt chân phượng hoàng."
+   },
+   {
+    "t0": 4.172,
+    "t1": 6.16,
+    "text": "Rồi cái thứ hai, cái thứ ba."
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 27,
+  "audio": "vo/27.mp3",
+  "voice": 5.68,
+  "dur": 6.18,
+  "design": 7.259,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.576,
+    "text": "Nó mổ trúng một cái cổ, giật được chân ra và vọt lên."
+   },
+   {
+    "t0": 3.576,
+    "t1": 5.68,
+    "text": "Nhưng nước đã dập gần hết lửa trên người nó."
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "audio": "vo/70.mp3",
+  "voice": 5.84,
+  "dur": 6.34,
+  "design": 7.397,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.391,
+    "text": "Phượng hoàng thử bổ nhào thêm lần nữa."
+   },
+   {
+    "t0": 2.391,
+    "t1": 4.774,
+    "text": "Nhưng mỗi cái cổ ướt sũng quất"
+   },
+   {
+    "t0": 4.774,
+    "t1": 5.84,
+    "text": "qua lại dập thêm một phần lửa."
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 28,
+  "audio": "vo/28.mp3",
+  "voice": 5.92,
+  "dur": 6.42,
+  "design": 6.707,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.607,
+    "text": "Hiệp hai thuộc về Hydra."
+   },
+   {
+    "t0": 1.607,
+    "t1": 5.137,
+    "text": "Sân nhà, sức mạnh bảy so với năm, và nước dập lửa."
+   },
+   {
+    "t0": 5.137,
+    "t1": 5.92,
+    "text": "Tỉ số một đều."
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 30,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 31,
+  "audio": "vo/31.mp3",
+  "voice": 3.68,
+  "dur": 4.18,
+  "design": 4.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.68,
+    "text": "Hơi độc Lerna! Hydra phả sương độc phủ kín cả đầm lầy."
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 33,
+  "audio": "vo/33.mp3",
+  "voice": 5.2,
+  "dur": 5.7,
+  "design": 6.086,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.302,
+    "text": "Mỗi hơi thở độc làm tắt thêm một lớp lửa."
+   },
+   {
+    "t0": 3.302,
+    "t1": 5.2,
+    "text": "Phượng hoàng cố bay lên khỏi làn sương."
+   }
+  ]
+ },
+ {
+  "id": 72,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 34,
+  "audio": "vo/34.mp3",
+  "voice": 2.88,
+  "dur": 3.38,
+  "design": 4.017,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.88,
+    "text": "Một cái đầu lao ra từ màn sương, táp trúng cánh nó."
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 36,
+  "audio": "vo/36.mp3",
+  "voice": 3.04,
+  "dur": 3.54,
+  "design": 4.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.04,
+    "text": "Và con chim lửa của mặt trời… cháy thành một đống tro."
+   }
+  ]
+ },
+ {
+  "id": 73,
+  "audio": null,
+  "voice": 0,
+  "dur": 7.2,
+  "design": 7.2,
+  "subs": []
+ },
+ {
+  "id": 37,
+  "audio": "vo/37.mp3",
+  "voice": 6.16,
+  "dur": 6.66,
+  "design": 8.086,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.781,
+    "text": "Hiệp ba thuộc về Hydra."
+   },
+   {
+    "t0": 1.781,
+    "t1": 2.949,
+    "text": "Phòng thủ và chất độc đã làm được"
+   },
+   {
+    "t0": 2.949,
+    "t1": 5.122,
+    "text": "điều mà móng vuốt không làm được."
+   },
+   {
+    "t0": 5.122,
+    "t1": 6.16,
+    "text": "Hydra dẫn hai một."
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "audio": "vo/38.mp3",
+  "voice": 4.96,
+  "dur": 5.46,
+  "design": 6.638,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.617,
+    "text": "Trận đấu có vẻ đã kết thúc."
+   },
+   {
+    "t0": 1.617,
+    "t1": 3.763,
+    "text": "Nhưng hãy nhớ: tro của phượng"
+   },
+   {
+    "t0": 3.763,
+    "t1": 4.96,
+    "text": "hoàng chưa chắc đã là kết thúc."
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 40,
+  "audio": "vo/40.mp3",
+  "voice": 4.72,
+  "dur": 5.22,
+  "design": 5.672,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.824,
+    "text": "Hydra trườn qua đống tro."
+   },
+   {
+    "t0": 1.824,
+    "t1": 4.72,
+    "text": "Cái đầu giữa cúi xuống, khịt hơi thở nóng vào nó."
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ },
+ {
+  "id": 42,
+  "audio": "vo/42.mp3",
+  "voice": 0.96,
+  "dur": 1.46,
+  "design": 1.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.96,
+    "text": "Tái sinh!"
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "audio": null,
+  "voice": 0,
+  "dur": 18.0,
+  "design": 18.0,
+  "subs": []
+ },
+ {
+  "id": 44,
+  "audio": "vo/44.mp3",
+  "voice": 3.12,
+  "dur": 3.62,
+  "design": 4.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.371,
+    "text": "Phượng hoàng trở lại."
+   },
+   {
+    "t0": 1.371,
+    "t1": 3.12,
+    "text": "Và lửa của nó còn rực hơn trước."
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "audio": "vo/74.mp3",
+  "voice": 5.44,
+  "dur": 5.94,
+  "design": 6.362,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.049,
+    "text": "Hydra lao tới trước khi đối thủ kịp đứng vững."
+   },
+   {
+    "t0": 3.049,
+    "t1": 5.44,
+    "text": "Nhưng những cái đầu chỉ táp trúng lửa."
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 46,
+  "audio": "vo/46.mp3",
+  "voice": 5.92,
+  "dur": 6.42,
+  "design": 7.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.021,
+    "text": "Nó bay vòng quanh đầm lầy và đốt cháy cả cánh rừng,"
+   },
+   {
+    "t0": 3.021,
+    "t1": 5.92,
+    "text": "giống ngọn lửa mà Iolaus từng dùng để diệt Hydra."
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "audio": null,
+  "voice": 0,
+  "dur": 12.0,
+  "design": 12.0,
+  "subs": []
+ },
+ {
+  "id": 75,
+  "audio": "vo/75.mp3",
+  "voice": 7.2,
+  "dur": 7.7,
+  "design": 9.328,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.099,
+    "text": "Hydra liều mình lao qua vòng lửa,"
+   },
+   {
+    "t0": 2.099,
+    "t1": 3.873,
+    "text": "quấn lấy phượng hoàng lần nữa."
+   },
+   {
+    "t0": 3.873,
+    "t1": 4.867,
+    "text": "Nhưng lần này,"
+   },
+   {
+    "t0": 4.867,
+    "t1": 7.2,
+    "text": "lửa nóng đến mức chính các cái cổ phải buông ra."
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "audio": "vo/48.mp3",
+  "voice": 2.56,
+  "dur": 3.06,
+  "design": 3.741,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.588,
+    "text": "Bốn cái cổ nữa cháy đen."
+   },
+   {
+    "t0": 1.588,
+    "t1": 2.56,
+    "text": "Không cái nào mọc lại."
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "audio": "vo/49.mp3",
+  "voice": 5.44,
+  "dur": 5.94,
+  "design": 6.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.075,
+    "text": "Hiệp bốn thuộc về phượng hoàng."
+   },
+   {
+    "t0": 2.075,
+    "t1": 4.491,
+    "text": "Năng lực siêu nhiên mười so với tám."
+   },
+   {
+    "t0": 4.491,
+    "t1": 5.44,
+    "text": "Tỉ số hai đều."
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 51,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 52,
+  "audio": "vo/52.mp3",
+  "voice": 3.36,
+  "dur": 3.86,
+  "design": 4.569,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.211,
+    "text": "Hydra dồn hết sức cho đòn cuối."
+   },
+   {
+    "t0": 2.211,
+    "t1": 3.36,
+    "text": "Năm cái đầu cùng phóng lên."
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 53,
+  "audio": "vo/53.mp3",
+  "voice": 2.56,
+  "dur": 3.06,
+  "design": 3.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.321,
+    "text": "Phượng hoàng không né."
+   },
+   {
+    "t0": 1.321,
+    "t1": 2.56,
+    "text": "Nó bay thẳng vào mặt trời."
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "audio": "vo/54.mp3",
+  "voice": 0.64,
+  "dur": 1.14,
+  "design": 1.19,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.64,
+    "text": "Thiên hoả!"
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "audio": null,
+  "voice": 0,
+  "dur": 7.2,
+  "design": 7.2,
+  "subs": []
+ },
+ {
+  "id": 56,
+  "audio": "vo/56.mp3",
+  "voice": 3.12,
+  "dur": 3.62,
+  "design": 3.948,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.996,
+    "text": "Chỉ còn lại cái đầu bất tử."
+   },
+   {
+    "t0": 1.996,
+    "t1": 3.12,
+    "text": "Lửa không thể giết nó."
+   }
+  ]
+ },
+ {
+  "id": 77,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 57,
+  "audio": "vo/57.mp3",
+  "voice": 5.76,
+  "dur": 6.26,
+  "design": 6.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.288,
+    "text": "Vì thế phượng hoàng làm đúng điều Heracles"
+   },
+   {
+    "t0": 3.288,
+    "t1": 5.76,
+    "text": "từng làm: lăn một tảng đá lớn đè lên nó."
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 59,
+  "audio": "vo/59.mp3",
+  "voice": 4.64,
+  "dur": 5.14,
+  "design": 4.983,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.041,
+    "text": "Kết quả chung cuộc: ba hiệp so với hai."
+   },
+   {
+    "t0": 3.041,
+    "t1": 4.64,
+    "text": "Phượng hoàng chiến thắng."
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 61,
+  "audio": "vo/61.mp3",
+  "voice": 6.24,
+  "dur": 6.74,
+  "design": 7.672,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.532,
+    "text": "Nó thắng nhờ ba thứ: tốc độ,"
+   },
+   {
+    "t0": 1.532,
+    "t1": 4.509,
+    "text": "ngọn lửa đánh đúng điểm yếu của Hydra,"
+   },
+   {
+    "t0": 4.509,
+    "t1": 6.24,
+    "text": "và khả năng đứng dậy sau khi đã gục."
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "audio": "vo/62.mp3",
+  "voice": 8.4,
+  "dur": 8.9,
+  "design": 10.569,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.943,
+    "text": "Nhưng Hydra vẫn có thể thắng,"
+   },
+   {
+    "t0": 1.943,
+    "t1": 5.512,
+    "text": "nếu trận đấu diễn ra hoàn toàn dưới nước hoặc giữa mưa bão."
+   },
+   {
+    "t0": 5.512,
+    "t1": 8.4,
+    "text": "Tro bị nước cuốn đi thì phượng hoàng không thể tái sinh."
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "audio": "vo/63.mp3",
+  "voice": 5.6,
+  "dur": 6.1,
+  "design": 7.534,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.289,
+    "text": "Còn bạn thì sao? Bạn có đồng ý với kết"
+   },
+   {
+    "t0": 3.289,
+    "t1": 4.623,
+    "text": "quả này không? Nếu được chọn chiến trường,"
+   },
+   {
+    "t0": 4.623,
+    "t1": 5.6,
+    "text": "bạn sẽ chọn nơi nào?"
+   }
+  ]
+ },
+ {
+  "id": 64,
+  "audio": "vo/64.mp3",
+  "voice": 5.84,
+  "dur": 6.34,
+  "design": 7.741,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.554,
+    "text": "Cái đầu bất tử vẫn đang chờ dưới tảng đá."
+   },
+   {
+    "t0": 2.554,
+    "t1": 4.509,
+    "text": "Còn vòng quay của Đấu trường Quái"
+   },
+   {
+    "t0": 4.509,
+    "t1": 5.84,
+    "text": "vật… đã bắt đầu quay lần nữa."
+   }
+  ]
+ }
+]
