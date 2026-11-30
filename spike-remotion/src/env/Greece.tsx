@@ -163,7 +163,7 @@ const RT = ARGOS.sx > 960 ? 1 : -1; // +1: light from the right
 
 // organic ridge: many small bumps on a few big masses; faces split at the ridge's highs and lows,
 // a face that descends toward the light is lit, one that climbs away is in shadow.
-const Ridge = React.memo<{masses: [number, number, number][]; base: number; c: [string, string, string, string]; seed: number}>(({masses, base, c, seed}) => {
+const Ridge = React.memo<{masses: [number, number, number][]; base: number; c: [string, string, string, string]; seed: number; rt?: number}>(({masses, base, c, seed, rt = RT}) => {
   const [lit, half, dark, gully] = c;
   const H = (x: number) => masses.reduce((a, [mx, h, w]) => Math.max(a, h * Math.exp(-(((x - mx) / w) ** 2))), 0) + 18 * Math.sin(x / 47 + seed) + 10 * Math.sin(x / 19 + seed * 2);
   const pts: [number, number][] = Array.from({length: 70}, (_, i) => { const x = X0 - 300 + (i * (FW + 600)) / 69; return [x, base - Math.max(20, H(x))]; });
@@ -173,7 +173,7 @@ const Ridge = React.memo<{masses: [number, number, number][]; base: number; c: [
     <g strokeLinejoin="round">
       <path d={`M${pts.map((p) => p.join(',')).join(' L')} L${X1 + 300},${Y1 + 300} L${X0 - 300},${Y1 + 300} Z`} fill={dark} />
       {ext.slice(0, -1).map((a, k) => {
-        const b = ext[k + 1], seg = pts.slice(a, b + 1), down = pts[b][1] > pts[a][1], litFace = RT > 0 ? down : !down;
+        const b = ext[k + 1], seg = pts.slice(a, b + 1), down = pts[b][1] > pts[a][1], litFace = rt > 0 ? down : !down;
         const fa = foot(a), fb = foot(b), top = Math.min(...seg.map((p) => p[1]));
         return (
           <g key={k}>
@@ -402,116 +402,270 @@ export const SwampSurface: React.FC<{f: number; ripples?: [number, number, numbe
     {bubbles.map(([x, y, seed], i) => { const u = ((f / 30 + rnd(seed) * 3) % 1.2) / 1.2; return <circle key={i} cx={x + Math.sin(seed + f / 6) * 8} cy={y} r={4 + 14 * u} fill="none" stroke="#c8e0d8" strokeWidth={3} opacity={u < 0.9 ? 0.8 : (1 - u) * 8} />; })}
   </g>
 );
-const Reeds: React.FC<{x0: number; x1: number; y: number; n: number; seed: number; s?: number; c?: string; f: number; vis?: Box}> = ({x0, x1, y, n, seed, s = 1, c = '#4a5a2a', f, vis}) => (
-  <g>{Array.from({length: n}, (_, i) => {
-    const x = x0 + (i + rnd(seed + i)) * (x1 - x0) / n, h = (120 + rnd(seed + i + 3) * 160) * s, sw = Math.sin(f / 20 + i * 0.6) * 10 * s;
-    return inVis(vis, x, 40 * s) && <g key={i}>
-      <path d={`M${x},${y} q${sw * 0.5},${-h * 0.6} ${sw},${-h}`} stroke={c} strokeWidth={5 * s} fill="none" />
-      {i % 3 === 0 && <ellipse cx={x + sw} cy={y - h - 10 * s} rx={6 * s} ry={20 * s} fill="#5a3a20" />}
-    </g>;
-  })}</g>
-);
-export const SwampBack: React.FC<{f: number; cam?: Cam; night?: number; fog?: number}> = ({f, cam, night = 0, fog = 0}) => {
-  const v = (z: number) => visBox(cam, z), n = night;
-  const water = mix('#3a4a40', '#0a1418', n), far = mix('#6a6a5a', '#141a20', n);
-  return (
-    <>
-      <Plane z={-1100}>
-        <Sky id={`grSwampSky${Math.round(n * 10)}`} stops={[[0, mix('#5a5a7a', '#04060e', n)], [0.5, mix('#c88a6a', '#101828', n)], [0.75, mix('#e8b080', '#1a2430', n)]]} />
-        <circle cx={1300} cy={540} r={70} fill={mix('#ffc080', '#e8f0ff', n)} opacity={lerp(0.8, 0.9, n)} />
-        <Wash x={1300} y={560} rx={900} ry={300} c={mix('#ffd8a0', '#2a3a5a', n)} k={0.35} seed={11} /><Wash x={0} y={300} rx={800} ry={300} c={mix('#8a6a8a', '#000000', n)} k={0.3} seed={12} />
-        {n > 0.3 && Array.from({length: 40}, (_, i) => <circle key={i} cx={X0 + rnd(i) * FW} cy={Y0 + 300 + rnd(i + 1) * 700} r={1.5 + rnd(i + 2) * 2} fill="#fff" opacity={(n - 0.3) * (0.5 + 0.5 * Math.sin(f / 10 + i))} />)}
-      </Plane>
-      <Plane z={-820} haze={{color: mix('#e8d8c8', '#0a0e16', n), k: 0.7}}><path d={ridge(650, 120, 21)} fill={far} stroke={INK} strokeWidth={3} /></Plane>
-      <Plane z={-560} haze={{color: mix('#a89a80', '#101820', n), k: 0.3}}>
-        <rect x={X0 - 200} y={700} width={FW + 400} height={1000} fill={water} />
-        <Reeds x0={X0} x1={X1} y={705} n={40} seed={5} s={0.7} c={mix('#5a6a3a', '#1a2418', n)} f={f} vis={v(-560)} />
-        {[[200, 0.9], [1700, 1.1], [2300, 0.8]].map(([x, s], i) => inVis(v(-560), x, 200) && <OliveTree key={i} x={x} y={705} s={s} c={mix('#5a6a4a', '#18201a', n)} />)}
-      </Plane>
-      <Plane z={-250}>
-        <rect x={X0 - 200} y={WATER_Y - 30} width={FW + 400} height={1200} fill={water} />
-        {Array.from({length: 16}, (_, i) => { const y = WATER_Y + 20 + i * i * 4.5, x = X0 + ((i * 377 + f * (0.6 + rnd(i))) % FW); return <path key={i} d={`M${x},${y} l${120 + rnd(i) * 200},0`} stroke={mix('#8aa098', '#2a3a48', n)} strokeWidth={3} opacity={0.6} />; })}
-        <path d={`M${X0 - 200},${WATER_Y - 30} L${X1 + 200},${WATER_Y - 30}`} stroke={INK} strokeWidth={3} />
-        <Wash x={500} y={WATER_Y + 200} rx={900} ry={180} c={mix('#1a2a20', '#000000', n)} k={0.4} seed={13} /><Wash x={1500} y={WATER_Y + 120} rx={700} ry={120} c={mix('#c8a080', '#3a4a6a', n)} k={0.25} seed={14} />
-      </Plane>
-      {fog > 0 && <Plane z={-120}><g opacity={fog} filter="url(#softer)">{Array.from({length: 8}, (_, i) => <ellipse key={i} cx={X0 + ((i * 450 + f * 0.8) % (FW + 400)) - 200} cy={WATER_Y - 20 + rnd(i) * 60} rx={500} ry={70} fill={mix('#e8e0d8', '#6a7a88', n)} opacity={0.55} />)}</g></Plane>}
-    </>
-  );
-};
-export const SwampFront: React.FC<{f: number; cam?: Cam; night?: number}> = ({f, cam, night = 0}) => {
-  const vis = visBox(cam, 340), c = mix('#3a4a20', '#0c120a', night);
-  return (
-    <Plane z={340} blur={6}>
-      <Reeds x0={-700} x1={-100} y={1500} n={10} seed={40} s={2.6} c={c} f={f} vis={vis} />
-      <Reeds x0={2000} x1={2600} y={1500} n={10} seed={60} s={2.6} c={c} f={f} vis={vis} />
-    </Plane>
-  );
-};
+// ---------------------------------------------------------------- Lerna pieces
+// Lerna story set (Pausanias 2.37): the marsh by the Argolic gulf; the Hydra's lair under the great plane tree at the
+// spring of Amymone. Far: low hills and the gulf. Mid-far: far shore reed beds. Mid: the plane tree on its mud bank with the
+// root cave (left), the Amymone spring basin ruin (right), their reflections. Near: water in perspective, reed islets.
+// Front: big dark reeds + a hanging plane-tree bough. night 0..1 turns dusk (sun low left) into moonlight (moon high right);
+// fire 0..1 (ForestFireBack) sets the shore trees burning and the light comes from the fire.
+export const LERNA_DUSK: Light = {sx: 300, sy: 560, key: '#ffc890', lit: '#d8a070', mid: '#8a6a58', dark: '#3a3438', shadow: '#2a2030', ambient: '#e0b8a0'};
+export const LERNA_NIGHT: Light = {sx: 1560, sy: 150, key: '#c8d8ff', lit: '#7a8aa8', mid: '#3a4458', dark: '#141a24', shadow: '#06080e', ambient: '#1a2230'};
+const SH = 700; // far shore line (horizon of the water)
+const lerpLight = (a: Light, b: Light, k: number): Light => ({sx: lerp(a.sx, b.sx, k), sy: lerp(a.sy, b.sy, k),
+  key: mix(a.key, b.key, k), lit: mix(a.lit, b.lit, k), mid: mix(a.mid, b.mid, k), dark: mix(a.dark, b.dark, k), shadow: mix(a.shadow, b.shadow, k), ambient: mix(a.ambient, b.ambient, k)});
 
-// ================================================================ FOREST FIRE round the swamp (round 4). k 0..1 = how far the fire has spread
+// reed bed with a lit side: each stem two strokes (dark, then a lit edge on the light side), seed heads; sway from f
+const Reeds: React.FC<{x0: number; x1: number; y: number; n: number; seed: number; s?: number; L: Light; f: number; vis?: Box; burnt?: number}> = ({x0, x1, y, n, seed, s = 1, L, f, vis, burnt = 0}) => {
+  const rt = L.sx > 960 ? 1 : -1, dark = mix(mix('#3a4a24', L.shadow, 0.35), '#140e0a', burnt), lit = mix(mix('#8a9a4a', L.key, 0.35), '#3a2a1a', burnt);
+  return (
+    <g strokeLinecap="round" fill="none">
+      {Array.from({length: n}, (_, i) => {
+        const x = x0 + (i + rnd(seed + i)) * (x1 - x0) / n, h = (130 + rnd(seed + i + 3) * 170) * s * (1 - burnt * 0.4), sw = Math.sin(f / 22 + i * 0.6) * 12 * s + 18 * s;
+        if (!inVis(vis, x, 60 * s)) return null;
+        return <g key={i}>
+          <path d={`M${x},${y} q${sw * 0.4},${-h * 0.6} ${sw},${-h}`} stroke={dark} strokeWidth={6 * s} />
+          <path d={`M${x + rt * 2 * s},${y - h * 0.1} q${sw * 0.4},${-h * 0.5} ${sw + rt * 2 * s},${-h * 0.9}`} stroke={lit} strokeWidth={2 * s} />
+          {i % 3 === 0 && burnt < 0.5 && <ellipse cx={x + sw} cy={y - h - 12 * s} rx={7 * s} ry={22 * s} fill={mix('#6a4024', L.shadow, 0.3)} stroke={INK} strokeWidth={1.5 * s} transform={`rotate(${sw * 0.6} ${x + sw} ${y - h - 12 * s})`} />}
+          {i % 2 === 0 && <path d={`M${x},${y - h * 0.3} q${-rt * 30 * s},${-20 * s} ${-rt * 60 * s},${-10 * s}`} stroke={dark} strokeWidth={4 * s} />}
+        </g>;
+      })}
+    </g>
+  );
+};
+// the great plane tree of the Amymone spring: twisted trunk with a root cave (the lair), broad crown of leaf masses.
+// burnt 0..1 chars it, fire 0..1 puts flames in the crown. Lit side follows L.
+const PlaneTree = React.memo<{x: number; y: number; s: number; L: Light; burnt?: number}>(({x, y, s, L, burnt = 0}) => {
+  const rt = L.sx > 960 ? 1 : -1, b = (c: string) => mix(c, '#120c0a', burnt);
+  const bark = b(mix('#7a6a58', L.shadow, 0.3)), barkLit = b(mix('#c8b090', L.key, 0.3)), leafD = b(mix('#3a5a2a', L.shadow, 0.5)), leafM = b(mix('#5a7a3a', L.shadow, 0.15)), leafL = b(mix('#8aa858', L.key, 0.35));
+  const masses: [number, number, number][] = [[-340, -560, 150], [-150, -640, 190], [90, -660, 200], [320, -570, 160], [-260, -760, 150], [0, -820, 180], [230, -760, 150], [-90, -900, 130], [140, -900, 120]];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round">
+      <ellipse cx={0} cy={6} rx={320} ry={34} fill={L.shadow} opacity={0.6} />
+      {/* roots over the cave mouth, trunk splitting into limbs */}
+      <path d="M-300,10 C-260,-40 -200,-60 -150,-120 C-140,-260 -180,-400 -120,-520 L-40,-520 C-60,-420 -30,-330 0,-300 C30,-330 60,-420 40,-540 L120,-530 C160,-400 140,-260 150,-120 C200,-60 260,-40 320,10 Z" fill={bark} stroke={INK} strokeWidth={6} />
+      <path d={rt < 0 ? 'M-300,10 C-260,-40 -200,-60 -150,-120 C-140,-260 -180,-400 -120,-520 L-90,-520 C-130,-400 -110,-260 -110,-120 C-160,-60 -220,-30 -250,10 Z' : 'M320,10 C260,-40 200,-60 150,-120 C140,-260 160,-400 120,-530 L95,-528 C120,-400 110,-260 110,-120 C160,-60 220,-30 270,10 Z'} fill={barkLit} />
+      {/* the root cave: black mouth, inner roots */}
+      <path d="M-120,10 C-120,-80 -60,-150 0,-150 C60,-150 120,-80 120,10 Z" fill="#080606" stroke={INK} strokeWidth={5} />
+      <path d="M-80,10 C-70,-50 -40,-90 -20,-110 M70,10 C60,-60 40,-100 20,-120" stroke={bark} strokeWidth={14} fill="none" />
+      {[-200, -120, 120, 200].map((bx, i) => <path key={i} d={`M${bx * 0.4},-480 C${bx * 0.8},${-560 - i * 10} ${bx * 1.2},-600 ${bx * 1.5},${-560 - (i % 2) * 60}`} stroke={bark} strokeWidth={26 - i * 2} fill="none" strokeLinecap="round" />)}
+      {/* crown: dark core masses, mid, lit caps toward the light */}
+      {burnt < 0.9 && <g>
+        {masses.map(([mx, my, r], i) => <circle key={`o${i}`} cx={mx} cy={my} r={r * (1 - burnt * 0.5)} fill={leafD} stroke={INK} strokeWidth={6} />)}
+        {masses.map(([mx, my, r], i) => <circle key={`d${i}`} cx={mx} cy={my} r={r * (1 - burnt * 0.5)} fill={leafD} />)}
+        {masses.map(([mx, my, r], i) => <circle key={`m${i}`} cx={mx + rt * r * 0.12} cy={my - r * 0.14} r={r * 0.76 * (1 - burnt * 0.5)} fill={leafM} />)}
+        {masses.map(([mx, my, r], i) => { const R = r * 0.8 * (1 - burnt * 0.5), a0 = rt > 0 ? -2.4 : -0.75, a1 = rt > 0 ? -0.1 : -3.05, cx = mx + rt * r * 0.12, cy = my - r * 0.14;
+          return <path key={`l${i}`} d={`M${cx + Math.cos(a0) * R},${cy + Math.sin(a0) * R} A${R},${R} 0 0 ${rt > 0 ? 1 : 0} ${cx + Math.cos(a1) * R},${cy + Math.sin(a1) * R}`} stroke={leafL} strokeWidth={r * 0.22} fill="none" strokeLinecap="round" opacity={0.9} />; })}
+      </g>}
+    </g>
+  );
+});
+// the Amymone spring: stepped stone basin with a lion-head spout, half sunk in the marsh
+const Spring = React.memo<{x: number; y: number; s: number; L: Light}>(({x, y, s, L}) => {
+  const rt = L.sx > 960 ? 1 : -1, top = mix('#c8b898', L.key, 0.3), face = mix('#9a8a70', L.shadow, 0.2), dark = mix('#6a5a48', L.shadow, 0.5);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round">
+      <ellipse cx={0} cy={10} rx={300} ry={22} fill={L.shadow} opacity={0.5} />
+      {/* back wall with the spout */}
+      <path d="M-200,-40 L-200,-220 L200,-220 L200,-40 Z" fill={face} stroke={INK} strokeWidth={5} />
+      <path d={rt > 0 ? 'M60,-220 L200,-220 L200,-40 L60,-40 Z' : 'M-200,-220 L-60,-220 L-60,-40 L-200,-40 Z'} fill={top} opacity={0.6} />
+      <path d="M-220,-220 L220,-220 L200,-250 L-200,-250 Z" fill={top} stroke={INK} strokeWidth={4} />
+      {Array.from({length: 5}, (_, i) => <line key={i} x1={-200 + i * 100} y1={-220} x2={-200 + i * 100} y2={-40} stroke={INK} strokeWidth={2} opacity={0.5} />)}
+      <circle cx={0} cy={-150} r={34} fill={dark} stroke={INK} strokeWidth={4} />
+      <path d="M-16,-140 C-6,-126 6,-126 16,-140 L10,-120 L-10,-120 Z" fill="#140e0a" />
+      <path d="M0,-120 C4,-90 2,-70 0,-40" stroke="#c8e0e8" strokeWidth={8} opacity={0.8} />
+      {/* basin: lit rim (top face), front face, dark side */}
+      <path d="M-300,-40 L300,-40 L330,-10 L-330,-10 Z" fill={top} stroke={INK} strokeWidth={4} />
+      <path d="M-330,-10 L330,-10 L330,20 L-330,20 Z" fill={face} stroke={INK} strokeWidth={4} />
+      <path d={rt > 0 ? 'M-330,-10 L-300,-40 L-300,-10 Z' : 'M330,-10 L300,-40 L300,-10 Z'} fill={dark} />
+      {/* a toppled column drum in the reeds */}
+      <g transform="translate(260 -6) rotate(-8)"><rect x={-70} y={-30} width={140} height={44} rx={6} fill={face} stroke={INK} strokeWidth={4} /><ellipse cx={rt * 70} cy={-8} rx={9} ry={22} fill={top} stroke={INK} strokeWidth={3} /></g>
+    </g>
+  );
+});
+// flame tongue for burning trees
 const Flame: React.FC<{x: number; y: number; h: number; f: number; seed: number}> = ({x, y, h, f, seed}) => {
   const w = h * 0.4, j = Math.sin(f / 3 + seed) * w * 0.25;
   return (
     <g>
-      <path d={`M${x - w},${y} C${x - w},${y - h * 0.5} ${x + j},${y - h * 0.7} ${x + j * 1.5},${y - h} C${x + w * 0.6},${y - h * 0.6} ${x + w},${y - h * 0.3} ${x + w},${y} Z`} fill="#ff7a1a" />
+      <path d={`M${x - w},${y} C${x - w},${y - h * 0.5} ${x + j},${y - h * 0.7} ${x + j * 1.5},${y - h} C${x + w * 0.6},${y - h * 0.6} ${x + w},${y - h * 0.3} ${x + w},${y} Z`} fill="#ff7a1a" stroke="#8a2a0a" strokeWidth={2} />
       <path d={`M${x - w * 0.5},${y} C${x - w * 0.5},${y - h * 0.3} ${x + j * 0.5},${y - h * 0.45} ${x + j},${y - h * 0.65} C${x + w * 0.3},${y - h * 0.4} ${x + w * 0.5},${y - h * 0.2} ${x + w * 0.5},${y} Z`} fill="#ffd24a" />
     </g>
   );
 };
-export const ForestFireBack: React.FC<{f: number; cam?: Cam; k: number}> = ({f, cam, k}) => {
-  const v = (z: number) => visBox(cam, z);
-  const trees = (z: number, y: number, s: number, seed: number, n: number) => Array.from({length: n}, (_, i) => {
-    const x = X0 + 60 + (i + rnd(seed + i) * 0.6) * (FW / n), lit = k * 1.4 - rnd(seed + i + 7) * 0.8; // each tree catches at its own time
-    if (!inVis(v(z), x, 160 * s)) return null;
-    return <g key={i}>
-      <OliveTree x={x} y={y} s={s} c="#4a5a3a" burnt={Math.max(0, Math.min(1, lit - 0.2))} />
-      {lit > 0 && <Flame x={x} y={y - 110 * s} h={(120 + 80 * rnd(i)) * s * Math.min(1, lit)} f={f + i * 5} seed={i} />}
-    </g>;
-  });
+// water body below a shore line: sky-coloured gradient, perspective ripple lines (dense near the horizon), bright shore edge
+const Water = React.memo<{y0: number; top: string; deep: string; glint: string; seed: number}>(({y0, top, deep, glint, seed}) => {
+  const id = `grW${seed}`;
   return (
-    <>
-      <Plane z={-1100}><Sky id="grFireSky" stops={[[0, mix('#1a1420', '#3a0e08', k)], [0.55, mix('#5a4a50', '#b8401a', k)], [0.8, mix('#8a6a58', '#ff9a3a', k)]]} />
-        <Wash x={960} y={600} rx={1400} ry={400} c="#ff8a2a" k={0.35 * k} seed={21} /><Wash x={200} y={200} rx={800} ry={300} c="#1a0c0a" k={0.4} seed={22} /></Plane>
-      <Plane z={-800} haze={{color: mix('#4a2418', '#d8602a', k), k: 0.4 + 0.4 * k}}>
-        <path d={ridge(660, 120, 31)} fill="#2a1a16" stroke={INK} strokeWidth={3} />
-        {Array.from({length: 6}, (_, i) => <ellipse key={i} cx={X0 + i * 600 + Math.sin(f / 40 + i) * 60} cy={300 - f * 0.4 % 200} rx={400} ry={160} fill="#2a2024" opacity={0.5 * k} filter="url(#softer)" />)}
-      </Plane>
-      <Plane z={-560} haze={{color: '#c85a20', k: 0.35 * k}}>{trees(-560, 720, 0.8, 3, 12)}</Plane>
-      <Plane z={-250}>
-        <rect x={X0 - 200} y={WATER_Y - 30} width={FW + 400} height={1200} fill="#1a1a1a" />
-        <rect x={X0 - 200} y={WATER_Y - 30} width={FW + 400} height={1200} fill="#ff6a1a" opacity={0.18 * k} />
-        {Array.from({length: 14}, (_, i) => <path key={i} d={`M${X0 + ((i * 377 + f) % FW)},${WATER_Y + 20 + i * i * 5} l${160 + rnd(i) * 200},0`} stroke="#ffa050" strokeWidth={3} opacity={0.5 * k} />)}
-      </Plane>
-      <Plane z={-120}><Embers f={f} k={k} n={30} /></Plane>
-    </>
+    <g>
+      <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset={0} stopColor={top} /><stop offset={0.18} stopColor={mix(top, deep, 0.55)} /><stop offset={1} stopColor={deep} /></linearGradient></defs>
+      <rect x={X0 - 200} y={y0} width={FW + 400} height={Y1 - y0 + 400} fill={`url(#${id})`} />
+      {Array.from({length: 40}, (_, i) => { const u = i / 40, y = y0 + 6 + Math.pow(u, 1.8) * (Y1 - y0), x = X0 + rnd(seed + i) * FW, w = 80 + u * 700;
+        return <path key={i} d={`M${x},${y} l${w},0`} stroke={glint} strokeWidth={1.5 + u * 5} opacity={0.35} strokeLinecap="round" />; })}
+      <path d={`M${X0 - 200},${y0 + 2} L${X1 + 200},${y0 + 2}`} stroke={glint} strokeWidth={3} opacity={0.7} />
+    </g>
+  );
+});
+// mirrored copy of `children` about the line y, fading with depth and cut by ripple gaps (path-based, no filter)
+const Mirror: React.FC<{y: number; k?: number; children: React.ReactNode}> = ({y, k = 0.4, children}) => {
+  const id = 'grM' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset={0} stopColor="#fff" stopOpacity={k} /><stop offset={1} stopColor="#fff" stopOpacity={0} /></linearGradient>
+        <mask id={id} maskUnits="userSpaceOnUse" x={X0 - 200} y={y} width={FW + 400} height={700}>
+          <rect x={X0 - 200} y={y} width={FW + 400} height={700} fill={`url(#${id}g)`} />
+          {Array.from({length: 14}, (_, i) => <rect key={i} x={X0 - 200} y={y + 8 + i * i * 3} width={FW + 400} height={2 + i * 0.6} fill="#000" />)}
+        </mask>
+      </defs>
+      <g mask={`url(#${id})`}><g transform={`translate(0 ${2 * y}) scale(1 -1)`}>{children}</g></g>
+    </g>
   );
 };
 
-// ================================================================ MOUNTAIN AT DAWN (round 5). sun 0..1 = sun rising behind the peak
-export const MOUNTAIN_SUN: [number, number] = [960, 330]; // sun centre at sun = 1 (shot 51 match-cut target)
-export const MountainDawnBack: React.FC<{f: number; cam?: Cam; sun?: number}> = ({f, cam, sun = 1}) => {
-  const v = (z: number) => visBox(cam, z), sy = lerp(640, MOUNTAIN_SUN[1], sun);
+// ================================================================ SWAMP OF LERNA (rounds 2-3). night 0..1 (dusk -> night), fog 0..1 mist between layers;
+// fire 0..1 = the shore burning (round 4, used by ForestFireBack)
+const LernaShore = React.memo<{L: Light; burnt: number}>(({L, burnt}) => (
+  <g>
+    <PlaneTree x={360} y={SH + 120} s={0.62} L={L} burnt={burnt} />
+    <Spring x={1580} y={SH + 110} s={0.55} L={L} />
+  </g>
+));
+export const SwampBack: React.FC<{f: number; cam?: Cam; night?: number; fog?: number; fire?: number}> = ({f, cam, night = 0, fog = 0, fire = 0}) => {
+  const v = (z: number) => visBox(cam, z), n = night, L = lerpLight(LERNA_DUSK, LERNA_NIGHT, n), burnt = Math.max(0, fire * 1.3 - 0.3);
+  const glow = (c: string) => mix(c, '#ff7a2a', fire * 0.6); // firelight tints everything warm
+  const sky = (c1: string, c2: string) => glow(mix(c1, c2, n));
   return (
     <>
-      <Plane z={-1100}>
-        <Sky id={`grDawnSky${Math.round(sun * 10)}`} stops={[[0, mix('#141a3a', '#3a5a9a', sun)], [0.45, mix('#5a3a5a', '#f0a070', sun)], [0.7, mix('#c86a4a', '#ffe0a0', sun)]]} />
-        <circle cx={MOUNTAIN_SUN[0]} cy={sy} r={110} fill="#fff4c8" />
-        <circle cx={MOUNTAIN_SUN[0]} cy={sy} r={260} fill="#ffe0a0" opacity={0.3 * sun} />
-        <Wash x={MOUNTAIN_SUN[0]} y={sy + 120} rx={1200} ry={360} c="#ffc890" k={0.4 * sun} seed={31} /><Wash x={-100} y={100} rx={800} ry={300} c="#2a2a5a" k={0.3} seed={32} />
+      <Plane z={-1150}>
+        <Sky id={`grSwampSky${Math.round(n * 10)}${Math.round(fire * 10)}`} stops={[[0, sky('#4a4a72', '#04060e')], [0.45, sky('#c87a6a', '#101828')], [0.7, sky('#f0b070', '#1a2638')]]} />
+        <Wash x={L.sx} y={L.sy + 60} rx={1100} ry={380} c={mix('#ffc070', '#3a5078', n)} k={0.45} seed={11} /><Wash x={1500 - L.sx} y={260} rx={800} ry={300} c={mix('#6a4a7a', '#000000', n)} k={0.3} seed={12} />
+        {n > 0.3 && Array.from({length: 50}, (_, i) => <circle key={i} cx={X0 + rnd(i) * FW} cy={Y0 + 300 + rnd(i + 1) * 650} r={1.5 + rnd(i + 2) * 2} fill="#fff" opacity={(n - 0.3) * (0.5 + 0.5 * Math.sin(f / 10 + i)) * (1 - fire)} />)}
+        {fire < 0.05 && <><circle cx={L.sx} cy={L.sy} r={n > 0.5 ? 60 : 90} fill={mix('#ffd8a0', '#eef4ff', n)} />
+        <circle cx={L.sx} cy={L.sy} r={200} fill={mix('#ffc890', '#a8c0ff', n)} opacity={0.18} /></>}
       </Plane>
-      <Plane z={-850} haze={{color: mix('#6a5a7a', '#f0c8a0', sun), k: 0.55}}><path d={ridge(720, 240, 41, 10, true)} fill="#5a4a6a" stroke={INK} strokeWidth={3} /></Plane>
-      {/* the valley far below in mist: the scale cue */}
-      <Plane z={-650} haze={{color: mix('#7a6a8a', '#f8d8b8', sun), k: 0.6}}>
-        <path d={ridge(840, 120, 47)} fill="#6a6a5a" />
-        {Array.from({length: 5}, (_, i) => <ellipse key={i} cx={X0 + i * 700 + Math.sin(f / 60 + i) * 50} cy={820} rx={500} ry={50} fill="#fff" opacity={0.35} filter="url(#softer)" />)}
+      {/* far: low hills of the Argolid and the glint of the gulf */}
+      <Plane z={-980} haze={{color: glow(L.ambient), k: 0.6}}>
+        <Ridge base={SH - 20} seed={41} rt={L.sx > 960 ? 1 : -1} c={[mix('#b89a88', '#3a4458', n), mix('#9a8080', '#2a3446', n), mix('#6a5a68', '#141a24', n), mix('#5a4a5a', '#0e121a', n)]} masses={[[-200, 120, 360], [500, 90, 300], [1300, 150, 400], [2200, 110, 360]]} />
+        <rect x={X0 - 200} y={SH - 26} width={1300} height={10} fill={mix('#ffe0b0', '#8aa0c8', n)} opacity={0.6} />
+      </Plane>
+      <Plane z={-840}><Rays x={L.sx} y={L.sy} k={(1 - n) * 0.6 * (1 - fire)} f={f} color="#ffe0b0" n={8} spread={[-20, 30]} /><Wash x={960} y={SH - 10} rx={2000} ry={70} c={mix('#f8e0c8', '#3a4a60', n)} k={0.6} seed={13} /></Plane>
+      {/* mid-far: far shore with reed beds, dark tree line */}
+      <Plane z={-700} haze={{color: glow(L.ambient), k: 0.35}}>
+        <Water y0={SH} top={glow(mix('#e8b890', '#2a3a58', n))} deep={mix('#4a4a50', '#06090e', n)} glint={mix('#fff0d0', '#a8c0ff', n)} seed={1} />
+        <Ridge base={SH + 4} seed={44} rt={L.sx > 960 ? 1 : -1} c={[mix('#6a7a4a', '#2a3440', n), mix('#5a6a40', '#1e2834', n), mix('#3a4430', '#0e141a', n), mix('#2a3424', '#080c10', n)]} masses={[[100, 60, 260], [900, 50, 300], [1800, 70, 280]]} />
+        <Reeds x0={X0} x1={X1} y={SH + 10} n={46} seed={5} s={0.55} L={L} f={f} vis={v(-700)} burnt={burnt} />
+        {fire > 0 && Array.from({length: 12}, (_, i) => { const x = X0 + 200 + i * 290, lit = fire * 1.5 - rnd(i + 7) * 0.6; return lit > 0 && inVis(v(-700), x, 100) && <Flame key={i} x={x} y={SH - 10} h={(90 + 80 * rnd(i)) * Math.min(1, lit)} f={f + i * 5} seed={i} />; })}
+      </Plane>
+      {fog > 0 && <Plane z={-600}><g opacity={fog} filter="url(#softer)">{Array.from({length: 8}, (_, i) => <ellipse key={i} cx={X0 + ((i * 450 + f * 0.8) % (FW + 400)) - 200} cy={SH + 30 + rnd(i) * 50} rx={520} ry={60} fill={mix('#e8e0d8', '#5a6a80', n)} opacity={0.6} />)}</g></Plane>}
+      {/* mid: the great plane tree (lair) and the Amymone spring, mirrored in the water */}
+      <Plane z={-480} haze={{color: glow(L.ambient), k: 0.12}}>
+        <Water y0={SH + 100} top={glow(mix('#b08070', '#1a2840', n))} deep={mix('#1e1c24', '#04060a', n)} glint={mix('#ffe8c8', '#90a8e0', n)} seed={2} />
+        <path d={`M-200,${SH + 130} C0,${SH + 80} 600,${SH + 80} 820,${SH + 126} Z`} fill={mix('#5a4a38', '#141210', n)} stroke={INK} strokeWidth={3} />
+        <Mirror y={SH + 124} k={0.6}><LernaShore L={L} burnt={burnt} /></Mirror>
+        <LernaShore L={L} burnt={burnt} />
+        {fire > 0 && burnt < 1 && [[220, SH - 300], [360, SH - 380], [500, SH - 310]].map(([x, y], i) => <Flame key={i} x={x} y={y} h={160 * Math.min(1, fire * 1.6 - i * 0.2)} f={f + i * 7} seed={i + 20} />)}
+        <Reeds x0={1200} x1={1420} y={SH + 120} n={10} seed={9} s={0.9} L={L} f={f} vis={v(-480)} burnt={burnt} />
+        <Reeds x0={1900} x1={2300} y={SH + 120} n={14} seed={19} s={0.9} L={L} f={f} vis={v(-480)} burnt={burnt} />
+      </Plane>
+      {/* near water: reed islets with contact shadows on the water */}
+      <Plane z={-200}>
+        {Array.from({length: 18}, (_, i) => { const u = i / 18, y = WATER_Y + 60 + Math.pow(u, 1.6) * 800, x = X0 + rnd(i + 70) * FW; return <path key={i} d={`M${x},${y} l${200 + u * 600},0`} stroke={mix('#ffe0c0', '#8098d0', n)} strokeWidth={2 + u * 5} opacity={0.3} strokeLinecap="round" />; })}
+        {[[60, WATER_Y + 150, 560], [1900, WATER_Y + 190, 640]].map(([x, y, w], i) => inVis(v(-200), x, w) && <g key={i}>
+          <ellipse cx={x} cy={y + 6} rx={w / 2} ry={20} fill="#000" opacity={0.35} />
+          <path d={`M${x - w / 2},${y} C${x - w / 4},${y - 26} ${x + w / 4},${y - 26} ${x + w / 2},${y} Z`} fill={mix('#4a3e2c', '#0e0c0a', n)} stroke={INK} strokeWidth={3} />
+          <Reeds x0={x - w / 2} x1={x + w / 2} y={y - 8} n={16} seed={30 + i * 9} s={1.3} L={L} f={f} burnt={burnt} />
+        </g>)}
+      </Plane>
+      {fog > 0 && <Plane z={-100}><g opacity={fog * 0.8} filter="url(#softer)">{Array.from({length: 6}, (_, i) => <ellipse key={i} cx={X0 + ((i * 600 + f * 1.2) % (FW + 400)) - 200} cy={WATER_Y + 40 + rnd(i + 4) * 60} rx={560} ry={70} fill={mix('#e8e0d8', '#6a7a90', n)} opacity={0.5} />)}</g></Plane>}
+      {fire > 0 && <Plane z={-120}><Wash x={960} y={300} rx={1600} ry={420} c="#3a2420" k={0.5 * fire} seed={51} /><Wash x={400} y={SH - 100} rx={900} ry={300} c="#ff7a2a" k={0.35 * fire} seed={52} /><Embers f={f} k={fire} n={36} /></Plane>}
+    </>
+  );
+};
+export const SwampFront: React.FC<{f: number; cam?: Cam; night?: number; fire?: number}> = ({f, cam, night = 0, fire = 0}) => {
+  const vis = visBox(cam, 340), L = lerpLight(LERNA_DUSK, LERNA_NIGHT, night), sw = Math.sin(f / 30) * 8, leaf = mix(mix('#1e2a14', '#06080a', night), '#2a1208', fire);
+  return (
+    <Plane z={340} blur={6}>
+      <Reeds x0={-420} x1={160} y={1500} n={12} seed={40} s={2.8} L={L} f={f} vis={vis} burnt={Math.max(0, fire - 0.5)} />
+      <Reeds x0={1760} x1={2340} y={1500} n={12} seed={60} s={2.8} L={L} f={f} vis={vis} burnt={Math.max(0, fire - 0.5)} />
+      {inVis(vis, -300, 700) && <g transform={`translate(${-500 + sw} -380) rotate(-14)`}>
+        <path d="M-300,0 C0,80 300,160 620,330" stroke="#140e0a" strokeWidth={40} fill="none" strokeLinecap="round" />
+        {Array.from({length: 12}, (_, i) => { const u = i / 11, x = lerp(-200, 600, u), y = lerp(40, 320, u); return <path key={i} d={`M${x},${y} l-40,${i % 2 ? 70 : -60} l60,-10 l20,40 l40,-50 Z`} fill={leaf} />; })}
+      </g>}
+    </Plane>
+  );
+};
+
+// ================================================================ FOREST FIRE round the swamp (round 4, near dawn). k 0..1 = how far the fire has spread.
+// The same marsh as rounds 2-3 so the viewer knows the place: the reeds, the shore line and the plane tree catch fire.
+export const ForestFireBack: React.FC<{f: number; cam?: Cam; k: number}> = ({f, cam, k}) => <SwampBack f={f} cam={cam} night={0.65} fire={k} />;
+
+// ================================================================ MOUNTAIN AT DAWN (round 5). sun 0..1 = sun rising behind the peak.
+// Backlit: the sun is behind the summit, so faces toward the camera are in cool shadow with warm rims on every top edge.
+// Far: peaks poking out of a sea of cloud; mid: ridges; near: the faceted summit with ledges and the boulder (scene 57) on its lip.
+export const MOUNTAIN_SUN: [number, number] = [960, 330]; // sun centre at sun = 1 (shot 51 match-cut target)
+const DAWN_SUMMIT = 790;
+const Summit = React.memo<{rim: string; face: string; dark: string; top: string; boulder: boolean}>(({rim, face, dark, top, boulder}) => (
+  <g strokeLinejoin="round">
+    {/* summit slab: top surface in perspective, cliff faces cut into planes, cracks follow the faces */}
+    <path d={`M${X0 - 300},${Y1 + 300} L${X0 - 300},${DAWN_SUMMIT + 120} L-200,${DAWN_SUMMIT + 40} L300,${DAWN_SUMMIT - 10} L900,${DAWN_SUMMIT - 30} L1500,${DAWN_SUMMIT - 6} L2100,${DAWN_SUMMIT + 50} L${X1 + 300},${DAWN_SUMMIT + 130} L${X1 + 300},${Y1 + 300} Z`} fill={face} stroke={INK} strokeWidth={5} />
+    <path d={`M-200,${DAWN_SUMMIT + 40} L300,${DAWN_SUMMIT - 10} L900,${DAWN_SUMMIT - 30} L1500,${DAWN_SUMMIT - 6} L2100,${DAWN_SUMMIT + 50} L1800,${DAWN_SUMMIT + 130} L900,${DAWN_SUMMIT + 150} L100,${DAWN_SUMMIT + 130} Z`} fill={top} />
+    {[[300, 900, 360], [900, 1500, 420], [1500, 2100, 380], [-200, 300, 340]].map(([a, b, d], i) => <path key={i} d={`M${a},${DAWN_SUMMIT + 140} L${(a + b) / 2},${DAWN_SUMMIT + 150} L${(a + b) / 2 + 40},${DAWN_SUMMIT + 150 + d} L${a + 20},${DAWN_SUMMIT + 140 + d} Z`} fill={dark} opacity={0.8} />)}
+    {Array.from({length: 12}, (_, i) => { const x = X0 + 200 + i * 290; return <path key={i} d={`M${x},${DAWN_SUMMIT + 150 + rnd(i) * 40} l${(rnd(i + 1) - 0.5) * 60},${120 + rnd(i + 2) * 200} l${(rnd(i + 3) - 0.5) * 40},${100}`} stroke={dark} strokeWidth={5} fill="none" />; })}
+    {[[200, DAWN_SUMMIT + 60, 260], [1300, DAWN_SUMMIT + 70, 300], [600, DAWN_SUMMIT + 100, 200]].map(([x, y, w], i) => <path key={`c${i}`} d={`M${x},${y} l${w * 0.4},${8} l${w * 0.3},${-6} l${w * 0.3},${10}`} stroke={dark} strokeWidth={3} fill="none" />)}
+    {/* broken ledges and loose stones on the top surface, each with a warm rim on the sun side (behind) */}
+    {[[80, DAWN_SUMMIT + 90, 1.4], [520, DAWN_SUMMIT + 60, 0.9], [1150, DAWN_SUMMIT + 110, 1.2], [2000, DAWN_SUMMIT + 100, 1.6], [-260, DAWN_SUMMIT + 130, 2]].map(([x, y, sc], i) => (
+      <g key={`st${i}`} transform={`translate(${x} ${y}) scale(${sc})`}>
+        <ellipse cx={0} cy={4} rx={70} ry={10} fill="#000" opacity={0.4} />
+        <path d="M-60,4 L-50,-30 L-10,-52 L40,-44 L64,-10 L58,4 Z" fill={face} stroke={INK} strokeWidth={3} />
+        <path d="M-50,-30 L-10,-52 L40,-44 L64,-10" stroke={rim} strokeWidth={4} fill="none" />
+      </g>
+    ))}
+    {[[300, 900], [1500, 2100]].map(([a, b], i) => <path key={`lg${i}`} d={`M${a + 40},${DAWN_SUMMIT + 70} L${b - 60},${DAWN_SUMMIT + 76} L${b - 80},${DAWN_SUMMIT + 100} L${a + 60},${DAWN_SUMMIT + 96} Z`} fill={dark} opacity={0.5} />)}
+    {/* warm rim light on the summit edge (sun behind) */}
+    <path d={`M${X0 - 300},${DAWN_SUMMIT + 120} L-200,${DAWN_SUMMIT + 40} L300,${DAWN_SUMMIT - 10} L900,${DAWN_SUMMIT - 30} L1500,${DAWN_SUMMIT - 6} L2100,${DAWN_SUMMIT + 50} L${X1 + 300},${DAWN_SUMMIT + 130}`} stroke={rim} strokeWidth={7} fill="none" />
+    {boulder && <g transform={`translate(1720 ${DAWN_SUMMIT + 30})`}>
+      <ellipse cx={0} cy={0} rx={190} ry={20} fill="#000" opacity={0.45} />
+      <path d="M-180,0 C-200,-120 -120,-250 10,-260 C140,-262 210,-150 190,-20 C150,10 -120,14 -180,0 Z" fill={face} stroke={INK} strokeWidth={6} />
+      <path d="M-120,-60 C-100,-140 -40,-190 30,-200 M40,-120 l80,30" stroke={dark} strokeWidth={5} fill="none" />
+      <path d="M-170,-90 C-150,-180 -80,-250 10,-260 C140,-262 210,-150 196,-60" stroke={rim} strokeWidth={8} fill="none" />
+    </g>}
+  </g>
+));
+export const MountainDawnBack: React.FC<{f: number; cam?: Cam; sun?: number; boulder?: boolean}> = ({f, cam, sun = 1, boulder = true}) => {
+  const sy = lerp(700, MOUNTAIN_SUN[1], sun), rim = mix('#c8a8a0', '#fff0b8', sun), cool = (a: string, b: string) => mix(a, b, sun);
+  return (
+    <>
+      <Plane z={-1150}>
+        <Sky id={`grDawnSky${Math.round(sun * 10)}`} stops={[[0, cool('#141a3a', '#3a5a9a')], [0.4, cool('#5a3a5a', '#f0a070')], [0.62, cool('#c86a4a', '#ffe0a0')]]} />
+        <Wash x={MOUNTAIN_SUN[0]} y={sy + 120} rx={1300} ry={420} c="#ffc890" k={0.45 * sun} seed={31} /><Wash x={-100} y={100} rx={800} ry={300} c="#2a2a5a" k={0.35} seed={32} />
+        <circle cx={MOUNTAIN_SUN[0]} cy={sy} r={280} fill="#ffe0a0" opacity={0.3 * sun} />
+        <circle cx={MOUNTAIN_SUN[0]} cy={sy} r={110} fill="#fff4c8" />
+      </Plane>
+      {/* far peaks poking out of the cloud sea far below: the scale cue */}
+      <Plane z={-980} haze={{color: cool('#6a5a7a', '#f8d8b8'), k: 0.55}}>
+        <Ridge base={880} seed={61} rt={-1} c={[cool('#5a4a6a', '#e8b890'), cool('#4a3e5a', '#b88a80'), cool('#3a3048', '#7a5a6a'), cool('#2a2438', '#5a4058')]} masses={[[-300, 420, 300], [380, 330, 240], [1500, 380, 280], [2250, 460, 320]]} />
+      </Plane>
+      <Plane z={-860}>
+        <Rays x={MOUNTAIN_SUN[0]} y={sy} k={0.8 * sun} f={f} color="#fff0c8" n={14} spread={[0, 180]} />
+        {Array.from({length: 7}, (_, i) => <ellipse key={i} cx={X0 + i * 520 + Math.sin(f / 60 + i) * 40} cy={760 + rnd(i) * 40} rx={560} ry={80} fill={cool('#8a7a9a', '#fff0e0')} opacity={0.75} />)}
+        <rect x={X0 - 200} y={800} width={FW + 400} height={1000} fill={cool('#7a6a8a', '#f8e0d0')} />
+      </Plane>
+      {/* mid ridges, backlit: dark faces, warm crests */}
+      <Plane z={-620} haze={{color: cool('#5a4a6a', '#e8b8a0'), k: 0.3}}>
+        <Ridge base={DAWN_SUMMIT + 10} seed={67} rt={-1} c={[cool('#4a3e52', '#8a6a6a'), cool('#3a3248', '#6a5260'), cool('#2a2438', '#4a3a4a'), cool('#1e1a2a', '#3a2e3a')]} masses={[[-150, 320, 360], [2150, 360, 380]]} />
       </Plane>
       <Plane z={-300}>
-        {/* the summit rock the fight stands on */}
-        <path d={`M${X0 - 200},${Y1 + 200} L${X0 - 200},860 L200,${GY - 20} L700,${GY - 60} L1150,${GY - 40} L1700,${GY - 10} L${X1 + 200},880 L${X1 + 200},${Y1 + 200} Z`} fill="#6a5a50" stroke={INK} strokeWidth={5} />
-        {Array.from({length: 10}, (_, i) => { const x = X0 + 200 + i * 300; return inVis(v(-300), x, 100) && <path key={i} d={`M${x},${GY + 20 + rnd(i) * 80} l${40 - rnd(i + 1) * 80},${60 + rnd(i + 2) * 120}`} stroke="#3a2e28" strokeWidth={5} />; })}
-        <rect x={X0 - 200} y={GY - 60} width={FW + 400} height={1200} fill="#ffc890" opacity={0.12 * sun} />
-        <Wash x={1300} y={GY + 160} rx={900} ry={200} c="#3a2a28" k={0.35} seed={33} />
+        <Summit rim={rim} face={cool('#3a3444', '#5a4a4a')} dark={cool('#1e1a26', '#2e2428')} top={cool('#5a5060', '#9a8070')} boulder={boulder} />
       </Plane>
     </>
+  );
+};
+export const MountainDawnFront: React.FC<{f: number; cam?: Cam}> = ({cam}) => {
+  const vis = visBox(cam, 380);
+  return (
+    <Plane z={380} blur={6}>
+      {inVis(vis, -420, 400) && <path d="M-900,1700 L-900,900 L-500,860 L-300,1000 L-160,1200 L-120,1700 Z" fill="#14101a" />}
+      {inVis(vis, 2400, 400) && <path d="M2900,1700 L2900,920 L2500,880 L2260,1040 L2120,1300 L2100,1700 Z" fill="#14101a" />}
+    </Plane>
   );
 };

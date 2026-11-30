@@ -4,7 +4,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Plane} from '../lib/Stage';
 import {VShot, vcam} from '../lib/VShot';
-import {PlainsBack, PlainsFront, SwampBack, SwampFront, SwampSurface, SteamColumn, PoisonFog, ForestFireBack, MountainDawnBack, lightLevel} from '../env/Greece';
+import {PlainsBack, PlainsFront, SwampBack, SwampFront, SwampSurface, SteamColumn, PoisonFog, ForestFireBack, MountainDawnBack, MountainDawnFront, lightLevel} from '../env/Greece';
 import {GreekVase, HeliopolisRelief, DrawPath} from '../lib/OrnamentGreek';
 
 export const SetsVS02: React.FC = () => {
@@ -17,8 +17,8 @@ export const SetsVS02: React.FC = () => {
         <DrawPath d="M300,950 C600,820 900,1000 1300,880" k={u} color="#2a5a20" width={14} /></Plane><SwampFront f={f} cam={cam} /></>}
       {set === 2 && <><SwampBack f={f} cam={cam} night={1} fog={1} /><Plane z={0}><SteamColumn x={800} y={800} f={f} age={1 + u * 3} />
         <GreekVase x={500} y={900} s={0.45} k={u} f={f} /><HeliopolisRelief x={1400} y={900} s={0.45} k={u} f={f} /><PoisonFog f={f} k={0.7} /></Plane><SwampFront f={f} cam={cam} night={1} /></>}
-      {set === 3 && <ForestFireBack f={f} cam={cam} k={u} />}
-      {set >= 4 && <MountainDawnBack f={f} cam={cam} sun={u} />}
+      {set === 3 && <><ForestFireBack f={f} cam={cam} k={u} /><SwampFront f={f} cam={cam} night={0.65} fire={u} /></>}
+      {set >= 4 && <><MountainDawnBack f={f} cam={cam} sun={u} /><MountainDawnFront f={f} cam={cam} /></>}
     </VShot>
   );
 };
