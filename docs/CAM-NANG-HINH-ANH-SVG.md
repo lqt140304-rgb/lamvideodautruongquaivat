@@ -214,3 +214,55 @@ Duyệt theo bốn lượt **bóng dáng → khớp và phối cảnh → màu, 
 | Đúng ý tưởng xuyên suốt | Duyệt tờ mẫu nhân vật, bảng màu, sơ đồ và một khung ghép. Sau đó xem chuyển động trong Studio, ưu tiên lỗi lộ khớp, đổi bên vết thương, đổ sai hướng sáng và đè chữ. |
 
 Tài sản mẫu tối thiểu để thử quy trình gồm **một rối có ba dáng biểu cảm, một góc phụ, một nền có phối cảnh, một vật mốc và một khung ghép ở mỗi tỷ lệ**. Sau khi các mẫu đạt yêu cầu, tăng dần mức chi tiết cho cảnh cận và bổ sung các góc theo kịch bản.
+
+## Làm SVG có chất tranh vẽ tay và chiều sâu nghệ thuật
+
+### 1. Chọn chất liệu cho từng phần của tranh
+
+Đề xuất cho series là **rối nét mực trên nền màu loang có kiểm soát**. Nhân vật giữ bóng dáng chắc, nét khắc rõ và một số mảng sáng tối như tranh in. Bối cảnh nhẹ nét hơn, dùng lớp màu trong để gợi không khí. Các thẻ hồ sơ dùng mặt giấy và hoa văn rõ hơn khung hành động. Cách phân vai này cho phép hình giữ chi tiết khi vào cận và vẫn sạch khi thu nhỏ.
+
+- **Tranh khắc Đông Hồ.** Tư liệu Bảo tàng Bắc Ninh phân biệt ván in nét và ván in màu, cùng giấy dó phủ điệp. Chuyển sang SVG thành lớp đường bao, vài mảng màu đục tách bạch và vệt giấy thưa theo chiều quét ở các vùng sáng. Có thể lấy nguyên tắc phân lớp để vẽ mới cho series. [Sưu tập tranh Đông Hồ](https://www.baotangbacninh.vn/ds-suu-tap/14).
+- **Màu nước.** Art Institute of Chicago phân biệt vệt màu loang khi đưa màu vào lớp ướt và kết hạt khi màu bám trong thớ giấy. Với SVG, làm một mảng loang lớn bằng path và gradient, thêm vài cụm hạt nhỏ theo vùng sắc tố. Dùng cạnh mềm ở sương và vùng lùi, cạnh rõ ở chi tiết cần đọc. [Loang ướt](https://archive.artic.edu/homer/resource/621) · [Kết hạt](https://archive.artic.edu/homer/resource/574).
+- **Mực và màu loang trên giấy.** Bản vẽ *Saint Jerome Praying in a Landscape* tại The Met cho một hướng tham chiếu kết hợp nét bút và wash trên tóc, cây và cột. Khi áp dụng, nét dùng để diễn tả cấu trúc, wash gom những vùng cùng sắc độ. [Hiện vật The Met](https://www.metmuseum.org/art/collection/search/343425).
+- **Phối cảnh khí quyển.** Tài liệu The Met giải thích cách họa sĩ dùng sắc độ nhẹ và ít bão hòa hơn ở vật xa để gợi khoảng cách. Áp dụng bằng cách đưa màu vật xa về gần màu không khí của cảnh. Trong hang, vùng xa có thể chìm vào tối. Ở biển hoặc sương, nền xa có thể sáng hơn. [Tài liệu The Met](https://resources.metmuseum.org/resources/metpublications/pdf/looking_to_connect_with_european_paintings_visual_approaches_for_teaching_in_the_galleries.pdf).
+
+### 2. Vẽ tay từ nét, mảng đến chất liệu
+
+| Chi tiết | Cách dựng SVG | Tiêu chí duyệt |
+|---|---|---|
+| **Nét có lực** | Vẽ nét nhấn dưới hàm, ở chân trụ hoặc chỗ hai khối gặp nhau. Dùng path kín thuôn đầu để tạo nét dày mỏng theo áp lực. Nét hướng sáng có thể mảnh hoặc ngắt ở một đoạn ngắn. | Ở kích thước phát, silhouette vẫn liền. Nét nhấn giúp hiểu khối cong về đâu. |
+| **Cạnh cứng, cạnh mềm và cạnh tan vào nền** | Giữ mép cứng ở mắt, bàn tay, móng và điểm chạm. Dùng mask hoặc gradient cho mép sương. Ở vùng nền cùng sắc, cho cạnh mờ dần và đặt một nét nhấn nơi cần giữ cấu trúc. | Kiểm tra riêng ở ba vùng. Người xem tìm mắt và động tác trước khi để ý đến họa tiết. |
+| **Nét theo thớ vật liệu** | Vảy ôm theo vòng thân, vân đá chạy theo mặt bị vỡ, nét gỗ đi dọc sợi, sóng chạy theo mặt nước. Tạo vài cụm path rồi đổi hướng, kích thước và khoảng cách có chủ đích. | Khi bỏ màu, hướng nét vẫn mô tả được bề mặt. Khi thu nhỏ, các cụm nét không dính thành mảng đen. |
+| **Nét khô và quệt cọ** | Dùng cụm vệt thưa, đầu thuôn và độ dài khác nhau, đặt dọc theo một hướng cọ. Cắt nhóm nét bằng silhouette hoặc mặt kiến trúc. | Vệt có vị trí và hướng rõ. Mép trán, mắt, răng và vùng phụ đề vẫn sạch. |
+| **Hạt giấy và hạt màu** | Giấy là lớp vân nhẹ trên mặt trang. Hạt màu nằm trong lớp màu theo khối và chỉ dày ở vùng cần. Dùng một tile vân thấp tương phản hoặc một nhóm nét được cắt, giới hạn độ phủ theo cỡ cảnh. | Tua từng frame để phát hiện hạt nhấp nháy. Xem thu nhỏ để phát hiện vân moiré hoặc nền bị xám đục. |
+| **Màu loang** | Vẽ 2–3 mảng lớn có biên hữu cơ, cho một mảng đậm ở gờ ẩm hoặc vùng tối. Dùng gradient thấp tương phản làm chuyển mảng mềm. Đặt vùng giữ màu sáng như phần giấy lộ. | Still ở thang xám vẫn có mảng chính. Màu loang phù hợp hướng ánh sáng và không lấn silhouette. |
+
+**Phân biệt ba lớp vân khi máy chuyển động.** Vân giấy của trang hồ sơ đi theo mặt trang. Vảy và vân đá đi theo vật thể. Sương đi theo mặt phẳng khí quyển riêng. Gắn từng lớp vào đúng hệ tọa độ để vân bám vật liệu khi máy pan, zoom và đổi góc.
+
+### 3. Tạo chiều sâu trước khi thêm hiệu ứng
+
+1. **Độ sâu hình học.** Chốt chân trời, đường tụ và các mặt vuông góc của bệ, cửa hoặc địa hình. Vật ở xa thu nhỏ và chồng hình theo trật tự rõ. Cho một vật chuẩn như cột, người hoặc thuyền đứng trên cùng mặt phẳng để đọc tỷ lệ.
+2. **Độ sâu sắc độ.** Vẽ một bản xám gồm tiền cảnh, trung cảnh và hậu cảnh. Một vùng tương phản chính dành cho sinh vật hoặc vật chứng. Ở sát máy có thể dùng một mảng tối lớn để làm khung. Với nền xa, giảm tương phản bên trong mảng và pha về màu khí quyển.
+3. **Độ sâu ánh sáng.** Tách bóng tiếp xúc nhỏ dưới chân khỏi bóng đổ dài theo hướng đèn. Ở sát mặt đất, cạnh bóng rõ hơn. Khi xa điểm tiếp xúc, thử làm cạnh dịu dần. Giữ viền phản sáng ở phía có nguồn, cho đá và rối nhận cùng màu ánh sáng.
+4. **Độ sâu khi máy di chuyển.** Tách 3–4 lớp có nhiệm vụ cụ thể. Ví dụ viền lá gần lướt qua, rối và cột ở trung, vách núi xa dịch nhẹ. Xem bản đứng yên trước. Sau đó mới thử parallax và blur nhẹ ở lớp phụ.
+5. **Chiều sâu kể chuyện.** Dẫn mắt theo dấu vết và vật mốc. Gờ đá dẫn vào hang, đường sóng dẫn tới xoáy, khoảng sáng giữa cột dẫn tới rồng. Mỗi lớp bổ sung một phần thông tin. Chừa một khoảng yên để ở cỡ điện thoại vẫn thấy lối nhìn.
+
+### 4. Chuyển vào bộ SVG của repo
+
+- `Rig` đã có tùy chọn `ink="sketch"`. Filter trong `Defs.tsx` dùng noise seed cố định để xử lý viền. Thử cải tiến bằng nét có chủ đích trong hình gốc và ít cụm vân trước. Giữ các góc và lớp mặc định của #001/#002.
+- Dùng path thuôn hoặc stroke cho nét nhấn, `clipPath` cho vân cắt theo bề mặt, `mask` cho sương và mép loang, gradient cho wash. `feDisplacementMap` biến dạng pixel. Khi thử, áp vào nhánh viền hoặc mảng phụ và giữ hình màu gốc để mắt, hàm và điểm gắn FX ổn định. Giới hạn vùng filter theo đối tượng, chừa biên để tránh cắt quầng. [MDN về filter SVG](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/Filters) · [Cách displacement hoạt động](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feDisplacementMap).
+- Giữ seed và hình tile cố định theo tài sản. Mọi dịch chuyển, đổi opacity hoặc thay dáng tính theo frame của Remotion. Dùng `Stage`, `Plane`, `Depth`, `Focus` và `Cull` cho phân lớp và chọn vật thể. Giảm chi tiết theo cỡ cảnh, kiểm tra rìa khi culling để bóng hoặc sương còn lọt khung vẫn hiển thị.
+- Nếu buộc thử hiệu ứng nét rung kiểu vẽ lại, chỉ làm ở lớp nét nhấn trong khung hình phù hợp, thử vài phiên bản nét có khóa theo frame. Kiểm tra cận mắt và cảnh máy chạy trước khi dùng rộng.
+
+### 5. Bài thử duyệt chất tranh trong Studio
+
+**Khung thử:** rồng phương Đông uốn chữ S trước vòm đá chạm vân mây. Mắt và sừng nhận viền sáng, thân khuất dần vào sương. Có một chân cột hoặc thuyền nhỏ để đọc quy mô. Dựng riêng bố cục 9:16 và 16:9.
+
+| Lượt | Chỉ thay một biến | Câu hỏi duyệt |
+|---|---|---|
+| A | Nét đều so với nét dày mỏng và ngắt chọn lọc | Bóng dáng và biểu cảm còn rõ khi giảm kích thước không? |
+| B | Mảng phẳng so với cạnh mềm và wash có hướng | Cùng một bảng màu, mặt đá, vảy và sương có ra ba chất liệu khác nhau không? |
+| C | Nền phẳng so với bản có mặt sàn, vật che và sắc độ theo khoảng cách | Máy dừng, người xem đã đọc được chiều sâu chưa? |
+| D | Có và không có vân giấy nhẹ | Vân có tăng chất giấy ở cận, có rung hoặc thành lưới ở khung thu nhỏ không? |
+
+Duyệt ba khung đầu, giữa và cuối, rồi phát cả cảnh ở tốc độ thật. Ghi nhận hướng nhìn đầu tiên, độ rõ của mắt và thân, sự ổn định của vân khi máy chạy, và thời gian chụp cùng một khung. Các lựa chọn nét, màu và filter trên là giả thuyết nên thử. Lượt nghiên cứu này chưa dựng mẫu chuyển động hay đo hiệu năng.
