@@ -5,9 +5,8 @@
 //   over = screen-space svg 1920x1080 content (captions, HUD). Keep it above y ~ 900 (subtitle band) except HUD in corners.
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {Stage, Vignette, Cam} from './Stage';
+import {Stage, Vignette, Cam, SharedDefs} from './Stage';
 import {Defs} from './Defs';
-import {PF} from './PerfFlags';
 import {camAt, Key, Kick} from '../scenes/types';
 import {PostFx, Post, SW, SH} from './CamFx';
 import {Pov, PovState, povPost} from './Pov';
@@ -25,8 +24,10 @@ export const VShot: React.FC<{
   const f = useCurrentFrame();
   const p: Post = {...(pov ? povPost(pov.state, pov.k) : {}), ...post};
   return (
+    <SharedDefs.Provider value>
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <PostFx post={PF('nopost') ? {} : p} f={f}>
+      <svg width={0} height={0} style={{position: 'absolute'}}><Defs /></svg>
+      <PostFx post={p} f={f}>
         <AbsoluteFill style={whip > 0.02 ? {filter: `blur(${(whip * 16).toFixed(1)}px)`} : undefined}>
           <Stage cam={cam} bg={bg}>{children}</Stage>
         </AbsoluteFill>
@@ -35,8 +36,9 @@ export const VShot: React.FC<{
       {flash > 0 && <AbsoluteFill style={{background: flashColor, opacity: Math.min(1, flash) * 0.6}} />}
       {pov && <Pov state={pov.state} k={pov.k} f={f} cx={pov.cx} cy={pov.cy} />}
       {fx}
-      {over && !PF('noover') && <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`} style={{position: 'absolute', inset: 0}}><Defs />{over}</svg>}
+      {over && <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`} style={{position: 'absolute', inset: 0}}>{over}</svg>}
     </AbsoluteFill>
+    </SharedDefs.Provider>
   );
 };
 

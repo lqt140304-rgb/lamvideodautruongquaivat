@@ -139,6 +139,8 @@ const chromaDef = (id: string, k: number): FDef => {
 
 // animated turbulence displacement (heat haze, underwater wobble). region = [x,y,rx,ry] ellipse that gets distorted (screen px)
 // shortcut: the noise drifts by an offset that wraps every 200 frames (a 1-frame pop in the ripple), fine for haze.
+// perf: the noise only covers what feOffset can pull into the frame (off < 300 to the left, < 180 down); noise depends on
+// position only, so this region gives the same pixels as a bigger one for ~45% less turbulence work.
 const warpDef = (id: string, k: number, f: number, freq: [number, number], scale: number, region?: [number, number, number, number]): FDef => {
   const off = (f * 1.5) % 300;
   const mask = region
@@ -146,7 +148,7 @@ const warpDef = (id: string, k: number, f: number, freq: [number, number], scale
     : null;
   return {id, el: (
     <filter id={id} x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse">
-      <feTurbulence type="fractalNoise" baseFrequency={`${freq[0]} ${freq[1]}`} numOctaves={2} seed={3} x={-400} y={-400} width={SW + 800} height={SH + 800} result="n0" />
+      <feTurbulence type="fractalNoise" baseFrequency={`${freq[0]} ${freq[1]}`} numOctaves={2} seed={3} x={0} y={-180} width={SW + 300} height={SH + 180} result="n0" />
       <feOffset in="n0" dx={-off} dy={off * 0.6} result="n" />
       {mask ? (
         <>

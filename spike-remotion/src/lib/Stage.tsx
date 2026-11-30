@@ -2,7 +2,6 @@
 import React from 'react';
 import {AbsoluteFill, useVideoConfig} from 'remotion';
 import {Defs} from './Defs';
-import {PF} from './PerfFlags';
 
 export type Cam = {x?: number; y?: number; z?: number; rx?: number; ry?: number; rz?: number};
 
@@ -17,6 +16,10 @@ export const Stage: React.FC<{cam: Cam; bg?: string; origin?: string; children: 
   </AbsoluteFill>
 );
 
+// vs01 perf: VShot mounts <Defs/> once and provides true here, so Planes inside it skip their own copy (170 nodes each).
+// url(#id) resolves document-wide to the first element with that id, which is that same shared copy -> identical pixels.
+export const SharedDefs = React.createContext(false);
+
 export type Haze = {color: string; k: number};
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
 
@@ -28,10 +31,11 @@ export const Plane: React.FC<{z?: number; s?: number; children: React.ReactNode;
   const {width: W, height: H} = useVideoConfig();
   const scale = s ?? (1200 - z) / 1200; // keeps the layer filling the frame at rest
   const hid = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const shared = React.useContext(SharedDefs);
   const svg = (
     <svg width={W} height={H} viewBox={view ?? `0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-      <Defs />
-      {haze && haze.k > 0 && !PF('nohaze') ? (
+      {!shared && <Defs />}
+      {haze && haze.k > 0 ? (
         <>
           <filter id={`hz${hid}`} x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
             <feColorMatrix type="matrix" values={hex(haze.color).map((c, i) =>
@@ -44,7 +48,7 @@ export const Plane: React.FC<{z?: number; s?: number; children: React.ReactNode;
   );
   return (
     <div style={{position: 'absolute', inset: 0, transform: `translateZ(${z}px) scale(${scale})`, transformStyle: 'preserve-3d'}}>
-      {blur && !PF('noblur') ? <div style={{position: 'absolute', inset: 0, filter: `blur(${blur}px)`}}>{svg}</div> : svg}
+      {blur ? <div style={{position: 'absolute', inset: 0, filter: `blur(${blur}px)`}}>{svg}</div> : svg}
     </div>
   );
 };

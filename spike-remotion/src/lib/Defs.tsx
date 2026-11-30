@@ -1,7 +1,8 @@
 // Shared gradients, patterns and filters. Put <Defs/> once inside every scene <svg>.
 import React from 'react';
 
-export const Defs: React.FC = () => (
+// memo: no props, so a mounted copy never re-renders (it was ~170 elements re-diffed per Plane per frame)
+export const Defs: React.FC = React.memo(() => (
   <defs>
     {/* outlines */}
     <filter id="silhouette" x="-20%" y="-20%" width="140%" height="140%">
@@ -22,66 +23,6 @@ export const Defs: React.FC = () => (
       <feFlood floodColor="#0b0807" />
       <feComposite in2="dash" operator="in" result="ink" />
       <feMorphology in="SourceAlpha" operator="erode" radius="2" result="core" />
-      <feComposite in="SourceAlpha" in2="core" operator="out" result="edge" />
-      <feFlood floodColor="#0b0807" floodOpacity="0.7" />
-      <feComposite in2="edge" operator="in" result="inner" />
-      <feMerge><feMergeNode in="ink" /><feMergeNode in="SourceGraphic" /><feMergeNode in="inner" /></feMerge>
-    </filter>
-    {/* TEMP perf variants */}
-    <filter id="skNoTurb" x="-20%" y="-20%" width="140%" height="140%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="fat" />
-      <feFlood floodColor="#0b0807" />
-      <feComposite in2="fat" operator="in" result="ink" />
-      <feMorphology in="SourceAlpha" operator="erode" radius="2" result="core" />
-      <feComposite in="SourceAlpha" in2="core" operator="out" result="edge" />
-      <feFlood floodColor="#0b0807" floodOpacity="0.7" />
-      <feComposite in2="edge" operator="in" result="inner" />
-      <feMerge><feMergeNode in="ink" /><feMergeNode in="SourceGraphic" /><feMergeNode in="inner" /></feMerge>
-    </filter>
-    <filter id="skNoMorph" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="7" result="wob" />
-      <feDisplacementMap in="SourceAlpha" in2="wob" scale="9" xChannelSelector="R" yChannelSelector="G" result="fatW" />
-      <feTurbulence type="fractalNoise" baseFrequency="0.024 0.02" numOctaves="1" seed="2" result="gapN" />
-      <feComponentTransfer in="gapN" result="gapM"><feFuncA type="discrete" tableValues="0 0 0 1 1 1 1 1" /></feComponentTransfer>
-      <feComposite in="fatW" in2="gapM" operator="in" result="dash" />
-      <feFlood floodColor="#0b0807" />
-      <feComposite in2="dash" operator="in" result="ink" />
-      <feMerge><feMergeNode in="ink" /><feMergeNode in="SourceGraphic" /></feMerge>
-    </filter>
-    <filter id="skOneTurb" x="-20%" y="-20%" width="140%" height="140%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="fat" />
-      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="7" result="wob" />
-      <feDisplacementMap in="fat" in2="wob" scale="9" xChannelSelector="R" yChannelSelector="G" result="fatW" />
-      <feFlood floodColor="#0b0807" />
-      <feComposite in2="fatW" operator="in" result="ink" />
-      <feMerge><feMergeNode in="ink" /><feMergeNode in="SourceGraphic" /></feMerge>
-    </filter>
-    <filter id="skBlur" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="b" />
-      <feComponentTransfer in="b" result="fat"><feFuncA type="linear" slope="30" intercept="-0.6" /></feComponentTransfer>
-      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="7" result="wob" />
-      <feDisplacementMap in="fat" in2="wob" scale="9" xChannelSelector="R" yChannelSelector="G" result="fatW" />
-      <feTurbulence type="fractalNoise" baseFrequency="0.024 0.02" numOctaves="1" seed="2" result="gapN" />
-      <feComponentTransfer in="gapN" result="gapM"><feFuncA type="discrete" tableValues="0 0 0 1 1 1 1 1" /></feComponentTransfer>
-      <feComposite in="fatW" in2="gapM" operator="in" result="dash" />
-      <feFlood floodColor="#0b0807" />
-      <feComposite in2="dash" operator="in" result="ink" />
-      <feComponentTransfer in="b" result="core"><feFuncA type="linear" slope="30" intercept="-24" /></feComponentTransfer>
-      <feComposite in="SourceAlpha" in2="core" operator="out" result="edge" />
-      <feFlood floodColor="#0b0807" floodOpacity="0.7" />
-      <feComposite in2="edge" operator="in" result="inner" />
-      <feMerge><feMergeNode in="ink" /><feMergeNode in="SourceGraphic" /><feMergeNode in="inner" /></feMerge>
-    </filter>
-    <filter id="skBlur1" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="b" />
-      <feComponentTransfer in="b" result="fat"><feFuncA type="linear" slope="30" intercept="-0.6" /></feComponentTransfer>
-      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="7" result="wob" />
-      <feDisplacementMap in="fat" in2="wob" scale="9" xChannelSelector="R" yChannelSelector="G" result="fatW" />
-      <feComponentTransfer in="wob" result="gapM"><feFuncA type="discrete" tableValues="0 0 0 1 1 1 1 1" /></feComponentTransfer>
-      <feComposite in="fatW" in2="gapM" operator="in" result="dash" />
-      <feFlood floodColor="#0b0807" />
-      <feComposite in2="dash" operator="in" result="ink" />
-      <feComponentTransfer in="b" result="core"><feFuncA type="linear" slope="30" intercept="-24" /></feComponentTransfer>
       <feComposite in="SourceAlpha" in2="core" operator="out" result="edge" />
       <feFlood floodColor="#0b0807" floodOpacity="0.7" />
       <feComposite in2="edge" operator="in" result="inner" />
@@ -157,4 +98,4 @@ export const Defs: React.FC = () => (
       <stop offset="1" stopColor="#8a1a0a" stopOpacity={0.2} />
     </linearGradient>
   </defs>
-);
+));
