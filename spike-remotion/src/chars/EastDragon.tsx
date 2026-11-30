@@ -583,12 +583,6 @@ const PatDef: React.FC<{pal: Pal; id: string; k?: number}> = ({pal, id, k}) => (
   </defs>
 );
 const useVid = (p: string) => p + React.useId().replace(/[^a-zA-Z0-9]/g, '');
-const Antler2: React.FC<{side: number; col: string; detail?: boolean}> = ({side: s, col, detail}) => (
-  <g stroke={col} fill="none" strokeLinecap="round">
-    <path d={`M${s * 40},-110 C${s * 70},-180 ${s * 120},-230 ${s * 200},-300 M${s * 80},-180 C${s * 60},-230 ${s * 70},-270 ${s * 60},-320 M${s * 120},-228 l${s * 50},-6 M${s * 150},-258 l${s * 10},-50`} strokeWidth={14} />
-    {detail && <path d={`M${s * 60},-150 l${s * -26},-30 M${s * 170},-280 l${s * 34},-4 M${s * 64},-280 l${s * -24},-16`} strokeWidth={8} />}
-  </g>
-);
 const Claw4: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${r})`}>
     {[-27, -9, 9, 27].map((d) => <path key={d} d={`M${d},0 l${d * 0.25 - 4},26 l8,-2 Z`} fill="#f0e2b0" stroke={INK} strokeWidth={2} />)}
@@ -649,9 +643,10 @@ const Tube: React.FC<{pts: V[]; w: (u: number) => number; pid: string; pal: Pal;
       {/* round volume: dark underside, soft highlight on the upper half */}
       <g opacity={0.24}>{idx.map((i) => { const q = nrm(i), o = q[1] > 0 ? 0.6 : -0.6; return seg(i, o, 'u', '#000', w(i / n) * 0.34); })}</g>
       <g opacity={0.16}>{idx.map((i) => { const q = nrm(i), o = q[1] > 0 ? -0.42 : 0.42; return seg(i, o, 'h', '#fff', w(i / n) * 0.14); })}</g>
-      {spikes === 'mid' && idx.filter((i) => i % 2 === 0 && i > 0).map((i) => {
-        const p = pts[i], d = [pts[i - 1][0] - p[0], pts[i - 1][1] - p[1]], dl = Math.hypot(d[0], d[1]) || 1, ux = d[0] / dl, uy = d[1] / dl, L = 10 + w(i / n) * 0.3, b = w(i / n) * 0.09;
-        return <path key={`m${i}`} d={`M${p[0] - uy * b},${p[1] + ux * b} Q${p[0] + ux * L * 0.4 - uy * b * 2.4},${p[1] + uy * L * 0.4 + ux * b * 2.4} ${p[0] + ux * L},${p[1] + uy * L} L${p[0] + uy * b},${p[1] - ux * b} Z`} fill={i % 4 ? pal.mane : pal.mane2} stroke={pal.edge} strokeWidth={2} />;
+      {spikes === 'mid' && <path d={`M${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' L')}`} stroke={pal.mane} strokeWidth={w(0.5) * 0.12} fill="none" strokeLinejoin="round" opacity={0.9} />}
+      {spikes === 'mid' && idx.filter((i) => i % 2 === 0 && i < n - 1).map((i) => {
+        const p = pts[i], d = [pts[i + 1][0] - p[0], pts[i + 1][1] - p[1]], a = (Math.atan2(d[1], d[0]) * 180) / Math.PI - 40;
+        return <path key={`m${i}`} d={lock(p[0], p[1], a, 14 + w(i / n) * 0.42, 4 + w(i / n) * 0.06, 50)} fill={i % 4 ? pal.mane2 : pal.mane} stroke={INK} strokeWidth={2} />;
       })}
       {detail && idx.filter((i) => i % 2).map((i) => [-0.3, 0.3].map((o) => seg(i, o, `r${o}`, pal.edge, 2, 0.35)))}
       {shade && idx.map((i) => { const k = shade(i / n); return k > 0 ? <line key={`d${i}`} x1={pts[i][0]} y1={pts[i][1]} x2={pts[i + 1][0]} y2={pts[i + 1][1]} stroke="#0a1020" strokeWidth={w(i / n) + 1} opacity={k} strokeLinecap="butt" /> : null; })}
@@ -807,20 +802,20 @@ export const EastFront: React.FC<EastViewProps> = ({f, palette = 'jade', jaw = 8
 export const EastBack: React.FC<EastViewProps> = ({f, palette = 'jade', ink, detail, bump = 0, wounds}) => {
   const pal = PALETTES[palette], pid = useVid('eb'), a = Math.sin(f / 14), b = Math.sin(f / 14 - 1.3), c = Math.sin(f / 14 - 2.6);
   // listed tail → head so the near (tail) end overlaps
-  const pts = bez([[-270 + c * 30, 690], [-190 + c * 20, 740], [-60, 740], [50, 700], [190, 650], [290 + b * 30, 560], [170 + b * 20, 470], [60, 390], [-160 + a * 20, 380], [-120 + a * 16, 300],
-    [-80, 240], [110 + a * 10, 220], [96, 160], [86, 110], [24, 90], [0, 40]], 9);
+  const pts = bez([[-300 + c * 30, 700], [-220 + c * 20, 760], [-40, 770], [90, 720], [240, 660], [330 + b * 30, 560], [220 + b * 20, 480], [120, 410], [-210 + a * 24, 430], [-230 + a * 20, 330],
+    [-250, 240], [-40, 250], [60 + a * 10, 200], [150, 150], [110, 90], [40, 80], [-20, 70], [-30, 40], [0, 30]].map(([x, y]) => [x, y * 0.95]), 9);
   const n = pts.length - 1;
-  const W = (u: number) => u < 0.2 ? 60 + 170 * Math.pow(u / 0.2, 0.6) : 230 - 172 * Math.pow((u - 0.2) / 0.8, 0.85);
+  const W = (u: number) => u < 0.2 ? 50 + 135 * Math.pow(u / 0.2, 0.6) : 185 - 140 * Math.pow((u - 0.2) / 0.8, 0.85);
   const at = (u: number, o: number): V => { const i = Math.min(n - 1, Math.round(u * n)), p = pts[i], q = pts[i + 1], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; return [p[0] - (dy / l) * W(u) * o / 2, p[1] + (dx / l) * W(u) * o / 2]; };
   const legs = [[0.3, 1], [0.66, 0.45]].flatMap(([u, k]) => [-1, 1].map((s) => {
-    const r = at(u, s * 0.8), kick = Math.sin(f / 9 + u * 10 + s) * 8 * k, kx = r[0] + s * 46 * k, ky = r[1] + 30 * k + kick;
+    const r = at(u, s * 0.7), kick = Math.sin(f / 9 + u * 10 + s) * 8 * k, kx = r[0] + s * 120 * k, ky = r[1] + 50 * k + kick;
     return <g key={`${u}${s}`}>
-      <path d={`M${r[0]},${r[1]} Q${r[0] + s * 50 * k},${r[1] - 10 * k} ${kx},${ky}`} stroke={pal.body2} strokeWidth={46 * k} fill="none" strokeLinecap="round" />
+      <path d={`M${r[0]},${r[1]} Q${r[0] + s * 100 * k},${r[1] - 20 * k} ${kx},${ky}`} stroke={`url(#${pid})`} strokeWidth={56 * k} fill="none" strokeLinecap="round" />
       {[0, 1].map((j) => <path key={j} d={lock(r[0] + s * 30 * k, r[1], s > 0 ? -30 + j * 30 : 210 - j * 30, 60 * k, 9 * k, s * 30)} fill={j ? pal.mane : pal.mane2} />)}
-      <g transform={`translate(${kx} ${ky + 12 * k}) scale(${1.3 * k}) rotate(${-s * 15})`}><Claw4 x={0} y={0} /></g>
+      <g transform={`translate(${kx} ${ky + 8 * k}) scale(${1.8 * k}) rotate(${-s * 25})`}><Claw4 x={0} y={0} /></g>
     </g>;
   }));
-  const tail = pts[0], hs = 0.62, hf = Math.sin(f / 7);
+  const tail = pts[0], hs = 0.72, hf = Math.sin(f / 7);
   const parts = [
     <g>{legs}</g>,
     // tail fin tuft: big flame fan at the near tail tip
