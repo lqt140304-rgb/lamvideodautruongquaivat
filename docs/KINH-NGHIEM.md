@@ -81,3 +81,4 @@ Hai video: short hoạt hình "tên trộm chỉ dịch đồ đạc" (9:16, 58 
 - Ảnh mẫu 6 góc tạo bằng ChatGPT (người dùng tự tạo) rất hợp làm khuôn cho rối cắt giấy; dùng prompt có "flat cut-paper puppet, visible joint pins", ghi thông số rút từ ảnh vào thiết kế.
 - Đánh giá độ nét bằng still `--scale=2`; ảnh crop phóng to từ bảng nhỏ luôn trông mờ.
 - `pixguard.sh check`: so 10 khung #001/#002/vs01 với `out/base/` sau mỗi lần sửa file dùng chung.
+- Hiệu ứng sáng anime: dùng radial gradient cho quầng và khói, dùng gradient dọc cho dải lửa và chỉ giữ hình lửa theo nhịp hai frame. Đo `FxDemo` bật/tắt trên cùng khung và cùng Chromium đã khởi động để tách chi phí hiệu ứng khỏi thời gian khởi động.

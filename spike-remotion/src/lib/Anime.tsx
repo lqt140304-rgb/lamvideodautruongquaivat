@@ -6,13 +6,14 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {seg, lerp, rnd, INK} from './common';
 import {Cue} from '../episode';
-import {SpeedLines, Scr, Post, SW, SH} from './CamFx';
+import {Scr, Post, SW, SH} from './CamFx';
 import {HudDefs} from './VersusHud';
+import {AURA, AuraRise, SoftBurst, Sparkles} from './FxAnime';
 
 const uid = () => 'an' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
-export const AURA = {fire: '#ff8a1a', poison: '#5fd04a'};
+export {AURA} from './FxAnime';
 
-// ------------------------------------------------------------------ charge: dark frame, light at (cx,cy), radial speed lines, aura in `color`
+// ------------------------------------------------------------------ charge: dark frame and rising light around (cx, cy)
 // t0..t1 = the charge (s); fades in 0.25 s, out 0.2 s after t1. Put it in VShot `fx`.
 export const ChargeFrame: React.FC<{t: number; t0: number; t1: number; color: string; cx: number; cy: number; f: number}> = ({t, t0, t1, color, cx, cy, f}) => {
   const id = uid();
@@ -26,19 +27,13 @@ export const ChargeFrame: React.FC<{t: number; t0: number; t1: number; color: st
           <radialGradient id={`${id}d`} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} r={1300}>
             <stop offset={0.12} stopColor="#000" stopOpacity={0} /><stop offset={0.45} stopColor="#000" stopOpacity={0.55} /><stop offset={1} stopColor="#000" stopOpacity={0.75} />
           </radialGradient>
-          <radialGradient id={`${id}a`}><stop offset={0} stopColor={color} stopOpacity={0.55} /><stop offset={0.6} stopColor={color} stopOpacity={0.2} /><stop offset={1} stopColor={color} stopOpacity={0} /></radialGradient>
         </defs>
         <rect width={SW} height={SH} fill={`url(#${id}d)`} opacity={k} />
       </Scr>
-      <SpeedLines k={0.35 + 0.5 * build * k} f={f} cx={cx} cy={cy} color={color} clear={r + 60} />
-      <Scr blend="screen">
-        <circle cx={cx} cy={cy} r={r * 1.8} fill={`url(#${id}a)`} opacity={k} />
-        {/* aura tongues licking upward round the body, re-rolled every 2 frames */}
-        {Array.from({length: 14}, (_, i) => {
-          const a = (i / 14) * Math.PI * 2, fr = Math.floor(f / 2), h = (60 + 90 * rnd(i + fr * 7)) * (0.5 + build), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.9;
-          return <path key={i} d={`M${x - 16},${y} C${x - 18},${y - h * 0.5} ${x + 6},${y - h * 0.7} ${x + 4},${y - h} C${x + 14},${y - h * 0.6} ${x + 18},${y - h * 0.3} ${x + 16},${y} Z`} fill={color} opacity={k * (0.35 + 0.4 * rnd(i + fr))} />;
-        })}
-        <circle cx={cx} cy={cy} r={r * (1 + 0.06 * Math.sin(f * 0.9))} fill="none" stroke={color} strokeWidth={6} opacity={0.6 * k} />
+      <Scr>
+        <AuraRise x={cx} y={cy + r * 0.55} f={f} color={color} size={r} k={k} />
+        <Sparkles x={cx} y={cy} f={Math.floor((t - t0) * 30) % 30} seed={14}
+          count={18} color={color} size={r * 1.7} k={k * (0.35 + 0.65 * build)} />
       </Scr>
     </AbsoluteFill>
   );
@@ -92,21 +87,36 @@ export const moveNameCues = (at: number): Cue[] => [{name: 'power_charge', t: at
 export const printFrame = (t: number, at: number, frames = 3): Post => (t >= at && t < at + frames / 30 ? {impact: 1, impactMode: 'print'} : {});
 
 // ------------------------------------------------------------------ close-up eye flash (svg for `over`), 0.8 s from `at`:
-// a letterbox strip wipes open on the eye, the pupil snaps toward the target, a glint flares, the strip closes.
+// The panel opens on the eye, the pupil snaps toward the target and a glint flares.
+const PANEL_CORNERS = [[185, -208], [1795, -151], [1870, 161], [46, 198]];
+const PHOENIX_EYE_PANEL = PANEL_CORNERS.map(([x, y], edge) => {
+  const [nx, ny] = PANEL_CORNERS[(edge + 1) % PANEL_CORNERS.length];
+  const steps = Math.ceil(Math.hypot(nx - x, ny - y) / 12);
+  return Array.from({length: steps}, (_, i) => {
+    const u = i / steps, n = i === 0 ? 0 : rnd(edge * 200 + i) - 0.5;
+    return `${edge === 0 && i === 0 ? 'M' : 'L'}${(lerp(x, nx, u) + n * 6).toFixed(1)},${(lerp(y, ny, u) + n * 10).toFixed(1)}`;
+  }).join(' ');
+}).join(' ') + ' Z';
+
 export const EyeFlash: React.FC<{t: number; at: number; kind: 'phoenix' | 'hydra'; f: number; look?: 1 | -1}> = ({t, at, kind, f, look = 1}) => {
   const id = uid(), u = t - at;
   if (u < 0 || u > 0.8) return null;
-  const open = seg(u, 0, 0.12) * (1 - seg(u, 0.66, 0.8)), snap = seg(u, 0.18, 0.3), glint = Math.max(0, 1 - Math.abs(u - 0.34) / 0.14);
+  const open = seg(u, 0, 0.12) * (1 - seg(u, 0.66, 0.8)), snap = seg(u, 0.18, 0.3);
   const ph = kind === 'phoenix', H = 380 * open, cy = 520;
+  const color = ph ? AURA.fire : AURA.poison, flareAge = (u - 0.28) * 30;
   const iris = ph ? ['#ffe07a', '#f5a623', '#c0560a'] : ['#e8f070', '#a8c830', '#4a6a10'];
   const px = 960 + look * 70 * snap;
+  const panelTransform = `translate(960 ${cy}) scale(${look} ${open}) translate(-960 0)`;
   return (
     <g>
       <defs>
-        <clipPath id={`${id}c`}><rect x={0} y={cy - H / 2} width={SW} height={H} /></clipPath>
+        <clipPath id={`${id}c`}>
+          {ph ? <path d={PHOENIX_EYE_PANEL} transform={panelTransform} /> : <rect x={0} y={cy - H / 2} width={SW} height={H} />}
+        </clipPath>
         <radialGradient id={`${id}i`}><stop offset={0} stopColor={iris[0]} /><stop offset={0.6} stopColor={iris[1]} /><stop offset={1} stopColor={iris[2]} /></radialGradient>
       </defs>
-      <rect x={0} y={cy - H / 2 - 6} width={SW} height={H + 12} fill={INK} />
+      {ph && <rect width={SW} height={SH} fill="#08060e" opacity={0.86 * open} />}
+      {!ph && <rect x={0} y={cy - H / 2 - 6} width={SW} height={H + 12} fill={INK} />}
       <g clipPath={`url(#${id}c)`}>
         <rect x={0} y={cy - 200} width={SW} height={400} fill={ph ? '#c62028' : '#2e5a26'} />
         {/* skin texture: feathers / scales radiating from the eye */}
@@ -119,12 +129,13 @@ export const EyeFlash: React.FC<{t: number; at: number; kind: 'phoenix' | 'hydra
         <ellipse cx={960} cy={cy + 10} rx={310} ry={135} fill={`url(#${id}i)`} />
         {ph ? <circle cx={px} cy={cy + 10} r={lerp(78, 58, snap)} fill={INK} /> : <ellipse cx={px} cy={cy + 10} rx={lerp(34, 16, snap)} ry={122} fill={INK} />}
         <circle cx={px - 60} cy={cy - 40} r={20} fill="#fff" opacity={0.85} />
-        {glint > 0 && <g transform={`translate(${px - 60} ${cy - 40}) scale(${0.4 + 1.6 * glint}) rotate(${u * 200})`} opacity={glint}>
-          <path d="M0,-120 L12,-12 L120,0 L12,12 L0,120 L-12,12 L-120,0 L-12,-12 Z" fill="#fff" />
-        </g>}
-        {/* speed streaks across the strip on the snap */}
-        {snap > 0 && snap < 1 && Array.from({length: 12}, (_, i) => <rect key={i} x={rnd(i + Math.floor(f / 2)) * SW} y={cy - 190 + rnd(i + 4) * 380} width={260} height={4} fill="#fff" opacity={0.5 * (1 - snap)} />)}
+        <AuraRise x={px - 60} y={cy + 3} f={f} size={96} color={color} k={open * snap * 0.42} />
+        <SoftBurst x={px - 60} y={cy - 40} f={flareAge} size={112} color={color} k={open * 0.88} />
+        <Sparkles x={px - 60} y={cy - 40} f={flareAge} size={175} count={12} duration={17} seed={27} color={color} k={open} />
       </g>
+      {ph && open > 0 && <path d={PHOENIX_EYE_PANEL} transform={panelTransform}
+        fill="none" stroke="#fff8ea" strokeWidth={7} strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke" opacity={Math.min(1, open * 3)} />}
     </g>
   );
 };
