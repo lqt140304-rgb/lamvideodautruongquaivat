@@ -815,7 +815,7 @@ export const EastBack: React.FC<EastViewProps> = ({f, palette = 'jade', ink, det
       <g transform={`translate(${kx} ${ky + 8 * k}) scale(${1.8 * k}) rotate(${-s * 25})`}><Claw4 x={0} y={0} /></g>
     </g>;
   }));
-  const tail = pts[0], hs = 0.72, hf = Math.sin(f / 7);
+  const tail = pts[0], hs = 1, hf = Math.sin(f / 7);
   const parts = [
     <g>{legs}</g>,
     // tail fin tuft: big flame fan at the near tail tip
@@ -824,26 +824,39 @@ export const EastBack: React.FC<EastViewProps> = ({f, palette = 'jade', ink, det
       <Tube pts={pts} w={W} pid={pid} pal={pal} spikes="mid" belly="turn" detail={detail} shade={(u) => 0.3 * Math.max(0, u - 0.45)} />
       {wounds && (() => { const m = at(0.38, 0); return <WoundMarks w={wounds} box={[m[0] - 100, m[1] - 60, m[0] + 100, m[1] + 60]} f={f} seed={6} pale="#e8f0d0" />; })()}
     </g>,
-    // mane streaming back from the head down both sides of the neck
-    <g>{Array.from({length: 9}, (_, i) => { const s = i % 2 ? 1 : -1, k = Math.floor(i / 2); return <path key={i} d={lock(s * 22, 10 + k * 22, 90 - s * (40 - k * 6), 120 + k * 16, 16 - k, s * -30 + Math.sin(f / 7 + i) * 10)} fill={k % 2 ? pal.mane : pal.mane2} />; })}</g>,
-    // far head, 3/4 to the right: antlers back, dome, snout + eye + whisker on the near side
+    // nape mane: layered flame locks pouring down both sides of the neck (shadow ring, main ring, highlight ring)
+    <g>{[0, 1, 2].map((ring) => Array.from({length: 12 - ring * 3}, (_, i) => {
+      const s = i % 2 ? 1 : -1, k = Math.floor(i / 2), sway = Math.sin(f / 7 + i + ring) * 10;
+      return <path key={`${ring}${i}`} d={lock(s * (14 + ring * 4), 20 + k * 30 + ring * 8, 90 - s * (52 - k * 5 - ring * 8), (190 - ring * 45) * (1 - k * 0.07), 22 - ring * 5 - k, s * -34 + sway)}
+        fill={ring === 0 ? pal.mane : ring === 1 ? pal.mane2 : pal.belly} opacity={ring === 2 ? 0.85 : 1} />;
+    }))}</g>,
+    // far head, 3/4 to the right, seen from behind: a full mane covers the back of the skull and nape, antlers rise out of it,
+    // snout + narrowed eye + whisker on the near side
     <g transform={`scale(${hs})`}>
-      {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 10 - 30} 20) scale(${s > 0 ? 0.85 : 0.7} 0.85) rotate(${-12})`}><Antler3 side={s} col={pal.antler} detail={detail} /></g>)}
-      <path d="M-30,-10 C-110,-20 -140,40 -90,80 C-40,110 40,90 60,60" stroke={pal.mane} strokeWidth={34} fill="none" strokeLinecap="round" />
+      {/* back ring: long dark locks fanning down and out behind the head */}
+      {Array.from({length: 11}, (_, i) => { const a = 20 + i * 15, rd = (a * Math.PI) / 180;
+        return <path key={`b${i}`} d={lock(-20 + Math.cos(rd) * 50, -50 + Math.sin(rd) * 50, a, 170 + rnd(i + 11) * 60, 26, (Math.cos(rd) > 0 ? 1 : -1) * -28 + Math.sin(f / 7 + i) * 10)} fill={pal.mane} />; })}
+      {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 34 - 20} 20) scale(${s > 0 ? 0.9 : 0.75} 0.9) rotate(-10)`}><Antler3 side={s} col={pal.antler} detail={detail} /></g>)}
       <path d="M-100,-20 C-120,-110 -40,-150 20,-140 C80,-130 120,-100 130,-70 L210,-60 C236,-56 246,-30 232,-10 C200,6 140,14 110,30 C70,70 -60,80 -100,-20 Z" fill={`url(#${pid})`} />
-      <path d="M-80,-100 C-40,-150 60,-146 120,-96" stroke={RIM} strokeWidth={7} fill="none" opacity={0.6} strokeLinecap="round" />
       <path d="M120,-70 L210,-60 C236,-56 246,-30 232,-10 C200,4 150,8 116,22 Z" fill={pal.body2} />
       <circle cx={224} cy={-42} r={6} fill={INK} />
+      <path d={`M150,14 l6,22 l8,-20 Z M190,6 l5,16 l6,-15 Z`} fill="#fff8e8" />
+      {/* main ring: thick locks rooted across the whole back of the skull, streaming down-left; then shadow + highlight locks layered on */}
+      <path d="M56,-124 C16,-166 -84,-150 -114,-64 C-126,-12 -104,40 -60,74 L40,74 C54,24 44,-36 62,-92 Z" fill={pal.mane} />
+      {[0, 1].map((row) => Array.from({length: 9 - row * 2}, (_, i) => { const u = i / (8 - row * 2), x = 70 - u * 175 + row * 30, y = -146 + Math.pow(u, 1.3) * 120 + row * 50;
+        return <path key={`m${row}${i}`} d={lock(x, y, 112 - u * 10 + row * 8 + Math.sin(f / 8 + i) * 4, 170 + rnd(i + 3 + row * 9) * 60 - row * 40, 40 - row * 8, 26 + u * 10)} fill={(i + row) % 2 ? pal.mane2 : pal.mane} />; }))}
+      {Array.from({length: 7}, (_, i) => { const u = i / 6, x = 50 - u * 140, y = -130 + u * 100;
+        return <path key={`h${i}`} d={lock(x, y, 112 - u * 10 + Math.sin(f / 9 + i) * 5, 130 - u * 20, 9, 30)} fill={i % 2 ? '#000' : pal.belly} opacity={i % 2 ? 0.22 : 0.8} />; })}
+      <path d="M-30,-150 C20,-158 80,-128 118,-96" stroke={RIM} strokeWidth={8} fill="none" opacity={0.6} strokeLinecap="round" />
       <path d="M60,-74 C80,-92 112,-92 124,-80 C110,-66 84,-62 60,-74 Z" fill="url(#eyeG)" stroke={INK} strokeWidth={3} />
       <ellipse cx={94} cy={-78} rx={3.5} ry={9} fill="#140400" />
-      <path d="M50,-80 C80,-110 120,-108 140,-96" stroke={pal.edge} strokeWidth={9} fill="none" strokeLinecap="round" />
-      <path d={`M150,14 l6,22 l8,-20 Z M190,6 l5,16 l6,-15 Z`} fill="#fff8e8" />
-      <ellipse cx={-10} cy={-128} rx={18} ry={13} fill="#8a4a22" />
-      {[0, 1, 2, 3].map((i) => <path key={i} d={lock(-60 + i * 30, -110 + i * 8, 200 - i * 10, 120 - i * 14, 14, -30 + hf * 8)} fill={i % 2 ? pal.mane : pal.mane2} />)}
+      <path d="M50,-80 C80,-112 120,-110 142,-98" stroke={pal.edge} strokeWidth={10} fill="none" strokeLinecap="round" />
+      {[0, 1].map((j) => <path key={j} d={lock(92 + j * 26, -100 - j * 4, -150 + j * 10, 54, 9, -30)} fill={j ? pal.mane : pal.mane2} />)}
+      <ellipse cx={10} cy={-132} rx={18} ry={13} fill="#8a4a22" stroke={INK} strokeWidth={2.5} />
       <path d={`M230,-20 C280,${0 + hf * 20} 300,${60 + hf * 30} 260,${120 + hf * 20} C230,${160 + hf * 10} 250,200 290,220`} stroke="#f0e2b0" strokeWidth={6} fill="none" strokeLinecap="round" />
     </g>,
   ];
-  return <g><PatDef pal={pal} id={pid} /><Rig parts={parts} ink={ink} /><XichMocGlow x={-10 * hs} y={-128 * hs} k={bump} f={f} r={14} /></g>;
+  return <g><PatDef pal={pal} id={pid} /><Rig parts={parts} ink={ink} /><XichMocGlow x={10 * hs} y={-132 * hs} k={bump} f={f} r={14} /></g>;
 };
 
 // top / bottom: the body's S seen from above/below (a serpent swims in a plane, so it is the same S); heading up (-y).
