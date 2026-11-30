@@ -357,7 +357,16 @@ export const EastDragonP: React.FC<{pose: EastPose; palette?: EastPalette; scale
   const mk = pal.maneK;
   const mane = (
     <g transform={headT}>
-      {Array.from({length: 7}, (_, i) => {
+      {/* vs: flame-lock mane flowing back and slightly up from the back of the skull, 3 tones, dark gaps under each lock */}
+      {g.vs && Array.from({length: 10}, (_, i) => {
+        const u = i / 9, x = 30 - u * 40, y = -62 + u * 78, a = 192 - u * 26 + Math.sin(ph * 2 + i) * 5, L = (130 + rnd(i + 31) * 80 - u * 20) * Math.sqrt(mk), bw = 20 - u * 5, cl = i % 2 ? 40 : -34;
+        return <g key={`vm${i}`}>
+          <path d={flame(x, y + 3, a + 3, L * 1.03, bw + 3, cl)} fill="#000" opacity={0.35} />
+          <path d={flame(x, y, a, L, bw, cl)} fill={[pal.mane, pal.mane2, pal.mane][i % 3]} />
+          {i % 3 === 1 && <path d={flame(x + 2, y - 3, a - 2, L * 0.7, bw * 0.35, cl)} fill={pal.belly} opacity={0.7} />}
+        </g>;
+      })}
+      {!g.vs && Array.from({length: 7}, (_, i) => {
         const y0 = -40 + i * 11, sway = Math.sin(ph * 2 + i) * 14;
         return <path key={i} d={`M${20 - i * 3},${y0} C${-30 * mk},${y0 - 30 * mk + sway} ${-80 * mk},${y0 - 10 * mk - sway} ${-140 * mk + sway},${y0 - 40 * mk + i * 12}`}
           stroke={i % 2 ? pal.mane : pal.mane2} strokeWidth={(22 - i * 1.5) * Math.sqrt(mk)} fill="none" strokeLinecap="round" />;
@@ -366,7 +375,7 @@ export const EastDragonP: React.FC<{pose: EastPose; palette?: EastPalette; scale
       <path d="M2,-46 C-12,-64 -32,-70 -46,-68" stroke={pal.belly} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.8} />
       <path d={ANTLERS} stroke={pal.antler} strokeWidth={11} fill="none" strokeLinecap="round" />
       {detail && <path d={ANTLER_TINES} stroke={pal.antler} strokeWidth={7} fill="none" strokeLinecap="round" />}
-      {detail && Array.from({length: 5}, (_, i) => {
+      {detail && !g.vs && Array.from({length: 5}, (_, i) => {
         const y0 = -36 + i * 13, sway = Math.sin(ph * 2 + i + 0.5) * 16;
         return <path key={`d${i}`} d={`M${14 - i * 3},${y0} C${-36 * mk},${y0 - 24 * mk + sway} ${-90 * mk},${y0 - 4 * mk - sway} ${-160 * mk + sway},${y0 - 30 * mk + i * 14}`}
           stroke={pal.belly} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.55} />;
@@ -386,6 +395,13 @@ export const EastDragonP: React.FC<{pose: EastPose; palette?: EastPalette; scale
       {/* skull + long snout */}
       <path d={SKULL} fill={pal.body2} />
       <path d={SKULL} fill={`url(#es-${id})`} opacity={0.45} />
+      {/* vs: thick mane over the back of the skull and the nape (never bald), flame locks streaming back */}
+      {g.vs && <g>
+        <path d="M46,-62 C20,-74 -16,-60 -24,-32 C-30,-8 -22,10 -4,16 L22,12 C10,-10 18,-40 46,-62 Z" fill={pal.mane} />
+        {Array.from({length: 7}, (_, i) => { const u = i / 6, x = 44 - u * 60 - Math.sin(u * Math.PI) * 6, y = -62 + u * 70, a = 192 - u * 30 + Math.sin(ph * 2 + i) * 5, L = (70 + rnd(i + 21) * 40) * Math.sqrt(mk), cl = i % 2 ? 36 : -30;
+          return <g key={`cr${i}`}><path d={flame(x, y + 2, a + 3, L, 15, cl)} fill="#000" opacity={0.3} /><path d={flame(x, y, a, L, 13 - u * 2, cl)} fill={i % 2 ? pal.mane : pal.mane2} /></g>; })}
+        {[0, 2, 4].map((i) => <path key={`hl${i}`} d={flame(40 - i * 12, -58 + i * 12, 190 - i * 6, 54, 4, i % 4 ? 30 : -26)} fill={pal.belly} opacity={0.65} />)}
+      </g>}
       <ellipse cx={158} cy={-14} rx={18} ry={14} fill={pal.body2} stroke={pal.edge} strokeWidth={2} />
       <path d="M158,-18 c6,-4 10,0 8,4" stroke={INK} strokeWidth={4} fill="none" />
       {[70, 95, 120, 142].map((x) => <path key={x} d={`M${x},12 l5,10 l5,-10 Z`} fill="#fff8e8" />)}
@@ -409,9 +425,9 @@ export const EastDragonP: React.FC<{pose: EastPose; palette?: EastPalette; scale
       {/* mane streaming back along the neck from the back of the skull */}
       {Array.from({length: 9}, (_, i) => {
         const s = 0.985 - i * 0.022, a = g.ang[Math.min(EN - 1, Math.round(s * EN))], r = g.at(s, -0.6), sway = Math.sin(ph * 2 + i * 0.9) * 10;
-        const L = 130 - i * 7, c = unit(a + 200 + i * 3 + sway * 0.4), e = unit(a + 186 + i * 4 + sway);
-        return <path key={`nm${i}`} d={`M${r.join(',')} Q${r[0] + c[0] * L * 0.55},${r[1] + c[1] * L * 0.55} ${r[0] + e[0] * L},${r[1] + e[1] * L}`}
-          stroke={i % 2 ? pal.mane : pal.mane2} strokeWidth={15 - i * 0.8} fill="none" strokeLinecap="round" />;
+        const L = 140 - i * 7, aa = a + 192 + i * 4 + sway;
+        return <g key={`nm${i}`}><path d={flame(r[0], r[1] + 2, aa + 3, L, 12, i % 2 ? 34 : -30)} fill="#000" opacity={0.3} />
+          <path d={flame(r[0], r[1], aa, L, 11 - i * 0.5, i % 2 ? 34 : -30)} fill={[pal.mane, pal.mane2, pal.mane][i % 3]} /></g>;
       })}
       {/* dorsal flame-fin row, swept back */}
       {Array.from({length: 24}, (_, i) => {
@@ -662,6 +678,18 @@ const lock = (x: number, y: number, a: number, L: number, bw: number, curl: numb
   const tx = x + c * L * 0.55 + ct * L * 0.45, ty = y + s * L * 0.55 + st * L * 0.45, mx = x + c * L * 0.5, my = y + s * L * 0.5;
   return `M${x - s * bw},${y + c * bw} Q${mx - s * bw * 0.9},${my + c * bw * 0.9} ${tx},${ty} Q${mx + s * bw * 0.7},${my - c * bw * 0.7} ${x + s * bw},${y - c * bw} Z`;
 };
+// tapered S-curving flame lock: thick root, the spine waves once (wave, deg) and the tip curls by curl (deg); angle a, length L, root half-width bw
+const flame = (x: number, y: number, a: number, L: number, bw: number, curl: number, wave = 16) => {
+  const N = 12, c: V[] = [], l: string[] = [], r: string[] = [];
+  let px = x, py = y;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, ang = ((a + wave * Math.sin(t * Math.PI * 1.5) + curl * t * t * t) * Math.PI) / 180, hw = bw * Math.pow(1 - t, 0.85) * (1 + 0.25 * Math.sin(t * Math.PI));
+    c.push([px, py]);
+    l.push(`${(px - Math.sin(ang) * hw).toFixed(1)},${(py + Math.cos(ang) * hw).toFixed(1)}`); r.push(`${(px + Math.sin(ang) * hw).toFixed(1)},${(py - Math.cos(ang) * hw).toFixed(1)}`);
+    px += (Math.cos(ang) * L) / N; py += (Math.sin(ang) * L) / N;
+  }
+  return `M${l.join(' L')} L${r.reverse().join(' L')} Z`;
+};
 // branching antler (head-local, side ±1), beam + 3 tines
 const Antler3: React.FC<{side: number; col: string; detail?: boolean; k?: number}> = ({side: s, col, detail, k = 1}) => {
   const d = `M${s * 50},-128 C${s * 66},-190 ${s * 110},-228 ${s * 150},-258 C${s * 186},-286 ${s * 206},-306 ${s * 226},-338 M${s * 82},-192 C${s * 62},-232 ${s * 64},-270 ${s * 52},-312 M${s * 118},-234 C${s * 150},-240 ${s * 182},-236 ${s * 212},-218 M${s * 168},-272 C${s * 170},-300 ${s * 184},-318 ${s * 180},-342`;
@@ -843,10 +871,13 @@ export const EastBack: React.FC<EastViewProps> = ({f, palette = 'jade', ink, det
       <path d={`M150,14 l6,22 l8,-20 Z M190,6 l5,16 l6,-15 Z`} fill="#fff8e8" />
       {/* main ring: thick locks rooted across the whole back of the skull, streaming down-left; then shadow + highlight locks layered on */}
       <path d="M56,-124 C16,-166 -84,-150 -114,-64 C-126,-12 -104,40 -60,74 L40,74 C54,24 44,-36 62,-92 Z" fill={pal.mane} />
-      {[0, 1].map((row) => Array.from({length: 9 - row * 2}, (_, i) => { const u = i / (8 - row * 2), x = 70 - u * 175 + row * 30, y = -146 + Math.pow(u, 1.3) * 120 + row * 50;
-        return <path key={`m${row}${i}`} d={lock(x, y, 112 - u * 10 + row * 8 + Math.sin(f / 8 + i) * 4, 170 + rnd(i + 3 + row * 9) * 60 - row * 40, 40 - row * 8, 26 + u * 10)} fill={(i + row) % 2 ? pal.mane2 : pal.mane} />; }))}
-      {Array.from({length: 7}, (_, i) => { const u = i / 6, x = 50 - u * 140, y = -130 + u * 100;
-        return <path key={`h${i}`} d={lock(x, y, 112 - u * 10 + Math.sin(f / 9 + i) * 5, 130 - u * 20, 9, 30)} fill={i % 2 ? '#000' : pal.belly} opacity={i % 2 ? 0.22 : 0.8} />; })}
+      {[0].map((row) => Array.from({length: 9 - row * 2}, (_, i) => { const u = i / (8 - row * 2), x = 70 - u * 175 + row * 30, y = -146 + Math.pow(u, 1.3) * 120 + row * 50;
+        const a = 112 - u * 10 + row * 8 + Math.sin(f / 8 + i) * 4, L = 170 + rnd(i + 3 + row * 9) * 60 - row * 40, cl = i % 2 ? 30 : -26;
+        return <g key={`m${row}${i}`}><path d={flame(x + 3, y, a, L, 30 - row * 6, cl, 12)} fill="#000" opacity={0.25} /><path d={flame(x, y, a, L, 28 - row * 6, cl, 12)} fill={i % 3 === 1 ? pal.mane2 : pal.mane} /></g>; }))}
+      {/* a few clean strand lines following the locks */}
+      <g fill="none" strokeLinecap="round">{Array.from({length: 6}, (_, i) => { const u = i / 5, x = 46 - u * 130, y = -128 + u * 96, sw = Math.sin(f / 9 + i) * 6;
+        return <path key={`h${i}`} d={`M${x},${y} q${-14 + sw},${50} ${-34 + sw},${110 - u * 20}`} stroke={i % 2 ? '#000' : pal.belly} strokeWidth={i % 2 ? 4 : 3} opacity={i % 2 ? 0.25 : 0.6} />; })}</g>
+      {Array.from({length: 5}, (_, i) => <path key={`c${i}`} d={lock(40 - i * 34, -138 + i * i * 4, -100 - i * 16 + Math.sin(f / 7 + i) * 6, 70 - i * 4, 14, -40)} fill={i % 2 ? pal.mane2 : pal.mane} />)}
       <path d="M-30,-150 C20,-158 80,-128 118,-96" stroke={RIM} strokeWidth={8} fill="none" opacity={0.6} strokeLinecap="round" />
       <path d="M60,-74 C80,-92 112,-92 124,-80 C110,-66 84,-62 60,-74 Z" fill="url(#eyeG)" stroke={INK} strokeWidth={3} />
       <ellipse cx={94} cy={-78} rx={3.5} ry={9} fill="#140400" />
