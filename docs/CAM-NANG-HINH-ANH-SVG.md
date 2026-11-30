@@ -8,7 +8,7 @@ Dùng ở bước 4 (dựng cảnh) và bước 5 (kiểm tra) của "Quy trình
 
 ## Checklist nhanh cho người dựng cảnh
 
-Đọc phần này trước. Các phần sau là tài liệu tham khảo. Ngưỡng dưới đây là mức khởi đầu, chưa dựng thử: chỉnh lại sau 3 bài thử và ghi kết quả vào `docs/KINH-NGHIEM.md`.
+Đọc phần này trước. Các phần sau là tài liệu tham khảo. Ngưỡng dưới đây là mức khởi đầu. Phần anime (`lib/Anime.tsx`) và bối cảnh vs02 (`env/Greece.tsx`) đã dựng; sàn phối cảnh, ánh sáng cục bộ và bối cảnh 2D nhìn như 3D chưa đo. Chỉnh lại sau mỗi bài thử và ghi kết quả vào `docs/KINH-NGHIEM.md`.
 
 - **Không đổi tập đã duyệt.** Mọi kiểu mới (sàn phối cảnh, sắc độ, ánh sáng cục bộ, nét) là prop hoặc cờ, mặc định tắt. Sửa file dùng chung xong thì chạy `bash pixguard.sh check` (so với `spike-remotion/out/base/`) như CLAUDE.md quy định.
 - **Hạn mức cắt.** Người dùng ghét cắt liên tục. Mỗi cảnh quay trung bình ≥ 3–4 s trong tập đối đầu. Ưu tiên di máy trong cùng cảnh (tiến, lùi, bám) hơn là cắt. Các kiểu cắt ở mục 6 dùng cho nhịp lớn, không rải đều.
@@ -23,6 +23,7 @@ Dùng ở bước 4 (dựng cảnh) và bước 5 (kiểm tra) của "Quy trình
 - **Duyệt nhanh bằng ảnh tĩnh:** ảnh xám còn tách được 3 lớp; tô đen cả rối ở 3 nhịp chuẩn bị, ra đòn, trúng đòn vẫn tách được đầu, móng, đuôi; thu nhỏ cỡ điện thoại vẫn đọc được mặt.
 - **Nét mực (từ vs02).** Mỗi mảnh rối một nét liền, sắc; viền ngoài đậm hơn nét trong; không nét đứt. Viền `sketch` chỉ còn ở vs01. Kiểm bằng still `--scale=2`.
 - **Dàn dựng anime (từ vs02).** Gồng chiêu, chữ tên chiêu, khung va chạm tranh in, cận mắt loé, màn biến hình: danh sách và hạn mức ở CLAUDE.md mục Phong cách. Mỗi lần gồng khoảng 1–1,5 s; khung in và cận mắt mỗi thứ tối đa 1 lần mỗi hiệp; cận mắt tối đa 3 lần cả tập.
+- **Bối cảnh phải có khối.** Bản đầu của `env/Greece.tsx` bị chê phẳng: núi một mảng màu, cây hình tròn, đất một dải ngang. Mọi bối cảnh mới theo mục "Bối cảnh 2D nhìn như 3D" ở cuối cẩm nang.
 - **Ảnh tham chiếu ở `docs/ref-frames/` chỉ để trên máy** (đã chặn trong `.gitignore`, repo công khai). Link tới các ảnh đó trên GitHub sẽ không mở được.
 
 ## Bài học từ nguồn tham khảo
@@ -384,3 +385,50 @@ Trong mã, tận dụng `Moves.ts` cho pose và tín hiệu, `Shots.ts` cho máy
 - **Duyệt khung tĩnh.** Tắt chuyển động và xem thu nhỏ. Đọc được địa điểm, mốc tỷ lệ, vùng hành động và nguồn sáng.
 - **Duyệt chuyển động.** Xem một lượt chỉ có máy, một lượt thêm nhịp nền, một lượt thêm phản ứng ở mốc chạm. Sau mỗi lượt xác định thông tin mới người xem thấy. Nếu họ chỉ thấy nhiều thứ cùng động, giảm lớp cạnh tranh với chủ thể.
 - **Duyệt liên tục.** So hai góc liền nhau và khung sau đòn để thấy vết nứt, vật rơi và mực nước giữ vị trí. So cùng một still nặng trước và sau khi thêm lớp để ước lượng chi phí. Mẫu này là đề xuất nghiên cứu, chưa dựng và đo trong Studio.
+
+## Bối cảnh 2D nhìn như 3D
+
+**Mục tiêu.** Người dùng muốn bối cảnh thật hơn, chất lượng hơn, ra kết quả 2D mà nhìn như 3D. Bản đầu vs02 thiếu khối, thiếu ánh sáng và thiếu lớp, nên nhìn như tranh dán phẳng. Ba nguyên nhân chính làm 2D trông phẳng: mọi vật chỉ có một mảng màu, không có hướng sáng chung, và mọi lớp trôi cùng tốc độ. Sửa theo thứ tự dưới đây. Mỗi bước tự đứng được; dừng ở bước nào vẫn có lợi.
+
+### 1. Một nguồn sáng chính cho cả cảnh
+- Chốt hướng ánh sáng chính (ví dụ mặt trời trên trái) và màu ánh sáng, màu bóng cho từng cảnh. Ghi thành hằng số dùng chung, ví dụ `LIGHT = {dir, key, shadow, ambient}`.
+- Mọi khối (núi, đá, cột, thân cây, tán lá, gò đất) vẽ **5 vùng sắc độ**: mặt sáng, nửa tối, đường bóng lõi, phản quang, bóng đổ. Tối thiểu có 3 vùng: sáng, tối, bóng đổ. Ranh giới sáng tối đi theo hình khối, không theo khung hình.
+- Viền phản sáng mảnh ở cạnh quay về nguồn sáng. Với rối, thêm viền sáng cùng màu ánh sáng ở phía nguồn để ghép rối vào nền.
+
+### 2. Khối thay cho mảng
+- **Núi:** chia mặt nghiêng thành các mảng phẳng như đá cắt (2–4 mặt mỗi ngọn), mặt quay về nguồn sáng thì sáng, mặt kia thì tối. Thêm rãnh xói chạy dọc sườn theo hướng trọng lực.
+- **Cây:** tán là nhiều cụm lá chồng nhau. Cụm trên và phía nguồn sáng thì sáng, cụm dưới và trong lõi thì tối. Thân có mặt sáng và mặt tối, bóng tán đổ xuống đất.
+- **Đá và cột:** vẽ mặt trên, mặt đứng sáng, mặt đứng tối. Cột tròn dùng gradient ngang (sáng ở 1/3 phía nguồn, tối ở mép kia, phản quang mỏng ở mép tối).
+- **Mặt đất:** không vẽ một dải. Dùng các mảng đất, cỏ, đá xếp theo đường tụ về chân trời. Vật thu nhỏ và khít dần về xa.
+
+### 3. Phối cảnh thật trong hình
+- Chân trời đặt theo độ cao máy. Mọi đường song song trên mặt đất (hàng rào, bờ nước, lối đi, vệt cỏ cháy) chạy về điểm tụ. Kích thước vật giảm dần theo khoảng cách.
+- **Mật độ chi tiết giảm theo xa:** gần thì vẽ từng ngọn cỏ, viên sỏi; giữa thì cụm; xa chỉ còn mảng.
+- **Sàn nằm ngang bằng CSS 3D:** thêm prop `rx` tuỳ chọn cho `Plane` (mặc định 0, chạy pixguard), xoay 75–85°, vẽ đá lát, vết nứt, bóng lên đó. Lưu ý `Cull` (xem Checklist nhanh).
+
+### 4. Khí quyển và độ sâu
+- Mỗi lớp xa hơn thì giảm tương phản, giảm bão hoà và pha về màu không khí của cảnh (`haze` có sẵn trong `Plane`).
+- Sương mỏng hoặc bụi nằm GIỮA các lớp (lớp sương ở z giữa núi xa và cây giữa) để tách tầng.
+- Tia sáng thể tích (`Rays`, `SunShafts` có sẵn) xuyên qua khe núi, tán cây hoặc khói, cùng hướng với nguồn sáng.
+- Độ sâu trường ảnh nhẹ: lớp sát máy và lớp xa nhất mờ chút (`Plane blur`, `Focus`), giữ nét ở vùng hành động.
+
+### 5. Thị sai khi máy chạy
+- Tách 5–7 lớp theo `z` (bầu trời, núi xa, núi giữa, đồi gần, mặt đất hành động, tiền cảnh). Lớp gần trôi nhanh, lớp xa trôi chậm. Đây là cảm giác 3D mạnh nhất với chi phí thấp nhất.
+- Mỗi cảnh có ít nhất một chuyển động máy nhẹ (trượt, tiến, nghiêng ±12°) để thị sai lộ ra, kể cả cảnh giải thích.
+- Tiền cảnh tối sát máy (đá, lau sậy, cành cây) lướt qua mép khung. Lớp này làm khung và tạo chiều sâu.
+
+### 6. Tiếp xúc và phản chiếu
+- **Bóng tiếp xúc tối đậm** sát chỗ vật chạm đất (chân cây, chân đá, chân rối), cùng bóng đổ dài nhạt hơn theo hướng sáng (`Shadow`, `LongShadow`).
+- **Mặt nước:** phản chiếu hình lật, nhoè dần theo khoảng cách và cắt bởi các vệt sóng ngang. Mép nước có viền sáng mảnh.
+
+### 7. Giới hạn để Studio vẫn mượt
+- Gradient và mảng màu rẻ hơn nhiều nét nhỏ: dùng gradient cho khối, chỉ thêm nét chi tiết ở lớp gần.
+- Memo hình tĩnh của từng lớp (như mây `Puff` ở vs01), chỉ đổi vị trí theo frame.
+- Bóng đổ và phản chiếu dùng path tính sẵn, không dùng filter nặng.
+- Đo thời gian chụp still trước và sau. Nếu một cảnh chậm hơn quá ~20% thì giảm chi tiết ở lớp xa trước.
+
+### 8. Duyệt
+- **Still xám:** vẫn thấy được hướng sáng, khối của từng núi, cây và đá, và 3 tầng gần, giữa, xa.
+- **Tắt rối:** nền tự đứng được như một bức tranh có chiều sâu.
+- **Phát cú máy:** thị sai rõ, không lớp nào trượt lệch hay lộ mép.
+- **So với bản phẳng:** đặt cạnh nhau cùng khung hình, người xem phải chỉ ra được ngay bản nào "có không gian".
