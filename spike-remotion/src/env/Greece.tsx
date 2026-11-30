@@ -8,6 +8,7 @@ import {Plane, Cam} from '../lib/Stage';
 import {Box, visBox, inVis} from '../lib/Cull';
 import {Post} from '../lib/CamFx';
 import {X0, X1, Y0, Y1, Rays} from './Versus';
+import {DappledLight, Dragonflies, FarBirds, Footpath, GreekStone, SunDust, WaterGlints, WindGrass} from './GreeceProps';
 
 export const GREEK_GROUND_Y = 820;
 const GY = GREEK_GROUND_Y, FW = X1 - X0;
@@ -320,7 +321,7 @@ export const PlainsBack: React.FC<{f: number; cam?: Cam; burn?: number; herd?: n
   const v = (z: number) => visBox(cam, z);
   return (
     <>
-      <Plane z={-1150}><ArgosSky /></Plane>
+      <Plane z={-1150}><ArgosSky /><FarBirds x={380} y={300} f={f} color={ARGOS.shadow} /></Plane>
       {/* 1 far: Argolid ranges */}
       <Plane z={-980} haze={{color: ARGOS.ambient, k: 0.5}}><Ridge base={AH - 10} seed={4} c={['#b8a488', '#9a8a7e', '#7a6a7a', '#5a4a66']} masses={[[-400, 220, 380], [300, 170, 300], [900, 250, 420], [1700, 290, 460], [2400, 210, 360]]} /></Plane>
       {/* mist + shafts between ranges and citadel, same direction as the key light */}
@@ -350,6 +351,15 @@ export const PlainsBack: React.FC<{f: number; cam?: Cam; burn?: number; herd?: n
       </Plane>
       {/* 5 action ground: big boulders, tall grass, burn patches */}
       <Plane z={0}>
+        {inVis(v(0), 235, 200) && <Footpath x={175} y={825} L={ARGOS} direction={1} />}
+        {inVis(v(0), 470, 130, 790) && <GreekStone kind="column" x={470} y={790} s={0.84} L={ARGOS} />}
+        {inVis(v(0), 1620, 150, 800) && <GreekStone kind="altar" x={1620} y={800} s={0.82} L={ARGOS} />}
+        {inVis(v(0), 1560, 300) && <g opacity={1 - burn * 0.6}>
+          <DappledLight x={1550} y={806} f={f} L={ARGOS} />
+          <SunDust x={1450} y={560} f={f} L={ARGOS} />
+          <WindGrass x={1510} y={834} f={f} seed={2} L={ARGOS} />
+          <WindGrass x={1570} y={858} f={f} seed={5} L={ARGOS} />
+        </g>}
         {[[-260, GY + 120, 2.2], [260, GY + 30, 1.3], [1830, GY + 60, 1.6], [2350, GY + 260, 2.6]].map(([x, y, s], i) => inVis(v(0), x, 130 * s) && <Rock key={i} x={x} y={y} s={s} L={ARGOS} c="#a89478" seed={i * 9} />)}
         {Array.from({length: 46}, (_, i) => {
           const d = Math.pow(rnd(i + 3), 1.2), yy = GY + 20 + d * (Y1 - GY), x = X0 + rnd(i) * FW, s = 1.2 + d * 3.2;
@@ -563,12 +573,16 @@ export const SwampBack: React.FC<{f: number; cam?: Cam; night?: number; fog?: nu
         <path d={`M-200,${SH + 130} C0,${SH + 80} 600,${SH + 80} 820,${SH + 126} Z`} fill={mix('#5a4a38', '#141210', n)} stroke={INK} strokeWidth={3} />
         <Mirror y={SH + 124} k={0.6}><LernaShore L={L} burnt={burnt} /></Mirror>
         <LernaShore L={L} burnt={burnt} />
+        {inVis(v(-480), 545, 100, 813) && <GreekStone kind="pot" x={545} y={813} s={0.9} L={L} opacity={0.9 - fire * 0.22} />}
         {fire > 0 && burnt < 1 && [[220, SH - 300], [360, SH - 380], [500, SH - 310]].map(([x, y], i) => <Flame key={i} x={x} y={y} h={160 * Math.min(1, fire * 1.6 - i * 0.2)} f={f + i * 7} seed={i + 20} />)}
         <Reeds x0={1200} x1={1420} y={SH + 120} n={10} seed={9} s={0.9} L={L} f={f} vis={v(-480)} burnt={burnt} />
         <Reeds x0={1900} x1={2300} y={SH + 120} n={14} seed={19} s={0.9} L={L} f={f} vis={v(-480)} burnt={burnt} />
       </Plane>
       {/* near water: reed islets with contact shadows on the water */}
       <Plane z={-200}>
+        {inVis(v(-200), L.sx, 260) && <WaterGlints x={L.sx + (1 - 2 * n) * 175} y={820} f={f}
+          L={{...L, key: glow(L.key)}} k={(1 - fire * 0.45) * (1 - fog * 0.35)} />}
+        {fire < 0.5 && inVis(v(-200), 520, 120) && <Dragonflies x={520} y={668} f={f} L={L} k={0.7 * (1 - n * 0.66) * (1 - fire * 2)} />}
         {Array.from({length: 18}, (_, i) => { const u = i / 18, y = WATER_Y + 60 + Math.pow(u, 1.6) * 800, x = X0 + rnd(i + 70) * FW; return <path key={i} d={`M${x},${y} l${200 + u * 600},0`} stroke={mix('#ffe0c0', '#8098d0', n)} strokeWidth={2 + u * 5} opacity={0.3} strokeLinecap="round" />; })}
         {[[60, WATER_Y + 150, 560], [1900, WATER_Y + 190, 640]].map(([x, y, w], i) => inVis(v(-200), x, w) && <g key={i}>
           <ellipse cx={x} cy={y + 6} rx={w / 2} ry={20} fill="#000" opacity={0.35} />
@@ -647,6 +661,7 @@ export const MountainDawnBack: React.FC<{f: number; cam?: Cam; sun?: number; bou
       </Plane>
       <Plane z={-860}>
         <Rays x={MOUNTAIN_SUN[0]} y={sy} k={0.8 * sun} f={f} color="#fff0c8" n={14} spread={[0, 180]} />
+        <FarBirds x={1320} y={423} f={f} color={cool('#47364e', '#685260')} />
         {Array.from({length: 7}, (_, i) => <ellipse key={i} cx={X0 + i * 520 + Math.sin(f / 60 + i) * 40} cy={760 + rnd(i) * 40} rx={560} ry={80} fill={cool('#8a7a9a', '#fff0e0')} opacity={0.75} />)}
         <rect x={X0 - 200} y={800} width={FW + 400} height={1000} fill={cool('#7a6a8a', '#f8e0d0')} />
       </Plane>
@@ -656,6 +671,9 @@ export const MountainDawnBack: React.FC<{f: number; cam?: Cam; sun?: number; bou
       </Plane>
       <Plane z={-300}>
         <Summit rim={rim} face={cool('#3a3444', '#5a4a4a')} dark={cool('#1e1a26', '#2e2428')} top={cool('#5a5060', '#9a8070')} boulder={boulder} />
+        {inVis(visBox(cam, -300), 340, 110, 830) &&
+          <GreekStone kind="marker" x={340} y={830} s={0.9} L={{sx: MOUNTAIN_SUN[0], sy, key: rim, lit: rim,
+            mid: cool('#514553', '#8a746b'), dark: cool('#251c2d', '#42353b'), shadow: '#251c2d', ambient: rim}} />}
       </Plane>
     </>
   );
