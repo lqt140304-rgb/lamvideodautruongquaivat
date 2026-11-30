@@ -269,6 +269,18 @@ Duyệt ba khung đầu, giữa và cuối, rồi phát cả cảnh ở tốc đ
 
 ## Kỹ thuật anime chuyển được sang rối SVG
 
+Giữ nét rối cắt giấy, không đổi sang nét vẽ anime. Danh sách và hạn mức chốt ở CLAUDE.md mục Phong cách (gồng chiêu, tên chiêu, khung tranh in, cận mắt, biến hình). Nhiều kỹ thuật dưới đây **đã có hàm sẵn**, dùng lại thay vì viết mới:
+
+| Kỹ thuật | Hàm có sẵn |
+|---|---|
+| Hit-stop, đồng hồ riêng cho rối | `hitstop()` trong `lib/Impact.tsx` (`FREEZE` 2/3/5 frame theo lực đòn; hiệu ứng vẫn chạy theo `t` thật) |
+| Smear | `MotionSmear` trong `lib/CamFx.tsx` |
+| Ảnh dư | `Afterimage` trong `lib/Weight.tsx` |
+| Nét tốc độ | `SpeedLines` trong `lib/CamFx.tsx` |
+| Khung va chạm | `ImpactFrame` trong `lib/CamFx.tsx`; bản tranh in `printFrame` trong `lib/Anime.tsx` (đang dựng cho vs02) |
+| Giật tiến | `crashZoom` trong `lib/Shots.ts` |
+| Gồng chiêu, tên chiêu, cận mắt loé | `ChargeFrame`, `MoveName`, `EyeFlash` trong `lib/Anime.tsx` (đang dựng cho vs02) |
+
 ### 1. Lấy quy trình của anime làm mẫu
 
 Toei mô tả việc định bố cục và động tác chủ chốt bằng storyboard và bản vẽ chính trước khi ghép nền, hiệu ứng và các lớp hình. Bảng thời gian của anime ghi riêng thời điểm diễn xuất, thoại, máy và hiệu ứng. Áp dụng vào repo bằng cách chốt ba hình **chuẩn bị, tiếp xúc và phản ứng**, rồi ghi frame cho từng lớp. Ở cảnh có lời, neo cả nhóm vào `beat(subs, i)` và chỉ đặt độ lệch tương đối trong nhóm. [Quy trình Toei](https://corp.toei-anim.co.jp/en/company/animation_production.html) · [Bảng thời gian anime](https://animego.erosakuga.com/benkyou/timesheet/).
@@ -282,10 +294,10 @@ Shinsaku Kôzuma mô tả Yoshinori Kanada thay đổi số frame giữ mỗi b�
 | **Máy giữ trên dáng có lực** | Tạo căng thẳng trước khi lao hoặc lúc đối thủ đứng thủ. | Giữ máy và thân chính. Cho chân dồn lực, đồng tử lệch nhẹ, bờm, hơi thở hay mưa vẫn chạy. |
 | **Pan trên bố cục vẽ dài** | Hé dần con vật hoặc dẫn từ vật chứng tới chủ thể. | Vẽ dư nền theo đúng tuyến máy. Dịch máy theo chiều dài thân ở 16:9 hoặc từ chân lên đầu ở 9:16. Chừa điểm dừng có thông tin mới. |
 | **Máy thấp với vật gần che mép** | Tạo uy thế khi sinh vật đáp hoặc trỗi dậy. | Vẽ dáng nhìn từ dưới và một vật nhỏ làm chuẩn. Cho lớp cột hoặc đá lướt sát máy. Nền có phối cảnh ngay trong path. |
-| **Cắt theo hướng nhìn** | Kể nhân vật vừa phát hiện điểm yếu. | Cho mắt hoặc đầu đổi hướng, cắt sang mục tiêu rồi sang góc trung thấy cự ly thực. Đặt mục tiêu gần vùng mắt người xem đang nhìn. |
+| **Cắt theo hướng nhìn** (tính vào hạn mức cắt: cảnh quay trung bình ≥ 3–4 s) | Kể nhân vật vừa phát hiện điểm yếu. | Cho mắt hoặc đầu đổi hướng, cắt sang mục tiêu rồi sang góc trung thấy cự ly thực. Đặt mục tiêu gần vùng mắt người xem đang nhìn. |
 | **Cắt theo đà qua vật che** | Đổi góc trong pha đuổi bắt. | Cho cánh hoặc mây phủ khung trong lúc chuyển giữa hai dáng riêng. Giữ hướng bay của chủ thể trước và sau cú cắt. |
 | **Giật tiến một nhịp** | Nhấn phát hiện hoặc báo khoảng cách đột ngột thu hẹp. | Thử tiến nhanh trong vài frame rồi giữ ở bố cục đích. Chốt trước nơi sẽ nhìn và vùng chữ. |
-| **Tương phản toàn và cận** | Cho thấy sức mạnh qua cả phạm vi lẫn chi tiết. | Toàn đặt nguồn và mục tiêu. Trung đọc hành động. Cận vào chân trụ, đá nứt, cánh rách hoặc vật rơi. Trở về toàn khi vị trí hai bên thay đổi. |
+| **Tương phản toàn và cận** | Cho thấy sức mạnh qua cả phạm vi lẫn chi tiết. | Toàn đặt nguồn và mục tiêu. Trung đọc hành động. Cận vào chân trụ, đá nứt, cánh rách hoặc vật rơi. Trở về toàn khi vị trí hai bên thay đổi. Ưu tiên di máy trong cùng cảnh hơn là cắt. |
 
 ### 3. Hiệu ứng và nhịp diễn xuất
 
@@ -296,11 +308,11 @@ Shinsaku Kôzuma mô tả Yoshinori Kanada thay đổi số frame giữ mỗi b�
 | **Smear** | Vẽ một dáng kéo dài hoặc một mảng nét thuôn nối hai vị trí trong 1–2 frame thử. Đặt theo hướng đầu, móng hay cánh quét rồi trả về dáng rõ. | Bóng kéo dài ngược hướng, tồn tại lâu hoặc làm mất điểm chạm. |
 | **Ảnh dư** | Lấy một hoặc hai bóng dáng ở frame trước, giảm sắc độ và đặt sau thân hiện tại. | Người xem đọc thành nhiều con khi cảnh cần đọc góc và cự ly. |
 | **Nét tốc độ** | Dùng ít nét đồng hướng với đường lao. Mảng ngoài rìa hỗ trợ thị giác ngoại vi. Tách lớp trước và sau sinh vật khi cần. | Nét chĩa nhiều phía hoặc chạy ngang phụ đề và mắt. |
-| **Khung va chạm** | Thử giữ một pose chạm, đổi sang bóng tương phản hoặc mảng mực trong 1–2 frame. Sau đó trở về màu và lộ phản ứng. | Nổi bật hơn cú chạm hoặc thành chuỗi chớp gắt. Ưu tiên thay đổi vùng nhỏ quanh điểm trúng. |
-| **Hit-stop** | Thử giữ pose chạm 2–3 frame. Cho một số hạt, hơi hoặc âm thanh chạy theo thời gian thật nếu phù hợp. | Trùng động tác nhiều lần, tiếng tới sai frame hoặc có cảm giác toàn video bị lag. |
+| **Khung va chạm** | Giữ một pose chạm, đổi sang bóng tương phản hoặc mảng mực trong 2–3 frame (theo CLAUDE.md; `printFrame` mặc định 3), chỉ cho đòn quyết định, tối đa 1 lần mỗi hiệp. Sau đó trở về màu và lộ phản ứng. | Nổi bật hơn cú chạm hoặc thành chuỗi chớp gắt. Ưu tiên thay đổi vùng nhỏ quanh điểm trúng. |
+| **Hit-stop** | Dùng `hitstop()` có sẵn (2/3/5 frame theo lực đòn), không làm lại. Cho một số hạt, hơi hoặc âm thanh chạy theo thời gian thật nếu phù hợp. | Trùng động tác nhiều lần, tiếng tới sai frame hoặc có cảm giác toàn video bị lag. |
 | **Theo đà và hiệu ứng môi trường** | Thân, đuôi hoặc cánh nhận lực trước khi ổn định. Cho nét cứng của cú trúng tan thành bụi, bọt hoặc hơi loang. | Đối thủ chỉ trượt một khối. Hiệu ứng nổ xa chỗ trúng hoặc diễn ra trước nguyên nhân. |
 
-Giữ **mỗi lúc một hành động chính, tối đa hai FX mạnh**. Một smear nhẹ ở pha lao có thể kết thúc trước khi bật khung va chạm. Khi có thương tích, giữ vết ở đúng bộ phận qua các góc sau. Cận mắt, POV và góc nghiêng dùng khi chúng tiết lộ thông tin mới. Góc thay đổi lớn dùng dáng vẽ riêng để rối phẳng giữ trong giới hạn ±15°.
+Giữ **mỗi lúc một hành động chính, tối đa hai FX mạnh**. Một smear nhẹ ở pha lao có thể kết thúc trước khi bật khung va chạm. Khi có thương tích, giữ vết ở đúng bộ phận qua các góc sau. Cận mắt, POV và góc nghiêng dùng khi chúng tiết lộ thông tin mới; cận mắt tối đa 1 lần mỗi hiệp và 3 lần cả tập. Góc thay đổi lớn dùng dáng vẽ riêng để rối phẳng giữ trong giới hạn ±15°.
 
 ### 4. Bảng thời gian thử cho một pha ở 30 fps
 
@@ -315,4 +327,4 @@ Ví dụ một sinh vật quật đuôi khiến đối thủ mất vật đang g
 | +3 đến +14 | Tay bật mở, đối thủ lùi. Máy để vật rời tay còn đọc được. | Vật tiếp tục theo đà. Vết xước bám trên tay. |
 | +15 trở đi | Mở khung nếu cần đọc cự ly mới, hoặc cắt cận vật khi nó quyết định nhịp tiếp theo. | Cho môi trường dịu xuống rồi mới nhấn pha mới. |
 
-Trong mã, tận dụng `Moves.ts` cho pose và tín hiệu, `Shots.ts` cho máy, `Impact.tsx` cho nhịp chạm, `CamFx.tsx` cho lớp hình nếu thích hợp. Khi sắp lại khung thời gian, giữ một mốc chạm chung cho tiếng, pose, hiệu ứng và thương tích. Kiểm tra bản cơ sở ở tốc độ thật trước, rồi bật lần lượt smear, hit-stop hoặc khung va chạm để xem kỹ thuật nào thực sự tăng độ rõ và sức nặng. Phần này nghiên cứu từ tài liệu sản xuất, phỏng vấn và bài phân tích. Bảng thời gian mẫu chưa chạy thử trong Studio.
+Trong mã, tận dụng `Moves.ts` cho pose và tín hiệu, `Shots.ts` cho máy, `Impact.tsx` cho nhịp chạm, `CamFx.tsx` và `Anime.tsx` cho lớp hình nếu thích hợp. Neo F0 vào `beat(subs, i)` khi cảnh có lời, không đặt giờ cứng. Khi sắp lại khung thời gian, giữ một mốc chạm chung cho tiếng, pose, hiệu ứng và thương tích. Kiểm tra bản cơ sở ở tốc độ thật trước, rồi bật lần lượt smear, hit-stop hoặc khung va chạm để xem kỹ thuật nào thực sự tăng độ rõ và sức nặng. Phần này nghiên cứu từ tài liệu sản xuất, phỏng vấn và bài phân tích. Bảng thời gian mẫu chưa chạy thử trong Studio.
