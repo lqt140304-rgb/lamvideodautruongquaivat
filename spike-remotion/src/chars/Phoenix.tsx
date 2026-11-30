@@ -1,5 +1,5 @@
 // VS02 phoenix: cut-paper puppet after docs/ref/vs02-phuong-hoang-6-goc.webp.
-// Local coords at scale 1: origin = chest centre, side view faces +x, feet at y ≈ +225 when perched, wingspan ≈ 1400 (front view).
+// Local coords at scale 1: origin = chest centre, side view faces +x, feet at y ≈ +385 when perched, head ≈ −400, wingspan ≈ 1500 (front view).
 // fire 0..1(+): flame tongues on feather tips, crest and tail; below 0.25 the colours fade to ash grey (dead = 0).
 import React from 'react';
 import {Rig, Ink} from '../lib/Rig';
@@ -155,21 +155,40 @@ const scaleRows = (pts: P[], ash: number, r = 13) => pts.map((p, i) => (
   <path key={i} d={`M${p[0] - r},${p[1]} C${p[0] - r},${p[1] + r * 1.3} ${p[0] + r},${p[1] + r * 1.3} ${p[0] + r},${p[1]}`} fill={C(PHX.gold, ash)} stroke={C(PHX.amber, ash)} strokeWidth={2} />
 ));
 
-const legs = (hips: P[], tuck: number, ash: number, mirror = false): React.ReactNode[] => hips.map((h, i) => {
-  // standing knee/ankle, tucked = folded back under the body, -1 = talons thrust forward
-  const st = tuck >= 0, k = Math.abs(tuck);
-  const knee: P = st ? [h[0] + 20 - 50 * k, h[1] + 70 - 30 * k] : [h[0] + 20 + 50 * k, h[1] + 70 - 20 * k];
-  const ank: P = st ? [h[0] + 5 - 90 * k, h[1] + 145 - 95 * k] : [h[0] + 5 + 130 * k, h[1] + 145 - 60 * k];
-  const fa = st ? 0 + 70 * k : -60 * k; // foot direction tilt
-  const sx = mirror ? -1 : 1;
+// blade feather (along +y), used for hackles, cheeks, thigh "trousers" and the neck ruff
+const bladeD = (l: number, w: number) => `M${-w / 2},0 C${-w / 2},${l * 0.45} ${-w * 0.2},${l * 0.8} 0,${l} C${w * 0.25},${l * 0.75} ${w / 2},${l * 0.4} ${w / 2},0Z`;
+const Blade: React.FC<{p: P; a: number; l: number; w: number; c: string}> = ({p, a, l, w, c}) => <path d={bladeD(l, w)} fill={c} transform={`translate(${p[0]} ${p[1]}) rotate(${a - 90})`} />;
+const Talons: React.FC<{p: P; a: number; ash: number; front?: boolean}> = ({p, a, ash, front = false}) => {
+  // toes as thick gold strokes, black hooked claws; front = toes fanned toward the viewer
+  const toes: [number, number][] = front ? [[60, 46], [90, 52], [120, 46]] : [[-8, 62], [14, 56], [34, 46], [196, 40]];
+  return (
+    <g transform={`translate(${p[0]} ${p[1]}) rotate(${a}) scale(1.35)`}>
+      {toes.map(([d, l], i) => {
+        const e = v(l, d), c = add(e, v(16, d + 70)), s1 = add(e, v(7, d - 90)), s2 = add(e, v(7, d + 90)), q1 = add(e, v(18, d)), q2 = add(e, v(6, d + 40));
+        return (
+          <g key={i}>
+            <path d={`M0,0 L${e[0]},${e[1]}`} stroke={C(PHX.gold, ash)} strokeWidth={15} strokeLinecap="round" />
+            <path d={`M${s1[0]},${s1[1]} Q${q1[0]},${q1[1]} ${c[0]},${c[1]} Q${q2[0]},${q2[1]} ${s2[0]},${s2[1]}Z`} fill="#1a0e08" />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+// side legs: feathered thigh, long scaled gold tarsus, big talons. tuck: -1 talons forward .. 0 stand .. 1 folded back
+const legs = (hips: P[], tuck: number, ash0: number, stance: number[] = [60, -70]): React.ReactNode[] => hips.map((h, i) => {
+  const st = tuck >= 0, k = Math.abs(tuck), dx = stance[i] ?? 0, ash = cl(ash0 + (hips.length > 1 && i === 1 ? 0.18 : 0));
+  const knee: P = st ? [h[0] + 22 + dx * 0.3 - 60 * k, h[1] + 105 - 40 * k] : [h[0] + 22 + 60 * k, h[1] + 105 - 20 * k];
+  const ank: P = st ? [h[0] + 10 + dx - 130 * k, h[1] + 275 - 205 * k] : [h[0] + 10 + 185 * k, h[1] + 265 - 110 * k];
+  const fa = st ? 75 * k : -70 * k, ka = Math.atan2(knee[1] - h[1], knee[0] - h[0]) / R;
+  const bands = [0.2, 0.4, 0.6, 0.8].map((u): P => [knee[0] + (ank[0] - knee[0]) * u, knee[1] + (ank[1] - knee[1]) * u]);
   return (
     <g key={i}>
-      <path d={`M${h[0]},${h[1]} L${knee[0]},${knee[1]}`} stroke={C(PHX.crimson, ash)} strokeWidth={34} strokeLinecap="round" />
-      <path d={`M${knee[0]},${knee[1]} L${ank[0]},${ank[1]}`} stroke={C(PHX.gold, ash)} strokeWidth={16} strokeLinecap="round" />
-      <g transform={`translate(${ank[0]} ${ank[1]}) rotate(${fa}) scale(${sx} 1)`} fill="none" stroke={C(PHX.gold, ash)} strokeWidth={8} strokeLinecap="round">
-        <path d="M0,0 C14,2 28,6 34,16" /><path d="M0,0 C8,8 12,16 10,26" /><path d="M0,0 C-12,2 -22,8 -26,18" /><path d="M0,0 C20,-2 36,0 44,8" />
-        <g stroke={PHX.ink} strokeWidth={3}><path d="M34,16 l2,8" /><path d="M10,26 l-2,8" /><path d="M-26,18 l-6,6" /><path d="M44,8 l6,6" /></g>
-      </g>
+      <path d={`M${knee[0]},${knee[1]} L${ank[0]},${ank[1]}`} stroke={C(PHX.gold, ash)} strokeWidth={26} strokeLinecap="round" />
+      {bands.map((q, j) => <path key={j} d={`M${q[0] - 12},${q[1]} L${q[0] + 12},${q[1] + 3}`} stroke={C(PHX.amber, ash)} strokeWidth={4} />)}
+      <Talons p={ank} a={fa} ash={ash} />
+      <Blade p={h} a={ka} l={150} w={78} c={C(PHX.crimson, ash)} />
+      {[-22, 0, 22].map((o, j) => <Blade key={j} p={add(h, v(70, ka + o * 0.6))} a={ka + o * 0.5} l={80} w={30} c={C(j === 1 ? PHX.orange : PHX.crimson, ash)} />)}
     </g>
   );
 });
@@ -177,67 +196,75 @@ const legs = (hips: P[], tuck: number, ash: number, mirror = false): React.React
 // ---------------------------------------------------------------- views
 type ViewProps = {f: number; fire?: number; ink?: Ink; detail?: boolean; wounds?: PhoenixWounds; halo?: number};
 const ashOf = (fire: number) => cl(1 - fire / 0.25);
+const HS = 1.3; // side head scale
 
-export const neckHead = (p: PhoenixPose): {B: P; H: P} => ({B: [70, -40], H: [150 + 90 * p.neck, -245 + 70 * Math.max(0, p.neck) + 30 * Math.min(0, p.neck)]});
+export const neckHead = (p: PhoenixPose): {B: P; H: P} => ({B: [60, -90], H: [185 + 80 * p.neck, -400 + 80 * Math.max(0, p.neck) + 40 * Math.min(0, p.neck)]});
 export const phoenixPoint = (p: PhoenixPose, at: 'beak' | 'claw' | 'wing' | 'tail' | 'chest' | 'eye'): P => {
   const {H} = neckHead(p), {W} = wingGeom(p.wing, p.elbow, p.wrist);
-  const hp = (q: P): P => { const c = Math.cos(p.head * R), s = Math.sin(p.head * R); return [H[0] + q[0] * c - q[1] * s, H[1] + q[0] * s + q[1] * c]; };
+  const hp = (q: P): P => { const c = Math.cos(p.head * R), s = Math.sin(p.head * R), x = q[0] * HS, y = q[1] * HS; return [H[0] + x * c - y * s, H[1] + x * s + y * c]; };
   const k = Math.abs(p.tuck);
-  return {beak: hp([88, 10]), eye: hp([18, -8]), wing: [10 + W[0], -50 + W[1]] as P, tail: [-420, 140] as P, chest: [60, 0] as P,
-    claw: (p.tuck < 0 ? [10 + 135 * k, 70 + 145 - 60 * k] : [10 - 90 * k, 70 + 160 - 95 * k]) as P}[at];
+  return {beak: hp([126, 22]), eye: hp([34, -22]), wing: [W[0], -80 + W[1]] as P, tail: [-430, 160] as P, chest: [100, -10] as P,
+    claw: (p.tuck < 0 ? [25 + 195 * k, 100 + 265 - 110 * k] : [85 - 130 * k, 100 + 285 - 205 * k]) as P}[at];
 };
 
 export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> = ({pose: p, f, fire = 1, ink = 'sketch', detail = true, wounds = {}, scale = 1, halo = 1}) => {
   const ash = cl(ashOf(fire) + (wounds.soaked ?? 0) * 0.35), fl = cl(fire, 0, 1.4) * (1 - (wounds.soaked ?? 0) * 0.7);
-  const S: P = [10, -50];
+  const S: P = [0, -80];
   const far = WingParts({a1: p.wing + 8, a2: p.elbow, a3: p.wrist, spread: p.spread, trail: -1, f, fire: fl, ash: cl(ash + 0.12), seed: 100});
   const near = WingParts({a1: p.wing, a2: p.elbow, a3: p.wrist, spread: p.spread, trail: -1, f, fire: fl, ash, lost: wounds.lost, seed: 0});
-  const tail = tailParts([-95, 20], [148, 158, 168, 178, 188], [430, 480, 510, 480, 440], f, p.tail, fl, ash);
+  const tail = tailParts([-95, 40], [148, 158, 168, 178, 188], [450, 500, 540, 500, 460], f, p.tail, fl, ash);
   const {B, H} = neckHead(p);
-  const C1: P = [B[0] + 50, B[1] - 70], C2: P = [H[0] - 70, H[1] + 100];
+  const C1: P = [B[0] + 70, B[1] - 80], C2: P = [H[0] - 60, H[1] + 120];
   const neckD = `M${B[0]},${B[1]} C${C1[0]},${C1[1]} ${C2[0]},${C2[1]} ${H[0]},${H[1]}`;
   const bez = (t: number): P => { const u = 1 - t; return [u * u * u * B[0] + 3 * u * u * t * C1[0] + 3 * u * t * t * C2[0] + t * t * t * H[0], u * u * u * B[1] + 3 * u * u * t * C1[1] + 3 * u * t * t * C2[1] + t * t * t * H[1]]; };
-  const cr = crest([-28, -26], [-160, -150, -140, -170, -132, -180].map((d) => d + 30 * (1 - p.crest)), f, p.crest, fl, ash);
+  const cr = crest([-40, -20], [-172, -160, -150, -180, -142, -188].map((d) => d + 25 * (1 - p.crest)), f, p.crest, fl, ash, 1.15);
   const singe = wounds.singe ?? 0;
+  // hackles: blade feathers down the back of the neck, sweeping toward the tail
+  const hackles = [0.25, 0.4, 0.55, 0.7, 0.85].map((t, i) => { const q = bez(t); return <Blade key={i} p={[q[0] - 26, q[1]]} a={150 + 10 * Math.sin(f * 0.06 + i)} l={110 - i * 8} w={36} c={C(i % 2 ? PHX.orange : PHX.crimson, ash)} />; });
+  const cheeks: [number, number, string][] = [[168, 78, PHX.crimson], [182, 92, PHX.orange], [196, 70, PHX.crimson]];
   const head = (
-    <g transform={`translate(${H[0]} ${H[1]}) rotate(${p.head}) scale(1.4)`}>
+    <g transform={`translate(${H[0]} ${H[1]}) rotate(${p.head}) scale(${HS})`}>
       {cr.body}
-      <ellipse cx={0} cy={0} rx={48} ry={40} fill={C(PHX.orange, ash)} />
-      <path d="M-20,-38 C10,-46 40,-30 46,0 C30,-10 0,-14 -20,-38Z" fill={C(PHX.crimson, ash)} />
-      <path d="M30,-14 C60,-16 86,-4 92,16 C82,9 68,7 56,9 L32,12Z" fill={C(PHX.gold, ash)} />
-      <path d="M34,12 L72,14 C62,22 48,24 34,20Z" fill={C(PHX.amber, ash)} transform={`rotate(${p.beak * 22} 34 14)`} />
+      {cheeks.map(([a, l, c], i) => <Blade key={i} p={[-4, 10]} a={a} l={l} w={26} c={C(c, ash)} />)}
+      <path d="M-52,-8 C-48,-40 -10,-54 30,-48 C58,-44 74,-30 80,-14 L64,12 C32,24 -10,28 -42,20 C-54,14 -56,4 -52,-8Z" fill={C(PHX.orange, ash)} />
+      <path d="M-4,-44 C22,-60 56,-50 70,-28 C50,-32 26,-30 4,-22Z" fill={C(PHX.crimson, ash)} />
+      <path d="M58,-24 C96,-28 124,-10 130,20 C128,32 120,40 110,42 C112,30 108,18 96,12 C84,8 70,10 56,10Z" fill={C(PHX.gold, ash)} />
+      <path d="M56,-24 L68,-26 L66,10 L56,10Z" fill={C(PHX.amber, ash)} />
+      <path d="M58,10 L102,14 C92,26 76,30 58,26Z" fill={C(PHX.amber, ash)} transform={`rotate(${p.beak * 22} 58 12)`} />
     </g>
   );
-  const headTop = ( // eye + brow drawn over the outline
-    <g transform={`translate(${H[0]} ${H[1]}) rotate(${p.head}) scale(1.4)`}>
-      <path d="M6,-10 C12,-18 26,-18 32,-8 C26,-2 12,-2 6,-10Z" fill="#fff8e0" stroke={PHX.ink} strokeWidth={2} />
-      <ellipse cx={19} cy={-10} rx={6} ry={6.5} fill={fire > 0.05 ? '#ffb400' : '#8a8078'} />
-      <ellipse cx={20} cy={-10} rx={2.2} ry={5.6} fill={PHX.ink} />
-      <circle cx={16} cy={-13} r={2.2} fill="#fff" />
-      <path d="M0,-16 C12,-28 30,-26 40,-14" stroke={PHX.ink} strokeWidth={6} strokeLinecap="round" fill="none" />
-      {detail && <path d="M36,4 C48,3 60,5 70,9" stroke={PHX.ink} strokeWidth={1.5} fill="none" opacity={0.6} />}
+  const headTop = ( // eye, brow, nostril over the outline
+    <g transform={`translate(${H[0]} ${H[1]}) rotate(${p.head}) scale(${HS})`}>
+      <path d="M14,-22 C24,-31 42,-31 52,-22 C42,-15 24,-13 14,-22Z" fill="#fff8e0" stroke={PHX.ink} strokeWidth={2} />
+      <ellipse cx={34} cy={-22} rx={6.5} ry={6.2} fill={fire > 0.05 ? '#ffb400' : '#8a8078'} />
+      <ellipse cx={35} cy={-22} rx={2} ry={5.6} fill={PHX.ink} />
+      <circle cx={31} cy={-25} r={2} fill="#fff" />
+      <path d="M4,-30 C24,-42 48,-38 64,-22" stroke={PHX.ink} strokeWidth={7} strokeLinecap="round" fill="none" />
+      <circle cx={80} cy={-12} r={2.5} fill={PHX.ink} />
+      {detail && <path d="M68,8 C84,8 98,12 108,18" stroke={PHX.ink} strokeWidth={1.6} fill="none" opacity={0.6} />}
     </g>
   );
-  const chest = scaleRows([[78, -46], [92, -20], [96, 8], [88, 36], [70, 60], [62, -30], [70, -2], [64, 26], [48, 48]], ash, 15);
-  const neckScales = scaleRows([0.15, 0.3, 0.45, 0.6, 0.75].map((t) => { const q = bez(t); return [q[0] + 14, q[1] + 4] as P; }), ash, 14);
+  const chest = scaleRows([[96, -72], [114, -40], [120, -6], [112, 28], [92, 60], [66, -84], [82, -50], [90, -16], [84, 18], [66, 50], [42, 78]], ash, 20);
+  const neckScales = scaleRows([0.12, 0.26, 0.4, 0.54, 0.68, 0.82].map((t): P => { const q = bez(t); return [q[0] + 20, q[1] + 6]; }), ash, 17);
   const parts = [
     <g key="far" opacity={0.92} transform={`translate(${S[0] - 14} ${S[1] - 6})`}>{far.body}</g>,
     <g key="tail">{tail.body}{tail.tips}</g>,
-    <g key="legs">{legs([[-6, 66], [18, 72]], p.tuck, ash)}</g>,
-    <path key="neck" d={neckD} stroke={C(PHX.crimson, ash)} strokeWidth={62} strokeLinecap="round" fill="none" />,
-    <path key="neckF" d={neckD} stroke={C(PHX.gold, ash)} strokeWidth={30} strokeLinecap="round" fill="none" transform="translate(12 6)" />,
-    <path key="body" d="M-100,10 C-100,-50 -40,-82 20,-76 C80,-70 112,-30 106,15 C100,60 50,92 -10,86 C-70,80 -100,55 -100,10Z" fill={C(PHX.crimson, ash)} />,
-    <path key="belly" d="M-60,60 C-20,92 50,86 90,40 C70,70 20,84 -60,60Z" fill={C(PHX.pale, ash)} />,
+    <g key="legs">{legs([[-20, 95], [15, 100]], p.tuck, ash)}</g>,
+    <path key="neck" d={neckD} stroke={C(PHX.crimson, ash)} strokeWidth={84} strokeLinecap="round" fill="none" />,
+    <path key="neckF" d={neckD} stroke={C(PHX.gold, ash)} strokeWidth={44} strokeLinecap="round" fill="none" transform="translate(16 6)" />,
+    <g key="hackles">{hackles}</g>,
+    <path key="body" d="M-95,50 C-120,-10 -80,-105 10,-118 C85,-128 135,-70 128,-5 C122,60 70,110 0,112 C-55,112 -85,88 -95,50Z" fill={C(PHX.crimson, ash)} />,
+    <path key="belly" d="M-70,90 C-20,118 60,110 105,50 C80,92 20,110 -70,90Z" fill={C(PHX.pale, ash)} />,
     <g key="chest">{chest}{detail && neckScales}</g>,
     <g key="head">{head}</g>,
     <g key="near" transform={`translate(${S[0]} ${S[1]})`}>{near.body}</g>,
   ];
   return (
     <g transform={`scale(${scale})`}>
-      {halo > 0 && <Halo p={H} r={130} ash={ash} k={halo} />}
+      {halo > 0 && <Halo p={H} r={150} ash={ash} k={halo} />}
       <Rig parts={parts} ink={ink} />
       {headTop}
-      {detail && <g><g transform={`translate(${S[0]} ${S[1]})`}>{near.pins}</g><Pin p={[-90, 22]} /><Pin p={[6, 66]} r={6} /></g>}
+      {detail && <g><g transform={`translate(${S[0]} ${S[1]})`}>{near.pins}</g><Pin p={[-95, 40]} /><Pin p={[-20, 95]} r={6} /><Pin p={[15, 100]} r={6} /></g>}
       {singe > 0 && <g opacity={singe * 0.7} fill="#2a1a12"><circle cx={S[0] - 60} cy={S[1] - 200} r={40} /><circle cx={S[0] - 110} cy={S[1] - 120} r={30} /></g>}
       {tail.flames}{cr.fl}
       <g transform={`translate(${S[0]} ${S[1]})`}>{near.flames}</g>
@@ -249,49 +276,77 @@ export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> 
 type SymKind = 'front' | 'back' | 'top' | 'bottom';
 const Sym: React.FC<ViewProps & {kind: SymKind; flap?: number; spread?: number; tuck?: number; beak?: number}> = ({kind, f, fire = 1, ink = 'sketch', detail = true, wounds = {}, flap = 0, spread = 1, tuck, beak = 0, halo = 1}) => {
   const ash = cl(ashOf(fire) + (wounds.soaked ?? 0) * 0.35), fl = cl(fire, 0, 1.4) * (1 - (wounds.soaked ?? 0) * 0.7);
-  const level = kind === 'top' || kind === 'bottom', under = kind === 'bottom';
+  const level = kind === 'top' || kind === 'bottom', under = kind === 'bottom', face = kind === 'front';
+  const back = kind === 'back' || kind === 'top';
   const a1 = (level ? -6 : -24) + flap, a2 = level ? -12 : -20, a3 = level ? -16 : -20;
+  const SH = level ? 66 : 74;
   const wR = WingParts({a1, a2, a3, spread, trail: 1, f, fire: fl, ash, under, lost: wounds.lost, seed: 0});
   const wL = WingParts({a1, a2, a3, spread, trail: 1, f: f + 7, fire: fl, ash, under, lost: wounds.lost, seed: 30});
   const tk = tuck ?? (level ? 1 : 0);
-  const tail = tailParts([0, 95], [52, 71, 90, 109, 128], [470, 520, 560, 520, 470], f, 0.5, fl, ash, 0.05);
-  const headY = level ? -150 : -175, face = kind === 'front';
-  const cr = crest([0, headY - 30], level ? [96, 84, 108, 90] : [-58, -72, -86, -94, -108, -122], f, 0.4, fl, ash, level ? 0.9 : 1);
-  const back = kind === 'back' || kind === 'top';
-  const bodyC = C(back ? PHX.crimson : under ? PHX.pale : PHX.crimson, ash);
+  const tail = tailParts([0, 110], [52, 71, 90, 109, 128], [480, 530, 570, 530, 480], f, 0.5, fl, ash, 0.05);
+  const headY = level ? -200 : -300;
+  const cr = crest([0, headY - 36], level ? [96, 84, 108, 90] : [-56, -70, -84, -96, -110, -124], f, 0.4, fl, ash, level ? 0.9 : 1.15);
+  const bodyC = C(under ? PHX.pale : PHX.crimson, ash);
+  const ruff = [20, 42, 64, 90, 116, 138, 160].map((a, i) => <Blade key={i} p={[0, headY + 60]} a={a} l={130} w={44} c={C(i % 2 ? PHX.orange : PHX.crimson, ash)} />);
+  const frontLegs = [-1, 1].map((s) => {
+    const h: P = [s * 56, 100], kn: P = [s * 70, 205], an: P = [s * 82, 350];
+    return (
+      <g key={s}>
+        <path d={`M${kn[0]},${kn[1]} L${an[0]},${an[1]}`} stroke={C(PHX.gold, ash)} strokeWidth={28} strokeLinecap="round" />
+        <g transform={`translate(${an[0]} ${an[1]}) scale(${s} 1)`}><Talons p={[0, 0]} a={-20} ash={ash} front /></g>
+        <Blade p={h} a={90 + s * 6} l={150} w={84} c={C(PHX.crimson, ash)} />
+        {[-1, 0, 1].map((o) => <Blade key={o} p={[h[0] + o * 22, h[1] + 70]} a={90 + o * 14} l={80} w={30} c={C(o === 0 ? PHX.orange : PHX.crimson, ash)} />)}
+      </g>
+    );
+  });
+  const cheekF: [number, number, string][] = [[16, 90, PHX.orange], [30, 80, PHX.crimson], [2, 70, PHX.crimson]];
+  const headFront = (
+    <g transform={`translate(0 ${headY}) scale(1.3)`}>
+      {[-1, 1].map((s) => <g key={s} transform={`scale(${s} 1)`}>{cheekF.map(([a, l, c], i) => <Blade key={i} p={[42, 8]} a={a} l={l} w={26} c={C(c, ash)} />)}</g>)}
+      <path d="M-62,-26 C-64,-76 64,-76 62,-26 C60,14 32,48 0,62 C-32,48 -60,14 -62,-26Z" fill={C(back ? PHX.crimson : PHX.orange, ash)} />
+      {face && <path d="M-62,-36 L0,-8 L62,-36 L56,-12 L0,14 L-56,-12Z" fill={C(PHX.crimson, ash)} />}
+      {face && <path d={`M-20,4 C-24,38 -9,70 0,${90 + beak * 8} C9,70 24,38 20,4 C9,13 -9,13 -20,4Z`} fill={C(PHX.gold, ash)} />}
+    </g>
+  );
   const parts = [
     <g key="tail">{tail.body}{tail.tips}</g>,
-    <g key="wr" transform="translate(58 -50)">{wR.body}</g>,
-    <g key="wl" transform="translate(-58 -50) scale(-1 1)">{wL.body}</g>,
-    !level || under ? <g key="legs">{legs([[-26, 80]], tk, ash, true)}{legs([[26, 80]], tk, ash)}</g> : null,
-    level ? <ellipse key="body" cx={0} cy={0} rx={70} ry={120} fill={bodyC} /> : <ellipse key="body" cx={0} cy={0} rx={86} ry={112} fill={bodyC} />,
-    !back && !under && <g key="chest">{scaleRows([[-30, -60], [0, -66], [30, -60], [-44, -30], [-14, -34], [16, -34], [44, -30], [-30, 0], [0, -4], [30, 0], [-16, 30], [16, 30]], ash, 16)}</g>,
-    under && <g key="belly" stroke={C(PHX.amber, ash)} strokeWidth={3} fill="none">{[-70, -35, 0, 35, 70].map((y) => <path key={y} d={`M-44,${y} C-20,${y + 14} 20,${y + 14} 44,${y}`} />)}</g>,
-    back && <g key="backv" stroke={C(PHX.orange, ash)} strokeWidth={4} fill="none">{[-50, -10, 30].map((y) => <path key={y} d={`M-40,${y} L0,${y + 30} L40,${y}`} />)}</g>,
+    <g key="wr" transform={`translate(${SH} -80)`}>{wR.body}</g>,
+    <g key="wl" transform={`translate(${-SH} -80) scale(-1 1)`}>{wL.body}</g>,
+    !level ? <g key="legs">{frontLegs}</g> : under ? <g key="legs"><g transform="scale(-1 1)">{legs([[30, 90]], tk, ash)}</g>{legs([[30, 90]], tk, ash)}</g> : null,
+    !level && <rect key="neck" x={-52} y={headY + 20} width={104} height={-headY - 60} rx={40} fill={C(PHX.crimson, ash)} />,
+    !level && face && <rect key="neckF" x={-28} y={headY + 40} width={56} height={-headY - 90} rx={24} fill={C(PHX.gold, ash)} />,
+    !level && <g key="ruff">{ruff}</g>,
+    level
+      ? <path key="body" d="M0,-140 C70,-130 84,-40 80,20 C76,90 40,130 0,140 C-40,130 -76,90 -80,20 C-84,-40 -70,-130 0,-140Z" fill={bodyC} />
+      : <path key="body" d="M-108,-30 C-112,-100 -52,-128 0,-130 C52,-128 112,-100 108,-30 C104,60 62,118 0,128 C-62,118 -104,60 -108,-30Z" fill={bodyC} />,
+    face && <g key="chest">{scaleRows([[-40, -84], [0, -90], [40, -84], [-60, -50], [-20, -56], [20, -56], [60, -50], [-44, -16], [0, -20], [44, -16], [-24, 18], [24, 18], [0, 52]], ash, 22)}</g>,
+    under && <g key="belly" stroke={C(PHX.amber, ash)} strokeWidth={3} fill="none">{[-80, -40, 0, 40, 80].map((y) => <path key={y} d={`M-54,${y} C-24,${y + 16} 24,${y + 16} 54,${y}`} />)}</g>,
+    back && <g key="backv" stroke={C(PHX.orange, ash)} strokeWidth={5} fill="none">{[-80, -40, 0, 40].map((y) => <path key={y} d={`M-50,${y} L0,${y + 34} L50,${y}`} />)}</g>,
     <g key="crest">{cr.body}</g>,
     level
-      ? <g key="head"><ellipse cx={0} cy={headY + 30} rx={30} ry={42} fill={bodyC} /><ellipse cx={0} cy={headY} rx={34} ry={38} fill={C(under ? PHX.amber : PHX.orange, ash)} /><path d={`M-12,${headY - 30} L0,${headY - 70} L12,${headY - 30}Z`} fill={C(PHX.gold, ash)} /></g>
-      : <g key="head"><rect x={-34} y={headY + 10} width={68} height={90} rx={30} fill={C(back ? PHX.crimson : PHX.gold, ash)} /><circle cx={0} cy={headY} r={54} fill={C(back ? PHX.crimson : PHX.orange, ash)} />
-        {face && <path d={`M-14,${headY + 8} L0,${headY + 52 + beak * 10} L14,${headY + 8}Z`} fill={C(PHX.gold, ash)} />}</g>,
+      ? <g key="head"><path d={`M-26,${headY + 70} L-34,${headY + 10} C-34,${headY - 30} 34,${headY - 30} 34,${headY + 10} L26,${headY + 70}Z`} fill={bodyC} />
+        <path d={`M-30,${headY - 4} C-30,${headY - 44} 30,${headY - 44} 30,${headY - 4} C24,${headY + 20} -24,${headY + 20} -30,${headY - 4}Z`} fill={C(under ? PHX.amber : PHX.orange, ash)} />
+        <path d={`M-14,${headY - 34} C-12,${headY - 70} -2,${headY - 92} 6,${headY - 96} C4,${headY - 80} 12,${headY - 60} 14,${headY - 34}Z`} fill={C(PHX.gold, ash)} /></g>
+      : <g key="head">{headFront}</g>,
   ];
   const H: P = [0, headY];
   return (
     <g>
-      {halo > 0 && <Halo p={H} r={108} ash={ash} k={halo} />}
+      {halo > 0 && <Halo p={H} r={level ? 110 : 150} ash={ash} k={halo} />}
       <Rig parts={parts.filter(Boolean)} ink={ink} />
-      {face && <g>
-        {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 20} ${headY - 6}) scale(${s} 1)`}>
-          <path d="M-12,0 C-6,-9 8,-9 13,0 C8,7 -6,7 -12,0Z" fill="#fff8e0" stroke={PHX.ink} strokeWidth={2} />
-          <ellipse cx={1} cy={0} rx={5} ry={5.5} fill={fire > 0.05 ? '#ffb400' : '#8a8078'} /><ellipse cx={1} cy={0} rx={2} ry={4.6} fill={PHX.ink} />
-          <circle cx={-2} cy={-2} r={1.8} fill="#fff" />
-          <path d="M-14,-6 C-4,-16 10,-14 18,-4" stroke={PHX.ink} strokeWidth={5} strokeLinecap="round" fill="none" transform="rotate(14)" />
+      {face && <g transform={`translate(0 ${headY}) scale(1.3)`}>
+        {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 28} -16) scale(${s} 1) rotate(-14)`}>
+          <path d="M-14,0 C-6,-8 10,-8 16,0 C10,6 -6,6 -14,0Z" fill="#fff8e0" stroke={PHX.ink} strokeWidth={2} />
+          <ellipse cx={2} cy={0} rx={5} ry={5} fill={fire > 0.05 ? '#ffb400' : '#8a8078'} /><ellipse cx={2} cy={0} rx={1.8} ry={4.4} fill={PHX.ink} />
+          <circle cx={-1} cy={-2} r={1.6} fill="#fff" />
         </g>)}
+        <path d="M-60,-40 L-6,-12 M60,-40 L6,-12" stroke={PHX.ink} strokeWidth={7} strokeLinecap="round" />
       </g>}
       {detail && <g>
-        <g transform="translate(58 -50)">{wR.pins}</g><g transform="translate(-58 -50) scale(-1 1)">{wL.pins}</g>
-        <Pin p={[0, 95]} />
+        <g transform={`translate(${SH} -80)`}>{wR.pins}</g><g transform={`translate(${-SH} -80) scale(-1 1)`}>{wL.pins}</g>
+        <Pin p={[0, 110]} />
       </g>}
-      <g transform="translate(58 -50)">{wR.flames}</g><g transform="translate(-58 -50) scale(-1 1)">{wL.flames}</g>
+      <g transform={`translate(${SH} -80)`}>{wR.flames}</g><g transform={`translate(${-SH} -80) scale(-1 1)`}>{wL.flames}</g>
       {tail.flames}{cr.fl}
     </g>
   );
