@@ -9,6 +9,9 @@ import {ArenaSky} from '../../env/Versus';
 import {SelectScreen} from '../../epvs01/scenes/Open';
 import {RoundTitle, Scoreboard, HydraEmblem, PhoenixEmblem, VsSide} from '../../lib/VersusHud';
 import {Phoenix, phoenixPose} from '../../chars/Phoenix';
+import {MonsterCard} from '../../lib/Card';
+import {TwoThemedCards, HYDRA_CARD, PHOENIX_CARD} from '../../lib/CardThemes';
+import {Sub} from '../../lib/common';
 
 export const VS02_SIDES: [VsSide, VsSide] = [{label: 'HYDRA', emblem: HydraEmblem, color: '#b8e0a0'}, {label: 'P. HOÀNG', emblem: PhoenixEmblem, color: '#ffc890'}];
 
@@ -35,5 +38,35 @@ const Shot10: React.FC<SceneProps> = ({f}) => {
   );
 };
 
-export const SCENES: Record<number, React.FC<SceneProps>> = {3: Shot3, 10: Shot10};
+// shots 4-7 (cards only, plain backdrop): one card per profile, then the two cards with rows locked on the narration
+const Back: React.FC<{c: string}> = ({c}) => <Plane z={0}><rect x={-200} y={-200} width={2320} height={1480} fill={c} /></Plane>;
+const cardShot = (side: 0 | 1): React.FC<SceneProps> => ({f}) => {
+  const t = f / 30, d = side ? PHOENIX_CARD : HYDRA_CARD;
+  return (
+    <VShot cam={vcam(t, [[0, 960, 540, 0, 0, 0, 0]])} over={<g transform={`translate(${side ? 1340 : 580} 70) scale(0.72)`}>
+      <MonsterCard {...d} t={t} f={f} fills={d.stats.map((_, i) => 0.5 + i * 0.3)} weakAt={4} /></g>}>
+      <Back c={side ? '#2a1408' : '#0e140c'} />
+    </VShot>
+  );
+};
+// row order: 0 sức mạnh, 1 phòng thủ, 2 cơ động, 3 tấn công, 4 trí tuệ, 5 siêu nhiên, 6 tàn phá
+const compare = (subs: Sub[], id: 6 | 7) => {
+  const b = (i: number) => beat(subs, i);
+  const early = (i: number) => 0.3 + i * 0.12;
+  if (id === 6) {
+    const fills = [0, 1, 2, 3, 4, 5, 6].map((i) => (i === 2 ? b(1) : i === 1 ? b(2) : early(i)));
+    return {fills, hl: [[2, b(1), b(2) - 0.1], [1, b(2), 99]] as [number, number, number][]};
+  }
+  return {fills: [0, 1, 2, 3, 4, 5, 6].map(() => -5), hl: [[5, b(0), b(2) - 0.1], [0, b(2), 99]] as [number, number, number][]};
+};
+const compareShot = (id: 6 | 7): React.FC<SceneProps> => ({f, subs}) => {
+  const t = f / 30, {fills, hl} = compare(subs, id);
+  return (
+    <VShot cam={vcam(t, [[0, 960, 540, 0, 0, 0, 0]])} over={<TwoThemedCards t={id === 7 ? t + 9 : t} f={f} fills={id === 7 ? fills.map((x) => x - 9) : fills} hl={id === 7 ? hl.map(([r, a, c]) => [r, a + 9, c + 9]) : hl} />}>
+      <Back c="#120c08" />
+    </VShot>
+  );
+};
+
+export const SCENES: Record<number, React.FC<SceneProps>> = {3: Shot3, 4: cardShot(0), 5: cardShot(1), 6: compareShot(6), 7: compareShot(7), 10: Shot10};
 export const CUES: Record<number, Cue[]> = {};

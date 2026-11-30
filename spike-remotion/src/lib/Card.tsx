@@ -1,6 +1,7 @@
 // Monster stat card (parchment). Local origin = top centre, 820 x 1120. t = seconds since the card appeared.
 import React from 'react';
 import {seg} from './common';
+import {ThemedCard, CardTheme} from './CardThemes';
 
 const CW = 820, CH = 1120;
 
@@ -12,9 +13,12 @@ export type CardProps = {
   weakAt?: number; // highlight the weakness row
   stamp?: {text: string; t: number; at?: [number, number]};
   barW?: number; // force the bar length (vs01 two-card compare uses one width for both cards)
+  theme?: CardTheme; // vs02+: themed rim / bars (lib/CardThemes); unset or 'parchment' = this card unchanged
+  f?: number; // frame for themed animation (default t * 30)
 };
 
-export const MonsterCard: React.FC<CardProps> = ({name, subtitle, stats, weapons, weak, note, t, fills, hl = [], weakAt, stamp, barW}) => {
+export const MonsterCard: React.FC<CardProps> = (props) => (props.theme && props.theme !== 'parchment' ? <ThemedCard {...props} theme={props.theme} /> : <Parchment {...props} />);
+const Parchment: React.FC<CardProps> = ({name, subtitle, stats, weapons, weak, note, t, fills, hl = [], weakAt, stamp, barW}) => {
   const glow = (i: number) => Math.max(0, ...hl.filter((h) => h[0] === i).map(([, a, b]) => seg(t, a, a + 0.3) * (1 - seg(t, b, b + 0.3))));
   const wk = weakAt === undefined ? 0 : seg(t, weakAt, weakAt + 0.4);
   const st = stamp ? seg(t, stamp.t, stamp.t + 0.4) : 0;

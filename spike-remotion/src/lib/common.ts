@@ -25,3 +25,6 @@ export type SceneTiming = {id: number; audio: string | null; voice: number; dur:
 
 // time (s) at which subtitle chunk i starts; beats in a scene follow the narration
 export const beat = (subs: Sub[], i: number) => subs[Math.min(i, subs.length - 1)].t0;
+
+// stat rows of the versus cards (lives here so Card / CardThemes / VersusHud can share it without an import cycle)
+export const VS_STATS_LABELS = ['Sức mạnh thể chất', 'Phòng thủ', 'Cơ động', 'Tấn công', 'Trí tuệ', 'Năng lực siêu nhiên', 'Sức tàn phá'];

@@ -2,7 +2,7 @@
 // All return svg <g> in 1920x1080 screen coords: put them in VShot `over` (VShot adds <Defs/> there), or in a Plane
 // if the camera should move over them. t = seconds since the element appeared (scene clock minus its start).
 import React from 'react';
-import {INK, seg, lerp, rnd} from './common';
+import {INK, seg, lerp, rnd, VS_STATS_LABELS} from './common';
 import {Rig} from './Rig';
 import {MonsterCard} from './Card';
 import {Dragon, stand} from '../chars/Dragon';
@@ -12,7 +12,7 @@ import {EAST_K} from './Combat';
 import {OrnateFrame, KnotBand, MeanderBand, RuneBand, Triquetra, DrumSun, OrnDefs, Side} from './Ornament';
 
 const GOLD = '#f6e2a8', TNR = 'Times New Roman';
-export const VS_STATS_LABELS = ['Sức mạnh thể chất', 'Phòng thủ', 'Cơ động', 'Tấn công', 'Trí tuệ', 'Năng lực siêu nhiên', 'Sức tàn phá'];
+export {VS_STATS_LABELS};
 export const EU_STATS = [9, 8, 7, 9, 7, 6, 9];
 export const EAST_STATS = [8, 8, 10, 7, 9, 10, 10];
 const pop = (t: number, a: number) => seg(t, a, a + 0.35);
