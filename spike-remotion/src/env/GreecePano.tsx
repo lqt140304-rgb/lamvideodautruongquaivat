@@ -37,6 +37,7 @@ const Buildings = React.memo(() => (
     </g>
     <Ruins a={115} />
     <Shrine a={235} />
+    <Theatre a={170} />
   </>
 ));
 
@@ -67,15 +68,34 @@ const Shrine: React.FC<{a: number}> = ({a}) => {
   </g>;
 };
 
-const Far = React.memo(() => {
+// Argos theatre: stone rows cut into a hillside.
+const Theatre: React.FC<{a: number}> = ({a}) => {
+  const side = sunSide(a);
+  return <g transform={`translate(${at(MID, a)} 110)`}>
+    <path d="M-360 40 Q-300 -120 -150 -175 Q0 -205 150 -175 Q300 -120 360 40Z" fill="#a08660" />
+    <path d={side > 0 ? 'M0 -200 Q150 -175 260 -110 Q330 -50 360 40 H120Z' : 'M0 -200 Q-150 -175 -260 -110 Q-330 -50 -360 40 H-120Z'} fill="#b9996b" />
+    {Array.from({length: 7}, (_, i) => {
+      const r = 250 - i * 30, h = 0.55 * r;
+      return <path key={i} d={`M${-r},20 A${r},${h} 0 0 1 ${r},20`} fill="none" stroke={i % 2 ? '#d9c194' : '#cbb084'} strokeWidth="13" />;
+    })}
+    <path d="M-262 20 A262 144 0 0 1 262 20" fill="none" stroke="#776451" strokeWidth="3" />
+    <path d="M-60 24 A60 18 0 0 0 60 24Z" fill="#c4a878" stroke="#776451" strokeWidth="3" />
+  </g>;
+};
+
+// Seen inside a cylinder, rectilinear projection widens things by 1/cos(off-axis angle). Narrow the sun by the same factor so it stays round.
+const Far = React.memo<{yaw: number}>(({yaw}) => {
   const w = panoramaWidth(FAR);
+  const off = (((SUN - yaw) % 360 + 540) % 360 - 180) * Math.PI / 180, squash = Math.max(0.3, Math.cos(off)), sx = at(FAR, SUN);
   return <>
     <defs><linearGradient id="argos-pano-sky" gradientUnits="userSpaceOnUse" x2="0" y1="-1400" y2="240">
       <stop stopColor="#4a7ac0" /><stop offset=".62" stopColor="#88b1db" /><stop offset="1" stopColor="#e9d9b7" />
     </linearGradient></defs>
     <rect y={-2 * FAR} width={w} height={4 * FAR} fill="url(#argos-pano-sky)" />
-    <Wash x={at(FAR, SUN)} y={-560} rx={530} ry={415} c={ARGOS.key} k={0.58} />
-    <circle cx={at(FAR, SUN)} cy={-560} r={67} fill="#fff5cc" />
+    <g transform={`translate(${sx} 0) scale(${squash} 1) translate(${-sx} 0)`}>
+      <Wash x={sx} y={-560} rx={530} ry={415} c={ARGOS.key} k={0.58} />
+      <circle cx={sx} cy={-560} r={67} fill="#fff5cc" />
+    </g>
     <path d={hills(w, 64, 383, 0.6)} fill="#8ea8be" />
     <path d={hills(w, 100, 258, 2)} fill="#9f9f9b" />
     <path d={hills(w, 147, 158, 1)} fill="#a8a488" />
@@ -132,7 +152,7 @@ export const ArgosPano: React.FC<{f: number; yaw: number}> = ({f, yaw}) => {
   const offset = 100 * Math.sin(travel * Math.PI), pitch = 4 * Math.sin(travel * Math.PI);
   return (
     <AbsoluteFill style={{background: '#a8c8e0', overflow: 'hidden'}}>
-      <Panorama yaw={yaw} pitch={pitch} offset={offset} radius={FAR}><Far /></Panorama>
+      <Panorama yaw={yaw} pitch={pitch} offset={offset} radius={FAR}><Far yaw={yaw} /></Panorama>
       <Panorama yaw={yaw} pitch={pitch} offset={offset} radius={MID}><Middle /></Panorama>
       <Panorama yaw={yaw} pitch={pitch} offset={offset} radius={NEAR}><Near /></Panorama>
     </AbsoluteFill>
