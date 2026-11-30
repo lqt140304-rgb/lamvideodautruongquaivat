@@ -223,7 +223,53 @@ Người dùng yêu cầu: thẻ không được đơn giản. Mỗi quái vật
 - Số đầu còn sống: vào trận 9 → hiệp 1 bị xé 1 mọc 2 (10), rồi bị đốt 1 (9) → hiệp 2, 3 giữ 9 → hiệp 4 rừng cháy đốt 4 (5) → hiệp 5 đốt 4 cổ còn lại, chỉ còn đầu bất tử (1).
 
 **Phượng hoàng**
-- Khung cánh lấy từ `Dragon.tsx`, thay màng cánh bằng nhiều lớp lông lửa.
+
+**Ảnh mẫu đã duyệt:** `docs/ref/vs02-phuong-hoang-6-goc.webp`. Người dùng tạo bằng ChatGPT để làm khuôn. Rối phải bám đúng ảnh này. Sáu ô trong ảnh:
+- nghiêng phải;
+- chính diện;
+- sau lưng;
+- từ trên;
+- từ dưới;
+- góc thấp 3/4 lúc vươn lên.
+
+Nghiêng trái thì lật ngược ô nghiêng phải.
+
+Các thông số rút từ ảnh:
+- **Tỷ lệ:**
+  - Thân nhỏ.
+  - Sải cánh khoảng 4 lần bề ngang thân.
+  - Đuôi dài khoảng 3 lần thân.
+  - Cổ dài uốn chữ S, cao bằng thân.
+- **Cánh:** dựng cao, 3 tầng.
+  - Lông phủ vàng hình vảy ở vai.
+  - Lông giữa màu cam.
+  - Lông chính dài màu đỏ thẫm. Đầu lông cong thành lưỡi lửa.
+- **Đầu:**
+  - Chim ưng, mỏ vàng quặp, mắt dữ có gờ mày.
+  - Mào gồm khoảng 6 dải lửa dài bay ngược ra sau.
+  - Đĩa mặt trời vàng phẳng sau đầu.
+- **Thân:**
+  - Ngực và mặt trước cổ phủ vảy vàng.
+  - Lưng và gáy màu đỏ thẫm.
+  - Bụng vàng nhạt có các đốt ngang, thấy rõ ở góc từ dưới.
+- **Chân:** vàng, có vảy, mỗi chân 4 vuốt cong.
+- **Đuôi:** 5 dải đỏ và cam, có đường nét đứt dọc giữa. Cuối mỗi dải là một khối lửa vàng ôm viên ngọc xanh.
+- **Khớp:** đinh tán đồng nhìn thấy được ở vai, khuỷu cánh, hông, gối và gốc đuôi. Đây đúng là các điểm xoay của rối.
+- **Màu gần đúng:**
+
+  | Vai trò | Màu |
+  |---|---|
+  | Đỏ thẫm | `#c62028` |
+  | Cam | `#f07a1a` |
+  | Hổ phách | `#f5a623` |
+  | Vàng | `#f2c230` |
+  | Vàng nhạt bụng | `#f7dc6f` |
+  | Ngọc | `#2a5aa8` |
+  | Đinh tán | `#b5651d` |
+  | Viền | nâu đậm `#3a1a0a`, nét đứt |
+
+- **Khung kỹ thuật:**
+  - Khung cánh lấy từ `Dragon.tsx`, thay màng cánh bằng 3 tầng lông như trên.
 - Đuôi dài dạng dải bay (`Ribbon`).
 - Mào dựng như ngọn lửa.
 - Trạng thái lửa từ 0 đến 1, nối với vết thương: ướt, lụi, tro, tái sinh.
