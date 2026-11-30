@@ -207,7 +207,7 @@ export const phoenixPoint = (p: PhoenixPose, at: 'beak' | 'claw' | 'wing' | 'tai
     claw: (p.tuck < 0 ? [10 + 195 * k, 130 + 265 - 110 * k] : [60 - 130 * k, 130 + 270 - 190 * k]) as P}[at];
 };
 
-export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> = ({pose: p, f, fire = 1, ink = 'sketch', detail = true, wounds = {}, scale = 1, halo = 1}) => {
+export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> = ({pose: p, f, fire = 1, ink = 'solid', detail = true, wounds = {}, scale = 1, halo = 1}) => {
   const ash = cl(ashOf(fire) + (wounds.soaked ?? 0) * 0.35), fl = cl(fire, 0, 1.4) * (1 - (wounds.soaked ?? 0) * 0.7);
   const S: P = [0, -110];
   const far = WingParts({a1: p.wing + 8, a2: p.elbow, a3: p.wrist, spread: p.spread, trail: -1, f, fire: fl, ash: cl(ash + 0.12), seed: 100});
@@ -274,7 +274,7 @@ export const Phoenix: React.FC<ViewProps & {pose: PhoenixPose; scale?: number}> 
 
 // symmetric views share one builder. kind: front (face), back (no face), top / bottom (wings level, seen from above / below)
 type SymKind = 'front' | 'back' | 'top' | 'bottom';
-const Sym: React.FC<ViewProps & {kind: SymKind; flap?: number; spread?: number; tuck?: number; beak?: number}> = ({kind, f, fire = 1, ink = 'sketch', detail = true, wounds = {}, flap = 0, spread = 1, tuck, beak = 0, halo = 1}) => {
+const Sym: React.FC<ViewProps & {kind: SymKind; flap?: number; spread?: number; tuck?: number; beak?: number}> = ({kind, f, fire = 1, ink = 'solid', detail = true, wounds = {}, flap = 0, spread = 1, tuck, beak = 0, halo = 1}) => {
   const ash = cl(ashOf(fire) + (wounds.soaked ?? 0) * 0.35), fl = cl(fire, 0, 1.4) * (1 - (wounds.soaked ?? 0) * 0.7);
   const level = kind === 'top' || kind === 'bottom', under = kind === 'bottom', face = kind === 'front';
   const back = kind === 'back' || kind === 'top';

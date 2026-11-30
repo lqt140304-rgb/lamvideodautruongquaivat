@@ -11,7 +11,9 @@ Trận này nối với hai tập trước:
 
 ## Đã chốt với người dùng
 - **Kết cục: phượng hoàng thắng sát nút 3–2.** Hydra kéo trận đấu xuống đầm lầy và dẫn trước 2–1. Phượng hoàng chết hẳn trên màn hình, cháy thành tro. Sau đó nó tái sinh và lật kèo ở hai hiệp cuối.
-- **Hình: giữ con rối cắt giấy có khớp**, viền nét đứt vẽ tay như VS01. Không đổi sang nét vẽ anime.
+- **Hình: giữ con rối cắt giấy có khớp.** Không đổi sang nét vẽ anime.
+  - **Viền mực liền (`ink="solid"`)**, không dùng viền nét đứt vẽ tay của VS01.
+  - Lý do: người dùng thấy viền `sketch` trông mờ và đứt đoạn khi xem phượng hoàng.
 - **Dàn dựng mượn từ anime:** gồng chiêu có hào quang, khung va chạm, chữ tên chiêu, cận mắt, màn biến hình cho cảnh tái sinh. Người dùng đã xem thử nét vẽ anime và quyết định không dùng. Chỉ mượn cách dàn dựng.
 - Định dạng giống VS01:
   - 16:9, 1920×1080, 30 fps, dài 8–9 phút trở lên;
