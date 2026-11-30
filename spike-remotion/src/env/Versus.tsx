@@ -30,7 +30,8 @@ export const Rays: React.FC<{x: number; y: number; k: number; f: number; color?:
 // one puffy cloud (cluster of circles, dark underside, optional lit rim on the `lit` side)
 // shading = the same lobes offset down in the shade colour (no flat discs)
 // lumpy cumulus: flat-ish shaded base, big body lobes, small crown bumps; lit tops + dashed ink rim on the upper edge
-const Puff: React.FC<{x: number; y: number; r: number; c: string; shade: string; seed: number; rim?: string}> = ({x, y, r, c, shade, seed, rim}) => {
+const PuffShape = React.memo<{r: number; c: string; shade: string; seed: number; rim?: string}>(({r, c, shade, seed, rim}) => {
+  const x = 0, y = 0; // drawn at the origin; Puff translates it
   const body = Array.from({length: 8}, (_, i) => { const u = (i + 0.5) / 8 - 0.5; return {cx: x + u * r * 2.3 + (rnd(seed + i) - 0.5) * r * 0.25, cy: y - (0.25 - u * u) * r * 1.4 - rnd(seed + i + 9) * r * 0.25, rr: r * (0.38 + rnd(seed + i + 3) * 0.3) * (1 - Math.abs(u) * 0.6)}; });
   const crown = Array.from({length: 5}, (_, i) => { const b = body[1 + i + (i > 2 ? 0 : 0)] ?? body[i]; return {cx: b.cx + (rnd(seed + i + 21) - 0.5) * b.rr * 0.8, cy: b.cy - b.rr * (0.55 + rnd(seed + i + 27) * 0.2), rr: b.rr * (0.42 + rnd(seed + i + 33) * 0.2)}; });
   const all = [...body, ...crown], top = rim ?? '#ffffff';
@@ -44,7 +45,10 @@ const Puff: React.FC<{x: number; y: number; r: number; c: string; shade: string;
       {all.map((l, i) => <path key={`r${i}`} d={`M${l.cx - l.rr * 0.8},${l.cy - l.rr * 0.45} A${l.rr},${l.rr} 0 0 1 ${l.cx + l.rr * 0.7},${l.cy - l.rr * 0.6}`} stroke={rim ? top : shade} strokeWidth={Math.max(2, r * 0.025)} strokeDasharray={`${r * 0.08} ${r * 0.05}`} fill="none" opacity={rim ? 0.5 : 0.45} strokeLinecap="round" />)}
     </g>
   );
-};
+});
+// perf: only x/y change from frame to frame, so the ~54 lobes stay memoized and are just translated
+const Puff: React.FC<{x: number; y: number; r: number; c: string; shade: string; seed: number; rim?: string}> = ({x, y, ...shape}) =>
+  <g transform={`translate(${x} ${y})`}><PuffShape {...shape} /></g>;
 
 // =============================================================== SKY ARENA (round 1, cold open). variant: 'sunset' (west) | 'storm' (east)
 type SkyV = 'sunset' | 'storm';
