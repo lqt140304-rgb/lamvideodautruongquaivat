@@ -150,6 +150,32 @@ Ghi chú bắt buộc trên thẻ: "Điểm số do series quy ước, không ph
 - Kết: đầu bất tử không chết. Phượng hoàng đẩy một tảng đá lăn xuống đè lên nó, đúng như thần thoại. Dưới khe đá, mắt rắn vẫn sáng. Đây là câu treo cho trận tái đấu.
 - Hiệu ứng: nắng gắt, hơi nóng làm méo hình, đá vỡ.
 
+## Chiêu đặc biệt mang dấu ấn từng quái vật (người dùng duyệt 2026-12-01)
+
+**Nguyên tắc:** mỗi chiêu mượn sức từ chính nguồn sức mạnh của con vật trong truyền thuyết, nên nhìn cách gồng là biết con nào ra chiêu và vì sao chiêu đó mạnh.
+
+| | Phượng hoàng | Hydra |
+|---|---|---|
+| Nguồn sức | Mặt trời. Khi gồng, nó **hút ánh sáng**: tia nắng uốn về phía nó, bóng đổ dài ra, đĩa mặt trời sau đầu sáng dần. | Đầm lầy và nọc độc. Khi gồng, nó **hút nước và sương**: mặt đầm rút hoặc lặng lại, sương bị kéo về, khe vảy phát sáng xanh độc. |
+| Màu | vàng, cam, trắng | xanh lục, đen, tím |
+| Hình | vòng tròn mặt trời, lông vũ lửa | xoắn ốc, chín điểm sáng |
+| Tiếng | ngân sáng như chuông, lửa bùng | rít trầm, nước sục, nọc kêu xèo |
+| Triện | mặt trời có cánh (`wingsun`) | chín chấm (`nine`) |
+
+| Chiêu | Gồng (dấu hiệu thấy trước) | Tung (dấu ấn) | Hậu quả để lại |
+|---|---|---|---|
+| Bổ Nhào Lửa (cảnh 15) | Đĩa mặt trời xoay, sáng dần; lửa đầu lông bùng từ trong ra ngoài như làn sóng; ngọc 5 dải đuôi sáng | Xếp cánh thành mũi giáo, vệt lửa mang hình 5 dải đuôi | Lông lửa rơi như cánh hoa; cổ trúng lửa đỏ rồi nguội thành đen |
+| Chín Cổ Siết (cảnh 25) | Mặt đầm lặng như gương; 9 cặp mắt xanh lần lượt sáng dưới nước; bong bóng xoắn ốc | Nước nổ tung, các cổ xoắn như lò xo rồi quấn | Vòng sóng lan ra; cột hơi nước ở chỗ lửa bị dập |
+| Hơi Độc Lerna (cảnh 31) | Các đầu hít vào, thân phồng; vảy dựng lộ ánh xanh tuyến độc; nọc nhỏ xuống đá kêu xèo | 9 luồng sương nhập thành **một con rắn sương khổng lồ** hình Hydra | Cỏ héo rạp theo làn sóng; mặt nước xanh đục |
+| Tái Sinh (cảnh 42–43) | Tro xoáy thành cột; tàn đỏ chạy theo vòng xoắn mặt trời | Tro kết thành quả trứng nhựa trầm; trứng nứt theo đường tia nắng; cánh mở từng lớp; đĩa mặt trời bừng thành vầng hoàn chỉnh | Ánh sáng tràn lại cả cảnh; đất in vòng tròn mặt trời cháy xém |
+| Thiên Hoả (cảnh 54–55) | Bay vào mặt trời; tia nắng cả cảnh uốn về phía nó; bóng mọi vật dài ra; thân hoá bóng trắng vàng | Lao xuống như sao băng trong **một phượng hoàng lửa khổng lồ** (hồn chiêu) | Nổ hình chữ thập; vòng đất nung chảy thành thuỷ tinh |
+
+**Quy tắc:**
+1. **Gồng phải có dấu hiệu thấy trước.** Dấu hiệu là nguyên nhân thấy được, và đối thủ cũng có thể nhận ra.
+2. **Ngôn ngữ của hai con không trộn lẫn:** màu, hình, tiếng và triện như bảng trên.
+3. **Hiệu ứng mềm, phát sáng, không viền** (`lib/FxAnime.tsx`). Giữ hạn mức 2 hiệu ứng mạnh mỗi lúc. Riêng hai **hồn chiêu** (rắn sương, phượng hoàng lửa khổng lồ) là cao trào, được chiếm cả màn trong lúc tung.
+4. **Lời đọc không đổi:** chỉ sửa cột hình trong kịch bản, không phải tạo lại giọng.
+
 ## Dàn dựng mượn từ anime (thư viện mới, tuỳ chọn bật thêm)
 | Kỹ thuật | Dùng khi nào | Ghi chú |
 |---|---|---|

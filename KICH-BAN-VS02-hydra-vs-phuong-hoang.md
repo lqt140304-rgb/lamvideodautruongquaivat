@@ -34,7 +34,7 @@
 | 12 | Bổ nhào | QUA CÁNH: nhìn qua cánh lửa xuống Hydra nhỏ bên dưới; phượng hoàng xếp cánh bổ nhào, các đầu táp lên trượt · FX: đường tốc độ nhẹ, bụi | Phượng hoàng ra đòn trước. Nó lao xuống nhanh hơn bất kỳ cái đầu nào kịp táp. |
 | 13 | Xé cổ | Dùng lại cảnh 1, NGANG HÔNG GIỮ MÁY: móng xé đứt một cổ; cổ cụt giãy, tách đôi, hai đầu mới mọc ra gầm lên · FX: khung va chạm tranh in | Móng vuốt xé đứt một cái cổ. Nhưng từ vết đứt, hai cái đầu mới trồi ra. |
 | 14 | Hiểu ra | Phượng hoàng vọt lên cao, liệng vòng, nghiêng đầu nhìn xuống; hai đầu mới táp vào khoảng không | Móng vuốt không giết được Hydra. Muốn thắng, phượng hoàng phải dùng lửa. |
-| 15 | Chiêu: Bổ Nhào Lửa | ANIME: tối màn, đường tốc độ toả ra, hào quang cam; chữ "BỔ NHÀO LỬA" đập ngang màn kèm triện mặt trời có cánh; CẬN MẮT loé sáng; gồng: lửa dồn từ đầu cánh về thân; tung: lao xuống như mũi tên lửa · FX: khung gồng chiêu, chữ tên chiêu | Bổ nhào lửa! |
+| 15 | Chiêu: Bổ Nhào Lửa | ANIME. GỒNG (mặt trời): phượng hoàng lơ lửng, đĩa mặt trời sau đầu xoay và sáng dần, lửa đầu lông bùng lần lượt từ trong ra ngoài như làn sóng, ngọc 5 dải đuôi sáng lên, tia nắng quanh nó uốn về phía nó; chữ "BỔ NHÀO LỬA" kèm triện mặt trời có cánh; CẬN MẮT loé; TUNG: xếp cánh thành mũi giáo lao xuống, kéo vệt lửa mềm mang hình 5 dải đuôi · FX: hào quang gồng, chữ tên chiêu | Bổ nhào lửa! |
 | 16 | Trúng lửa | Lửa quét ngang một cổ; khung va chạm tranh in 2–3 khung; cổ cháy đen, quẫy; đầu bên cạnh táp nhầm vào cổ đang cháy; cổ cháy rủ xuống, không mọc lại; cỏ khô bắt lửa · FX: khung va chạm, khói | Cái cổ bị đốt cháy đen. Lần này, không có đầu nào mọc lại. |
 | 17 | Ngoài tầm với | **(không lời, 6 s)** Hydra xoay vòng nặng nề, các đầu táp lên trời trượt; phượng hoàng lượn vòng ngoài tầm với; cỏ cháy lan thành vệt dài · FX: bụi, khói | |
 | 18 | Phân xử hiệp 1 | Bảng tỉ số góc trên: 0 – 1 (bên phải là phượng hoàng) | Hiệp một thuộc về phượng hoàng. Cơ động chín so với ba, và ngọn lửa đánh đúng điểm yếu. |
@@ -45,14 +45,14 @@
 | 22 | Lặn | Hydra lặn hẳn xuống, mặt đầm phẳng lặng; phượng hoàng lượn thấp dần để tìm | Hydra lặn xuống. Mặt đầm lặng như chưa từng có gì. |
 | 23 | Từ trên cao | NHÌN TỪ TRÊN NHƯ BẢN ĐỒ: mặt đầm đen; nét mực vẽ dần đường một cái cổ trườn dưới nước, uốn về phía bóng phượng hoàng trên mặt nước | Nhưng từ trên cao có thể thấy: một cái cổ đang trườn dưới nước, về đúng chỗ phượng hoàng sắp sà xuống. |
 | 24 | Báo trước | **(không lời, 5 s)** PHẢN CHIẾU: phượng hoàng hiện trong mặt nước đen; lau sậy rạp dần về một phía, bong bóng nổi lên ngay dưới bóng nó · FX: bong bóng | |
-| 25 | Chiêu: Chín Cổ Siết | ANIME: tối màn, hào quang xanh độc, chữ "CHÍN CỔ SIẾT" kèm triện chín chấm; nước nổ tung, một cổ vọt lên quấn chân phượng hoàng, rồi các cổ khác quấn tiếp · FX: khung gồng chiêu, nước bắn | Chín cổ siết! Một cái cổ vọt lên quấn chặt chân phượng hoàng. Rồi cái thứ hai, cái thứ ba. |
+| 25 | Chiêu: Chín Cổ Siết | ANIME. GỒNG (đầm lầy): mặt đầm lặng như gương, dưới nước 9 cặp mắt xanh lần lượt sáng, bong bóng nổi theo vòng xoắn; chữ "CHÍN CỔ SIẾT" kèm triện chín chấm; TUNG: nước nổ tung, các cổ xoắn vào nhau như lò xo rồi quấn chân phượng hoàng, cổ thứ hai, thứ ba quấn tiếp · FX: nước bắn, vòng sóng | Chín cổ siết! Một cái cổ vọt lên quấn chặt chân phượng hoàng. Rồi cái thứ hai, cái thứ ba. |
 | 26 | Bị dìm | **(không lời, 8 s)** NGANG HÔNG: phượng hoàng đập cánh điên cuồng, đạp chân, vẫn bị lôi xuống; lửa chạm nước tắt xèo, cột hơi nước bốc cao; bong bóng sủi · FX: hơi nước, nước bắn | |
 | 27 | Thoát | Phượng hoàng mổ mạnh vào một cổ, cổ đó giật ra; nó vọt lên ướt sũng, lửa chỉ còn đốm nhỏ; các cột hơi nước bay chậm, đánh dấu chỗ nó bị dìm | Nó mổ trúng một cái cổ, giật được chân ra và vọt lên. Nhưng nước đã dập gần hết lửa trên người nó. |
 | 28 | Phân xử hiệp 2 | Bảng tỉ số 1 – 1 | Hiệp hai thuộc về Hydra. Sân nhà, sức mạnh bảy so với năm, và nước dập lửa. Tỉ số một đều. |
 | **HIỆP 3 · SƯƠNG ĐỘC** | | | |
 | 29 | Thẻ hiệp 3 | **(không lời, 2 s)** Thẻ "HIỆP 3 · SƯƠNG ĐỘC", tiếng cồng | |
 | 30 | Thị uy hiệp 3 | **(không lời, 5 s)** Đêm, trăng mờ. Các đầu Hydra cùng hít vào, thân phồng lên; phượng hoàng đậu trên cành cây chết, cố bùng lửa nhưng chỉ ra khói, kêu khàn | |
-| 31 | Chiêu: Hơi Độc Lerna | ANIME: tối màn, hào quang xanh, chữ "HƠI ĐỘC LERNA"; chín đầu cùng phả sương xanh; ĐỔI GÓC QUA SƯƠNG; sương tràn kín đầm | Hơi độc Lerna! Hydra phả sương độc phủ kín cả đầm lầy. |
+| 31 | Chiêu: Hơi Độc Lerna | ANIME. GỒNG (nọc độc): các đầu cùng hít vào, thân phồng, vảy dựng lộ ánh xanh từ tuyến độc, nọc nhỏ xuống đá kêu xèo; chữ "HƠI ĐỘC LERNA" kèm triện chín chấm; TUNG: 9 luồng sương nhập thành MỘT CON RẮN SƯƠNG KHỔNG LỒ hình Hydra trườn về phía phượng hoàng (hồn chiêu, được chiếm cả màn); ĐỔI GÓC QUA SƯƠNG; cỏ héo rạp theo một làn sóng · FX: sương độc mềm | Hơi độc Lerna! Hydra phả sương độc phủ kín cả đầm lầy. |
 | 32 | Ánh lửa hé lộ | **(không lời, 8 s)** ÁNH CHỚP HÉ LỘ bằng ánh lửa: cảnh tối; mỗi lần phượng hoàng loé lửa lại soi ra thêm vài đầu Hydra quanh nó trong sương, lần sau gần hơn lần trước. Độ sáng cả cảnh đi theo mức lửa | |
 | 33 | Lửa lụi | Lửa trên người phượng hoàng lụi từng lớp, cảnh tối dần; nó gắng vỗ cánh bay lên khỏi sương | Mỗi hơi thở độc làm tắt thêm một lớp lửa. Phượng hoàng cố bay lên khỏi làn sương. |
 | 34 | Táp trúng cánh | Một đầu Hydra từ trong sương táp trúng cánh; lông cháy xém văng ra; khung va chạm tranh in; phượng hoàng chao đảo · FX: khung va chạm | Một cái đầu lao ra từ màn sương, táp trúng cánh nó. |
@@ -64,8 +64,8 @@
 | 39 | Thẻ hiệp 4 | **(không lời, 2 s)** Thẻ "HIỆP 4 · TRO TÀN", tiếng cồng | |
 | 40 | Khịt tro | Rạng sáng, sương tan dần. Hydra trườn qua đống tro; ĐỔI NÉT từ mắt đầu giữa sang đống tro; đầu giữa cúi xuống khịt hơi thở nóng vào tro | Hydra trườn qua đống tro. Cái đầu giữa cúi xuống, khịt hơi thở nóng vào nó. |
 | 41 | Báo trước | **(không lời, 4 s)** Tro rung lên, các tàn đỏ loé sáng; các đầu Hydra giật lùi | |
-| 42 | Chiêu: Tái Sinh | ANIME, MÀN BIẾN HÌNH: tối màn, chữ "TÁI SINH" kèm triện mặt trời có cánh; tro xoáy thành cột, lộ ra quả trứng nhựa trầm · FX: khung gồng chiêu | Tái sinh! |
-| 43 | Biến hình | **(không lời, 15 s)** Nhạc riêng. Trứng nứt; cánh lửa mở ra từng lớp; mào bùng lên; MÁY SÁT ĐẤT NGƯỚC LÊN theo thân phượng hoàng vươn cao; CẬN MẮT loé sáng; ánh sáng trở lại cả cảnh · FX: hào quang, tàn lửa | |
+| 42 | Chiêu: Tái Sinh | ANIME, MÀN BIẾN HÌNH: tro xoáy thành cột, tàn đỏ chạy theo vòng xoắn mặt trời; chữ "TÁI SINH" kèm triện mặt trời có cánh; tro kết thành QUẢ TRỨNG NHỰA TRẦM (Herodotus) · FX: hào quang gồng | Tái sinh! |
+| 43 | Biến hình | **(không lời, 15 s)** Nhạc riêng. Trứng nứt theo các đường tia nắng; cánh lửa mở ra từng lớp; mào bùng lên; MÁY SÁT ĐẤT NGƯỚC LÊN theo thân phượng hoàng vươn cao; đĩa mặt trời sau đầu bừng thành vầng hoàn chỉnh; CẬN MẮT loé; ánh sáng tràn trở lại cả cảnh, đất quanh in vòng tròn mặt trời cháy xém · FX: hào quang, hạt sáng | |
 | 44 | Rực hơn | Phượng hoàng đứng thẳng, lửa lớn hơn hẳn trước; các đầu Hydra lùi lại | Phượng hoàng trở lại. Và lửa của nó còn rực hơn trước. |
 | 45 | Thị uy hiệp 4 | **(không lời, 5 s)** Phượng hoàng kêu dài, cánh lửa xoè rộng; Hydra rít dồn dập, đầu bất tử gầm đáp trả | |
 | 46 | Vòng lửa | NHÌN TỪ TRÊN NHƯ BẢN ĐỒ: phượng hoàng bay vòng quanh đầm; lửa lan theo đường bay thành vòng vây khép dần quanh Hydra | Nó bay vòng quanh đầm lầy và đốt cháy cả cánh rừng, giống ngọn lửa mà Iolaus từng dùng để diệt Hydra. |
@@ -77,8 +77,8 @@
 | 51 | Thị uy hiệp 5 | **(không lời, 5 s)** TOÀN CÓ VẬT LÀM CHUẨN: phượng hoàng trên đỉnh núi, mặt trời mọc sau lưng, thung lũng và đầm lầy xa tít bên dưới; Hydra trườn lên sườn núi, năm cái đầu gầm khàn | |
 | 52 | Đòn cuối của Hydra | Hydra quấn thân quanh một mỏm đá, năm đầu cùng phóng lên táp | Hydra dồn hết sức cho đòn cuối. Năm cái đầu cùng phóng lên. |
 | 53 | Bay vào mặt trời | ĐỔI NÉT từ mắt phượng hoàng sang vầng mặt trời; nó bay thẳng lên, nhỏ dần vào trong nắng | Phượng hoàng không né. Nó bay thẳng vào mặt trời. |
-| 54 | Chiêu cuối: Thiên Hoả | ANIME: tối màn, đường tốc độ, chữ "THIÊN HOẢ" kèm triện mặt trời; gồng: màn trắng loá; tung: lao xuống như sao băng · FX: khung gồng chiêu, chữ tên chiêu | Thiên hoả! |
-| 55 | Trúng | **(không lời, 6 s)** Khung va chạm tranh in đen trắng; bốn cổ còn lại cháy; Hydra quẫy thân, đá vỡ văng · FX: khung va chạm, méo vì hơi nóng | |
+| 54 | Chiêu cuối: Thiên Hoả | ANIME. GỒNG (mặt trời): phượng hoàng bay vào vầng mặt trời, tia nắng cả cảnh uốn về phía nó, bóng mọi vật dài ra, thân hoá bóng trắng vàng; chữ "THIÊN HOẢ" kèm triện mặt trời có cánh; TUNG: lao xuống như sao băng, bọc trong MỘT PHƯỢNG HOÀNG LỬA KHỔNG LỒ to gấp nhiều lần thân thật (hồn chiêu, được chiếm cả màn) · FX: hào quang gồng, chữ tên chiêu | Thiên hoả! |
+| 55 | Trúng | **(không lời, 6 s)** Khung va chạm tranh in; nổ hình chữ thập; bốn cổ còn lại cháy; Hydra quẫy thân, đá vỡ văng; quanh chỗ trúng một vòng đất nung chảy thành thuỷ tinh · FX: khung va chạm, méo vì hơi nóng | |
 | 56 | Đầu bất tử | Chỉ còn đầu giữa ngóc lên gầm giữa khói; lửa liếm qua mà nó không hề cháy | Chỉ còn lại cái đầu bất tử. Lửa không thể giết nó. |
 | 57 | Tảng đá | Phượng hoàng đạp một tảng đá lớn trên đỉnh; tảng đá lăn xuống, đè lên đầu bất tử · FX: đá vỡ, bụi | Vì thế phượng hoàng làm đúng điều Heracles từng làm: lăn một tảng đá lớn đè lên nó. |
 | 58 | Mắt dưới khe đá | **(không lời, 5 s)** CẬN CỰC RỒI LÙI MÁY: mắt rắn vẫn sáng dưới khe đá; lùi ra thấy tảng đá, phượng hoàng đứng trên đỉnh núi trong nắng | |
