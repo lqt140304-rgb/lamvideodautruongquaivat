@@ -163,12 +163,15 @@ const warpDef = (id: string, k: number, f: number, freq: [number, number], scale
   )};
 };
 
-export type ImpactMode = 'invert' | 'silhouette' | 'punch' | 'hot';
+export type ImpactMode = 'invert' | 'silhouette' | 'punch' | 'hot' | 'print';
 // CSS for a 2-3 frame anime impact frame: invert = negative B/W; silhouette = everything ink-black on a hot white field;
-// punch = softer negative that keeps the puppets readable; hot = over-saturated high-contrast colour (lib/Impact uses punch -> hot)
+// punch = softer negative that keeps the puppets readable; hot = over-saturated high-contrast colour (lib/Impact uses punch -> hot);
+// print = ink-on-paper print frame (lib/Anime printFrame)
 export const impactCss = (mode: ImpactMode) =>
   mode === 'invert' ? 'grayscale(1) contrast(3) invert(1)' : mode === 'punch' ? 'grayscale(1) contrast(1.6) invert(1)'
-    : mode === 'hot' ? 'contrast(1.7) saturate(1.8) brightness(1.15)' : 'grayscale(1) brightness(1.9) contrast(14)';
+    : mode === 'hot' ? 'contrast(1.7) saturate(1.8) brightness(1.15)'
+    : mode === 'print' ? 'grayscale(1) brightness(2.2) contrast(4) sepia(0.5)' // vs02 woodblock print: posterised ink on warm paper
+    : 'grayscale(1) brightness(1.9) contrast(14)';
 
 export type Post = {
   chroma?: number; // 0..1 red/cyan split
