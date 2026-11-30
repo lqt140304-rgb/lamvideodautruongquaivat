@@ -94,4 +94,5 @@ Hai video: short hoạt hình "tên trộm chỉ dịch đồ đạc" (9:16, 58 
 - **Mõm bò phải nhô dài, chúc xuống**, mũi phình, vòng mũi treo từ lỗ mũi, hàm dưới bản lề há rộng. Làm sọ thành hình nêm dài; quả cầu sọ + mõm ngắn trông như hai vật rời.
 - Hạn chế còn lại: mẫu AI có cơ bắp, vảy từng chiếc và bờm lọn lớn; SVG viết bằng mã mới đạt ~60–70%. Vảy lặp, bờm đen trên nền đen, lọn bờm dạng dải gãy khúc là điểm yếu chung.
 - Giao việc cho phiên con: giao theo con/góc, nói rõ luật khớp nối và lớp, buộc xem PNG kết quả. Giới hạn 5 giờ API có thể cắt giữa chừng (2 trong 3 phiên con dừng); luôn lưu từng vòng ra file nên không mất việc.
+- **Chuẩn hình dạng rối của repo (đối chiếu 2026-12-01)**: SVG vẽ bằng mã Python bên ngoài (nét lông, `feDisplacementMap`, nhiều `feGaussianBlur`) chỉ dùng làm TỜ DUYỆT HÌNH/mẫu. Rối thật phải theo `chars/Phoenix.tsx`: file TSX, toạ độ cục bộ, mảnh phẳng có màu từ bảng màu hằng, viền riêng từng mảnh (`OLW`/`ILW`), tham số dáng (`Pose`, `kind`), `Rig` `ink="solid"`. Tờ duyệt càng dày chi tiết càng khó đổi thành rối: nên duyệt hình khối và màu trên tờ rồi dựng rối phẳng ngay, đừng đẩy chi tiết lông/vảy vào rối.
 

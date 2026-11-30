@@ -11,7 +11,7 @@ Kịch bản nguồn: `KICH-BAN-003…006-*.md`, `KICH-BAN-vs02-*.md`, `KICH-BAN
 2. Không cài npm mới. Remotion 4.0.300. Không chạy `remotion render` khi chưa duyệt.
 3. **KHÔNG thanh máu.** `SHOW_HP = false` giữ nguyên. Chỉ dùng `Scoreboard` (tỉ số hiệp) giữa các hiệp. Trong `Hit`, `dmg` đặt 0 (không còn ý nghĩa).
 4. Mỗi cảnh bọc bằng `<VShot cam={vcam(t, keys, kicks)}>`. Overlay (tỉ số, tên chiêu, chữ) nằm trong `fx` / `over`, không nằm trong Stage.
-5. Con rối luôn `ink="sketch" detail` và `wounds={woundsAt(side, shotId, t, hitT)}`, trên mọi góc nhìn.
+5. Con rối dùng `ink="solid"` (mặc định của `Rig`: viền ngoài liền, nét riêng sắc cho TỪNG mảnh như `chars/Phoenix.tsx`: `OLW` ngoài, `ILW` trong) và `wounds={woundsAt(side, shotId, t, hitT)}`, trên mọi góc nhìn. KHÔNG dùng `ink="sketch"` (chỉ còn cho vs01).
 6. Mọi đòn theo nhịp: **chuẩn bị → ra đòn → trúng → phản ứng**. Bên trúng PHẢI phản ứng (giãy, đạp, quẫy), kể cả khi chỉ thấy một phần thân. Không dùng lại một dáng tĩnh cho hai hành động khác nhau.
 7. Mọi sự kiện có nguyên nhân thấy được (đá rơi vì bị húc, tường vỡ vì bị gậy đập, vết xước vì mảnh đá văng).
 8. Tối đa 2 hiệu ứng mạnh cùng lúc; mỗi lúc một hành động chính; hiệu ứng hợp bối cảnh (§8).
@@ -114,7 +114,7 @@ public/epvs02|epvs03|ep003..ep006/{vo,sfx,sfx_raw,music}
 ---
 
 ## 3. Nhân vật (chars/)
-Chung: `ink="sketch" detail`; con rối cắt giấy có khớp; một viền mực ngoài; không dây treo; vết thương qua `wounds`. Kích thước mặc định hai-người `S = 0.42` (mỗi con khoảng 570 px). Mỗi con có điểm gốc, hướng nhìn mặc định và hộp bao ghi ở dưới để người dựng đặt vị trí và `Cull`.
+Chung: `ink="solid"`; con rối cắt giấy có khớp (mẫu cấu trúc: `chars/Phoenix.tsx`: toạ độ cục bộ, `Pose` + `kind`, hằng `OLW`/`ILW`, mảng `parts` vẽ từ sau ra trước đưa vào `Rig`); một viền mực ngoài từ filter `#silhouette`; không dây treo; vết thương qua `wounds`. Kích thước mặc định hai-người `S = 0.42` (mỗi con khoảng 570 px). Mỗi con có điểm gốc, hướng nhìn mặc định và hộp bao ghi ở dưới để người dựng đặt vị trí và `Cull`.
 
 ### 3.1 `Hydra` (chars/Hydra.tsx)
 - Thân thấp, rộng, vảy ô liu, bốn chân ngắn bám bùn, đuôi rắn; **cổ và đầu là phần chính**.
@@ -316,7 +316,7 @@ Dùng `lib/Shots.ts` và `vcam`; cảnh đánh ưu tiên **một máy chạy dà
 - Trong Remotion: tham số `aimAt: [x, y]` cho nhân vật; góc đầu `headAngle = atan2(...)` và tia phun dùng cùng góc đó (`fx.fire`/`fx.jet` lấy `eastPoint/hydraPoint(pose, 'mouth')` cộng hướng đầu).
 
 ## 14. Hiệu năng và kiểm tra
-- `#sketch`: 1 octave noise, không re-trace (đã làm ở vs01); dùng lại.
+- Không dùng `#sketch` / `feDisplacementMap` cho viền rối (bị chê mờ, đứt; làm Studio chậm). Làm chất tay bằng nét nhấn vẽ sẵn trong hình và ít cụm vân. Không nét rung kiểu vẽ lại (boil).
 - Chỉ mount hiệu ứng nặng khi đang bật (`k > 0`); `Afterimage`, `ZoomBlur`, `MotionSmear` chỉ trong vài khung.
 - `npx tsc -p .` sạch; stills: `./stills.sh out/x.png EVS02S{n}:{khung}` và `EVS03S{n}:{khung}`; xem PNG 1920×1080 (contact sheet 640×360 chỉ bắt lỗi thô).
 - So pixel #001, #002, vs01 sau mỗi lần sửa file dùng chung.
