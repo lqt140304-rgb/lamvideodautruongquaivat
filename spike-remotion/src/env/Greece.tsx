@@ -195,22 +195,24 @@ const Larissa = React.memo<{x: number; base: number; s: number}>(({x, base, s}) 
   const L = ARGOS;
   return (
     <g transform={`translate(${x} ${base}) scale(${s})`} strokeLinejoin="round">
-      <path d="M-520,0 C-420,-60 -300,-200 -200,-330 C-150,-390 -90,-410 -30,-412 C40,-414 110,-390 170,-330 C260,-230 380,-80 520,0 Z" fill="#8a7458" stroke={INK} strokeWidth={4} />
+      <path d="M-520,0 C-420,-60 -300,-200 -230,-330 C-210,-370 -190,-392 -170,-398 L170,-398 C200,-390 220,-360 240,-320 C300,-220 400,-80 520,0 Z" fill="#8a7458" stroke={INK} strokeWidth={4} />
       {/* lit flank (light from the right), half-tone band, dark flank */}
-      <path d="M-30,-412 C40,-414 110,-390 170,-330 C260,-230 380,-80 520,0 L120,0 C110,-120 60,-280 -30,-412 Z" fill="#c8ae80" />
-      <path d="M-30,-412 C60,-280 110,-120 120,0 L40,0 C30,-140 10,-280 -30,-412 Z" fill="#a8906a" />
-      <path d="M-520,0 C-420,-60 -300,-200 -200,-330 C-150,-390 -90,-410 -30,-412 C-80,-300 -120,-160 -140,0 Z" fill="#6a5644" />
+      <path d="M60,-398 L170,-398 C200,-390 220,-360 240,-320 C300,-220 400,-80 520,0 L120,0 C110,-120 90,-280 60,-398 Z" fill="#c8ae80" />
+      <path d="M60,-398 C90,-280 110,-120 120,0 L40,0 C30,-140 30,-280 0,-398 Z" fill="#a8906a" />
+      <path d="M-520,0 C-420,-60 -300,-200 -230,-330 C-210,-370 -190,-392 -170,-398 L-60,-398 C-90,-300 -120,-160 -140,0 Z" fill="#6a5644" />
       {/* rock terraces + gullies */}
       {[[-260, -250, 160], [-100, -170, 220], [150, -230, 170], [260, -120, 200], [-360, -110, 200]].map(([gx, gy, w], i) => <path key={i} d={`M${gx},${gy} l${w},${12 + i * 3}`} stroke={i > 1 && i < 4 ? '#e8d4a8' : '#4a3a2e'} strokeWidth={5} />)}
       {[-180, -60, 60, 200].map((gx, i) => <path key={`g${i}`} d={`M${gx},${-300 + Math.abs(gx) * 0.4} q${12 - i * 8},120 ${-10 + i * 6},${250 - Math.abs(gx) * 0.3}`} stroke="#4a3a2e" strokeWidth={4} fill="none" />)}
       {/* olive scrub on the slopes */}
       {[[-330, -150], [-250, -60], [280, -90], [380, -40], [-120, -40], [180, -40]].map(([tx, ty], i) => <OliveTree key={i} x={tx} y={ty} s={0.32} L={L} />)}
       {/* crown: cyclopean wall ring + tower */}
-      <path d="M-150,-392 L-140,-470 L140,-470 L160,-386 C60,-414 -60,-414 -150,-392 Z" fill="#b89c74" stroke={INK} strokeWidth={4} />
-      <path d="M30,-470 L140,-470 L160,-386 C110,-400 70,-406 40,-408 Z" fill="#dcc496" />
-      {Array.from({length: 7}, (_, i) => <path key={i} d={`M${-130 + i * 42},-470 l${8 + (i % 3) * 6},${34 + (i % 2) * 24}`} stroke={INK} strokeWidth={2.5} />)}
-      <path d="M-144,-432 L150,-428" stroke={INK} strokeWidth={2.5} />
-      <rect x={-70} y={-570} width={110} height={100} fill="#a8906a" stroke={INK} strokeWidth={4} />
+      {/* ring wall standing on the crown (its foot buried a little in the hill), with contact shadow */}
+      <path d="M-176,-396 L176,-396 L168,-388 L-168,-388 Z" fill="#3a2e24" opacity={0.6} />
+      <path d="M-160,-394 L-152,-470 L150,-470 L162,-394 Z" fill="#b89c74" stroke={INK} strokeWidth={4} />
+      <path d="M30,-470 L150,-470 L162,-394 L40,-394 Z" fill="#dcc496" />
+      {Array.from({length: 7}, (_, i) => <path key={i} d={`M${-136 + i * 42},-470 l${8 + (i % 3) * 6},${32 + (i % 2) * 22}`} stroke={INK} strokeWidth={2.5} />)}
+      <path d="M-156,-432 L156,-430" stroke={INK} strokeWidth={2.5} />
+      <rect x={-70} y={-572} width={110} height={104} fill="#a8906a" stroke={INK} strokeWidth={4} />
       <rect x={-10} y={-570} width={50} height={100} fill="#dcc496" />
       {Array.from({length: 4}, (_, i) => <rect key={i} x={-70 + i * 30} y={-590} width={18} height={22} fill="#a8906a" stroke={INK} strokeWidth={3} />)}
     </g>
@@ -224,7 +226,9 @@ const Heraion = React.memo<{x: number; base: number; s: number}>(({x, base, s}) 
     <g transform={`translate(${x} ${base}) scale(${s})`} strokeLinejoin="round">
       <defs><linearGradient id={id} x1="0" x2="1"><stop offset="0" stopColor="#8a7a68" /><stop offset="0.12" stopColor="#a8987e" /><stop offset="0.55" stopColor="#e8dcc0" /><stop offset="0.75" stopColor="#fff4dc" /><stop offset="1" stopColor="#c8b898" /></linearGradient></defs>
       {/* terrace: top face + lit front + dark side, then the hill it sits on */}
-      <path d="M-560,60 C-420,-20 420,-20 600,60 L600,200 L-560,200 Z" fill="#a89060" stroke={INK} strokeWidth={4} />
+      <path d="M-640,150 C-560,40 -480,30 -450,30 L480,30 C520,30 600,50 680,150 L680,260 L-640,260 Z" fill="#9a8456" stroke={INK} strokeWidth={4} />
+      <path d="M200,30 L480,30 C520,30 600,50 680,150 L680,260 L300,260 C280,180 250,90 200,30 Z" fill="#c4a868" />
+      <path d="M-450,34 L480,34 L470,44 L-440,44 Z" fill="#3a2e24" opacity={0.5} />
       {[0, 1, 2].map((i) => (
         <g key={i}>
           <path d={`M${-420 + i * 30},${-i * 34} L${420 - i * 30},${-i * 34} L${450 - i * 30},${-i * 34 + 10} L${450 - i * 30},${-i * 34 + 34} L${-420 + i * 30},${-i * 34 + 34} Z`} fill="#d8c8a4" stroke={INK} strokeWidth={3} />
@@ -234,45 +238,46 @@ const Heraion = React.memo<{x: number; base: number; s: number}>(({x, base, s}) 
       ))}
       {/* columns (two fallen gaps: a ruin) */}
       {Array.from({length: cols}, (_, i) => {
-        if (i === 2) return <path key={i} d="M-160,-102 l60,-30 l18,8 l-58,32 Z" fill="#c8b898" stroke={INK} strokeWidth={3} />;
+        if (i === 2) return <g key={i}><ellipse cx={-130} cy={-66} rx={90} ry={6} fill="#4a3a50" opacity={0.4} /><rect x={-210} y={-126} width={150} height={58} rx={6} fill={`url(#${id})`} stroke={INK} strokeWidth={3} transform="rotate(3 -135 -68)" /><ellipse cx={-62} cy={-97} rx={10} ry={29} fill="#e8dcc0" stroke={INK} strokeWidth={3} transform="rotate(3 -135 -68)" /></g>;
         const cx = -330 + i * 110, h = i === 5 ? 210 : 360;
         return (
           <g key={i}>
-            <rect x={cx - 30} y={-102 - h} width={60} height={h} fill={`url(#${id})`} stroke={INK} strokeWidth={3} />
-            {[-14, 0, 14].map((fx) => <line key={fx} x1={cx + fx} y1={-100 - h} x2={cx + fx} y2={-104} stroke="#8a7a68" strokeWidth={1.5} opacity={0.6} />)}
-            {h > 300 && <><rect x={cx - 42} y={-102 - h - 22} width={84} height={22} fill="#d8c8a4" stroke={INK} strokeWidth={3} /><rect x={cx + 10} y={-102 - h - 22} width={32} height={22} fill="#fff0d0" /></>}
+            <rect x={cx - 30} y={-68 - h} width={60} height={h} fill={`url(#${id})`} stroke={INK} strokeWidth={3} />
+            {[-14, 0, 14].map((fx) => <line key={fx} x1={cx + fx} y1={-66 - h} x2={cx + fx} y2={-70} stroke="#8a7a68" strokeWidth={1.5} opacity={0.6} />)}
+            {h > 300 && <><rect x={cx - 42} y={-68 - h - 22} width={84} height={22} fill="#d8c8a4" stroke={INK} strokeWidth={3} /><rect x={cx + 10} y={-68 - h - 22} width={32} height={22} fill="#fff0d0" /></>}
           </g>
         );
       })}
       {/* surviving architrave over the left columns, with its dark underside */}
-      <path d="M-372,-484 L-130,-484 L-130,-452 L-372,-452 Z" fill="#d8c8a4" stroke={INK} strokeWidth={3} />
-      <path d="M-372,-458 L-130,-458 L-130,-452 L-372,-452 Z" fill="#6a5a48" />
-      <path d="M-250,-484 L-130,-484 L-130,-452 L-250,-452 Z" fill="#fff0d0" opacity={0.6} />
+      <path d="M-372,-450 L-130,-450 L-130,-418 L-372,-418 Z" fill="#d8c8a4" stroke={INK} strokeWidth={3} />
+      <path d="M-372,-424 L-130,-424 L-130,-418 L-372,-418 Z" fill="#6a5a48" />
+      <path d="M-250,-450 L-130,-450 L-130,-418 L-250,-418 Z" fill="#fff0d0" opacity={0.6} />
       {/* cast shadows of the columns falling left across the stylobate */}
-      {Array.from({length: cols}, (_, i) => i !== 2 && <path key={`s${i}`} d={`M${-330 + i * 110 - 30},-102 l-70,0 l-10,8 l80,0 Z`} fill="#4a3a50" opacity={0.35} />)}
+      {Array.from({length: cols}, (_, i) => i !== 2 && <path key={`s${i}`} d={`M${-330 + i * 110 - 30},-68 l-70,0 l-10,8 l80,0 Z`} fill="#4a3a50" opacity={0.35} />)}
     </g>
   );
 });
 
-// cyclopean field wall: polygonal blocks shrinking toward the vanishing point, lit tops, dark faces, contact shadow
-const CycWall = React.memo<{from: [number, number]; to: [number, number]; h0: number; seed: number}>(({from, to, h0, seed}) => {
-  const n = 18;
+// cyclopean field wall along a curve (from = near end, ctl = bend, to = far end): polygonal blocks shrinking with distance,
+// lit tops, dark faces, contact shadow, a squared end block where it stops
+const CycWall = React.memo<{from: [number, number]; ctl: [number, number]; to: [number, number]; h0: number; h1: number; seed: number}>(({from, ctl, to, h0, h1, seed}) => {
+  const n = 14, at = (u: number): [number, number] => [(1 - u) ** 2 * from[0] + 2 * (1 - u) * u * ctl[0] + u * u * to[0], (1 - u) ** 2 * from[1] + 2 * (1 - u) * u * ctl[1] + u * u * to[1]];
   return (
     <g strokeLinejoin="round">
       {Array.from({length: n}, (_, i) => {
-        const u0 = Math.pow(i / n, 1.5), u1 = Math.pow((i + 1) / n, 1.5);
-        const [xa, ya] = [lerp(from[0], to[0], u0), lerp(from[1], to[1], u0)], [xb, yb] = [lerp(from[0], to[0], u1), lerp(from[1], to[1], u1)];
-        const ha = h0 * (1 - u0 * 0.94), hb = h0 * (1 - u1 * 0.94), j = (k: number) => (rnd(seed + i * 5 + k) - 0.5) * ha * 0.25;
+        const u0 = i / n, u1 = (i + 1) / n, [xa, ya] = at(u0), [xb, yb] = at(u1);
+        const ha = lerp(h0, h1, u0), hb = lerp(h0, h1, u1), j = (k: number) => (rnd(seed + i * 5 + k) - 0.5) * ha * 0.22, w = (1 - u0) * 0.7 + 0.3;
         const top = `M${xa},${ya - ha + j(1)} L${lerp(xa, xb, 0.5)},${lerp(ya - ha, yb - hb, 0.5) - ha * 0.1 + j(2)} L${xb},${yb - hb + j(3)}`;
         return (
           <g key={i}>
-            <path d={`M${xa},${ya + 4} L${xb},${yb + 4} L${xb - ha * 0.9},${yb + 4 + hb * 0.1} L${xa - ha * 0.9},${ya + 4 + ha * 0.1} Z`} fill="#4a3a50" opacity={0.3} />
-            <path d={`${top} L${xb},${yb} L${xa},${ya} Z`} fill={i % 2 ? '#a8946e' : '#988460'} stroke={INK} strokeWidth={Math.max(1.2, 3 * (1 - u0))} />
-            <path d={`M${lerp(xa, xb, 0.45)},${lerp(ya - ha, yb - hb, 0.45)} L${lerp(xa, xb, 0.55) + j(4)},${lerp(ya, yb, 0.55)}`} stroke={INK} strokeWidth={Math.max(1, 2.4 * (1 - u0))} />
-            <path d={`${top}`} stroke="#fff0c8" strokeWidth={Math.max(1.5, 5 * (1 - u0))} fill="none" opacity={0.7} />
+            <path d={`M${xa},${ya + 3} L${xb},${yb + 3} L${xb - hb * 0.9},${yb + 3 + hb * 0.12} L${xa - ha * 0.9},${ya + 3 + ha * 0.12} Z`} fill="#4a3a50" opacity={0.3} />
+            <path d={`${top} L${xb},${yb} L${xa},${ya} Z`} fill={i % 2 ? '#a8946e' : '#988460'} stroke={INK} strokeWidth={3 * w} />
+            <path d={`M${lerp(xa, xb, 0.45)},${lerp(ya - ha, yb - hb, 0.45)} L${lerp(xa, xb, 0.55) + j(4)},${lerp(ya, yb, 0.55)}`} stroke={INK} strokeWidth={2.4 * w} />
+            <path d={top} stroke="#fff0c8" strokeWidth={5 * w} fill="none" opacity={0.7} />
           </g>
         );
       })}
+      {(() => { const [x, y] = to; return <g><path d={`M${x},${y - h1 - 6} L${x + h1 * 0.5},${y - h1 - 2} L${x + h1 * 0.5},${y + 2} L${x},${y} Z`} fill="#6a5a44" stroke={INK} strokeWidth={2} /><path d={`M${x - 4},${y - h1 - 6} L${x + h1 * 0.5},${y - h1 - 2}`} stroke="#fff0c8" strokeWidth={3} /></g>; })()}
     </g>
   );
 });
@@ -337,7 +342,7 @@ export const PlainsBack: React.FC<{f: number; cam?: Cam; burn?: number; herd?: n
       {/* 4 mid-near: cyclopean field wall to the vanishing point, the herd beside it */}
       <Plane z={-330} haze={{color: ARGOS.ambient, k: 0.06}}>
         <Ground3D y0={AH + 40} seed={33} n={14} tones={['#a88438', '#d4b46a', '#9a8a48', '#c89a44']} base="#bc9a4a" track />
-        <CycWall from={[-200, 900]} to={[AVP - 60, AH + 2]} h0={120} seed={3} />
+        <CycWall from={[-260, 980]} ctl={[260, 760]} to={[700, 752]} h0={120} h1={48} seed={3} />
         {Array.from({length: 8}, (_, i) => { const x = 760 + (i % 4) * 110 + rnd(i) * 50 - herd * 1600 * (0.8 + rnd(i + 4) * 0.4), y = 744 + (i >> 2) * 26;
           return inVis(v(-330), x, 80) && <g key={i}><ellipse cx={x - 30} cy={y + 2} rx={50} ry={6} fill="#2a2018" opacity={0.45} /><Cow x={x} y={y} s={0.62} flip={herd > 0} f={f} run={herd > 0 ? 1 : 0} /></g>; })}
         {[[2050, 770], [2230, 800]].map(([x, y], i) => inVis(v(-330), x, 160) && <OliveTree key={i} x={x} y={y} s={1.0} L={ARGOS} />)}
