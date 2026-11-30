@@ -1,0 +1,136 @@
+# Cẩm nang hình ảnh SVG · Hồ sơ sinh vật & Đấu trường Quái vật
+
+Tổng hợp ngày 01-12-2026. Dùng để chọn góc máy, dựng cảnh và duyệt hình trong Remotion cho Short 9:16, trận đấu 16:9 và đoạn kể truyền thuyết.
+
+**Ưu tiên theo thứ tự:** nền có phối cảnh và bóng tiếp xúc → diễn xuất và điểm nhìn rõ → ánh sáng, tiền cảnh và hoa văn → hiệu ứng mạnh ở các nhịp quyết định.
+
+## Bài học từ nguồn tham khảo
+
+| Nguồn và mốc | Điều quan sát được | Mẫu dùng lại |
+|---|---|---|
+| Tên trộm chỉ dịch đồ đạc · 00:34.30–00:34.67 | Qua 12 frame, cửa che phần lớn khung. Khe mở dần, lộ sàn, chân rồi mặt mèo. | Máy sát đất qua khe đá, dưới cầu hoặc dưới mép cửa. Vẽ đường tụ và dùng mặt nạ để hé chủ thể từng phần. [Dải frame](ref-frames/short-consecutive.jpg) |
+| Bụi đời vườn chuối · quanh 03:32.17 | Cắt từ cậu bé nằm dưới lá sang trời giông. Màu và góc đổi cùng lúc để báo thời tiết. | Cắt từ nhân vật sang mốc môi trường, rồi quay lại để thấy phản ứng. [Dải frame](ref-frames/film-consecutive.jpg) |
+| HERO · quanh 01:22.5 và 02:12–02:14 | Chủ thể rời khung, vệt sáng còn lại vài frame, rồi cắt sang góc trên. Ở đoạn khác, máy lùi để lộ mặt đứng của vách đá và nước đổ. | Giữ đà qua cú đổi góc bằng dấu vết chuyển động. Dựng địa hình có mặt trên và mặt đứng để cú lùi tiết lộ quy mô. [Dải cú cắt](ref-frames/hero-82-consecutive.jpg) · [Dải lùi máy](ref-frames/hero-132.jpg) |
+| Spring · quanh 02:56.1 và 03:50–03:54 | Cắt từ góc nhìn lên sương sang góc cao thấy cô bé ngước lên. Vật trong tay hắt sáng cam lên ngón và mặt, đá sau lưng vẫn lạnh. | Dùng phản góc để đọc tầm vóc. Cắt gradient ánh sáng theo bộ phận nhận sáng. [Dải đảo góc](ref-frames/spring-cut-frames.jpg) · [Dải ánh sáng](ref-frames/spring-230.jpg) |
+| Llamigos · quanh 00:36.8 và 01:20–01:24 | Từ phản ứng của nhân vật cắt sát đường ray dẫn mắt tới đầu tàu. Cụm quả đỏ lặp qua các cỡ cảnh để giữ mục tiêu rõ. | Cho mắt và đầu phản ứng trước, rồi cắt sang nguyên nhân. Ghim viên ngọc, vảy hay vật chứng bằng cùng màu và đường bao. [Dải cú cắt](ref-frames/llamigos-cut.jpg) |
+| The Reward · ảnh chính thức | Vật gần rõ cạnh, rừng giữa chồng lớp, núi xa nhạt. Khoảng thoáng giữa sườn núi tạo đường nhìn. | Chia nền thành các lớp sắc độ và dành chỗ cho quỹ đạo sinh vật. [Ảnh nền](ref-frames/reward-background.jpg) |
+| The Secret of Kells · minh họa press kit | Hoa văn tập trung ở viền. Các cụm lá hé mắt, hình người ló qua mép khung. | Dùng hoa văn để dẫn mắt hoặc làm ranh giới giữa trang hồ sơ và cảnh sống. [Press kit](https://medias.unifrance.org/medias/137/14/69257/presse/brendan-and-the-secret-of-kells-presskit-french.pdf) |
+| TED-Ed · Hydra, phụ đề 01:53–02:12 | Lời đọc đi qua nhận diện, quy luật tái sinh và điều kiện ngăn tái sinh. | Dùng cùng một góc để cho thấy trạng thái trước, sau và ngoại lệ. [Video TED-Ed](https://www.youtube.com/watch?v=nIIjhAuC76g) |
+
+Năm nguồn đầu đã được xem bằng ảnh mẫu và dải frame chọn lọc. The Reward và Kells hỗ trợ phân tích ảnh tĩnh. TED-Ed hỗ trợ phân tích mạch lời. Video [Every Mythical Creature Explained](https://www.youtube.com/watch?v=E87rLKBMm_g) bổ sung ví dụ chia chương theo loài qua mục lục công khai. Chất lượng âm thanh, tỷ lệ giữ chân và hiệu năng của các mẫu SVG cần được kiểm tra riêng.
+
+## Bộ kỹ thuật ưu tiên
+
+| Mức | Kỹ thuật | Cách áp dụng trong dự án |
+|---|---|---|
+| P0 · Dễ–vừa | **Phối cảnh vẽ sẵn và bóng chân** | Vẽ gạch, đá, vách hoặc mép nước cùng hướng tụ. Vẽ mặt trên, mặt bên và bóng tiếp xúc. Dùng `Stage`, `Plane` và `Depth` để bổ sung các lớp chuyển động. |
+| P0 · Dễ | **Sắc độ phân lớp** | Để hậu cảnh ít tương phản, giữ vùng nhận diện sinh vật rõ hơn. Dùng khung tối ở mép và chừa khoảng nghỉ quanh mắt, điểm trúng và phụ đề. |
+| P0 · Dễ–vừa | **Toàn → trung → cận hậu quả** | Toàn xác lập tỷ lệ và phương hướng, trung giữ đủ thân để đọc động tác, cận cho thấy phản ứng. Trở về toàn khi thế trận đổi. Tận dụng `Shots`, chuẩn bị bố cục riêng cho khung dọc. |
+| P0 · Vừa | **Chuẩn bị → hành động → theo đà → hồi thế** | Dùng `Moves` cho động tác riêng theo loài. Gắn phản ứng, `Impact`, âm thanh và thương tích vào cùng mốc chạm. Dùng `Wounds` để giữ vết nứt, cháy và rách qua các góc, theo quy ước không máu. |
+| P1 · Dễ–vừa | **Hé lộ và đổi góc** | Lá, cột, cánh hoặc mây làm lớp che gần. Dùng `clipPath` cho biên cứng và `mask` cho sương. Đổi sang dáng SVG riêng ở góc nhìn trên, dưới hoặc sau lưng. |
+| P1 · Dễ | **Nguồn sáng cục bộ và đổi nét** | Cắt gradient theo tay, mặt hoặc vảy. Dùng `Focus` để đưa mắt từ nhân vật sang vật chứng. Đổi tông môi trường khi tình thế đã thay đổi. |
+| P1 · Vừa | **Hoa văn kể chuyện** | Dùng `Ornament` làm viền, phù điêu và đường dẫn mắt. Cắt từ vòng khắc sang miệng xoáy hoặc cho sinh vật bước qua mép tranh bằng thứ tự lớp. |
+| P2 · Vừa | **Khựng, rung và vệt động** | Dùng `Impact` và `CamFx` ở nhịp chính. Thử khựng 2–3 frame rồi chỉnh theo chuyển động thực tế. Dùng `Cull` với biên đủ cho rung, mờ và bóng. |
+
+Góc thấp hợp để đọc trọng lượng. Góc ngang giữ máy hợp để đọc đòn, né và chân trụ. Góc qua vai hoặc qua sừng nối ánh nhìn với mục tiêu. Góc trên hợp để giải thích đường bay, vòng vây và vùng tác động.
+
+## Cách dùng theo định dạng
+
+- **Short 9:16.** Mở bằng một đặc điểm dễ nhìn, lùi hoặc quét dọc để định vị sinh vật, rồi giữ khung lúc giải thích quy luật. Ví dụ Hydra dùng cùng vùng cổ qua ba trạng thái một đầu, mất đầu, hai đầu mới. Xem tắt tiếng ở cỡ điện thoại để thử độ rõ.
+- **Đấu trường 16:9.** Mỗi hiệp mở toàn để định vị hai bên và địa hình. Dùng chuỗi nhìn, thấy mục tiêu, hành động, thấy hậu quả. Giữ vật mốc trong các góc đổi nhanh và đọc rõ thương tích từ cảnh sau.
+- **Truyền thuyết.** Cho bản đồ, vân khắc và kiến trúc dẫn từ nơi này sang nơi khác. Dùng máy chậm hoặc giữ khung theo lời. Đổi màu theo sự kiện, như từ an toàn sang giông bão, đồng thời giữ một mốc địa hình để nối cảnh.
+
+## Ba bài thử Studio trước khi dùng rộng
+
+1. **Sinh vật bước ra khỏi sương.** Mắt ló qua tiền cảnh, đảo góc sang vật làm chuẩn, rồi lùi toàn. So cùng chuyển động máy trên nền hiện có và nền bổ sung mặt sàn phối cảnh cùng bóng chân.
+2. **Năng lực làm đổi ánh sáng.** Giữ một góc trung. So quầng sáng đơn thuần với quầng cộng ánh sáng cắt theo mặt, vảy hoặc móng. Kiểm tra có nhìn ra nguồn phát và hướng sáng ở cỡ điện thoại.
+3. **Một đòn để lại dấu vết.** Cho thấy chuẩn bị, tiếp xúc và phản ứng. So bản cơ sở với bản thêm một FX chính. So frame tiếp xúc với tiếng động và frame vết thương xuất hiện, sau đó đổi góc để kiểm tra vết thương giữ đúng vị trí.
+
+## Tiêu chí duyệt cảnh
+
+- **Đọc hình.** Ở frame đầu, giữa và cuối, thấy rõ chủ thể, hướng nhìn, điểm hành động và vùng phụ đề. Nhân vật có mốc kích thước và trọng lượng.
+- **Đọc chuyển động.** Khi phát tốc độ thật, thấy được chuẩn bị, tiếp xúc, phản ứng và thay đổi thế trận. Khi soi từng frame, vị trí VFX trùng với nguồn hoặc điểm trúng.
+- **Khớp lời và âm thanh.** Chi tiết xuất hiện đúng câu nhắc đến nó. Tiếng đòn ăn với hình, kể cả khi có khựng hình.
+- **Giữ liên tục.** Đạo cụ, hướng sáng, bên bị trúng và vết thương qua góc mới vẫn đúng. Hai bố cục dọc và ngang đều giữ được phần hành động quan trọng.
+- **Kiểm tra hiệu năng.** Tua tới cùng frame từ hai vị trí khác nhau để kiểm tra tính ổn định. So thời gian chụp cùng một frame nặng giữa hai bản. Xem mép khung khi camera rung hoặc blur để kiểm tra vật thể không biến mất sớm.
+
+## Tài liệu chi tiết
+
+- [Phân tích khung hình và nguồn tham khảo](PHAN-TICH-KHUNG-HINH-THAM-KHAO.md)
+- [Danh mục góc máy và hiệu ứng SVG](GOC-MAY-VA-HIEU-UNG-SVG.md)
+- [Nghiên cứu kỹ thuật và tiêu chí kiểm chứng](NGHIEN-CUU-KY-THUAT-HINH-ANH-SVG.md)
+- [Pixar về bố cục và camera](https://sciencebehindpixar.org/pipeline/sets-and-cameras) · [SVG clip và mask](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Clipping_and_masking) · [Animation theo frame trong Remotion](https://www.remotion.dev/docs/troubleshooting/css-animations)
+
+## Phân tích từ chi tiết nhỏ nhất đến toàn tập
+
+Các mốc thời gian bên dưới dẫn về ví dụ đã xem. Các cách triển khai và số frame thử là đề xuất cho dự án ở 30 fps. Độ rõ cần được xác nhận bằng bản phát trong Studio.
+
+### 1. Một nét, một cạnh và một mảng màu
+
+| Quan sát | Quyết định dựng | Kiểm tra |
+|---|---|---|
+| Một nét đứt ở viền làm hình có chất mực. Nếu mọi mép đều tối và đậm như nhau, mắt đọc hoa văn ngang hàng với hình dáng. | Giữ một viền ngoài nhận diện rối. Cho nét vảy, gân cánh và chạm khắc mảnh hoặc nhạt hơn. Dồn nét hạt, xước và nét đứt vào vùng cận. | Thu nhỏ như trên điện thoại. Nếu mặt mất trước khi hoa văn mất, hạ tương phản họa tiết hoặc tăng khác biệt giữa mặt và nền. |
+| Cạnh mềm và cạnh rõ có thể phân lớp ngay cả trong ảnh tĩnh. Ảnh nền The Reward cho thấy đá gần sắc hơn núi xa. | Cho vật gần có cạnh rõ ở phần lọt vào tiêu điểm. Nền xa ít chi tiết, nhạt theo sương. Dùng mảng màu và độ tương phản trước khi thêm blur. | Chuyển still sang xám trong bước duyệt. Ba lớp còn phân biệt được bằng sắc độ thì hiệu quả ít phụ thuộc vào màu. |
+| Ánh sáng có hướng làm khối dễ đọc. Trong Spring 03:50–03:54, nguồn cam sáng lên ở phía tay và mặt gần vật. | Dùng quầng nhỏ cho ánh phát ra và gradient có mặt nạ cho ánh rơi lên bề mặt. Nếu vật chuyển vị trí, điểm sáng trên rối phải đổi theo. | So frame trước và sau khi kích hoạt. Chỉ đúng nguồn phát, phía nhận sáng và phần vẫn khuất. |
+
+### 2. Mắt, đầu, khớp và hình dáng
+
+- **Mắt chọn mục tiêu trước.** Dời đồng tử trong vùng mắt, đổi mí theo cảm xúc, rồi xoay đầu. Dùng đoạn chim cánh cụt ở Llamigos 00:22–00:26 làm ví dụ về thứ tự mắt, đầu và thân. Với rồng, để râu hoặc bờm đuổi theo đầu một nhịp khi đổi hướng.
+- **Đọc tư thế bằng bóng.** Ở ba nhịp chuẩn bị, ra đòn và nhận đòn, thử nhìn bóng đặc. Móng, đầu, cánh hoặc đuôi chính cần tách khỏi khối thân. Với rồng phương Đông, giữ thân chữ S hoặc xoắn vòng và đầu hướng về đối thủ. Góc trước, sau, trên và dưới dùng dáng riêng, lớp rối phẳng giữ trong ±15°.
+- **Giữ khớp có sức nặng.** Bàn chân đã đặt chịu lực cần neo tại chỗ trong đoạn dồn trọng tâm. Khi đầu bật lùi, thân và đuôi nhận lực theo thứ tự dễ thấy. Nếu cả rối trượt đều như một tấm hình, chỉnh chân trụ và độ trễ trước khi tăng rung.
+- **Chi tiết thay cho lời.** Cận cực mắt dùng khi nhân vật vừa nhận ra mục tiêu hoặc đổi quyết định. Cận móng, vảy, vật đang cầm và chân trụ có thể nói rõ phần nguyên nhân hoặc hậu quả, đồng thời giữ sự đa dạng của góc máy.
+
+### 3. Đạo cụ, thương tích và điểm tiếp xúc
+
+| Việc nhỏ | Cách làm trên SVG | Lỗi cần soi |
+|---|---|---|
+| Ghim mục tiêu qua nhiều góc | Giữ màu, đường bao và một dấu riêng của đạo cụ. Như cụm quả đỏ ở Llamigos 01:20–01:24, cho vật trở lại đúng lúc ánh mắt hoặc động tác nhắm đến nó. | Cận đạo cụ có khoảng cách hoặc hướng rơi mâu thuẫn với góc toàn. |
+| Gắn đòn vào đúng chỗ | Lấy tọa độ từ khớp ở tư thế hiện tại rồi đổi sang hệ tọa độ lớp chứa hiệu ứng. Dùng cùng mốc từ động tác cho tiếp xúc, phản ứng và tiếng. | Nhân vật đã giật lùi khi móng còn cách xa. Vệt va bật giữa màn thay vì ở chỗ chạm. |
+| Vẽ vết thương có liên tục | Gắn vết cào, vảy mất, cháy xém hoặc màng cánh rách vào bộ phận của rối. Dùng trạng thái tích lũy qua cảnh, giữ đúng bên cơ thể sau khi lật góc. | Vết đổi bên, biến mất, xuất hiện sớm hoặc nổi trên nền khi rối chuyển động. |
+| Kể một vật rơi có nguyên nhân | Cho tay mất thế giữ sau cú trúng. Để vật rời tay theo đà, nhìn rõ ít nhất một nhịp rơi rồi cho nhân vật phản ứng. | Cắt thẳng từ đang cầm sang vật đã rơi khiến người xem thiếu mắt xích. |
+
+### 4. Một khung hình hoàn chỉnh
+
+1. **Đặt đường tụ và mặt địa hình.** Vẽ đường sàn, mép nước, mặt trên và mặt bên theo góc đó. Chốt bóng tiếp xúc để chân hoặc bụng có trọng lượng ngay trên still.
+2. **Chọn điểm nhìn chính và điểm phụ.** Ví dụ thấy mắt trước rồi mới thấy móng đang giữ ngọc. Dùng hướng nhìn, cạnh sáng và khoảng trống để chuyển chú ý. Hoa văn phía Tây dùng knotwork hoặc rune, phía Đông dùng vân mây, sóng, hồi văn hoặc trống đồng. Bố trí hoa văn trên khung và mặt kiến trúc, chừa vùng thao tác và chữ. Công trình phía Đông tránh dáng torii Nhật.
+3. **Phân tiền, trung và hậu cảnh.** Tiền cảnh làm mốc gần máy hoặc che một phần. Trung cảnh dành cho thao tác. Hậu cảnh giải thích nơi chốn và tỷ lệ. Để vật chuẩn như chim, cột hoặc thuyền dễ nhận ra. Khi phản góc trong Spring, dáng cô bé giúp đọc quy mô trước khi có toàn cảnh.
+4. **Duyệt từng tỷ lệ riêng.** Với 9:16, tận dụng độ cao và giữ vùng hành động trên y≈1450. Với 16:9, dùng chiều ngang để đọc khoảng cách hai đấu thủ, giữ phần thao tác trên y≈900. Các mốc này theo khổ 1080×1920 và 1920×1080 của dự án.
+
+### 5. Một cú máy
+
+| Cú máy | Điểm bắt đầu và kết thúc | Kỹ thuật và chỗ dễ hỏng |
+|---|---|---|
+| Tiến nhẹ | Từ thấy cả vùng thao tác tới đọc được một biểu cảm hoặc vật. | Đặt đích máy trên chi tiết, chọn một nhịp giảm tốc khi đến. Kiểm tra đầu, tay và phụ đề ở khung cuối. |
+| Lùi mở quy mô | Từ nhân vật hoặc đạo cụ tới nhìn được mốc địa hình lớn. | Vẽ đủ bề mặt sẽ lộ. HERO 02:12–02:14 dùng gốc cây làm mốc khi lộ mặt đá và dải nước. Nếu khung lùi mà chỉ thêm nền trống, cần bổ sung thông tin vào bố cục. |
+| Bám ngang | Từ trước khi vật tăng tốc tới điểm dừng hoặc đổi hướng. | Giữ khoảng nhìn phía trước chủ thể, cho tiền cảnh chạy nhanh hơn hậu cảnh. Khi cần đọc va chạm, giữ điểm tiếp xúc đủ ổn định. |
+| Hé qua vật che | Từ khoảng mở nhỏ tới lộ được dấu hiệu rồi lộ dáng. | Dùng mask mềm cho sương hoặc clip cứng cho khe cửa. Dải 00:34 của phim Tên trộm cho thấy giá trị của thứ tự chân rồi mặt. |
+| Giữ máy | Từ trước lúc hành động chính tới khi phản ứng đã đọc được. | Giữ một đường chân trời hoặc vật mốc. Cho mắt, môi trường và chuyển trọng tâm hoạt động trong khung. Hợp với cảnh giải thích, gầm thị uy và thủ thế. |
+
+### 6. Một cú cắt và một pha hành động
+
+- **Cắt từ phản ứng sang nguyên nhân.** Dải Llamigos quanh 00:36.8 có chín frame cận chuyển động của đầu và thân, rồi ba frame đầu của góc đường ray. Mấu chốt là hướng chú ý và phối cảnh của góc mới. Có thể dùng cho mắt nhìn → viên ngọc, hoặc gầm ngắt → thấy đối thủ đã vào tầm.
+- **Cắt qua dấu vết.** Dải HERO quanh 01:22.5 giữ mây và vệt sáng vài frame sau khi chân rời khung rồi đổi góc. Làm bằng hai bản vẽ và một lớp bụi, mây hoặc vệt bay. So frame cuối và frame đầu để tránh đảo hướng vô cớ.
+- **Cắt bằng thay đổi thời tiết.** Bụi đời vườn chuối đổi từ thân nằm dưới lá sang toàn trời giông. Giữ vật mốc hoặc màu chủ đạo trước khi quay về nhân vật. Cú cắt có nhiệm vụ báo một thay đổi lớn cho cảnh.
+- **Dựng pha đòn theo thứ tự.** Xác lập cự ly → dịch trọng tâm để chuẩn bị → tung đòn → chạm → đối phương giãy, đạp hoặc quẫy → lộ hậu quả → ổn định hoặc đổi thế. Thử phát bản chỉ có rối và camera. Khi chuỗi đã rõ, thêm tối đa hai FX mạnh đồng thời. Nếu thử hit-stop, bắt đầu với 2–3 frame và kiểm tra tiếng tại mốc chạm thật.
+- **Gắn FX với môi trường.** Không trung dùng mây rách và vệt gió, đất dùng bụi hoặc đá nứt ở chân, dưới nước dùng vòng áp lực và bong bóng, bão dùng mưa, sét và hơi nước. So khung tĩnh trước, tại và sau đòn để bắt lỗi lệch tọa độ.
+
+### 7. Một phân đoạn, một hiệp và toàn tập
+
+| Cấp | Câu hỏi phải trả lời trên hình | Cách dựng |
+|---|---|---|
+| Một phân đoạn giải thích năng lực | Cái gì kích hoạt, nó làm được gì, điều kiện nào làm nó yếu đi? | Giữ bố cục qua các trạng thái trước, sau và ngoại lệ. Với Hydra, ghim cùng vùng cổ để đếm một đầu biến mất rồi hai đầu mới xuất hiện. Dành đúng nhịp lời cho mỗi thay đổi bằng mốc từ `beat(subs, i)`. |
+| Một hiệp đối đầu | Ai muốn làm gì, địa hình giúp ai, kết quả đến từ đâu? | Mở định vị, thị uy khác dáng theo loài, dẫn đến chiêu đặc biệt với nhịp gồng rõ, có phản ứng và hậu quả, rồi mới cập nhật tỉ số. Dùng bảng tỉ số giữa hiệp, giữ `SHOW_HP = false`. |
+| Một Short | Móc câu đã cho xem đặc điểm nào và cuối tập người xem nhớ gì? | Mở bằng hành động hoặc dấu hiệu đặc trưng, định vị quy mô, minh họa quy luật, cho thấy giới hạn, chốt thẻ. Tổ chức bố cục dọc ngay từ phác thảo. |
+| Một video Đấu trường | Điều gì làm trận này khác trận trước và vì sao trận đi đến kết quả đó? | Vào trận khoảng phút đầu sau màn chọn và thông tin thiết yếu. Cho mỗi hiệp một vấn đề riêng, đổi nhịp và môi trường theo diễn biến. Dành cận mắt và POV cho lần chúng thực sự cung cấp thông tin mới. Kết thúc với phán quyết có liên hệ tới diễn biến đã thấy. |
+| Một series | Tập mới có còn nhận ra cùng kênh và có góc nhìn mới về loài không? | Lặp ngôn ngữ hoa văn, vùng chữ, nhịp thị uy và cách hiển thị chứng cứ. Đổi màu theo câu chuyện, loại điểm nhìn và chuyển động đặc trưng theo từng sinh vật. |
+
+### 8. Soát từ frame tới bản preview
+
+- **Frame:** lưu still đầu, tại mốc đổi và cuối. So đường tụ, cạnh tóc hoặc râu, tâm sáng, vùng chữ, tọa độ điểm chạm và biên culling.
+- **Cú máy:** phát tốc độ thật, tắt tiếng một lượt. Ghi người xem nhìn vào đâu trước, họ có thấy điểm đổi thế và có mất mục tiêu sau cú cắt không.
+- **Cảnh có lời:** nghe lại đúng câu nói, ghi mốc giọng, mốc hình và mốc tiếng. Chỉ chỉnh ở phần bị lệch để giữ nhịp các câu liền kề.
+- **Hiệp:** xem liền từ mở đến chốt. So màu, hướng di chuyển, đạo cụ, tình trạng vết thương và lần cập nhật tỉ số.
+- **Toàn tập:** xem cả trên Studio và ở kích thước điện thoại. Ưu tiên sửa cảnh người xem không định vị được, rồi tới nhịp, nét và hiệu ứng. Khi cần so hiệu năng, so cùng frame và cấu hình, chụp thêm frame sát mép có rung hoặc blur.
+- **Thử từng biến:** A/B nền vẽ phối cảnh, ánh sáng cục bộ và pha đòn có dấu vết. Mỗi lần đổi một yếu tố. Ghi kết quả trước khi lấy làm mẫu cho cả series.
+
+Các bảng ảnh trong cẩm nang là tư liệu đối chiếu của bản làm việc địa phương. Tài liệu này ghi phương pháp và tiêu chí, các đề xuất SVG chưa được dựng thử trong lượt biên tập này.
