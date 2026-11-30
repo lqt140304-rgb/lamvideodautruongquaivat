@@ -231,3 +231,75 @@ Attack level (mean dB of the first 0.4 s): hit_heavy −8.8, hit_tail −8.1, hi
 sub_thump −12.1 vs old body_slam −24.6, claw_clash −16.5, tail_whip −13.7 (impact_boom −3.6 is a long boom, not a hit).
 Perf: Rig ink="sketch" filter now has 1-octave noise and no pencil re-trace pass (stills ~17–19% faster: S33 6.9→5.7 s,
 S48 8.8→7.1 s wall incl. Chrome start-up); #silhouette untouched, #002 pixel-identical.
+
+## Phoenix (chars/Phoenix.tsx) — vs02 cut-paper puppet
+
+```tsx
+type PhoenixKind = 'perch'|'fly'|'dive'|'strike'|'struggle'|'fall'|'rise';
+type PhoenixWounds = {singe?: number; soaked?: number; lost?: number}; // each 0..1
+type PhoenixPose = {wing: number; elbow: number; wrist: number; spread: number; neck: number;
+  head: number; beak: number; tuck: number; tail: number; crest: number};
+phoenixPose(kind: PhoenixKind, f: number, extras: Partial<PhoenixPose> = {}): PhoenixPose
+mixP(a: PhoenixPose, b: PhoenixPose, t: number): PhoenixPose  // linear blend, t = 0..1
+neckHead(p: PhoenixPose): {B: [number, number]; H: [number, number]} // neck base and head anchor
+phoenixPoint(p: PhoenixPose, at: 'beak'|'claw'|'wing'|'tail'|'chest'|'eye'): [number, number]
+<Phoenix pose f fire={1} ink="solid" detail={true} wounds={{}} halo={1} scale={1} />
+<PhoenixFront f fire={1} ink="solid" detail={true} wounds={{}} halo={1} flap={0} spread={1} tuck={0} beak={0} />
+```
+
+`PhoenixBack`, `PhoenixTop` and `PhoenixBottom` take the same props as `PhoenixFront`. Default `tuck` is 0 for front/back and 1 for top/bottom. Position and scale these four SVG views with an enclosing group. `phoenixPoint` gives local side-view coordinates before scale and placement. `PHX` exports the puppet palette.
+
+`phoenixPose` applies the named pose to a base and then applies `extras`. Wing and head angles are in degrees. Elbow and wrist are relative angles. Use `neck` from −1 (pulled back) to 1 (thrust forward) and `tuck` from −1 (talons forward) through 0 (standing) to 1 (tucked). `spread`, `beak`, `tail` and `crest` use 0..1. Low `fire` shifts the colours toward ash and soaking dims the flames.
+
+## Anime staging (lib/Anime.tsx) — vs02 special moves
+
+```tsx
+type Seal = 'sun'|'nine'|'wingsun';
+<ChargeFrame t t0 t1 color cx cy f />         // VShot fx, fades in 0.25 s and out 0.2 s after t1
+<MoveName t at name seal color y={440} />      // VShot over, 1.4 s from at
+moveNameCues(at: number): Cue[]              // power_charge at at − 1 s (0.7), title_slam at at (0.9)
+printFrame(t: number, at: number, frames = 3): Post // impact: 1, impactMode: 'print' for frames / 30 s, then {}
+<EyeFlash t at kind="phoenix" f look={1} />    // VShot over, kind = 'phoenix' | 'hydra', look = 1 | -1, lasts 0.8 s
+```
+
+`t`, `t0`, `t1` and `at` are in seconds. `cx`, `cy` and `y` are screen coordinates. `AURA` supplies `fire: '#ff8a1a'` and `poison: '#5fd04a'`. Stage the charge, title, move and hit in that order. Keep charge and print on distinct frames, within the two-strong-effect budget. Use at most one print and one eye flash per round, with at most three eye flashes per episode. See `AnimeDemo`.
+
+## Themed stat cards (lib/CardThemes.tsx) — Hydra and Phoenix
+
+```tsx
+type CardTheme = 'parchment'|'hydra'|'phoenix';
+<ThemedCard theme="hydra" name subtitle stats weapons weak note t fills
+  f={t * 30} hl={[]} weakAt={undefined} barW={260} />
+<TwoThemedCards t f={t * 30} fills={VS_STATS_LABELS.map((_, i) => 0.4 + i * 0.6)}
+  hl={[]} weakAt={undefined} cx={[520, 1400]} y={84} s={0.72} />
+```
+
+`ThemedCard` takes `CardProps` with required `theme` of `'hydra'` or `'phoenix'`. The inherited optional `stamp` has no visual effect in these themes. `MonsterCard` routes the themed variants here and uses parchment for an omitted theme or `'parchment'`. Each card is 820×1120 with a top-centre origin. `t` and `fills[i]` are seconds since appearance. Each bar fills over 0.6 s. Use `hl` triples `[rowIndex, fromSeconds, toSeconds]` and `weakAt` for the weakness highlight.
+
+`HYDRA_CARD` and `PHOENIX_CARD` are presets of type `Omit<CardProps, 't' | 'fills'>`. Their stats come from `HYDRA_STATS` = `[7, 9, 3, 8, 3, 8, 7]` and `PHOENIX_STATS` = `[5, 6, 9, 8, 6, 10, 7]` in `VS_STATS_LABELS` order. The two-card layout places Hydra on the left, Phoenix on the right and highlights each higher score once its bar fills.
+
+## Greek environments (env/Greece.tsx) — vs02 sets and effects
+
+Sets use 1920×1080 coordinates. Pass the shot's `cam` for culling. Put back layers before the action planes and front layers after them. `GREEK_GROUND_Y = 820` is the standing line at z = 0.
+
+```tsx
+<PlainsBack f cam? burn={0} herd={0} />        // Argos, scorched grass and stampede intensity 0..1
+<PlainsFront f cam? />
+<SwampBack f cam? night={0} fog={0} />        // Lerna, dusk to night and mist 0..1
+<SwampFront f cam? night={0} />
+<SwampSurface f ripples={[]} bubbles={[]} reflect? reflectY={760} />
+<ForestFireBack f cam? k />                   // fire spread 0..1
+<MountainDawnBack f cam? sun={1} />           // sunrise progress 0..1
+<Wash x y rx ry c k={0.22} seed={0} />        // seeded wash centred at x, y
+<LongShadow x y w lx len={520} k={0.35} />    // casts away from light at lx in plane coordinates
+<OliveTree x y s={1} c="#7a8a5a" burnt={0} L={ARGOS} />
+<Rock x y L s={1} c="#9a8a78" seed={0} />
+<SteamColumn x y f age />                    // age in seconds
+<Embers f k n={40} />                        // k controls amount
+<PoisonFog f k color="#5fd04a" y={700} />     // k is density 0..1
+lightLevel(fire: number): Post              // k = clamp(fire, 0, 1), bright = 0.18 + 0.82*k, gray = 0.5*(1-k)
+```
+
+Place `SwampSurface` on the action plane. Pass ripples as `[x, y, ageSeconds]` and bubbles as `[x, y, seed]`. Supply the puppet SVG as `reflect` and the surface flips it around `reflectY`. `MOUNTAIN_SUN = [960, 330]` is the sun centre at `sun = 1`.
+
+`Light` has numeric `sx` and `sy`, plus string colours `key`, `lit`, `mid`, `dark`, `shadow` and `ambient`. `ARGOS` sets these to `1560`, `110`, `'#fff0c8'`, `'#f2d488'`, `'#c8a050'`, `'#7a6448'`, `'#4a3a50'` and `'#e8e0c8'` respectively.
