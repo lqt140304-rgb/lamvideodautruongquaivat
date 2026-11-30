@@ -1,0 +1,36 @@
+{
+ "sfx": [
+  "card_flip",
+  "children_laugh",
+  "cloud_punch",
+  "count_tick",
+  "crowd_footsteps",
+  "crowd_joy",
+  "dragon_roar_east",
+  "dragon_whoosh_by",
+  "egg_crack_light",
+  "egg_sac_glow",
+  "fire_vs_storm",
+  "leaves_whoosh",
+  "magic_glint",
+  "plead_growl",
+  "rain_on_field",
+  "ribbon_whoosh",
+  "ring_hit",
+  "roar_close",
+  "scale_glint",
+  "sea_and_wind",
+  "sea_explosion",
+  "silk_rustle",
+  "storm_wind",
+  "thunder_crack",
+  "wave_wall"
+ ],
+ "music": [
+  "m1_storm",
+  "m2_wonder",
+  "m3_power",
+  "m4_legend",
+  "m5_versus"
+ ]
+}

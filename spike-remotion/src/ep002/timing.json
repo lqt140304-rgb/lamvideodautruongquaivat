@@ -1,0 +1,292 @@
+[
+ {
+  "id": 1,
+  "audio": "vo/01.mp3",
+  "voice": 5.68,
+  "dur": 6.18,
+  "design": 6.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.379,
+    "text": "Nó không có cánh."
+   },
+   {
+    "t0": 1.379,
+    "t1": 4.159,
+    "text": "Nhưng chỉ một cái quẫy mình, mây kéo đến,"
+   },
+   {
+    "t0": 4.159,
+    "t1": 5.68,
+    "text": "biển dựng đứng thành tường nước."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "audio": "vo/02.mp3",
+  "voice": 19.04,
+  "dur": 19.54,
+  "design": 17.534,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 4.089,
+    "text": "Người xưa nói rồng mang chín phần của chín con vật."
+   },
+   {
+    "t0": 4.089,
+    "t1": 5.016,
+    "text": "Sừng hươu."
+   },
+   {
+    "t0": 5.016,
+    "t1": 6.134,
+    "text": "Đầu lạc đà."
+   },
+   {
+    "t0": 6.134,
+    "t1": 7.168,
+    "text": "Mắt quỷ."
+   },
+   {
+    "t0": 7.168,
+    "t1": 8.212,
+    "text": "Cổ rắn."
+   },
+   {
+    "t0": 8.212,
+    "t1": 11.673,
+    "text": "Bụng con thận, một loài sò khổng lồ trong truyền thuyết."
+   },
+   {
+    "t0": 11.673,
+    "t1": 12.902,
+    "text": "Vảy cá chép."
+   },
+   {
+    "t0": 12.902,
+    "t1": 14.158,
+    "text": "Móng chim ưng."
+   },
+   {
+    "t0": 14.158,
+    "t1": 15.262,
+    "text": "Bàn chân hổ."
+   },
+   {
+    "t0": 15.262,
+    "t1": 16.885,
+    "text": "Và tai bò."
+   },
+   {
+    "t0": 16.885,
+    "t1": 19.04,
+    "text": "Trên thân có đúng một trăm mười bảy chiếc vảy."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "audio": "vo/03.mp3",
+  "voice": 6.96,
+  "dur": 7.46,
+  "design": 7.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.501,
+    "text": "Rồng bay không cần cánh,"
+   },
+   {
+    "t0": 1.501,
+    "t1": 5.034,
+    "text": "nhờ một cục u nhỏ trên đỉnh đầu tên là xích mộc."
+   },
+   {
+    "t0": 5.034,
+    "t1": 6.96,
+    "text": "Mất nó, rồng không lên được trời."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "audio": "vo/04.mp3",
+  "voice": 5.52,
+  "dur": 6.02,
+  "design": 6.155,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.931,
+    "text": "Bốn biển có bốn Long Vương."
+   },
+   {
+    "t0": 1.931,
+    "t1": 5.52,
+    "text": "Hạn hán hay mưa thuận gió hoà đều nằm trong tay chúng."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "audio": "vo/05.mp3",
+  "voice": 6.4,
+  "dur": 6.9,
+  "design": 7.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.042,
+    "text": "Nhưng dưới cổ rồng có một chiếc vảy mọc ngược."
+   },
+   {
+    "t0": 3.042,
+    "t1": 5.424,
+    "text": "Ai chạm vào, rồng sẽ giết ngay."
+   },
+   {
+    "t0": 5.424,
+    "t1": 6.4,
+    "text": "Đó là nghịch lân."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "audio": "vo/06.mp3",
+  "voice": 4.16,
+  "dur": 4.66,
+  "design": 4.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.12,
+    "text": "Rồng lại sợ những thứ rất nhỏ: lá cây xoan,"
+   },
+   {
+    "t0": 3.12,
+    "t1": 4.16,
+    "text": "và sợi chỉ năm màu."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "audio": "vo/07.mp3",
+  "voice": 6.88,
+  "dur": 7.38,
+  "design": 8.638,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.638,
+    "text": "Và từng có một đứa trẻ bảy tuổi tên Na Tra khuấy biển,"
+   },
+   {
+    "t0": 3.638,
+    "t1": 5.479,
+    "text": "đánh bại cả con trai Long Vương,"
+   },
+   {
+    "t0": 5.479,
+    "t1": 6.88,
+    "text": "khiến Long Vương phải van xin."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "audio": "vo/08.mp3",
+  "voice": 5.52,
+  "dur": 6.02,
+  "design": 6.776,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.842,
+    "text": "Ở phương Đông, rồng là biểu tượng của vua."
+   },
+   {
+    "t0": 2.842,
+    "t1": 5.52,
+    "text": "Chỉ hoàng đế mới được mặc áo thêu rồng năm móng."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "audio": "vo/09.mp3",
+  "voice": 17.36,
+  "dur": 17.86,
+  "design": 20.776,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.159,
+    "text": "Người Việt còn có truyền thuyết riêng."
+   },
+   {
+    "t0": 2.159,
+    "t1": 5.443,
+    "text": "Lạc Long Quân giống rồng, lấy nàng tiên Âu Cơ."
+   },
+   {
+    "t0": 5.443,
+    "t1": 8.902,
+    "text": "Bà sinh ra một bọc trăm trứng, nở thành trăm người con."
+   },
+   {
+    "t0": 8.902,
+    "t1": 10.795,
+    "text": "Năm mươi người theo cha xuống biển,"
+   },
+   {
+    "t0": 10.795,
+    "t1": 12.726,
+    "text": "năm mươi người theo mẹ lên núi."
+   },
+   {
+    "t0": 12.726,
+    "t1": 14.771,
+    "text": "Người con cả lên làm vua Hùng."
+   },
+   {
+    "t0": 14.771,
+    "t1": 17.36,
+    "text": "Vì thế người Việt tự nhận mình là con Rồng cháu Tiên."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "audio": "vo/10.mp3",
+  "voice": 9.04,
+  "dur": 9.54,
+  "design": 10.017,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.497,
+    "text": "Hồ sơ số hai."
+   },
+   {
+    "t0": 1.497,
+    "t1": 4.977,
+    "text": "Năng lực siêu nhiên và sức tàn phá đều mười trên mười."
+   },
+   {
+    "t0": 4.977,
+    "t1": 7.316,
+    "text": "Một con phun lửa, một con gọi bão."
+   },
+   {
+    "t0": 7.316,
+    "t1": 9.04,
+    "text": "Nếu chúng gặp nhau, con nào thắng?"
+   }
+  ]
+ }
+]

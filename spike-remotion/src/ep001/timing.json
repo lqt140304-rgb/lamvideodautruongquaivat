@@ -1,0 +1,297 @@
+[
+ {
+  "id": 1,
+  "audio": "vo/01.mp3",
+  "voice": 8.0,
+  "dur": 8.5,
+  "design": 8.776,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.53,
+    "text": "Người hùng giỏi nhất Bắc Âu chưa từng"
+   },
+   {
+    "t0": 2.53,
+    "t1": 4.718,
+    "text": "dám nhìn thẳng vào con rồng này."
+   },
+   {
+    "t0": 4.718,
+    "t1": 7.521,
+    "text": "Anh chui xuống một cái hố, và nằm im chờ."
+   },
+   {
+    "t0": 7.521,
+    "t1": 8.0,
+    "text": "Vì sao?"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "audio": "vo/02.mp3",
+  "voice": 9.84,
+  "dur": 10.34,
+  "design": 10.293,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.478,
+    "text": "Muốn hiểu, phải bắt đầu từ cái tên."
+   },
+   {
+    "t0": 2.478,
+    "t1": 5.522,
+    "text": "Người Hy Lạp gọi nó là drakōn, con rắn lớn."
+   },
+   {
+    "t0": 5.522,
+    "t1": 8.566,
+    "text": "Qua nhiều thế kỷ, con rắn ấy mọc thêm chân,"
+   },
+   {
+    "t0": 8.566,
+    "t1": 9.84,
+    "text": "rồi mọc thêm cánh."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "audio": "vo/03.mp3",
+  "voice": 8.8,
+  "dur": 9.3,
+  "design": 10.638,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.558,
+    "text": "Bốn chân."
+   },
+   {
+    "t0": 0.558,
+    "t1": 1.115,
+    "text": "Hai cánh."
+   },
+   {
+    "t0": 1.115,
+    "t1": 2.231,
+    "text": "Tổng cộng sáu chi."
+   },
+   {
+    "t0": 2.231,
+    "t1": 4.152,
+    "text": "Không con vật có xương sống nào"
+   },
+   {
+    "t0": 4.152,
+    "t1": 6.259,
+    "text": "trên Trái Đất mang cơ thể như vậy."
+   },
+   {
+    "t0": 6.259,
+    "t1": 8.8,
+    "text": "Rồng là thứ tự nhiên chưa bao giờ tạo ra."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "audio": "vo/04.mp3",
+  "voice": 8.72,
+  "dur": 9.22,
+  "design": 9.397,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.442,
+    "text": "Trong sử thi Beowulf,"
+   },
+   {
+    "t0": 1.442,
+    "t1": 5.012,
+    "text": "một con rồng nằm ngủ trên núi vàng suốt ba trăm năm."
+   },
+   {
+    "t0": 5.012,
+    "t1": 8.72,
+    "text": "Rồi một đêm, có kẻ lẻn vào, lấy đi đúng một chiếc cốc."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "audio": "vo/05.mp3",
+  "voice": 7.04,
+  "dur": 7.54,
+  "design": 8.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.152,
+    "text": "Chỉ một chiếc cốc."
+   },
+   {
+    "t0": 1.152,
+    "t1": 4.8,
+    "text": "Nó thức dậy, bay ra trong đêm, thiêu rụi nhà cửa cả vùng."
+   },
+   {
+    "t0": 4.8,
+    "t1": 7.04,
+    "text": "Kể cả sảnh đường của chính nhà vua."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "audio": "vo/06.mp3",
+  "voice": 13.68,
+  "dur": 14.18,
+  "design": 14.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.744,
+    "text": "Vua Beowulf khi đó đã già."
+   },
+   {
+    "t0": 1.744,
+    "t1": 3.42,
+    "text": "Ông cầm khiên ra đối mặt."
+   },
+   {
+    "t0": 3.42,
+    "t1": 6.84,
+    "text": "Cùng người đồng đội Wiglaf, ông giết được con rồng."
+   },
+   {
+    "t0": 6.84,
+    "t1": 9.656,
+    "text": "Nhưng trước khi chết, nó kịp cắn một nhát."
+   },
+   {
+    "t0": 9.656,
+    "t1": 13.68,
+    "text": "Nọc độc ngấm vào máu, và Beowulf không bao giờ đứng dậy nữa."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "audio": "vo/07.mp3",
+  "voice": 10.08,
+  "dur": 10.58,
+  "design": 11.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.36,
+    "text": "Giờ thì bạn hiểu vì sao Sigurd không đánh trực diện."
+   },
+   {
+    "t0": 3.36,
+    "t1": 5.169,
+    "text": "Con rồng của anh tên Fáfnir."
+   },
+   {
+    "t0": 5.169,
+    "t1": 8.012,
+    "text": "Hắn vốn là người, giết cha để cướp kho vàng,"
+   },
+   {
+    "t0": 8.012,
+    "t1": 10.08,
+    "text": "rồi hóa rồng để giữ nó một mình."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "audio": "vo/08.mp3",
+  "voice": 8.24,
+  "dur": 8.74,
+  "design": 10.155,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.045,
+    "text": "Sigurd đào hố ngay trên lối Fáfnir bò ra uống nước."
+   },
+   {
+    "t0": 3.045,
+    "t1": 5.971,
+    "text": "Khi cái bụng khổng lồ trườn qua đầu, anh đâm lên."
+   },
+   {
+    "t0": 5.971,
+    "t1": 8.24,
+    "text": "Lớp vảy không che được phần thân dưới."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "audio": "vo/09.mp3",
+  "voice": 8.56,
+  "dur": 9.06,
+  "design": 8.5,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.07,
+    "text": "Sức mạnh chín."
+   },
+   {
+    "t0": 1.07,
+    "t1": 2.14,
+    "text": "Tấn công chín."
+   },
+   {
+    "t0": 2.14,
+    "t1": 3.439,
+    "text": "Sức tàn phá chín."
+   },
+   {
+    "t0": 3.439,
+    "t1": 5.35,
+    "text": "Điểm yếu: phần thân dưới."
+   },
+   {
+    "t0": 5.35,
+    "t1": 8.56,
+    "text": "Và thứ đã giết cả hai con rồng: lòng tham."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "audio": "vo/10.mp3",
+  "voice": 6.32,
+  "dur": 6.82,
+  "design": 7.741,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.239,
+    "text": "Nhưng ở phương Đông,"
+   },
+   {
+    "t0": 1.239,
+    "t1": 3.718,
+    "text": "có một loài rồng không cần cánh vẫn bay."
+   },
+   {
+    "t0": 3.718,
+    "t1": 4.709,
+    "text": "Không ai săn nó."
+   },
+   {
+    "t0": 4.709,
+    "t1": 6.32,
+    "text": "Người ta quỳ xuống thờ nó."
+   }
+  ]
+ }
+]

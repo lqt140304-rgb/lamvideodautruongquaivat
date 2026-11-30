@@ -1,0 +1,11 @@
+# secrets
+.env
+# heavy / generated
+**/node_modules/
+out/
+spike-remotion/out/
+spike-remotion/.remotion/
+**/__pycache__/
+*.log
+# raw ElevenLabs downloads (the processed copies in sfx/ are kept)
+spike-remotion/public/*/sfx_raw/

@@ -1,0 +1,36 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import {Hoard} from './Hoard';
+import {ImpactDemo} from './lib/ImpactDemo';
+import {makeShort, frames, FPS} from './Short';
+import {Episode} from './episode';
+import {EP001} from './ep001';
+import {EP002} from './ep002';
+import {EPVS01} from './epvs01';
+
+const EPISODES: Episode[] = [EP001, EP002, EPVS01];
+
+// built once at module load so component identities stay stable across Root re-renders
+const BUILT = EPISODES.map((ep) => ({ep, ...makeShort(ep)}));
+
+const EpisodeComps: React.FC<(typeof BUILT)[number]> = ({ep, Short, SceneClip, T, TOTAL}) => {
+  // ep001 keeps its old scene ids S1..S10 as aliases so existing stills.sh calls still work
+  const ids = (n: number) => (ep.id === '001' ? [`E${ep.id}S${n}`, `S${n}`] : [`E${ep.id.toUpperCase()}S${n}`]);
+  return (
+    <>
+      <Composition id={`Short${ep.id.toUpperCase()}`} component={Short} durationInFrames={TOTAL} fps={FPS} width={ep.width ?? 1080} height={ep.height ?? 1920} />
+      {T.flatMap((s) => ids(s.id).map((id) => (
+        <Composition key={id} id={id} component={() => <SceneClip s={s} fade={false} sound={false} />}
+          durationInFrames={frames(s)} fps={FPS} width={ep.width ?? 1080} height={ep.height ?? 1920} />
+      )))}
+    </>
+  );
+};
+
+export const Root: React.FC = () => (
+  <>
+    {BUILT.map((b) => <EpisodeComps key={b.ep.id} {...b} />)}
+    <Composition id="Hoard" component={Hoard} durationInFrames={210} fps={30} width={1080} height={1920} />
+    <Composition id="ImpactDemo" component={ImpactDemo} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{set: 0}} />
+  </>
+);

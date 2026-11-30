@@ -1,0 +1,243 @@
+"""ElevenLabs audio per episode: narration, sound effects, background music.
+
+Key: ELEVENLABS_API_KEY in D:\\lamvideoquaivat\\.env (never printed).
+Usage (add --ep 002 for another episode; default 001):
+  python eleven.py voices                 list voices in the account
+  python eleven.py vo VOICE_ID [1 2 ...]  narration per scene -> spike-remotion/public/epNNN/vo/NN.mp3
+  python eleven.py sfx                    sound effects       -> public/epNNN/sfx_raw/*.mp3 + softened copy in sfx/
+  python eleven.py music                  music cues          -> public/epNNN/music/*.mp3 (needs timing.json)
+Existing files are kept (delete one to regenerate it).
+"""
+import json, re, subprocess, sys, urllib.request, urllib.error
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = {"001": "KICH-BAN-001-v2-ke-chuyen.md", "002": "KICH-BAN-002-rong-phuong-dong.md",
+           "vs01": "KICH-BAN-VS01-rong-chau-au-vs-rong-phuong-dong.md"}
+if "--ep" in sys.argv:
+    i = sys.argv.index("--ep")
+    EP = sys.argv[i + 1]
+    del sys.argv[i:i + 2]
+else:
+    EP = "001"
+PUB = ROOT / "spike-remotion" / "public" / f"ep{EP}"
+SCRIPT = ROOT / SCRIPTS[EP]
+# softens harsh highs; #001 listeners found raw effects too loud and sharp
+SOFTEN = "treble=g=-7:f=5000,lowpass=f=10000"
+# vs01 heavy hits: opt-in per name, NOT softened -- bass boost + compression so hits land with weight (treble kept)
+PUNCH = "bass=g=6:f=90,acompressor=threshold=-18dB:ratio=4:attack=5:release=120:makeup=4,alimiter=limit=0.95"
+FILTERS = {n: PUNCH for n in ("hit_heavy", "hit_claw", "hit_bite", "hit_tail", "hit_water", "shockwave", "water_jet",
+                              "ui_tick", "ui_lock", "vs_slam", "crowd_roar")}
+FILTERS["hit_bite"] = "volume=8dB," + PUNCH  # the generated crunch came out ~8 dB quieter than the other hits
+API = "https://api.elevenlabs.io/v1"
+# eleven_v3 reads Vietnamese; its stability only accepts 0.0 / 0.5 / 1.0
+TTS = {"model_id": "eleven_v3", "language_code": "vi", "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}
+
+
+def key():
+    env = ROOT / ".env"
+    if not env.exists():
+        sys.exit("Missing D:\\lamvideoquaivat\\.env with ELEVENLABS_API_KEY=...")
+    for line in env.read_text(encoding="utf-8").splitlines():
+        line = line.strip().lstrip("﻿")
+        if line.startswith("ELEVENLABS_API_KEY="):
+            return line.split("=", 1)[1].strip().strip('"')
+        if line.startswith("sk_"):  # file holding only the bare key
+            return line
+    sys.exit("ELEVENLABS_API_KEY not found in .env")
+
+
+def call(path, body=None, accept="audio/mpeg"):
+    req = urllib.request.Request(API + path, method="POST" if body is not None else "GET",
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"xi-api-key": key(), "Content-Type": "application/json", "Accept": accept})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ElevenLabs {path} -> HTTP {e.code}: {e.read()[:400].decode(errors='replace')}")
+
+
+def save(p: Path, data: bytes):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(data)
+    print("ok", p.relative_to(PUB), flush=True)
+
+
+def lines():
+    rows = [l for l in SCRIPT.read_text(encoding="utf-8").splitlines() if re.match(r"\| \d+ \|", l)]
+    return [r.split("|")[-2].strip() for r in rows]  # last column = narration
+
+
+# ---- sound effects per episode: name -> (prompt, seconds). Placement is in spike-remotion/src/epNNN/audio.ts
+SFX = {"001": {
+    "night_wind": ("quiet night forest ambience, soft wind through pine trees, distant owl", 10),
+    "growl_low": ("deep low dragon growl rumbling in a cave, menacing, close", 3),
+    "dirt": ("small trickle of loose soil and pebbles falling into a pit", 2),
+    "temple_air": ("calm evening wind in an ancient stone temple, faint birds", 10),
+    "shimmer": ("magical golden shimmer, soft sparkling chime rising", 3),
+    "hiss": ("long snake hiss, slithering scales on stone", 3),
+    "wings_unfold": ("large leathery wings unfolding and one heavy flap", 2.5),
+    "candle_room": ("quiet study room, candle flame crackle, old wooden room tone", 10),
+    "chime": ("single soft bell chime, warm", 2),
+    "rumble": ("dragon low throaty rumble, threatening breath", 3),
+    "cave_drip": ("dark cave ambience, water drips echo, deep slow breathing of a huge sleeping creature", 10),
+    "tiptoe": ("cautious soft footsteps tiptoeing on stone in a cave", 3),
+    "coins": ("handful of gold coins clinking and sliding, a goblet lifted from a pile", 2),
+    "roar_wake": ("huge dragon wakes and roars, eyes snapping open, powerful and loud", 3),
+    "wing_flaps": ("giant dragon wings flapping steadily in flight overhead, whooshing", 6),
+    "fire_breath": ("dragon breathing a long roaring jet of fire, whoosh and blaze", 2),
+    "burning": ("wooden houses burning, crackling fire, roof timbers, night", 8),
+    "fire_shield": ("jet of dragon fire hitting a wooden shield, flames splashing", 2),
+    "sword_hit": ("sword striking thick dragon scales, metallic impact", 1.5),
+    "roar_pain": ("dragon roaring in pain, loud shriek", 2.5),
+    "jaws_snap": ("massive jaws snapping shut, heavy bite, no gore", 1.5),
+    "collapse": ("huge body collapsing to the ground, heavy thud, dust", 2.5),
+    "dawn_wind": ("cold dawn wind over rocky hills, distant sea", 10),
+    "heavy_steps": ("slow heavy footsteps of a giant reptile on earth, scales scraping", 6),
+    "stream": ("small forest stream at night, gentle water", 10),
+    "sword_thrust": ("sword thrust upward, fast swish then impact", 1.5),
+    "paper": ("parchment card swinging down, paper rustle", 1.5),
+    "stamp": ("heavy rubber stamp thump on paper", 1),
+    "splash": ("large creature bursting out of a river, big water splash", 3),
+    "river_night": ("calm river at night with mist, soft water lapping, distant insects", 10),
+    "gong": ("soft distant temple gong, long decay", 4),
+}, "002": {
+    "thunder_crack": ("close lightning strike, sharp thunder crack then rolling rumble", 3),
+    "storm_wind": ("stormy sea wind howling, heavy rain and waves, ambience", 10),
+    "dragon_roar_east": ("huge serpentine dragon roar, deep and resonant, mythical, echoing", 3),
+    "dragon_whoosh_by": ("giant creature flying fast past the camera, deep whoosh", 2),
+    "wave_wall": ("massive ocean wave rising into a wall of water, roaring surge", 4),
+    "magic_glint": ("magical golden sparkle chime, short and bright", 1.5),
+    "count_tick": ("rapid soft ticking counter, small clicks accelerating, ends with a soft ding", 2),
+    "cloud_punch": ("bursting up through clouds, airy whoosh and soft boom", 2),
+    "rain_on_field": ("heavy rain falling on dry earth and rice fields, steady downpour", 8),
+    "crowd_joy": ("small group of villagers cheering happily in the rain, distant", 3),
+    "scale_glint": ("single metallic shimmer glint, high and clear", 1.5),
+    "roar_close": ("furious dragon roar very close, sudden and powerful", 2.5),
+    "leaves_whoosh": ("gust of wind carrying many leaves, rustling whoosh", 2),
+    "sea_explosion": ("sea water exploding upward, huge splash and spray", 3),
+    "ribbon_whoosh": ("silk ribbon whipping through the air, fast swish", 1.5),
+    "ring_hit": ("heavy golden metal ring striking, bright clang impact", 1.5),
+    "plead_growl": ("large dragon whimpering low, submissive pleading growl", 3),
+    "silk_rustle": ("rich silk robe rustling softly in a quiet palace hall", 2),
+    "egg_crack_light": ("eggshell cracking slowly then a warm magical light swell", 3),
+    "card_flip": ("parchment card swinging down, paper rustle", 1.5),
+    "fire_vs_storm": ("dragon fire roar on one side and a thunderstorm on the other, dramatic clash whoosh", 4),
+    "egg_sac_glow": ("soft magical humming glow swelling, warm shimmering pulse, gentle", 3),
+    "children_laugh": ("many small children laughing and giggling happily outdoors, joyful", 3),
+    "crowd_footsteps": ("large group of people walking away on grass and stone, many soft footsteps", 4),
+    "sea_and_wind": ("calm sea waves on a rocky coast with mountain wind, peaceful ambience", 8),
+}, "vs01": {
+    "arena_wind": ("high altitude wind howling between huge clouds, open sky ambience", 10),
+    "storm_ambience": ("violent thunderstorm over the sea, heavy rain and howling wind, ambience", 10),
+    "dust_wind": ("dry wind over a rocky moor, dust and grit blowing, ambience", 10),
+    "sea_calm": ("calm sea waves lapping on a beach, distant gulls, ambience", 10),
+    "underwater": ("deep underwater ambience, muffled pressure, slow bubbles, distant whale-like groans", 10),
+    "wing_beats": ("giant leathery dragon wings beating hard and fast, heavy whooshes", 4),
+    "whoosh_by": ("huge creature flying fast past the camera, deep whoosh", 2),
+    "dive_wind": ("diving at extreme speed, wind screaming and roaring past the ears", 4),
+    "fire_roar": ("dragon breathing a long roaring jet of fire, blaze and whoosh", 3),
+    "thunder": ("close lightning strike, sharp thunder crack then rolling rumble", 3),
+    "lightning_sizzle": ("electric lightning bolt crackling and sizzling, fast arc", 1.5),
+    "steam_burst": ("fire hitting water, explosive hiss of steam bursting", 2.5),
+    "rain_hiss": ("flames hissing and sizzling under heavy rain, steam", 4),
+    "claw_clash": ("giant claws clashing against hard scales, sharp scraping impact", 1.5),
+    "scale_scatter": ("hard scales breaking off and scattering on rock, clattering", 1.5),
+    "body_slam": ("massive body slamming onto rock ground, deep heavy thud and crack", 2),
+    "impact_boom": ("cinematic heavy impact boom with sub bass hit", 2),
+    "footfall_heavy": ("single giant reptile footstep on rocky ground, heavy thud, pebbles", 1.5),
+    "rock_crumble": ("rocks cracking and crumbling, stones falling", 2.5),
+    "poison_hiss": ("venomous hiss with a bright magical sizzle, eerie", 1.5),
+    "tail_whip": ("huge tail whipping through the air, fast swish then a smack", 1.5),
+    "water_surge": ("massive ocean wave crashing down, roaring surge of water", 4),
+    "whirlpool": ("giant whirlpool swirling, deep churning rushing water", 5),
+    "bubbles": ("large bubbles rising underwater, gurgling, muffled", 2.5),
+    "splash_out": ("huge creature bursting out of the sea, big splash and spray falling", 3),
+    "heartbeat": ("slow heavy heartbeat, cinematic, muffled", 4),
+    "roar_eu": ("huge western dragon roar, fiery and furious, close", 2.5),
+    "roar_east": ("huge serpentine dragon roar, deep and resonant, mythical, echoing", 3),
+    "round_gong": ("single big bronze gong hit, long decay, epic", 3),
+    "score_tick": ("score counter tick then a bright bell ding", 1.5),
+    "slowmo_whoosh": ("slow motion deep whoosh, time slowing down, reversed swell", 3),
+    "rewind": ("fast tape rewind effect, whirring reverse swoosh", 2),
+    "card_flip": ("parchment card swinging down, paper rustle", 1.5),
+    "magic_glint": ("magical golden sparkle chime, short and bright", 1.5),
+    "pearl_glow": ("magical pearl humming glow swelling, shimmering pulse", 2.5),
+    "seabirds": ("flock of seabirds crying and flapping away in panic", 3),
+    # v2 punchy hits (FILTERS -> PUNCH chain)
+    "hit_heavy": ("massive bone-crunching body impact punch, huge creature hit hard, deep thud with sharp crack transient, fighting game heavy hit", 1.2),
+    "hit_claw": ("giant claws raking across armoured scales, sharp slashing impact with heavy thump, fighting game", 1),
+    "hit_bite": ("huge jaws clamping on armoured scales, hard crunch and snap, heavy impact, no gore", 1),
+    "hit_tail": ("giant tail whip smashing into a body, fast whoosh then a deep heavy smack impact", 1.2),
+    "hit_water": ("muffled heavy underwater impact, deep body hit under water, pressure thump with bubbles", 1.3),
+    "shockwave": ("explosive shockwave blast, deep boom with air pressure rush outward", 2),
+    "water_jet": ("powerful high pressure water jet blast, roaring rushing spray, like a fire hose cannon", 2.5),
+    "ui_tick": ("short crisp arcade menu cursor tick, retro game select blip", 0.5),
+    "ui_lock": ("arcade fighting game character select confirm sound, punchy metallic lock-in hit with whoosh", 1.2),
+    "vs_slam": ("epic versus screen slam, huge metallic impact with sub bass boom and reverb tail", 2),
+    "crowd_roar": ("huge arena crowd roaring and cheering wildly, thousands of people, stadium", 6),
+}}
+
+# ---- music cues per episode: name -> (prompt, scenes covered)
+MUSIC = {"001": {
+    "m1_mystery": ("soft mysterious cinematic underscore, low strings and gentle harp, dark fairytale, quiet, no vocals", [1, 2, 3, 4]),
+    "m2_fire": ("tense building cinematic score, pulsing taiko drums and low brass, epic but restrained under narration, no vocals", [5, 6]),
+    "m3_suspense": ("suspenseful quiet cinematic underscore, ticking pulse, low cello, hunting tension, no vocals", [7, 8]),
+    "m4_resolve": ("calm reflective cinematic underscore, soft piano and strings, resolving, no vocals", [9]),
+    "m5_east": ("gentle East Asian ambient music, guzheng and bamboo flute, mist and water, serene and reverent, no vocals", [10]),
+}, "002": {
+    "m1_storm": ("epic percussive cinematic opening, thunderous taiko drums, storm at sea, East Asian, intense, no vocals", [1]),
+    "m2_wonder": ("mysterious wondrous East Asian underscore, guzheng plucks and low drums, quiet under narration, no vocals", [2, 3]),
+    "m3_power": ("rising tension East Asian score, erhu and taiko, building with one strong hit, restrained under narration, no vocals", [4, 5, 6]),
+    "m4_legend": ("heroic East Asian legend music, bamboo flute and drums turning warm and noble, no vocals", [7, 8, 9]),
+    "m5_versus": ("dramatic versus sting, building cinematic drums and strings, questioning unresolved ending, no vocals", [10]),
+}, "vs01": {
+    "m1_open": ("explosive epic cinematic opening hit, huge drums and brass, then a suspended tense drone, East meets West, no vocals", [1, 2, 3, 4, 5]),
+    "m2_profiles": ("tense curious cinematic underscore, low strings pulse, mysterious, restrained under narration, no vocals", [6, 7, 8, 9, 10, 11, 12, 13]),
+    "m3_air": ("soaring fast aerial chase score, driving strings and brass ostinato, heroic and thrilling, no vocals", [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]),
+    "m4_ground": ("heavy brutal battle score, pounding war drums and low brass, gritty, no vocals", [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]),
+    "m5_sea": ("deep dark underwater score, slow ominous synth pads and low cello, pressure and dread, no vocals", [39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]),
+    "m6_storm": ("epic storm climax score, choir-less orchestral fury, taiko and strings, thunderous, East Asian erhu accents, no vocals", [53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]),
+    "m7_verdict": ("triumphant resolving cinematic score turning reflective, warm strings and East Asian flute, open questioning end, no vocals", [65, 66, 67, 68, 69, 70, 71]),
+}}
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "voices":
+        data = json.loads(call("/voices", accept="application/json"))
+        for v in data.get("voices", []):
+            lab = v.get("labels") or {}
+            print(v["voice_id"], "|", v["name"], "|", v.get("category"), "|", ", ".join(f"{k}={x}" for k, x in lab.items()))
+    elif cmd == "vo":
+        vid = sys.argv[2]
+        only = {int(x) for x in sys.argv[3:]} or set(range(1, len(lines()) + 1))
+        for i, text in enumerate(lines(), 1):
+            p = PUB / "vo" / f"{i:02d}.mp3"
+            if i in only and not p.exists():
+                save(p, call(f"/text-to-speech/{vid}?output_format=mp3_44100_128", {
+                    **TTS, "text": text}))
+    elif cmd == "sfx":
+        for name, (prompt, sec) in SFX[EP].items():
+            raw, p = PUB / "sfx_raw" / f"{name}.mp3", PUB / "sfx" / f"{name}.mp3"
+            if not raw.exists() and not p.exists():
+                save(raw, call("/sound-generation", {"text": prompt, "duration_seconds": sec, "prompt_influence": 0.5}))
+            if not p.exists():
+                p.parent.mkdir(parents=True, exist_ok=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", FILTERS.get(name, SOFTEN), str(p)], check=True)
+                print("processed", p.relative_to(PUB), flush=True)
+    elif cmd == "music":
+        timing = json.loads((ROOT / "spike-remotion" / "src" / f"ep{EP}" / "timing.json").read_text(encoding="utf-8"))
+        dur = {s["id"]: s["dur"] for s in timing}
+        for name, (prompt, scenes) in MUSIC[EP].items():
+            p = PUB / "music" / f"{name}.mp3"
+            if not p.exists():
+                ms = int((sum(dur[i] for i in scenes) + 2) * 1000)
+                save(p, call("/music", {"prompt": prompt, "music_length_ms": max(10000, ms)}))
+    else:
+        print(__doc__)
+
+
+if __name__ == "__main__":
+    main()

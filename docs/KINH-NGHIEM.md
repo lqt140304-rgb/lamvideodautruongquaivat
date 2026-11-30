@@ -1,0 +1,45 @@
+# Kinh nghiệm dựng video
+
+## #001 Rồng châu Âu (2026-11-29, bản SVG)
+- Giọng VieNeu "Hải Đăng" đọc nhanh: 9 cảnh chỉ ra ~64 s giọng, tổng 67,9 s, dưới khung 80–110 s. Tập sau viết lời đọc dài hơn khoảng 25–30% (~1.250 ký tự) nếu muốn đủ 80 s.
+- Render: Python sinh SVG → `resvg-py` → PIL ghép nền giấy da (vẽ sẵn 1 lần) → pipe PNG vào ffmpeg. ~2.000 khung mất ~13 phút.
+- Font hệ thống Times New Roman / Arial đủ dấu tiếng Việt và chữ Hy Lạp, không cần tải thêm font.
+- Phụ đề: chia câu ≤60 ký tự, dòng ≤32 ký tự ở cỡ 52 px → tối đa 2 dòng.
+- Số điểm đặt bên phải thanh, không đặt trong thanh (thanh 9/10 sẽ đè lên chữ).
+- Vẽ lửa sau vật bị phun lửa, nếu không lửa bị che mất.
+- Chưa có nhạc nền: bỏ file vào `assets/music/` thì `src/build.py` tự trộn ở -22 dB.
+
+## #002 Rồng phương Đông (2026-11-30, Remotion 2.5D)
+- Pipeline theo tập: `src/epNNN/{index.ts,timing.json,assets.json,audio.ts}`, âm thanh ở `public/epNNN/{vo,sfx,sfx_raw,music}`; `Short.tsx` có `makeShort(ep)`, Root đăng ký `ShortNNN` + `ENNNSn` (ep001 giữ thêm tên cũ `S1..S10`). `eleven.py` / `timing_v2.py` nhận `--ep 002`; lời đọc lấy ở cột cuối bảng kịch bản. Sau refactor, stills ep001 so từng pixel với ảnh chụp trước khi sửa: giống hệt.
+- Giọng Nhật Phong (eleven_v3) đọc nhanh hơn ước lượng 14,5 ký tự/giây: kịch bản #002 (~1.000 ký tự) chỉ ra 65,9 s, dưới khung 75–90 s. Muốn đủ 75 s cần thêm ~15% lời (~150 ký tự), không độn im lặng.
+- `eleven.py sfx` giờ tự lưu bản gốc vào `sfx_raw/` và tạo bản dịu ở `sfx/` (ffmpeg `treble=g=-7:f=5000,lowpass=f=10000`); trong mix vẫn nhân SFX_GAIN 0.6.
+- Vignette / chớp sáng / chữ chú thích phải nằm NGOÀI `Stage` (dùng `Shot` trong ep002/scenes/Part1.tsx): đặt trong Stage chúng xoay theo camera, lộ khung chữ nhật nghiêng khi rx/ry lớn.
+- `camAt` cần ít nhất 2 khoá (interpolate báo lỗi với 1 khoá).
+- Mờ chiều sâu: đặt CSS blur ở div con bên trong Plane (không đặt lên div có translateZ). Haze dùng feColorMatrix nên chỉ ám màu phần đã vẽ, vùng trong suốt vẫn trong. Một still 2.5D render ~3–4 s.
+- Rồng phương Đông có khớp: dựng thân bằng cách tích phân góc hướng (heading) theo chiều dài nên đốt không bao giờ rời ở dáng khó (coil, fallen); thân căn giữa theo trọng tâm để trộn dáng (`mixE`) không bị nhảy. Trộn swim→coil chậm sẽ ra dáng nửa vời xấu: cho trộn nhanh (~0,25 s) và che bằng rung camera.
+- Áo long bào: bản đầu (tấm áo phẳng) nhìn như áo phông có rắn. Phải là hoàng đế ngồi ngai nhìn chính diện: áo dài chấm đất, tay áo rộng có cổ tay móng ngựa, cổ tròn, vạt sóng biển + núi sọc chéo, rồng chính diện cuộn trên ngực có 5 móng rõ, mây, nếp vải + vệt bóng lụa. Rồng chính diện cần sừng phân nhánh to, bờm nhọn, mắt lồi, mõm dài + nanh, không thì ra mặt mèo.
+- Thẻ chỉ số: điểm 10/10 dài hơn 9/10, thanh rút còn 260 px khi có điểm 10 (ep001 giữ 300 px). Tên dài hơn 13 ký tự dùng cỡ 56.
+- Short có móc câu: `hook: true` để cảnh 1 không mờ dần từ đen, khung 0 đã có hành động.
+
+## #002 v3 (2026-11-30: 9 con vật, Con Rồng cháu Tiên, camera 2.5D mạnh hơn)
+- Phụ đề chia theo số ký tự lệch >1 s khi lời đọc là chuỗi câu ngắn ("Sừng hươu. Đầu lạc đà. ..."): giọng nghỉ ở dấu chấm. `timing_v2.py` giờ dò khoảng lặng bằng ffmpeg `silencedetect` (-35 dB, 0,18 s) và dời mỗi ranh giới phụ đề về cuối khoảng lặng gần nhất (cho các tập ≠ 001; 001 giữ nguyên cách cũ để không đổi bản đã duyệt). Nhịp cảnh đọc `beat(subs, i)` nên tự khớp giọng.
+- Mỗi con vật một nhịp riêng: dùng chính mỗi câu phụ đề làm mốc (beat i+1), sáng bộ phận + bóng con vật to + chữ tên nhỏ ngoài Stage (y 1450, trên phụ đề).
+- Bóng con vật phải là hình đặc có gradient vàng + viền mực + mắt phát sáng, và vẽ cả con (lạc đà đủ bướu + chân, đại bàng sải cánh + vuốt) — nét vẽ mảnh chỉ có đầu/bàn chân thì không ai nhận ra. Bóng ở bộ phận thấp (bụng, vảy, vuốt, chân) phải đặt cao hơn (~330 px) để thân rồng không che.
+- Bay xuyên lớp (dolly-through): đặt lớp ở z > 0 và đẩy cam.z sao cho z lớp + cam.z > 1200 thì lớp ra sau camera. Không đặt mây che giữa khung: để mây ở mép trên/dưới, khi phóng to chúng tự trôi ra ngoài khung; mây giữa khung làm trắng/xám cả màn hình vài khung hình.
+- Whip pan: blur CSS lên lớp bọc ngoài Stage (Shot `whip`) trong ~0,25 s + khoá camera dịch x nhanh; blur bọc ngoài không làm hỏng 3D vì Stage đã chiếu xong bên trong.
+- ry ±12° không lộ mép khi mọi lớp vẽ rộng (x -700..1780, y -900..2500); bầu trời SeaSky cũ chỉ tới y=1900 nên phải nới.
+- Đám đông 60 em bé: dùng hình nhẹ (`Kid`, không filter) thay cho rig Human có filter silhouette.
+- Heredoc Python dài có `'''` hoặc template literal JS đôi khi làm Git Bash báo "unexpected EOF": ghi script ra file trong scratchpad rồi chạy.
+- Âm SFX #002 hạ 15%: `sfxGain` riêng mỗi tập trong `Episode` (ep002 = 0,51), mặc định vẫn 0,6 nên #001 không đổi.
+
+## #VS01 Rồng châu Âu vs Rồng phương Đông (2026-11-30/12-01, 16:9, 8:36)
+- 16:9 không phá #001/#002: `Plane` lấy kích thước từ `useVideoConfig()` (viewBox mặc định = cỡ composition), `camAt(..., size)` thêm tham số `[1920,1080]`, `Episode.width/height`, Root dùng `ep.id.toUpperCase()` cho id (`ShortVS01`, `EVS01S{n}`; thư mục public vẫn `epvs01`). Kiểm bằng so pixel stills trước/sau (giống hệt).
+- Phụ đề ngang: đáy khung (bottom 44), cỡ 46, lề 260 → giữ hành động trên y ≈ 900. Lỗi hay gặp nhất khi duyệt là đầu/đuôi/thẻ chạm vùng phụ đề lúc camera đẩy vào.
+- Giọng Nhật Phong vẫn đọc nhanh (245,8 s cho ~4.000 ký tự). Đủ 8 phút bằng cách kéo dài cảnh không lời ×1,2 (`SILENT_STRETCH` trong `timing_v2.py`, đọc "(không lời, N s)" ở cột Hình; thẻ hiệp 2 s giữ nguyên), không độn im lặng.
+- Video dài: mỗi phần một file cảnh xuất `SCENES` + `CUES` (SFX đặt cạnh cảnh, cùng mốc `beat(subs,i)` với hình) → 6 subagent dựng song song không đụng file nhau; lib dùng chung dựng trước bởi 1 agent, có file API ghi chú cho người dựng cảnh.
+- Người dùng muốn hình khớp từng câu lời đọc: mọi nhịp có lời lấy từ `beat(subs,i)`, không đặt giờ cứng.
+- Phong cách vs01 bật qua prop (mặc định tắt để #001/#002 không đổi): viền nét đứt vẽ tay (`#sketch`), `detail`, `wounds` cộng dồn theo hiệp (`woundsAt`), bộ động tác riêng cho từng đòn/thủ/trúng đòn/chiêu (`lib/Moves.ts`), hoa văn Tây (knotwork, rune) / Đông (vân mây, sóng, hồi văn, trống đồng) trên khung và kiến trúc.
+- Cull (bỏ vật ngoài khung) giảm ~19% node SVG nhưng thời gian 1 still gần như không đổi (chủ yếu là khởi động Chrome); lợi chủ yếu khi tua trong Studio.
+- Chớp trúng đòn phủ trắng cả con rối trông xấu: giảm còn ~0,35. Duyệt bằng contact sheet 640×360 chỉ bắt lỗi thô; lỗi tinh (phản chiếu mắt, vuốt sượt xích mộc) phải xem still 1920×1080.
+- Subagent duyệt ở mức "low" hay dừng sớm sau vài sửa: giao rõ "kiểm hết cảnh X–Y, báo khi xong" và nối tiếp bằng SendMessage.
+- Render bản cuối theo từng phần (`--frame-range` trên ShortVS01) rồi ghép ffmpeg; không quay màn hình Studio (rớt khung, lệch tiếng).

@@ -1,0 +1,42 @@
+{
+ "sfx": [
+  "burning",
+  "candle_room",
+  "cave_drip",
+  "chime",
+  "coins",
+  "collapse",
+  "dawn_wind",
+  "dirt",
+  "fire_breath",
+  "fire_shield",
+  "gong",
+  "growl_low",
+  "heavy_steps",
+  "hiss",
+  "jaws_snap",
+  "night_wind",
+  "paper",
+  "river_night",
+  "roar_pain",
+  "roar_wake",
+  "rumble",
+  "shimmer",
+  "splash",
+  "stamp",
+  "stream",
+  "sword_hit",
+  "sword_thrust",
+  "temple_air",
+  "tiptoe",
+  "wing_flaps",
+  "wings_unfold"
+ ],
+ "music": [
+  "m1_mystery",
+  "m2_fire",
+  "m3_suspense",
+  "m4_resolve",
+  "m5_east"
+ ]
+}

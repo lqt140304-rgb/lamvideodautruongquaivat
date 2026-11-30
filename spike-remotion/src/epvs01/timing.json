@@ -1,0 +1,1194 @@
+[
+ {
+  "id": 1,
+  "audio": "vo/01.mp3",
+  "voice": 4.48,
+  "dur": 4.98,
+  "design": 5.397,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.238,
+    "text": "Một con phun lửa."
+   },
+   {
+    "t0": 1.238,
+    "t1": 2.501,
+    "text": "Một con gọi bão."
+   },
+   {
+    "t0": 2.501,
+    "t1": 4.48,
+    "text": "Và khi chúng gặp nhau giữa bầu trời…"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "audio": "vo/03.mp3",
+  "voice": 1.52,
+  "dur": 2.02,
+  "design": 2.362,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.52,
+    "text": "…chỉ một con có thể bay về."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "audio": "vo/04.mp3",
+  "voice": 10.64,
+  "dur": 11.14,
+  "design": 12.776,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.649,
+    "text": "Chào mừng đến Đấu trường Quái vật,"
+   },
+   {
+    "t0": 1.649,
+    "t1": 2.85,
+    "text": "nơi hai sinh vật huyền thoại"
+   },
+   {
+    "t0": 2.85,
+    "t1": 5.432,
+    "text": "được chọn ngẫu nhiên để đối đầu."
+   },
+   {
+    "t0": 5.432,
+    "t1": 8.457,
+    "text": "Hôm nay, vòng quay dừng lại ở… rồng châu Âu."
+   },
+   {
+    "t0": 8.457,
+    "t1": 10.64,
+    "text": "Và đối thủ của nó: rồng phương Đông."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "audio": "vo/06.mp3",
+  "voice": 8.16,
+  "dur": 8.66,
+  "design": 8.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.959,
+    "text": "Phía Tây: rồng châu Âu."
+   },
+   {
+    "t0": 1.959,
+    "t1": 5.005,
+    "text": "Bốn chân, hai cánh, phun lửa và có nọc độc."
+   },
+   {
+    "t0": 5.005,
+    "t1": 8.16,
+    "text": "Kẻ đã giết vua Beowulf và canh vàng suốt ba trăm năm."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "audio": "vo/07.mp3",
+  "voice": 6.72,
+  "dur": 7.22,
+  "design": 6.707,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.107,
+    "text": "Phía Đông: rồng phương Đông."
+   },
+   {
+    "t0": 2.107,
+    "t1": 5.286,
+    "text": "Không cánh mà vẫn bay, gọi mưa, gọi bão,"
+   },
+   {
+    "t0": 5.286,
+    "t1": 6.72,
+    "text": "làm chủ cả bốn biển."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "audio": "vo/09.mp3",
+  "voice": 8.08,
+  "dur": 8.58,
+  "design": 9.19,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.596,
+    "text": "Đặt hai thẻ cạnh nhau."
+   },
+   {
+    "t0": 1.596,
+    "t1": 5.112,
+    "text": "Sức mạnh: rồng châu Âu nhỉnh hơn, chín so với tám."
+   },
+   {
+    "t0": 5.112,
+    "t1": 8.08,
+    "text": "Tấn công: chín so với bảy, cũng nghiêng về phía Tây."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "audio": "vo/10.mp3",
+  "voice": 7.04,
+  "dur": 7.54,
+  "design": 8.362,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.455,
+    "text": "Nhưng cơ động: mười so với bảy."
+   },
+   {
+    "t0": 2.455,
+    "t1": 5.183,
+    "text": "Năng lực siêu nhiên: mười so với sáu."
+   },
+   {
+    "t0": 5.183,
+    "t1": 7.04,
+    "text": "Đó là khoảng cách lớn nhất của trận đấu này."
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "audio": "vo/11.mp3",
+  "voice": 8.0,
+  "dur": 8.5,
+  "design": 10.017,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.834,
+    "text": "Hãy nhớ hai điểm yếu."
+   },
+   {
+    "t0": 1.834,
+    "t1": 4.315,
+    "text": "Rồng châu Âu có phần bụng không được vảy che."
+   },
+   {
+    "t0": 4.315,
+    "t1": 6.844,
+    "text": "Rồng phương Đông có cục u xích mộc trên đầu,"
+   },
+   {
+    "t0": 6.844,
+    "t1": 8.0,
+    "text": "mất nó là không bay được."
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "audio": "vo/12.mp3",
+  "voice": 7.28,
+  "dur": 7.78,
+  "design": 9.603,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.268,
+    "text": "Và một chi tiết nhỏ: rồng châu Âu mê vàng bạc châu báu,"
+   },
+   {
+    "t0": 3.268,
+    "t1": 6.006,
+    "text": "còn rồng phương Đông luôn mang theo một viên ngọc."
+   },
+   {
+    "t0": 6.006,
+    "t1": 7.28,
+    "text": "Chi tiết này sẽ quay lại."
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 72,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 15,
+  "audio": "vo/15.mp3",
+  "voice": 5.12,
+  "dur": 5.62,
+  "design": 5.534,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.792,
+    "text": "Rồng châu Âu ra đòn trước."
+   },
+   {
+    "t0": 1.792,
+    "t1": 5.12,
+    "text": "Nó xếp cánh, bổ nhào từ trên cao, và phun lửa."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "audio": null,
+  "voice": 0,
+  "dur": 7.2,
+  "design": 7.2,
+  "subs": []
+ },
+ {
+  "id": 17,
+  "audio": "vo/17.mp3",
+  "voice": 4.64,
+  "dur": 5.14,
+  "design": 5.948,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.295,
+    "text": "Nhưng rồng phương Đông chỉ uốn mình."
+   },
+   {
+    "t0": 2.295,
+    "t1": 4.64,
+    "text": "Ngọn lửa trượt qua, đốt thủng một đám mây."
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "audio": "vo/18.mp3",
+  "voice": 7.44,
+  "dur": 7.94,
+  "design": 9.259,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.02,
+    "text": "Cuộc rượt đuổi xuyên qua tầng mây."
+   },
+   {
+    "t0": 2.02,
+    "t1": 5.222,
+    "text": "Rồng châu Âu phải vỗ cánh liên tục để giữ độ cao."
+   },
+   {
+    "t0": 5.222,
+    "t1": 7.44,
+    "text": "Rồng phương Đông thì lượn đi như đang bơi."
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "audio": null,
+  "voice": 0,
+  "dur": 14.4,
+  "design": 14.4,
+  "subs": []
+ },
+ {
+  "id": 20,
+  "audio": null,
+  "voice": 0,
+  "dur": 8.4,
+  "design": 8.4,
+  "subs": []
+ },
+ {
+  "id": 73,
+  "audio": null,
+  "voice": 0,
+  "dur": 14.4,
+  "design": 14.4,
+  "subs": []
+ },
+ {
+  "id": 21,
+  "audio": "vo/21.mp3",
+  "voice": 5.6,
+  "dur": 6.1,
+  "design": 7.534,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.262,
+    "text": "Mỗi cú vỗ cánh là một lần tốn sức."
+   },
+   {
+    "t0": 2.262,
+    "t1": 3.704,
+    "text": "Và chỉ trong vài vòng,"
+   },
+   {
+    "t0": 3.704,
+    "t1": 5.6,
+    "text": "rồng phương Đông đã ở ngay sau lưng đối thủ."
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "audio": "vo/22.mp3",
+  "voice": 4.4,
+  "dur": 4.9,
+  "design": 6.017,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.687,
+    "text": "Một cú quật đuôi trúng cánh."
+   },
+   {
+    "t0": 1.687,
+    "t1": 4.4,
+    "text": "Rồng châu Âu chao đảo, rơi xuống tầng mây bên dưới."
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 24,
+  "audio": "vo/24.mp3",
+  "voice": 4.64,
+  "dur": 5.14,
+  "design": 6.293,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.035,
+    "text": "Hiệp một thuộc về rồng phương Đông."
+   },
+   {
+    "t0": 2.035,
+    "t1": 4.64,
+    "text": "Trên bầu trời, cơ động mười thắng sức mạnh chín."
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "audio": "vo/25.mp3",
+  "voice": 7.44,
+  "dur": 7.94,
+  "design": 7.19,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.953,
+    "text": "Nhưng rồng châu Âu biết một điều:"
+   },
+   {
+    "t0": 1.953,
+    "t1": 3.701,
+    "text": "nó không cần thắng trên trời."
+   },
+   {
+    "t0": 3.701,
+    "t1": 7.44,
+    "text": "Nó chỉ cần kéo đối thủ xuống đất."
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 74,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 27,
+  "audio": "vo/27.mp3",
+  "voice": 7.2,
+  "dur": 7.7,
+  "design": 7.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.446,
+    "text": "Đồng hoang đá."
+   },
+   {
+    "t0": 1.446,
+    "t1": 4.969,
+    "text": "Nơi những con rồng như Fáfnir canh giữ kho vàng."
+   },
+   {
+    "t0": 4.969,
+    "t1": 7.2,
+    "text": "Đây là sân nhà của rồng châu Âu."
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "audio": null,
+  "voice": 0,
+  "dur": 8.4,
+  "design": 8.4,
+  "subs": []
+ },
+ {
+  "id": 75,
+  "audio": null,
+  "voice": 0,
+  "dur": 14.4,
+  "design": 14.4,
+  "subs": []
+ },
+ {
+  "id": 29,
+  "audio": "vo/29.mp3",
+  "voice": 6.96,
+  "dur": 7.46,
+  "design": 8.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.356,
+    "text": "Hãy nhớ viên ngọc."
+   },
+   {
+    "t0": 1.356,
+    "t1": 4.793,
+    "text": "Nếu nó tuột khỏi tay rồng phương Đông và rơi xuống khe đá,"
+   },
+   {
+    "t0": 4.793,
+    "t1": 6.96,
+    "text": "con rồng sẽ phải hạ xuống để nhặt."
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 31,
+  "audio": "vo/31.mp3",
+  "voice": 6.32,
+  "dur": 6.82,
+  "design": 7.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.342,
+    "text": "Và đó là sai lầm lớn nhất của nó."
+   },
+   {
+    "t0": 2.342,
+    "t1": 3.915,
+    "text": "Rồng châu Âu đè xuống,"
+   },
+   {
+    "t0": 3.915,
+    "t1": 6.32,
+    "text": "dùng cả sức nặng ghim thân dài của đối thủ vào đá."
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "audio": "vo/32.mp3",
+  "voice": 7.28,
+  "dur": 7.78,
+  "design": 8.362,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.301,
+    "text": "Móng vuốt cào, răng nanh có nọc độc cắn xuống."
+   },
+   {
+    "t0": 3.301,
+    "t1": 4.192,
+    "text": "Trên mặt đất,"
+   },
+   {
+    "t0": 4.192,
+    "t1": 7.28,
+    "text": "sức mạnh chín và tấn công chín mới thật sự lên tiếng."
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "audio": null,
+  "voice": 0,
+  "dur": 14.4,
+  "design": 14.4,
+  "subs": []
+ },
+ {
+  "id": 34,
+  "audio": null,
+  "voice": 0,
+  "dur": 8.4,
+  "design": 8.4,
+  "subs": []
+ },
+ {
+  "id": 35,
+  "audio": "vo/35.mp3",
+  "voice": 7.92,
+  "dur": 8.42,
+  "design": 8.707,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.705,
+    "text": "Rồng phương Đông còn một cách: hoá hình."
+   },
+   {
+    "t0": 2.705,
+    "t1": 6.336,
+    "text": "Nó thu nhỏ lại, luồn qua kẽ móng vuốt và thoát ra."
+   },
+   {
+    "t0": 6.336,
+    "t1": 7.92,
+    "text": "Nhưng đã mất rất nhiều sức."
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "audio": null,
+  "voice": 0,
+  "dur": 8.4,
+  "design": 8.4,
+  "subs": []
+ },
+ {
+  "id": 37,
+  "audio": "vo/37.mp3",
+  "voice": 2.64,
+  "dur": 3.14,
+  "design": 3.672,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.708,
+    "text": "Hiệp hai thuộc về rồng châu Âu."
+   },
+   {
+    "t0": 1.708,
+    "t1": 2.64,
+    "text": "Tỉ số một đều."
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "audio": "vo/38.mp3",
+  "voice": 5.92,
+  "dur": 6.42,
+  "design": 7.672,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.941,
+    "text": "Rồng phương Đông hiểu rằng nó không thể đánh trên cạn."
+   },
+   {
+    "t0": 2.941,
+    "t1": 5.92,
+    "text": "Nên nó làm điều mà mọi Long Vương sẽ làm: về nhà."
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 76,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 40,
+  "audio": "vo/40.mp3",
+  "voice": 5.28,
+  "dur": 5.78,
+  "design": 5.948,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.734,
+    "text": "Rồng châu Âu đuổi tới bờ biển."
+   },
+   {
+    "t0": 1.734,
+    "t1": 3.469,
+    "text": "Và biển bắt đầu rút."
+   },
+   {
+    "t0": 3.469,
+    "t1": 5.28,
+    "text": "Đó không phải dấu hiệu tốt."
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 42,
+  "audio": "vo/42.mp3",
+  "voice": 2.88,
+  "dur": 3.38,
+  "design": 4.086,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.88,
+    "text": "Sóng thần đổ xuống, cuốn rồng châu Âu vào lòng biển."
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "audio": null,
+  "voice": 0,
+  "dur": 8.4,
+  "design": 8.4,
+  "subs": []
+ },
+ {
+  "id": 44,
+  "audio": "vo/44.mp3",
+  "voice": 5.92,
+  "dur": 6.42,
+  "design": 7.052,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.573,
+    "text": "Dưới nước, lửa chỉ còn là bong bóng."
+   },
+   {
+    "t0": 2.573,
+    "t1": 5.92,
+    "text": "Đôi cánh từng là lợi thế giờ thành hai tấm buồm nặng trĩu."
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "audio": null,
+  "voice": 0,
+  "dur": 12.0,
+  "design": 12.0,
+  "subs": []
+ },
+ {
+  "id": 77,
+  "audio": null,
+  "voice": 0,
+  "dur": 14.4,
+  "design": 14.4,
+  "subs": []
+ },
+ {
+  "id": 46,
+  "audio": null,
+  "voice": 0,
+  "dur": 8.4,
+  "design": 8.4,
+  "subs": []
+ },
+ {
+  "id": 47,
+  "audio": "vo/47.mp3",
+  "voice": 5.84,
+  "dur": 6.34,
+  "design": 6.431,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.031,
+    "text": "Ở phía xa,"
+   },
+   {
+    "t0": 1.031,
+    "t1": 4.418,
+    "text": "ba Long Vương của ba biển còn lại lặng lẽ dõi theo."
+   },
+   {
+    "t0": 4.418,
+    "t1": 5.84,
+    "text": "Chúng không cần ra tay."
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "audio": "vo/48.mp3",
+  "voice": 8.4,
+  "dur": 8.9,
+  "design": 10.362,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.765,
+    "text": "Rồng phương Đông xoay mình, tạo ra một xoáy nước khổng lồ."
+   },
+   {
+    "t0": 3.765,
+    "t1": 5.737,
+    "text": "Rồng châu Âu bị kéo xuống sâu,"
+   },
+   {
+    "t0": 5.737,
+    "t1": 8.4,
+    "text": "rồi phải vùng vẫy hết sức mới ngoi lên được mặt nước."
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "audio": null,
+  "voice": 0,
+  "dur": 8.4,
+  "design": 8.4,
+  "subs": []
+ },
+ {
+  "id": 50,
+  "audio": "vo/50.mp3",
+  "voice": 5.36,
+  "dur": 5.86,
+  "design": 7.259,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.288,
+    "text": "Hiệp ba: chiến thắng áp đảo cho rồng phương Đông."
+   },
+   {
+    "t0": 3.288,
+    "t1": 5.36,
+    "text": "Không ai thắng được Long Vương trong nhà của nó."
+   }
+  ]
+ },
+ {
+  "id": 51,
+  "audio": "vo/51.mp3",
+  "voice": 4.56,
+  "dur": 5.06,
+  "design": 6.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.523,
+    "text": "Nhưng rồng châu Âu vẫn còn một quân bài."
+   },
+   {
+    "t0": 2.523,
+    "t1": 4.56,
+    "text": "Quân bài mà bạn đã thấy ngay từ đầu video."
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 53,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 78,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 54,
+  "audio": "vo/54.mp3",
+  "voice": 4.72,
+  "dur": 5.22,
+  "design": 5.672,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.066,
+    "text": "Rồng phương Đông bay lên giữa tầng mây và gọi bão."
+   },
+   {
+    "t0": 3.066,
+    "t1": 4.72,
+    "text": "Mưa trút xuống như thác."
+   }
+  ]
+ },
+ {
+  "id": 55,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 56,
+  "audio": "vo/56.mp3",
+  "voice": 5.84,
+  "dur": 6.34,
+  "design": 7.19,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.715,
+    "text": "Lửa của rồng châu Âu gặp mưa, xì xèo thành hơi nước."
+   },
+   {
+    "t0": 3.715,
+    "t1": 5.84,
+    "text": "Sức mạnh lớn nhất của nó mất đi hơn một nửa."
+   }
+  ]
+ },
+ {
+  "id": 57,
+  "audio": "vo/57.mp3",
+  "voice": 4.72,
+  "dur": 5.22,
+  "design": 6.017,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.323,
+    "text": "Sét đánh xuống liên tục."
+   },
+   {
+    "t0": 1.323,
+    "t1": 4.72,
+    "text": "Rồng châu Âu lạng qua từng tia, vừa né vừa tìm thời cơ."
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "audio": null,
+  "voice": 0,
+  "dur": 14.4,
+  "design": 14.4,
+  "subs": []
+ },
+ {
+  "id": 59,
+  "audio": null,
+  "voice": 0,
+  "dur": 7.2,
+  "design": 7.2,
+  "subs": []
+ },
+ {
+  "id": 79,
+  "audio": null,
+  "voice": 0,
+  "dur": 14.4,
+  "design": 14.4,
+  "subs": []
+ },
+ {
+  "id": 60,
+  "audio": "vo/60.mp3",
+  "voice": 6.56,
+  "dur": 7.06,
+  "design": 8.017,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.323,
+    "text": "Và nó nhớ ra."
+   },
+   {
+    "t0": 1.323,
+    "t1": 2.539,
+    "text": "Cục u xích mộc."
+   },
+   {
+    "t0": 2.539,
+    "t1": 5.351,
+    "text": "Nếu phá được nó, rồng phương Đông sẽ rơi xuống đất,"
+   },
+   {
+    "t0": 5.351,
+    "t1": 6.56,
+    "text": "nơi rồng châu Âu mạnh nhất."
+   }
+  ]
+ },
+ {
+  "id": 61,
+  "audio": "vo/61.mp3",
+  "voice": 5.44,
+  "dur": 5.94,
+  "design": 6.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.61,
+    "text": "Móng vuốt sượt qua… chỉ trong gang tấc."
+   },
+   {
+    "t0": 2.61,
+    "t1": 5.44,
+    "text": "Nhưng cú lao ấy đã chạm vào chiếc vảy ngược dưới cổ."
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "audio": "vo/62.mp3",
+  "voice": 6.4,
+  "dur": 6.9,
+  "design": 7.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.283,
+    "text": "Và ai chạm vào nghịch lân sẽ phải trả giá."
+   },
+   {
+    "t0": 3.283,
+    "t1": 6.4,
+    "text": "Rồng phương Đông gầm lên, quất xuống một tia sét khổng lồ."
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "audio": null,
+  "voice": 0,
+  "dur": 10.8,
+  "design": 10.8,
+  "subs": []
+ },
+ {
+  "id": 64,
+  "audio": "vo/64.mp3",
+  "voice": 7.44,
+  "dur": 7.94,
+  "design": 7.259,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.975,
+    "text": "Hiệp bốn thuộc về rồng phương Đông."
+   },
+   {
+    "t0": 1.975,
+    "t1": 7.39,
+    "text": "Năng lực siêu nhiên mười so với sáu,"
+   },
+   {
+    "t0": 7.39,
+    "t1": 7.44,
+    "text": "và lần này là quyết định."
+   }
+  ]
+ },
+ {
+  "id": 65,
+  "audio": "vo/65.mp3",
+  "voice": 3.68,
+  "dur": 4.18,
+  "design": 5.259,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.542,
+    "text": "Kết quả chung cuộc: ba hiệp so với một."
+   },
+   {
+    "t0": 2.542,
+    "t1": 3.68,
+    "text": "Rồng phương Đông chiến thắng."
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "audio": null,
+  "voice": 0,
+  "dur": 12.0,
+  "design": 12.0,
+  "subs": []
+ },
+ {
+  "id": 67,
+  "audio": "vo/67.mp3",
+  "voice": 6.24,
+  "dur": 6.74,
+  "design": 7.741,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.785,
+    "text": "Nó thắng nhờ những thứ rồng châu Âu"
+   },
+   {
+    "t0": 2.785,
+    "t1": 4.234,
+    "text": "không có: bay mà không cần cánh,"
+   },
+   {
+    "t0": 4.234,
+    "t1": 6.24,
+    "text": "làm chủ nước, và gọi được thời tiết."
+   }
+  ]
+ },
+ {
+  "id": 68,
+  "audio": "vo/68.mp3",
+  "voice": 9.12,
+  "dur": 9.62,
+  "design": 11.259,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.604,
+    "text": "Nhưng rồng châu Âu vẫn có thể thắng, nếu hai điều xảy ra."
+   },
+   {
+    "t0": 3.604,
+    "t1": 7.009,
+    "text": "Trận đấu diễn ra trên sa mạc khô, xa mọi nguồn nước."
+   },
+   {
+    "t0": 7.009,
+    "t1": 9.12,
+    "text": "Và nó phá được xích mộc ngay từ đòn đầu tiên."
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 70,
+  "audio": "vo/70.mp3",
+  "voice": 5.44,
+  "dur": 5.94,
+  "design": 7.328,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.186,
+    "text": "Còn bạn thì sao? Bạn đồng ý với kết quả"
+   },
+   {
+    "t0": 3.186,
+    "t1": 4.465,
+    "text": "này không? Nếu được chọn chiến trường,"
+   },
+   {
+    "t0": 4.465,
+    "t1": 5.44,
+    "text": "bạn sẽ chọn nơi nào?"
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "audio": "vo/71.mp3",
+  "voice": 3.2,
+  "dur": 3.7,
+  "design": 4.431,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.623,
+    "text": "Trận tiếp theo đang đến gần."
+   },
+   {
+    "t0": 1.623,
+    "t1": 3.2,
+    "text": "Hãy theo dõi để không bỏ lỡ."
+   }
+  ]
+ }
+]
