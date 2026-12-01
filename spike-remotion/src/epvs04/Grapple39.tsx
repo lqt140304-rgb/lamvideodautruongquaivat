@@ -55,7 +55,7 @@ export const Grapple39: React.FC = () => {
         {at.map(w => <Debris key={w.x} near={false} {...w} />)}
         <Pile x={PILE_X} front={false} sink={sink} />
         {at.map(w => <DustBurst key={w.x} x={w.x - 40} y={450} f={w.f - BURST} seed={w.seed} />)}
-        <Grapple t={action} x={x} floor={floor} victimX={900} beats={beats} rest={PILE_H} rim={mood.rim} />
+        <Grapple t={action} x={x} floor={floor} victimX={900} beats={beats} rest={PILE_H} rim={mood.rim} aura="#ff4a2c" />
         <Pile x={PILE_X} front sink={sink} />
         {at.map(w => <Debris key={w.x} near {...w} />)}
         {at.map(w => <HalfWall key={w.x} near {...w} />)}

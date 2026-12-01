@@ -6,13 +6,14 @@ import {NguuRig, nguuPose, type NguuPose} from './nguu/NguuRig';
 import {NguuFrontRig, nguuFrontPose} from './nguu-views/NguuFrontRig';
 import {NguuBackRig, nguuBackPose} from './nguu-views/NguuBackRig';
 import {WhiteBullRig, type WhiteBullPose} from './WhiteBullRig';
+import {BattleAura} from '../lib/BattleAura';
 import {FormPaint, FULL_FORM, type FormVS04, type TransformParts} from './VS04Paint';
 
 export const FORMS = {
-  maze: {name: 'Chúa Tể Mê Cung', color: '#ff674c'},
-  tide: {name: 'Huyết Mạch Bò Thần', color: '#7feaff'},
-  heaven: {name: 'Bình Thiên Đại Thánh', color: '#ffd073'},
-  fire: {name: 'Bạch Ngưu Hoả Diệm', color: '#ff8843'},
+  maze: {name: 'Chúa Tể Mê Cung', color: '#ff674c', drama: ['#3a0820', '#c2262e']},
+  tide: {name: 'Huyết Mạch Bò Thần', color: '#7feaff', drama: ['#0c2a5c', '#18a7a5']},
+  heaven: {name: 'Bình Thiên Đại Thánh', color: '#ffd073', drama: ['#4a1466', '#e0a21f']},
+  fire: {name: 'Bạch Ngưu Hoả Diệm', color: '#ff8843', drama: ['#5a0f3a', '#ff6a1f']},
 } as const;
 
 const CloudRibbon: React.FC<{f: number; opacity: number; behind?: boolean}> = ({f, opacity, behind}) => {
@@ -28,14 +29,17 @@ const CloudRibbon: React.FC<{f: number; opacity: number; behind?: boolean}> = ({
 
 export const VS04FormRig: React.FC<{
   form: FormVS04; f: number; view?: 'side' | 'front' | 'back'; flip?: boolean; ambient?: boolean;
+  // aura 0..1 wraps the whole puppet in its battle flame. Off by default.
+  aura?: number;
   parts?: TransformParts; mino?: MinoPose; nguu?: NguuPose; bull?: WhiteBullPose;
-}> = ({form, f, view = 'side', flip = false, ambient = true, parts = FULL_FORM, mino, nguu, bull}) => {
-  if (form === 'fire') return <WhiteBullRig f={f} view={view} flip={flip} fire={ambient ? parts.coat : 0} pose={bull} parts={parts} />;
+}> = ({form, f, view = 'side', flip = false, ambient = true, aura = 0, parts = FULL_FORM, mino, nguu, bull}) => {
+  const flame = (child: React.ReactNode, size: number) => <BattleAura f={f} color={FORMS[form].color} k={aura} size={size}>{child}</BattleAura>;
+  if (form === 'fire') return flame(<WhiteBullRig f={f} view={view} flip={flip} fire={ambient ? parts.coat : 0} pose={bull} parts={parts} />, 20);
   const size = form === 'tide' ? 1 + parts.body / 3 : 1;
   const side = view === 'side';
   const p = nguu ?? nguuPose('stand', f);
   const m = mino ?? minoPose('stand', f);
-  return (
+  return flame(
     <FormPaint.Provider value={{form, parts, f}}>
       <g transform={`scale(${flip ? -size : size} ${size})`}>
         {ambient && form === 'heaven' && <CloudRibbon f={f} opacity={.74 * parts.coat} behind />}
@@ -56,6 +60,5 @@ export const VS04FormRig: React.FC<{
             stroke="#c9ffff" strokeWidth="4" strokeLinecap="round" />
         </g>}
       </g>
-    </FormPaint.Provider>
-  );
+    </FormPaint.Provider>, 34);
 };

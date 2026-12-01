@@ -9,6 +9,9 @@ import {useRigImageGate} from '../chars/useRigImageGate';
 import {BEAM_CLASH_DURATION, BeamClash, POWER_UP_DURATION, PowerUp, TRANSFORM_DURATION, Transform} from './PowerUp';
 import {lerp, rnd, seg} from './common';
 import {SpeedLines} from './CamFx';
+import {DramaBackdrop} from './BattleAura';
+import {Stage} from './Stage';
+import {MazeBack} from '../env/Maze';
 
 const chargeEnd = Math.round(POWER_UP_DURATION * 30);
 const tideEnd = chargeEnd + TRANSFORM_DURATION * 30;
@@ -17,22 +20,6 @@ export const POWER_UP_DEMO_DURATION = fireEnd + Math.round(BEAM_CLASH_DURATION *
 
 const Scene: React.FC<React.PropsWithChildren> = ({children}) => (
   <svg width="1920" height="1080" viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>{children}</svg>
-);
-
-const Cave: React.FC = () => (
-  <Scene>
-    <rect width="1920" height="1080" fill="#322936" />
-    <path d="M0 146L287 94 523 170 747 71 1134 117 1536 72 1920 199V828H0Z" fill="#51414a" />
-    {Array.from({length: 9}, (_, i) => {
-      const x = 215 * i, cut = 220 + 190 * rnd(i + 57);
-      return <path key={i} d={`M${x - 60} 820L${x - 13} ${cut} ${x + 107} ${cut - 31} ${x + 163} 777Z`}
-        fill={i % 2 ? '#443742' : '#3c303b'} stroke="#342934" strokeWidth="5" />;
-    })}
-    <path d="M0 776L383 743 900 765 1217 746 1920 792V1080H0Z" fill="#654c50" />
-    {[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={`M${935 + (i - 2.5) * 130} 776L${960 + (i - 2.5) * 405} 1080`}
-      stroke="#453842" fill="none" strokeWidth="4" />)}
-    <path d="M0 940L345 930 727 952 1085 927 1311 944 1920 931" fill="none" stroke="#493843" strokeWidth="5" />
-  </Scene>
 );
 
 const Fighter: React.FC<React.PropsWithChildren<{x: number; size: number; shadow?: number}>> =
@@ -49,19 +36,30 @@ export const PowerUpDemo: React.FC = () => {
   // The human and bovine silhouettes use different sources during the reveal.
   useRigImageGate(root, shot);
 
+  const reveal = seg(t, 5.2, 5.6) * (1 - seg(t, 7.5, 7.9));
+  const clashDrama = seg(t, .9, 1.1) * (1 - seg(t, 4.1, 4.5));
   const guard = seg(t, .2, 1.2);
-  const tideX = 484 + 17 * Math.sin(t * 4) * guard;
-  const fireX = 1460 + 13 * Math.sin(t * 4 + .9) * guard;
+  const tideX = 330 + 17 * Math.sin(t * 4) * guard;
+  const fireX = 1620 + 13 * Math.sin(t * 4 + .9) * guard;
   const clashPose = minoPose('destinyHorn', f, {lean: 15, drop: 54, head: -8});
   const [hx, hy] = minoHornTip(clashPose);
   const bullHead = -12 * guard;
-  const bullSize = 1.38;
-  const tideSize = .63;
+  const bullSize = 1.25;
+  const tideSize = .58;
   const bullMuzzleX = 215 + 18 * Math.cos(bullHead * Math.PI / 180) + 33 * Math.sin(bullHead * Math.PI / 180);
   const bullMuzzleY = -215 + 18 * Math.sin(bullHead * Math.PI / 180) - 33 * Math.cos(bullHead * Math.PI / 180);
 
   return <AbsoluteFill ref={root} style={{background: '#282332'}}>
-    <Cave />
+    <Stage cam={{}}>
+      {shot === 'charge' ? <MazeBack state="closing" layout="narrow" view="side" f={frame} closing={.4} /> : <MazeBack state="ruined" view="front" round={6} f={frame} />}
+    </Stage>
+    {/* Colour flips behind the fighters on the beats that matter. */}
+    {(shot === 'tide' || shot === 'fire') && <Scene><DramaBackdrop cx={960} cy={520} f={f} k={reveal} colors={FORMS[shot].drama} /></Scene>}
+    {shot === 'clash' && <Scene>
+      <g clipPath="url(#clashL)"><DramaBackdrop cx={960} cy={470} f={f} k={clashDrama} colors={FORMS.tide.drama} /></g>
+      <g clipPath="url(#clashR)"><DramaBackdrop cx={960} cy={470} f={f} k={clashDrama} colors={FORMS.fire.drama} /></g>
+      <defs><clipPath id="clashL"><path d="M-9 0H1047L875 1080H-9Z" /></clipPath><clipPath id="clashR"><path d="M1047 0H1940V1080H875Z" /></clipPath></defs>
+    </Scene>}
     {shot === 'charge' && <PowerUp t={t} at={0} f={f} origin={[570, 842]}
       move={{name: 'SONG PHỦ LỐC XOÁY', seal: 'sun', color: FORMS.maze.color}}>
       {({phase, progress, motionTime}) => {
@@ -74,9 +72,10 @@ export const PowerUpDemo: React.FC = () => {
         const [gx, gy] = minoGripPoint(pose);
         const closeUp = `translate(${960 - (570 + .78 * gx) * 2.8} ${540 - (844 + .78 * gy) * 2.8}) scale(2.8)`;
         return <>
+          <Scene><DramaBackdrop cx={phase === 'impact' ? 1380 : 600} cy={600} f={f} k={phase === 'impact' ? 1 : phase === 'title' ? .85 : 0} colors={FORMS.maze.drama} /></Scene>
           <Scene><g transform={detail ? closeUp : undefined}>
             <Fighter x={570} size={.78}>
-              <VS04FormRig form="maze" f={motionTime * 30} mino={pose} />
+              <VS04FormRig form="maze" f={f} mino={pose} aura={phase === 'charge' ? progress : phase === 'aftermath' ? 1 - progress : detail ? .6 : 1} />
             </Fighter>
             <Fighter x={1450 + 109 * recoil} size={.7}>
               <VS04FormRig form="heaven" f={motionTime * 30} flip nguu={nguuPose(recoil ? 'stagger' : 'guard', motionTime * 30,
@@ -101,7 +100,7 @@ export const PowerUpDemo: React.FC = () => {
         : <path d="M1070 490L1213 357 1279 205 1377 224 1496 363 1720 501Z" fill="#6e3235" stroke="#ff9360" strokeWidth="7" />}>
       {(parts, strain) => <Scene><Fighter x={960} size={shot === 'tide' ? 1 : 1 + .12 * parts.body} shadow={250}>
         {shot === 'tide'
-          ? <g transform="scale(.66)"><VS04FormRig form="tide" f={f} parts={parts}
+          ? <g transform="scale(.66)"><VS04FormRig form="tide" f={f} parts={parts} aura={parts.body * (1 - seg(t, 7.4, 8))}
             mino={minoPose('stand', f, {drop: 54 * strain, lean: 15 * strain, head: -16 * strain})} /></g>
           : <>
             {parts.body < 1 && <g opacity={1 - parts.body} transform="scale(.77)">
@@ -110,15 +109,15 @@ export const PowerUpDemo: React.FC = () => {
               </FormPaint.Provider>
             </g>}
             {parts.body > 0 && <g opacity={parts.body} transform={`scale(${.96 + .4 * parts.body})`}>
-              <VS04FormRig form="fire" f={f} parts={parts} bull={{head: -10 * (1 - parts.body)}} />
+              <VS04FormRig form="fire" f={f} parts={parts} aura={parts.body * (1 - seg(t, 7.4, 8))} bull={{head: -10 * (1 - parts.body)}} />
             </g>}
           </>}
       </Fighter></Scene>}
     </Transform>}
     {shot === 'clash' && <>
       <Scene>
-        <Fighter x={tideX} size={tideSize}><VS04FormRig form="tide" f={f} mino={clashPose} /></Fighter>
-        <Fighter x={fireX} size={bullSize} shadow={320}><VS04FormRig form="fire" f={f} flip bull={{head: bullHead, tail: 12 * Math.sin(t * 6)}} /></Fighter>
+        <Fighter x={tideX} size={tideSize}><VS04FormRig form="tide" f={f} mino={clashPose} aura={guard} /></Fighter>
+        <Fighter x={fireX} size={bullSize} shadow={320}><VS04FormRig form="fire" f={f} flip aura={guard} bull={{head: bullHead, tail: 12 * Math.sin(t * 6)}} /></Fighter>
       </Scene>
       <BeamClash t={t} at={0} left={{origin: [tideX + tideSize * 4 / 3 * hx, 844 + tideSize * 4 / 3 * hy], color: FORMS.tide.color, kind: 'tide'}}
         right={{origin: [fireX - bullSize * bullMuzzleX, 844 + bullSize * bullMuzzleY], color: FORMS.fire.color, kind: 'fire'}} ground={844} />

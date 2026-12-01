@@ -5,13 +5,14 @@ import {NguuRig, nguuPose, nguuRigGeom} from '../chars/nguu/NguuRig';
 import {useRigImageGate} from '../chars/useRigImageGate';
 import {place, placeT} from '../scenes/types';
 import {clamp, ez, FPS} from './common';
+import {BattleAura, MenaceLetters} from './BattleAura';
 import {Rim, Shadow} from './Depth';
 
 export type GrappleBeats = {grab: number; lift: number; run: number; windup: number; slam: number; pin: number};
 const SCALE = .64;
 
-export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: number; beats: GrappleBeats; rest?: number; rim?: string}> =
-({t, x, floor: ground, victimX, rest = 0, rim = '#fff2c8', beats: {grab, lift, run, windup, slam, pin}}) => {
+export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: number; beats: GrappleBeats; rest?: number; rim?: string; aura?: string}> =
+({t, x, floor: ground, victimX, rest = 0, rim = '#fff2c8', aura, beats: {grab, lift, run, windup, slam, pin}}) => {
   const rig = useRef<SVGGElement>(null);
   useRigImageGate(rig, 'grapple');
   const f = t * FPS;
@@ -65,16 +66,20 @@ export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: nu
   const minoTransform = placeT(x, floor, SCALE);
   const split = t >= grab - .34;
   const pinned = t >= pin;
+  // The attacker burns while squeezing, and again once the other is down.
+  const burn = aura ? Math.max(clinch, interpolate(t, [pin - .2, pin + .15], [0, 1], clamp)) : 0;
+  const flame = (child: React.ReactNode) => <BattleAura f={f} color={aura ?? rim} k={burn} size={17}>{child}</BattleAura>;
 
   return <>
     <Shadow x={x - 48} y={floor + 5} w={310} k={.8} />
     <Shadow x={victimLeft + 115 * sweep} y={floor + 5} w={235 + 280 * sweep} k={.72 - .43 * raised} />
     <g ref={rig}><Rim dir="left" color={rim} w={4} k={.5}>
-      {!pinned && <g transform={minoTransform}><MinotaurRig pose={mino} armed={false} layer={split ? 'body' : undefined} /></g>}
+      {!pinned && flame(<g transform={minoTransform}><MinotaurRig pose={mino} armed={false} layer={split ? 'body' : undefined} /></g>)}
+      {aura && <MenaceLetters x={x - 330} y={floor - 90} f={f} color={aura} k={burn} dir={-1} size={78} />}
       <g transform={placeT(victimLeft, victimFloor, SCALE, true, roll)}>
         <NguuRig pose={victim} armed={false} />
       </g>
-      {split && <g transform={minoTransform}><MinotaurRig pose={mino} armed={false} layer={pinned ? undefined : 'headArm'} /></g>}
+      {split && (pinned ? flame : (c: React.ReactNode) => c)(<g transform={minoTransform}><MinotaurRig pose={mino} armed={false} layer={pinned ? undefined : 'headArm'} /></g>)}
     </Rim></g>
   </>;
 };

@@ -136,3 +136,4 @@ Chưa đạt, xếp theo mức nặng:
 - Lúc siết trước khi nhấc: Minotaur cúi đầu xuống dưới cằm, Ngưu ngửa đầu ra sau (`clinch` trong `lib/Grapple.tsx`); hai mặt tách nhau ở khung 33, 42. Khung 52 mũi sừng còn sát dưới cằm.
 - Chân Ngưu khi bị nhấc: biên độ ngang tăng hơn 3 lần, hai chân đạp ngược pha, đá lùi ra phía có áo choàng đỏ để đọc được (khung 66, 74).
 - Still 3840 × 2160 ở `spike-remotion/out/grapple39-v3/`. `npx tsc -p .` đạt, `pixguard` 10/10. Chưa render video.
+- Soát lại 2026-12-01: thêm aura đỏ và chữ GỪ lúc siết, lúc đè (xem `BIEN-HINH-vs04.md`, mục soát aura).

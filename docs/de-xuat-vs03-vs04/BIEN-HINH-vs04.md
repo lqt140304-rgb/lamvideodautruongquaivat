@@ -87,3 +87,14 @@ Bốn tờ mẫu nền xám có góc cạnh, trước, sau, cận đầu và vũ
 - Chụp still `--scale=2` (3840 × 2160) cho bốn tờ mẫu và các mốc tụ lực, cận tay, tên chiêu, tung, va chạm, dư chấn, sừng đổi màu, lột xác, hiện hình và đấu sức. PNG lưu ở `spike-remotion/out/vs04/`.
 - `npx tsc -p .` đạt. `pixguard.sh check` đạt 10/10 khung chuẩn của #001, #002 và vs01.
 - Phạm vi dựng của mục 6 là thư viện, rối và composition thử độc lập. Motion và âm thanh của các cảnh chính thức chờ lượt dựng vs04. Kiểm tra hình bằng still, không xuất video hay gọi ElevenLabs trong phần việc này.
+
+### Soát và làm lại aura, hiệu ứng (2026-12-01)
+
+Lỗi thấy ở `PowerUpDemo`: hào quang chỉ là đốm mờ giữa thân, cột sáng hình thang phẳng, vệt va chạm là dải giấy vô nghĩa, hai luồng đấu sức quá nhỏ, nền hang một màu. Người dùng thích kiểu phiêu lưu anime đậm nét nên thêm `lib/BattleAura.tsx`:
+- `BattleAura`: lửa viền mực ôm đúng dáng rối, vẽ lại mỗi 2 khung. `VS04FormRig` có `aura` 0–1 (mặc định 0).
+- `MenaceLetters`: chữ tượng thanh tiếng Việt (GỪ, RẦM) trôi lên cạnh nhân vật.
+- `DramaBackdrop`: đổi nền hai màu, tia và chấm lưới; màu từng hình thái ở `FORMS[form].drama`. Dùng ở tên chiêu, khung va chạm, hiện hình, đấu sức.
+- `AuraColumn` thay cột sáng; `BeamClash` to hơn gấp đôi, có viền mực. Nền demo dùng `Maze`.
+- Hạn mức: aura + chữ tính 1 hiệu ứng mạnh, đổi nền tính 1. Cảnh 39 có aura đỏ lúc siết và lúc đè (`aura` của `Grapple`); nhịp vỡ tường không bật.
+- Still 2× ở `out/aura/`; `tsc` đạt, `pixguard` 10/10. Chưa render.
+- CÒN LỖI: rối `WhiteBullRig` (Bạch Ngưu Hoả Diệm) trông như bò sữa hiền, sừng nhỏ, chân khối hộp: trái luật "thần thú uy nghiêm", cần làm lại tờ mẫu và rối.

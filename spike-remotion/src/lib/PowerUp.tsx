@@ -1,8 +1,9 @@
 import React from 'react';
 import {ChargeFrame, MoveName, type Seal} from './Anime';
 import {Scr} from './CamFx';
+import {AuraColumn, MenaceLetters} from './BattleAura';
 import {hitstop} from './Impact';
-import {lerp, rnd, seg} from './common';
+import {INK, lerp, rnd, seg} from './common';
 import type {TransformParts} from '../chars/VS04Paint';
 
 type Point = readonly [number, number];
@@ -44,13 +45,10 @@ export const PowerUp: React.FC<{
     {children({phase, progress, motionTime: hitstop(t, [{t: at + 4.3, power: 2, kind: 'slam', x, y, victim: 'nguu', dmg: 0}])})}
     {active && phase === 'charge' && <>
       <ChargeFrame t={t} t0={at} t1={at + 1.3} color={move.color} cx={x} cy={y - 240} f={f} />
-      <Scr><GroundPulse x={x} y={y} age={age} k={progress} color={move.color} /></Scr>
+      <Scr><GroundPulse x={x} y={y} age={age} k={progress} color={move.color} />
+        <MenaceLetters x={x - 300} y={y - 60} f={f} color={move.color} k={progress} dir={-1} /></Scr>
     </>}
     {active && phase === 'title' && <Scr><MoveName t={t} at={at + 1.8} {...move} /></Scr>}
-    {active && phase === 'impact' && <Scr>
-      <path d="M0 202L371 277 442 263 481 311 762 350 836 317 1233 381 1342 354 1920 474V505L1495 423 1453 446 1056 393 987 428 674 365 567 386 0 273Z"
-        fill="#fff3d6" opacity=".86" />
-    </Scr>}
     {active && phase === 'aftermath' && <Scr>
       <GroundPulse x={x} y={y} age={age} k={1 - progress} color="#c39685" falling />
       <ellipse cx={x} cy={y + 6} rx="225" ry="32" fill="#513b45" opacity={.32 * (1 - progress)} />
@@ -75,14 +73,14 @@ export const Transform: React.FC<{
       <defs><radialGradient id={id}><stop stopColor={move.color} stopOpacity=".56" /><stop offset="1" stopColor={move.color} stopOpacity="0" /></radialGradient></defs>
       <ellipse cx={x} cy={y - 314} rx="690" ry="650" fill={`url(#${id})`} opacity={rim} />
       {memory && <g opacity={.52 * seg(age, .15, .65) * (1 - seg(age, 1.32, 1.85))}>{memory}</g>}
-      <path d={`M${x - 290} 0H${x + 290}L${x + 155} ${y}H${x - 155}Z`} fill={move.color} opacity={.21 * column} />
-      <path d={`M${x - 135} 0H${x + 150}L${x + 52} ${y}H${x - 50}Z`} fill={move.color} opacity={.35 * column} />
+      <AuraColumn x={x} y={y} f={f} color={move.color} k={column} />
       <GroundPulse x={x} y={y} age={age} k={column} color={move.color} />
     </Scr>}
     {children(parts, 1 - seg(age, 1.6, 5.65))}
     {active && <Scr>
       <path d={`M${x - 250} ${y - 30}Q${x} ${y - 115} ${x + 250} ${y - 29}M${x - 204} ${y - 79}Q${x} ${y + 28} ${x + 204} ${y - 84}`}
         fill="none" stroke={move.color} strokeWidth="4" opacity={.45 * column * (.75 + .25 * Math.sin(f / 8))} />
+      <MenaceLetters x={x + 430} y={y - 40} f={f} color={move.color} word="RẦM" k={rim} />
       <MoveName t={t} at={at + 5.8} y={800} {...move} />
     </Scr>}
   </>;
@@ -112,12 +110,12 @@ export const BeamClash: React.FC<{t: number; at: number; left: Beam; right: Beam
         {[left, right].map(({origin: [x, y], color, kind}, i) => {
           const direction = i === 0 ? 1 : -1;
           const target = lerp(x, center - 16 * direction * (1 - join), seg(age, .08, .9));
-          const width = (46 + 11 * Math.sin(age * 12 + i)) * seg(age, 0, .49);
+          const width = (104 + 22 * Math.sin(age * 12 + i)) * seg(age, 0, .49);
           const wave = kind === 'tide' ? 1 : -1;
           return <g key={i}>
             <path d={`M${x} ${y}Q${lerp(x, target, .52)} ${y - width * (1.2 + .28 * wave)} ${target} ${cy - width * .23}
               L${target} ${cy + width * .23}Q${lerp(x, target, .38)} ${y + width} ${x} ${y}Z`}
-              fill={color} fillOpacity=".83" stroke={color} strokeWidth="9" strokeLinejoin="round" />
+              fill={color} fillOpacity=".92" stroke={INK} strokeWidth="11" strokeLinejoin="round" />
             <path d={`M${x} ${y}Q${lerp(x, target, .45)} ${y - width * .36} ${target} ${cy}`}
               fill="none" stroke={kind === 'tide' ? '#eafffb' : '#fff0a8'} strokeWidth={width * .26} strokeLinecap="round" />
             {Array.from({length: 8}, (_, j) => {
@@ -132,12 +130,12 @@ export const BeamClash: React.FC<{t: number; at: number; left: Beam; right: Beam
         })}
         {join > 0 && <>
           <GroundPulse x={center} y={ground} age={age} k={join * .8} color="#ffe8b6" />
-          <ellipse cx={center} cy={cy} rx={125 * join} ry={89 * join} fill={`url(#${id}-contact)`} />
+          <ellipse cx={center} cy={cy} rx={290 * join} ry={250 * join} fill={`url(#${id}-contact)`} />
           <path d="M-100 -38L-43 -12M52 -19L110 -56M-66 32L-101 54M46 23L83 70"
             transform={`translate(${center} ${cy}) rotate(${age * 19}) scale(${join})`}
             fill="none" stroke="#fff1ba" strokeWidth="4" strokeLinecap="round" opacity=".72" />
           <path d="M-46 0L-15 -12 -23 -52 0 -27 26 -61 20 -15 53 -3 18 14 13 54 -4 26 -33 46 -22 12Z"
-            transform={`translate(${center} ${cy}) scale(${join * (1 + .16 * Math.sin(age * 27))})`}
+            transform={`translate(${center} ${cy}) scale(${2.3 * join * (1 + .16 * Math.sin(age * 27))})`}
             fill="#fff7d2" stroke="#f9ba82" strokeWidth="7" />
         </>}
       </g>
