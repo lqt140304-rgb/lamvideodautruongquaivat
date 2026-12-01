@@ -121,3 +121,5 @@ Truyện kinh dị dân gian Việt (Ma Da, thầy pháp, người nón lá), 9:
 
 - Chốt đích bàn chân theo đường đất trước, rồi giải hông/gối bằng IK hai đoạn khi thân hạ hoặc dồn về trước. Kiểm cả toạ độ và độ nghiêng bàn chân giữa các khung lấy mẫu, vì bảng dáng tĩnh dễ bỏ sót trượt chân.
 - Bảng thử biên độ cho từng khớp kiểm phần bo có che mép nối ở hai đầu. Bảng bóng đen kiểm tay, vũ khí và đuôi hoặc áo choàng có đọc được qua đường viền trong ba nhịp chính.
+- Với PNG đặt bằng SVG `<image>`, ảnh tĩnh Remotion có thể chụp trước khi PNG giải mã xong. Dùng `useDelayRender` để chờ các nguồn PNG xuất hiện trong cảnh. Kiểm cả giữa cú bổ và góc sau lưng khi xuất bảng.
+- Khi `pixguard` báo `DIFF`, chụp khung đó từ `Root.tsx` trước bản sửa bằng cùng môi trường local. Giữ nguyên baseline nếu sai khác đã có trước bản sửa.
