@@ -1,0 +1,74 @@
+import React, {useRef} from 'react';
+import {interpolate} from 'remotion';
+import {MinotaurRig, minoGripPoint, minoPose, mixMino} from '../chars/MinotaurRig';
+import {NguuRig, nguuPose, nguuRigGeom} from '../chars/nguu/NguuRig';
+import {useRigImageGate} from '../chars/useRigImageGate';
+import {place, placeT} from '../scenes/types';
+import {clamp, ez, FPS} from './common';
+import {Shadow} from './Depth';
+
+export type GrappleBeats = {grab: number; lift: number; run: number; windup: number; slam: number; pin: number};
+const SCALE = .64;
+
+export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: number; beats: GrappleBeats}> =
+({t, x, floor, victimX, beats: {grab, lift, run, windup, slam, pin}}) => {
+  const rig = useRef<SVGGElement>(null);
+  useRigImageGate(rig, 'grapple');
+  const f = t * FPS;
+  const reach = interpolate(t, [grab - .34, grab], [0, 1], {...clamp, easing: ez});
+  const raised = interpolate(t, [grab, lift, windup, slam], [0, 1, 1, 0], {...clamp, easing: ez});
+  const sweep = interpolate(t, [windup, slam], [0, 1], clamp);
+  const down = interpolate(t, [slam, pin], [0, 1], {...clamp, easing: ez});
+  const carrying = interpolate(t, [run, run + .16, windup - .23, windup], [0, 1, 1, 0], clamp);
+  const moving = Math.max(1 - reach, carrying);
+  const stride = Math.sin(f * .61);
+  const struggle = Math.sin((t - grab) * 22);
+  const effort = raised + .55 * down;
+
+  const approach = minoPose('crouch', f, {shift: 0, armN: -40, lean: 18});
+  const hold = minoPose('crouch', f, {
+    shift: 24 * down, drop: 76 - 59 * raised + 90 * sweep + 37 * down,
+    lean: 13 - 19 * raised + 7 * sweep, neck: -5, head: 5 + 12 * sweep,
+    armN: -12 + 20 * raised - 27 * sweep - 9 * down, elbowN: 38 - 11 * raised - 14 * sweep - 10 * down,
+    armB: 75 + 24 * raised - 21 * sweep, elbowB: 21,
+    offGripShoulder: 85,
+    jaw: 12 + 9 * carrying,
+  });
+  const mino = {
+    ...mixMino(approach, hold, reach),
+    footNX: 152 + 122 * stride * moving, footFX: 640 - 122 * stride * moving - 170 * down,
+    footNY: Math.max(0, -Math.cos(f * .61)) * 82 * moving,
+    footFY: Math.max(0, Math.cos(f * .61)) * 78 * moving,
+  };
+  const victim = nguuPose('crouch', f, {
+    shift: 0, lean: -5 - 12 * raised + 12 * down, head: -3 + 9 * struggle * effort,
+    armN: 31 + (16 + 19 * struggle) * effort, elbowN: 39 + 15 * struggle * effort,
+    armB: 17 - 22 * struggle * effort, elbowB: 48,
+    footNX: 1025 + 128 * struggle * effort, footFX: 815 - 112 * struggle * effort,
+    liftN: 104 * (.5 + .5 * Math.sin((t - grab) * 22)) * effort,
+    liftF: 98 * (.5 + .5 * Math.cos((t - grab) * 22)) * effort,
+    cape: -7 - 20 * carrying + 5 * struggle * effort, jaw: 5 + 15 * effort,
+  });
+
+  // The near hand and the chest anchor share a point even as the victim rotates around the grip.
+  const [handX, handY] = place(minoGripPoint(mino), x, floor, SCALE);
+  const roll = -14 * raised - 77 * sweep + down * struggle * 2;
+  const [offsetX, offsetY] = place(nguuRigGeom(victim).grapplePoint, 0, 0, SCALE, true, roll);
+  const victimLeft = interpolate(reach, [0, 1], [victimX, handX - offsetX]);
+  const victimFloor = interpolate(reach, [0, 1], [floor, handY - offsetY]);
+  const minoTransform = placeT(x, floor, SCALE);
+  const split = t >= grab - .10;
+  const pinned = t >= pin;
+
+  return <>
+    <Shadow x={x - 48} y={floor + 5} w={310} k={.8} />
+    <Shadow x={victimLeft + 115 * sweep} y={floor + 5} w={235 + 280 * sweep} k={.72 - .43 * raised} />
+    <g ref={rig}>
+      {!pinned && <g transform={minoTransform}><MinotaurRig pose={mino} armed={false} layer={split ? 'body' : undefined} /></g>}
+      <g transform={placeT(victimLeft, victimFloor, SCALE, true, roll)}>
+        <NguuRig pose={victim} armed={false} />
+      </g>
+      {split && <g transform={minoTransform}><MinotaurRig pose={mino} armed={false} layer={pinned ? undefined : 'nearArm'} /></g>}
+    </g>
+  </>;
+};

@@ -288,7 +288,7 @@ const resolve = (input: NguuPose, debug?: JointOverrides) => {
   const staff = (q: P2) => toLocal(arm(rotate(q, PV.fist, -staffRotation)));
   const staffBottom = (staffClearance(fist[1], staffTilt) - Y0) * S + p.drop;
   return {p, angle, near, far, chestPivot, projectedWidth, shear, staffRotation, staff, staffBottom, fist: toLocal(fist),
-    freeFist: toLocal(freeFist), head, toLocal};
+    freeFist: toLocal(freeFist), head, chest, toLocal};
 };
 
 type LegSolution = ReturnType<typeof solveLeg>;
@@ -312,7 +312,7 @@ const Leg: React.FC<{side: 'N' | 'F'; pose: LegSolution; turn: boolean}> = ({sid
   );
 };
 
-export const NguuRig: React.FC<{pose: NguuPose; flip?: boolean; jointPreview?: JointOverrides}> = ({pose, flip = false, jointPreview}) => {
+export const NguuRig: React.FC<{pose: NguuPose; flip?: boolean; jointPreview?: JointOverrides; armed?: boolean}> = ({pose, flip = false, jointPreview, armed = true}) => {
   const {p, angle: a, near, far, chestPivot, projectedWidth, shear, staffRotation} = resolve(pose, jointPreview);
   const breath = 1 + 0.01 * (1 + Math.max(0, Math.min(1, p.breath)));
   const chestMotion = `translate(${chestPivot[0]} ${chestPivot[1]}) matrix(${projectedWidth} 0 ${shear} 1 0 0) translate(${-PV.chest[0]} ${-PV.chest[1]})`;
@@ -365,7 +365,7 @@ export const NguuRig: React.FC<{pose: NguuPose; flip?: boolean; jointPreview?: J
               <Part id="forearmN" /><Part id="bracer" />
               <J c={PV.wristN} a={a.wristN}>
                 <Part id="wristN" />
-                <J c={PV.fist} a={-staffRotation}><Part id="staff2" /></J>
+                {armed && <J c={PV.fist} a={-staffRotation}><Part id="staff2" /></J>}
                 <Part id="fist2" />
               </J>
             </J>
@@ -382,6 +382,7 @@ export const nguuRigGeom = (p: NguuPose) => {
   const rig = resolve(p);
   const mouthLower = rotate([1204, 417], PV.jaw, 8 - rig.angle.jaw);
   return {
+    grapplePoint: rig.toLocal(rig.chest([1010, 1060])),
     fist: rig.fist, freeFist: rig.freeFist, staffTip: rig.staff(STAFF_LONG), staffFoot: rig.staff(STAFF_SHORT),
     staffGrip: rig.staff(PV.fist),
     staffBottom: rig.staffBottom,

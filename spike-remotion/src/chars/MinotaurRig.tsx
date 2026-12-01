@@ -244,6 +244,11 @@ const axeTransform = (p: MinoPose, a: Record<Joint, number>) => {
   return {local: -aim + a.chest - a.pelvis - a.shoulderN - a.elbowN - a.wristN, clearance: clearance(aim), hand, aim};
 };
 
+export const minoGripPoint = (p: MinoPose): [number, number] => {
+  const {hand} = axeTransform(p, minoRigAngles(p));
+  return [(hand[0] - X0 + (p.shift ?? 0)) * projectedWidth(p), hand[1] - Y0 + p.drop];
+};
+
 const FIST_B: Point = [246, 592];
 const offGrip = (p: MinoPose, a: Record<Joint, number>, axe: ReturnType<typeof axeTransform>) => {
   const blend = Math.min(1, Math.max(0, p.offGripBlend ?? 0));
@@ -374,10 +379,12 @@ const FarCheek: React.FC<{yaw: number}> = ({yaw: turn}) => {
 type RigProps = {
   pose: MinoPose;
   flip?: boolean;
+  armed?: boolean;
+  layer?: 'body' | 'nearArm';
   // Calibration: exercise one joint independently of IK so both stops can be photographed.
   limitPreview?: {joint: Joint; end: 0 | 1};
 };
-export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPreview}) => {
+export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPreview, armed = true, layer}) => {
   const a = minoRigAngles(p);
   const turn = yaw(p);
   const gripClip = React.useId();
@@ -412,8 +419,25 @@ export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPre
       </J>
     </g>;
   };
+  const nearArm = (
+    <g data-rig-layer="near-arm"><J c={PV.shN} a={a.shoulderN}>
+      <Part id="arm_near_up" />
+      <J c={PV.elbowN} a={a.elbowN}>
+        <Part id="arm_near_lo" />
+        <J c={PV.wristN} a={a.wristN}>
+          <Part id="wristN" />
+          {armed && <J c={PV.fist} a={axe.local}><Part id="axe" /></J>}
+          <Part id="fist_near" />
+        </J>
+      </J>
+    </J></g>
+  );
+  const transform = `${flip ? 'scale(-1 1) ' : ''}scale(${projectedWidth(p)} 1) translate(${-X0 + (p.shift ?? 0)} ${-Y0 + p.drop})`;
+  if (layer === 'nearArm') {
+    return <g transform={transform}><J c={PV.pelvis} a={a.pelvis}><J c={PV.chest} a={-a.chest}>{nearArm}</J></J></g>;
+  }
   return (
-    <g transform={`${flip ? 'scale(-1 1) ' : ''}scale(${projectedWidth(p)} 1) translate(${-X0 + (p.shift ?? 0)} ${-Y0 + p.drop})`}>
+    <g transform={transform}>
       {second.blend >= .5 && <defs><clipPath id={gripClip}><ellipse cx={FIST_B[0] + 8} cy={FIST_B[1] + 4} rx={28} ry={29} /></clipPath></defs>}
       <J c={PV.pelvis} a={a.pelvis}>
         <J c={PV.tailBase} a={a.tailBase}>
@@ -443,19 +467,7 @@ export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPre
               <Part id="headUpper" />
             </J>
           </J>
-          <g data-rig-layer="near-arm"><J c={PV.shN} a={a.shoulderN}>
-            <Part id="arm_near_up" />
-            <J c={PV.elbowN} a={a.elbowN}>
-              <Part id="arm_near_lo" />
-              <J c={PV.wristN} a={a.wristN}>
-                <Part id="wristN" />
-                <J c={PV.fist} a={axe.local}>
-                  <Part id="axe" />
-                </J>
-                <Part id="fist_near" />
-              </J>
-            </J>
-          </J></g>
+          {layer !== 'body' && nearArm}
           {second.blend >= .5 && offArm('fist')}
         </J>
         <J c={PV.kilt} a={-0.15 * a.chest + 0.32 * (p.footFTilt ?? 0)}><Part id="kilt" /><Part id="belt" /></J>

@@ -140,3 +140,8 @@ TikTok 9:16, 2:44, đồ hoạ Roblox đơn giản, kể ngôi thứ nhất "tô
 - Công cụ trong video đó: Remotion, FFmpeg, Mediabunny đã có; GSAP/Anime/Motion, three.js/R3F, Rive/Lottie, Howler, Satori không cần hoặc trái luật (cài npm mới, 3D).
 - **Tiếng động to lấn giọng** (người dùng chê vs01): không có hạ tiếng khi có lời; chuỗi PUNCH còn tăng trầm và bù âm lượng. Từ vs04 bật `duck` (tiếng động + nhạc tự hạ khi có lời, `voiceK` trong `Short.tsx`). Chưa đo bằng render: khi được duyệt render tiếng, nghe lại một đoạn có đòn đánh chồng lời.
 - Người dùng bỏ: cắt vs thành clip ngắn, đổi kiểu phụ đề.
+
+## vs04 — Bài thử vật ở cảnh 39 (2026-12-01)
+
+- Khi một rối nhấc hoặc quật rối kia, đặt tâm xoay ở điểm nắm và giải vị trí thân bị nhấc từ điểm đó. Tách tay gần của bên vật ra một lớp để cánh tay nằm trước đối thủ còn thân và tay xa nằm sau.
+- Kiểm lại góc sát đất bằng still cuối cú quật. Lớp vách sát máy có thể che đầu bên bị đè dù hình còn nằm trong khung chiếu.

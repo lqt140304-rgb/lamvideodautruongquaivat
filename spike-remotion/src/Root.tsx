@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {Hoard} from './Hoard';
 import {ImpactDemo} from './lib/ImpactDemo';
 import {AnimeDemo} from './lib/AnimeDemo';
+import {Grapple39, GRAPPLE39_FRAMES} from './epvs04/Grapple39';
 import {FxDemo, FX_DEMO_DURATION} from './lib/FxDemo';
 import {SignatureDemo, SIGNATURE_DURATION} from './epvs02/SignatureDemo';
 import {PanoDemo} from './env/GreecePano';
@@ -48,6 +49,7 @@ export const Root: React.FC = () => (
     <Composition id="ThumbVS01" component={ThumbVS01} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
     <Composition id="CastVS02" component={CastVS02} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{mode: 'sheet' as const}} />
     <Composition id="AnimeDemo" component={AnimeDemo} durationInFrames={120} fps={30} width={1920} height={1080} />
+    <Composition id="Grapple39" component={Grapple39} durationInFrames={GRAPPLE39_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="FxDemo" component={FxDemo} durationInFrames={FX_DEMO_DURATION} fps={30} width={1920} height={1080} defaultProps={{enabled: true}} />
     <Composition id="SignatureDemo" component={SignatureDemo} durationInFrames={SIGNATURE_DURATION} fps={30} width={1920} height={1080} defaultProps={{enabled: true}} />
     <Composition id="PanoDemo" component={PanoDemo} durationInFrames={660} fps={30} width={1920} height={1080} />

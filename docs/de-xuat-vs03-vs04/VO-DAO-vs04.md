@@ -80,3 +80,32 @@ Mục tiêu: kiểm tra hai rối vật nhau có tự nhiên không trước khi
 - Máy: chạy theo hai con xuyên tường (cú máy dài, `chaseBehind`/`leadFront`), dừng hình ở mỗi bức tường, máy sát đất lúc đè. Bối cảnh `Maze` trạng thái `closing`; hiệu ứng `StoneFx` (tường vỡ), `Impact` (dừng hình, rung).
 - Composition xem thử `Grapple39` (1920×1080, đúng độ dài cảnh 39). Chụp still `--scale=2` ở các nhịp: ôm, nhấc, tường 1, tường 2, quật, đè. `npx tsc -p .`; `pixguard` nếu sửa file dùng chung; KHÔNG render video.
 - Ghi kết quả vào cuối file này, commit + push. Người dùng xem rồi mới làm tiếp các cảnh khác.
+
+## Kết quả làm thử cảnh 39 — 2026-12-01
+
+- `Grapple39` có 181 khung ở 30 fps, khổ 1920×1080. Cảnh lấy độ dài 6,02 s và mốc lời bình «văng xuyên qua liền hai bức tường» từ `epvs04/timing.json`, dùng lại `vo/39.mp3`.
+- `lib/Grapple.tsx` khoá điểm nắm trên thân Ngưu vào tay gần của Minotaur. Tay gần tách lớp khi ôm và nhấc, thân Minotaur lên lớp trước khi đè. Ngưu đạp chân khi bị nhấc và giãy khi nằm dưới.
+- Máy bám hai rối xuyên hai vách trong Maze trạng thái `closing`. Hai cú xuyên có dừng hình và rung từ `Impact`, đá vỡ từ `StoneFx`. Máy hạ thấp ở nhịp quật và đè.
+- Đã xem sáu ảnh `remotion still --scale=2` (3840×2160) trong `spike-remotion/out/grapple39/`.
+
+| Nhịp | Khung | Ảnh |
+|---|---:|---|
+| Ôm | 42 | `om.png` |
+| Nhấc | 83 | `nhac.png` |
+| Xuyên tường 1 | 108 | `tuong-1.png` |
+| Xuyên tường 2 | 128 | `tuong-2.png` |
+| Quật | 147 | `quat.png` |
+| Đè | 171 | `de.png` |
+
+- `npx tsc -p .` đạt. `pixguard.sh check` khớp 10/10 ảnh gốc của #001, #002 và vs01.
+- Mở composition `Grapple39` trong Remotion Studio để duyệt độ nặng của cú quật và chuyển động giữa sáu nhịp. Phạm vi thử chỉ gồm cảnh 39. Chưa xuất video.
+
+### Claude soát cảnh 39 `Grapple39` (2026-12-01): CHƯA ĐẠT
+Xem bằng still các khung 20, 42, 84, 96, 105, 125, 138, 147, 168 (bản Codex chưa commit lúc soát). Đạt: ôm và nhấc đọc được, máy chạy theo hai con, Ngưu góc ngang đã là mặt bò.
+Chưa đạt, xếp theo mức nặng:
+1. **Không xuyên tường.** Ở nhịp tường 1 (khung ~105) và tường 2 (~125), Ngưu đi NGANG TRƯỚC cột gạch, cột vẫn nguyên; không thấy lúc tường vỡ, không dừng hình trên mảnh đá. Lời đọc đang hô "Rầm! … văng xuyên qua liền hai bức tường!", nên đây là nhịp chính của cảnh. Cần: thân Ngưu đập vào tường → dừng hình 3–5 khung → tường nổ thành khối đá (`WallCollapse`/`StoneFx`, không phải tấm ván), mảnh văng theo hướng chạy, `PaperTear`/`PaperPierce` nếu hợp.
+2. **Quật và đè lơ lửng.** Khung 147 và 168: Ngưu nghiêng giữa không trung, không chạm sàn, không bóng tiếp xúc, áo choàng thòng xuống dưới mặt sàn. Cần Ngưu nằm ngang sát đất trên ĐỐNG ĐÁ (hiện không có đống đá), lưng chạm đất có bụi và bóng; Minotaur đè lên, gối/tay tì xuống.
+3. **Mảnh vỡ sau tường trông như ván gỗ dẹt** (hàng dưới trái), không ra đá vôi.
+4. **Hai bức tường là cột gạch sáng màu, phẳng**, lệch phong cách mê cung `Maze` (tường thạch cao, tranh tường, cột đỏ). Dùng tường của `Maze` trạng thái `closing`.
+5. Đầu Minotaur đè lên mặt Ngưu ở lúc ôm; cần đổi lớp hoặc dịch điểm nắm để thấy rõ cả hai mặt.
+6. Chưa kiểm được trong ảnh tĩnh: Ngưu có vùng vẫy, đạp chân suốt lúc bị nhấc không (xem trong Studio).
