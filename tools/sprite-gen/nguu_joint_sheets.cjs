@@ -1,0 +1,155 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+
+const root = path.resolve(__dirname, '../../spike-remotion');
+const modules = path.join(root, 'node_modules');
+const esbuild = require(path.join(modules, 'esbuild'));
+const {openBrowser} = require(path.join(modules, '@remotion/renderer'));
+const out = path.join(root, 'out/nguu-joints');
+fs.mkdirSync(out, {recursive: true});
+
+const kinds = ['stand', 'walk', 'crouch', 'overhead', 'smash', 'guard', 'roar', 'kneel', 'stagger', 'spin'];
+const tolerance = 0.001;
+
+async function bundleRig() {
+  const entry = './src/chars/nguu/NguuRig.tsx';
+  const bundle = path.join(out, 'preview-rig.cjs');
+  await esbuild.build({
+    stdin: {contents: `
+      import React from 'react';
+      import {renderToStaticMarkup} from 'react-dom/server';
+      import {NguuRig} from '${entry}';
+      export * from '${entry}';
+      export const svg = props => renderToStaticMarkup(React.createElement(NguuRig, props));
+    `, resolveDir: root},
+    outfile: bundle, bundle: true, platform: 'node',
+    plugins: [{name: 'preview-files', setup(build) {
+      build.onResolve({filter: /^remotion$/}, () => ({path: 'remotion', namespace: 'preview-files'}));
+      build.onLoad({filter: /.*/, namespace: 'preview-files'}, () => ({
+        contents: `export const staticFile = name => '../../public/' + name;`,
+      }));
+    }}],
+  });
+  return require(bundle);
+}
+
+function verify({NGUU_LIMITS, NGUU_SMASH_FRAMES, nguuPose, nguuRigGeom, nguuSmashPose}) {
+  const planted = nguuRigGeom(nguuSmashPose(0));
+  for (let frame = 0; frame < NGUU_SMASH_FRAMES; frame += 0.25) {
+    const geom = nguuRigGeom(nguuSmashPose(frame));
+    for (const side of ['N', 'F']) {
+      assert.ok(geom[`ankle${side}`].every((value, i) => Math.abs(value - planted[`ankle${side}`][i]) < tolerance),
+        `smash ${frame} ankle ${side} slides`);
+      assert.ok(Math.abs(geom[`sole${side}`]) < tolerance, `smash ${frame} sole ${side} lifts`);
+      assert.ok(Math.abs(geom[`footPitch${side}`]) < tolerance, `smash ${frame} sole ${side} rotates`);
+    }
+    assert.ok(geom.staffBottom <= 0, `smash ${frame} staff crosses the floor`);
+  }
+  for (const kind of kinds) {
+    for (let frame = 0; frame < 72; frame += 0.25) {
+      const pose = nguuPose(kind, frame);
+      const geom = nguuRigGeom(pose);
+      assert.ok(geom.staffBottom <= 0, `${kind} ${frame} staff crosses the floor`);
+      for (const [joint, [min, max]] of Object.entries(NGUU_LIMITS)) {
+        assert.ok(geom.angle[joint] >= min && geom.angle[joint] <= max, `${kind} ${frame} ${joint} beyond limits`);
+      }
+      for (const side of ['N', 'F']) {
+        assert.ok(Math.abs(geom[`ankle${side}`][0] - (pose[`foot${side}X`] - 930) / 2) < tolerance,
+          `${kind} ${frame} ankle ${side} misses x target`);
+        assert.ok(Math.abs(geom[`sole${side}`] + pose[`lift${side}`] / 2) < tolerance,
+          `${kind} ${frame} sole ${side} misses y target`);
+      }
+    }
+  }
+  for (const [side, start, end] of [['N', 0, 22], ['F', 18, 39]]) {
+    const reference = nguuRigGeom(nguuPose('walk', start))[`ankle${side}`];
+    for (let frame = start; frame < end - 0.1; frame += 0.25) {
+      const actual = nguuRigGeom(nguuPose('walk', frame))[`ankle${side}`];
+      assert.ok(actual.every((value, i) => Math.abs(value - reference[i]) < tolerance), `walk ${frame} foot ${side} slips`);
+    }
+  }
+}
+
+const html = (svg, cells, cols, width, height) => `<!doctype html><meta charset="utf-8">
+<style>
+  body {margin:0;background:#ded8cb;font:14px Arial;color:#242322;}
+  main {display:grid;grid-template-columns:repeat(${cols},${width}px);}
+  article {box-sizing:border-box;border:1px solid #bbb2a3;}
+  h2 {font-size:14px;margin:0;height:23px;padding:5px 8px 0;box-sizing:border-box;}
+  svg {display:block;}
+</style>
+<main>${cells.map(({title, pose, jointPreview, silhouette}) => `
+  <article><h2>${title}</h2>
+    <svg width="${width - 2}" height="${height}" viewBox="-670 -1100 1790 1210" xmlns="http://www.w3.org/2000/svg">
+      <line x1="-670" x2="1120" y1="0" y2="0" stroke="#76756f" stroke-width="3"/>
+      <g ${silhouette ? 'style="filter:brightness(0)"' : ''}>${svg({pose, jointPreview})}</g>
+    </svg>
+  </article>`).join('')}</main>`;
+
+async function capture(sheets) {
+  process.chdir(root);
+  const temp = path.join(out, 'chrome-temp');
+  fs.mkdirSync(temp, {recursive: true});
+  process.env.TEMP = temp;
+  process.env.TMP = temp;
+  const browser = await openBrowser('chrome', {browserExecutable: process.env.RIG_BROWSER, forceDeviceScaleFactor: 2});
+  try {
+    const page = await browser.newPage({context: {getSourceMap: () => null}, logLevel: 'warn',
+      indent: false, pageIndex: 0, onBrowserLog: null, onLog: () => {}});
+    for (const [name, markup] of sheets) {
+      const file = path.join(out, name + '.html');
+      fs.writeFileSync(file, markup);
+      await page.goto({url: pathToFileURL(file).href, timeout: 15000, options: {waitUntil: 'load'}});
+      const {width, height, missing} = await page.evaluate(async () => {
+        const main = document.querySelector('main');
+        const sources = new Set([...document.querySelectorAll('image')].map((image) => image.getAttribute('href')));
+        const pending = [...sources].map((src) => {
+          const image = new Image();
+          image.src = src;
+          return image.decode().then(() => null, () => src);
+        });
+        return {width: main.scrollWidth, height: main.scrollHeight, missing: (await Promise.all(pending)).filter(Boolean)};
+      });
+      assert.deepEqual(missing, []);
+      await page.setViewport({width, height, deviceScaleFactor: 2});
+      const {value} = await page._client().send('Page.captureScreenshot', {
+        format: 'png', captureBeyondViewport: true, clip: {x: 0, y: 0, width, height, scale: 1},
+      });
+      fs.writeFileSync(path.join(out, name + '.png'), Buffer.from(value.data, 'base64'));
+      console.log(name + '.png');
+    }
+  } finally {
+    await browser.close({silent: true});
+  }
+}
+
+async function main() {
+  const rig = await bundleRig();
+  verify(rig);
+  const {svg, NGUU_LIMITS, NGUU_SMASH_FRAMES, nguuPose, nguuSmashPose} = rig;
+  const sheets = [];
+  const add = (name, ...args) => sheets.push([name, html(svg, ...args)]);
+  add('01-10-dang', kinds.map(kind => ({title: kind, pose: nguuPose(kind, 14)})), 5, 360, 275);
+  const limits = Object.entries(NGUU_LIMITS).flatMap(([joint, limits]) => limits.map((angle) => ({
+    title: `${joint} · ${angle}°`, jointPreview: {[joint]: angle},
+    pose: nguuPose('stand', 0, joint === 'wristB' || joint === 'elbowB' ? {armB: -45}
+      : joint.startsWith('ankle') || joint.startsWith('knee') ? {liftN: 85, liftF: 85} : {}),
+  })));
+  for (let i = 0; i < limits.length; i += 12) {
+    add(`02-bien-do-${i / 12 + 1}`, limits.slice(i, i + 12), 6, 300, 232);
+  }
+  add('03-stand-smash', Array.from({length: 12}, (_, i) => {
+    const frame = Math.round(i * (NGUU_SMASH_FRAMES - 1) / 11);
+    return {title: `F${String(frame).padStart(2, '0')}`, pose: nguuSmashPose(frame)};
+  }), 6, 300, 232);
+  add('04-bong-den', [
+    {title: 'Chuẩn bị · F17', pose: nguuSmashPose(17)},
+    {title: 'Ra đòn · F24', pose: nguuSmashPose(24)},
+    {title: 'Trúng đòn · stagger', pose: nguuPose('stagger', 14)},
+  ].map(cell => ({...cell, silhouette: true})), 3, 470, 338);
+  if (!process.argv.includes('--check-only')) await capture(sheets);
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });
