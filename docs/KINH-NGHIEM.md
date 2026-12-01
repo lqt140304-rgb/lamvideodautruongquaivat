@@ -157,3 +157,31 @@ TikTok 9:16, 2:44, đồ hoạ Roblox đơn giản, kể ngôi thứ nhất "tô
 - `<rect {...{x, y, w, h}}>` không báo lỗi TypeScript nhưng không vẽ gì. Thấy nền bỗng phẳng thì kiểm thuộc tính trước.
 - Vật phải xuyên qua thì tách hai nửa trước/sau nhân vật. Chỉ vẽ sau lưng thì luôn thành lướt ngang. Sau cú vỡ bỏ hẳn nửa trước: mảng sót lại che mất trận đánh.
 - Nằm trên đống đá: nâng cả hai rối theo cao độ đống, kẹp giữa hai lớp đá; đặt đá chỉ ở sau thì vẫn lơ lửng.
+
+## vs04 chia 2 phần: từ mở đầu tới dựng (2026-12-01/02)
+**Quy trình đã chạy được**
+- Video tham khảo: `ffmpeg` ghép ảnh khung (`fps=1/2…1/8`, `tile`) để xem hình; muốn hiểu cách kể chuyện thì cắt riêng dải phụ đề mỗi 2 s kèm mốc giờ (`crop` + `drawtext pts`) rồi đọc như kịch bản. Ảnh cắt từ video người khác chỉ để ở `docs/ref-frames/` (đã chặn khỏi repo).
+- Tập dài: dàn ý (mỗi hiệp: diễn biến, đổi thế, hậu quả trên sân) → người dùng duyệt → kịch bản đủ hàng → ước lượng thời lượng → tạo giọng → `timing_v2` → dựng. Phần 1 kết đúng ở cảnh mở đầu (Ngưu bị kẹp và cười), nên mở đầu vừa là móc câu vừa là móc treo sang phần 2.
+- Ước lượng: đo tốc độ đọc thật từ file giọng cũ (vs04: 15,5 ký tự/s); kiểm công thức bằng một tập đã có timing (ước 9,2 phút, thật 9,54) rồi mới tin số. Kết quả: phần 1 7:58, phần 2 7:36; thêm CTA và màn hình kết thúc 10 s thành 8:17 và 8:00.
+- Thiếu thời lượng thì thêm pha đánh mới có đổi thế, hoặc đoạn "xem chậm" kiểu bình luận thể thao trước khi chốt hiệp (cảnh mới, không kéo giãn cảnh cũ).
+- Chèn hàng bằng script thì dựng lại bảng tham chiếu cuối file theo TÊN cảnh; cộng dồn số hai lần làm lệch hết (đã gặp). Sau khi chèn, kiểm lại câu dùng lại giọng có khớp chữ và có file.
+- Mở đầu dùng lại trong tập: tách `ColdOpenAt({f, captions})` + `COLD_OPEN_ROWS` (cửa sổ giây cho từng câu); mỗi cảnh phát cửa sổ của nó kéo theo độ dài giọng. Giọng thật dài hơn lời viết tay nên hành động chậm còn 0,5–0,8 lần. So pixel `MoDau04` trước/sau khi tách: không đổi.
+
+**Lỗi đã gặp khi dựng**
+- Dùng lại cảnh cũ cần `beat(subs, 2)` mà hàng mới chỉ có 2 câu: hai mốc trùng nhau, `vcam` báo "inputRange must be strictly monotonically increasing". Đưa mốc giả tăng dần cho cảnh cũ, hoặc dựng cảnh mới.
+- `PaperTear`/`PaperPierce` BỌC cả cảnh làm children, không phải lớp `fx`; và chỉ hiện quanh khung trúng đòn.
+- Lượt dựng đầu rất dễ thành hàng loạt cảnh cùng một góc ngang. Khi giao việc phải ghi góc máy cho từng cảnh (thấp, qua vai, từ trên cao, sau lưng, bên kia bức tường) và kiểm bằng bảng still cả tập.
+- Rối khổng lồ phải to hẳn so với đối thủ (đầu sát trần), không chỉ ghi trong lời; hai rối không được đè lên nhau khi đòn chạm.
+- Vật cầm tay (côn) lấy toạ độ từ khớp tay thật của rối (`nguuRigGeom(...).staffGrip`, `nguuFrontGeom(...).nearInFrame/farInFrame`, `minoGripPoint`), đổi sang toạ độ cảnh theo `translate/rotate/scale` của `Put` hoặc `spinAt`; đặt toạ độ bằng tay thì côn rời tay.
+- Mảnh đá vỡ là khối có mặt sáng, mặt tối (`Block` trong `Breach.tsx`), không phải mảnh ngũ giác phẳng: nhìn như giấy vụn.
+- Cảnh toàn cảnh phải nhận ra mà không cần lời: mê cung dùng dáng kinh điển (vòng tròn đồng tâm kiểu Crete nhìn chéo từ trên, `MazeAerial.tsx`), không chỉ là hoa văn dưới sàn.
+- Cổng phương Đông hay phương Tây đều tránh dáng hai cột đỏ + xà ngang (ra torii); cổng Minoan là trụ đá, cửa tối, sừng thánh trên mái.
+
+**Làm việc với nhiều phiên**
+- Hai bên cùng sửa một file docs thì `git pull` dễ xung đột: gộp giữ cả hai phía, chạy `tsc`, commit bản gộp. Pull trước khi sửa docs.
+- Tin nhắn từ phiên cha chỉ tới phiên con khi lượt của phiên con kết thúc; muốn chen ngang thì người dùng gõ thẳng vào phiên con. Vì vậy brief giao việc phải đủ chi tiết ngay từ đầu (góc máy, hiệu ứng, cách kiểm).
+- Phiên con chỉ dùng được model ngang hoặc rẻ hơn phiên cha.
+- Ngày 2026-12-02 thư mục `C:\Program Files\Git` biến mất nên Git Bash và lệnh `git` trong PowerShell không chạy; tạm dùng git của GitHub Desktop: `C:\Users\Admin\AppData\Local\GitHubDesktop\app-3.6.7\resources\app\git\cmd\git.exe`. Cài lại Git cho Windows để `stills.sh`, `pixguard.sh` chạy lại.
+
+**TikTok**
+- Quảng cáo vs01 bản ngang 9:28 (khoảng 2k lượt xem): xem 2 s 45,1%, xem 6 s 20,1%, xem hết 0,1%, thích 17,7%. Nội dung được thích nhưng bản ngang dài và khung đầu là thẻ chữ thì bị lướt. TikTok cần bản dọc ngắn, khung đầu có hành động, chữ hỏi to, kết bằng móc treo (`TikTokVS04` dựng từ `MoDau04`).

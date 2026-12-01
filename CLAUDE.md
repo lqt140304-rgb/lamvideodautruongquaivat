@@ -29,12 +29,18 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - Chạy Python với `PYTHONIOENCODING=utf-8`.
 
 ## Quy trình một tập
+0. Dàn ý trước, kịch bản sau: viết dàn ý (mỗi hiệp: diễn biến, các lần đổi thế, hậu quả để lại trên sân, thời lượng), người dùng duyệt rồi mới viết đủ hàng. Tập dài có thể chia phần, mỗi phần một id riêng (ví dụ `vs04a`, `vs04b`), phần trước kết bằng móc treo.
 1. Kịch bản `KICH-BAN-<id>-*.md`: bảng `| số | tên | hình | lời đọc |`. Số hàng = số thứ tự file giọng (`vo/NN.mp3`); cảnh không lời không có file giọng nhưng vẫn giữ số.
    - Cảnh không lời ghi "(không lời, N s)". vs01 và vs02 kéo dài cảnh này ×1,2 (`SILENT_STRETCH` trong `timing_v2.py`); thẻ hiệp 2 s giữ nguyên.
    - Cảnh bỏ: cột hình bắt đầu bằng "(BỎ)". Giữ hàng để số không lệch.
    - Cảnh thêm sau: nối cuối bảng, ghi "[chèn sau N]" để sắp vào đúng chỗ.
    - Số hàng PHẢI liền mạch 1, 2, 3…: `eleven.py` và `timing_v2.py` đánh số theo VỊ TRÍ hàng, không đọc cột số. Nhảy số (ví dụ 65 → 69) làm file giọng và timing lệch.
-2. `python src/eleven.py --ep <id> vo|sfx|music`: tạo giọng đọc ElevenLabs (Nhật Phong), tiếng động, nhạc.
+   - Khi giọng đã tạo: chỉ thêm hàng ở cuối bảng hoặc ngay trước một hàng không lời, để số các file giọng cũ không đổi.
+   - Ước lượng thời lượng trước khi tạo giọng: Nhật Phong đọc khoảng 15,5 ký tự/giây; cảnh không lời ×1,2; tổng thật thường dài hơn ước lượng thô khoảng 4%. Thiếu thì thêm pha đánh mới hoặc đoạn xem chậm, không kéo giãn cảnh cũ.
+   - Tập mới: thêm id vào `SCRIPTS` của cả `eleven.py` lẫn `timing_v2.py`, và vào `SILENT_STRETCH` nếu là tập đối đầu. Câu giữ nguyên chữ của tập cũ thì chép file giọng cũ sang đúng số hàng mới, không tạo lại.
+2. `python src/eleven.py --ep <id> vo|sfx|music`: tạo giọng đọc ElevenLabs (Nhật Phong, mã `6adFm46eyy74snVn6YrT`), tiếng động, nhạc.
+   - Hạn mức tài khoản có hạn (131.000 credit; khoảng 110 câu của vs04a và vs04b dùng gần hết). Trước lô lớn, ước số ký tự cần tạo. Hết hạn mức thì lệnh dừng với lỗi `quota_exceeded`: ghi lại các hàng còn thiếu và lệnh chạy lại vào `DUNG-<id>.md`.
+   - File giọng từ hàng 100 trở đi tên 3 chữ số (`116.mp3`); `timing_v2` đọc đúng.
    - Tiếng động thường được làm dịu (SOFTEN). Tiếng đòn đánh vs01 dùng chuỗi PUNCH (bảng `FILTERS`).
   - Tiếng động và nhạc KHÔNG được lấn giọng đọc (người dùng: vs01 bị chê tiếng động to, lấn giọng). Từ vs04 bật `duck` trong `ep<id>/index.ts` (gợi ý `duck: 0.35`): tiếng động và nhạc tự hạ khi có lời (`voiceK` trong `Short.tsx`). Tập cũ không bật, giữ nguyên.
 3. `python src/timing_v2.py --ep <id>`: sinh `spike-remotion/src/ep<id>/timing.json`, phụ đề khớp khoảng lặng, và `assets.json`.
@@ -44,6 +50,8 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 5. Kiểm tra:
    - `npx tsc -p .`
    - Ảnh chụp: `./stills.sh out/x.png EVS01S15:30 EVS01S15:120` (bash, trong spike-remotion). Mở PNG ra xem.
+   - Cảnh có đòn: chụp ĐÚNG khung trúng đòn và khoảng 0,3 s sau; ảnh giữa cảnh không thấy vết rách giấy, khựng hình, đá văng.
+   - Bảng still cả tập (mỗi cảnh một ảnh) để soát góc máy: nhiều cảnh liền nhau cùng một góc là lỗi "nhìn ngang mãi".
 
 ## Phong cách
 - Con rối cắt giấy có khớp.
