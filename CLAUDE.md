@@ -95,6 +95,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - `docs/de-xuat-vs03-vs04/`: đề xuất cặp 2 và cặp 3 (kịch bản, kiểu hook, đặc tả thư viện, bản đồ cảnh); chỉ là đặc tả, đánh số lại khi duyệt.
 - `docs/superpowers/specs/*`, `docs/superpowers/plans/*`: thiết kế và kế hoạch từng tập (vs02: `2026-11-30-vs02-hydra-vs-phuong-hoang*`).
 - `docs/ref/`: ảnh mẫu nhân vật tự tạo (đưa lên repo được). Khác `docs/ref-frames/` (ảnh cắt từ video người khác, chỉ để trên máy).
+- `docs/CACH-LAM-ROI-SPRITE.md`: rối sprite (PNG vẽ tay + khớp bằng code), quy tắc khớp cầu, danh sách rối và việc còn mở.
 - `docs/vs01-v2-design.md`: bản làm lại vs01 theo góp ý người dùng (đấu trường, menu chọn, đòn nặng, cảnh thêm 72–79).
 - `docs/vs01-lib-api.md`: API thư viện dùng chung (East v2, Impact v2, Moves, Wounds, Ornament, VShot…).
 - `MASTER-PROMPT.md`: định hướng chung của kênh.
