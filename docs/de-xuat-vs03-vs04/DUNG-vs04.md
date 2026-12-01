@@ -1,0 +1,7 @@
+# Dựng vs04: tiến độ
+
+- Khung tập: `epvs04/{index.ts,audio.ts,kit.tsx,scenes/}`; composition `ShortVS04`, `EVS04S<n>`. `duck: 0.35`, `sfxGain: 0.4`, nhãn "HIỆP x/6". Cảnh chưa dựng hiện thẻ số.
+- 2026-12-01: dựng cảnh 1–4, 6, 7 (`scenes/Open.tsx`) và hiệp 1, cảnh 8–16 (`scenes/Round1.tsx`). Chờ người dùng duyệt nhịp.
+- Quyết định: cảnh 67 dùng Song Phủ bản mới, cảnh 68 Pháp Tướng Bình Thiên, cảnh 37 Nguyên Thần Mê Cung; chỉ lấy thêm cảnh 76, bỏ 74 và 75 (76 chưa thêm vào kịch bản).
+- Còn thiếu: nhạc, `gear_grind`, `power_charge`, `title_slam`, tiếng menu chọn (chờ phép tạo ElevenLabs); cảnh 39 chưa gắn vào khung tập (đang là composition thử).
+- Chỉ kiểm bằng still; chưa xem chuyển động, chưa nghe. `tsc` đạt, `pixguard` 10/10.
