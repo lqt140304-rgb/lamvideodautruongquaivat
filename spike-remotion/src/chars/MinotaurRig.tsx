@@ -1,3 +1,4 @@
+import {FormPart} from './VS04Paint';
 import React from 'react';
 import {staticFile} from 'remotion';
 
@@ -348,8 +349,8 @@ export const minoOffGripError = (p: MinoPose) => {
 
 const Part: React.FC<{id: string; dark?: boolean}> = ({id, dark}) => {
   const [x, y, w, h] = B[id];
-  return <image href={staticFile(`chars/minotaur/${id}.png`)} x={x} y={y} width={w} height={h}
-    style={dark ? {filter: 'brightness(.72)'} : undefined} />;
+  return <FormPart src={staticFile(`chars/minotaur/${id}.png`)} box={[x, y, w, h]} part={id} side
+    filter={dark ? 'brightness(.72)' : undefined} />;
 };
 const J: React.FC<{c: Point; a: number; children: React.ReactNode}> = ({c, a, children}) =>
   <g transform={`rotate(${-a} ${c[0]} ${c[1]})`}>{children}</g>;

@@ -141,6 +141,11 @@ TikTok 9:16, 2:44, đồ hoạ Roblox đơn giản, kể ngôi thứ nhất "tô
 - **Tiếng động to lấn giọng** (người dùng chê vs01): không có hạ tiếng khi có lời; chuỗi PUNCH còn tăng trầm và bù âm lượng. Từ vs04 bật `duck` (tiếng động + nhạc tự hạ khi có lời, `voiceK` trong `Short.tsx`). Chưa đo bằng render: khi được duyệt render tiếng, nghe lại một đoạn có đòn đánh chồng lời.
 - Người dùng bỏ: cắt vs thành clip ngắn, đổi kiểu phụ đề.
 
+## VFX bám rối biến hình vs04 (2026-12-01)
+
+- Đặt dấu phát sáng và hơi thở trong nhóm khớp chứa mảnh rối để dấu chạy cùng vai, cánh tay hay đầu khi đổi pose. Dùng viền tối rồi đến lõi sáng để nét còn đọc được trên lông nhạt.
+- Kiểm tờ mẫu ở góc cạnh, trước và sau, rồi chụp lại trên nền cảnh ở các nhịp sừng, mắt, lớp phủ và hiện hình. Chừa mép trên cho sừng khi rối tăng tỉ lệ quanh chân.
+
 ## vs04 — Bài thử vật ở cảnh 39 (2026-12-01)
 
 - Khi một rối nhấc hoặc quật rối kia, đặt tâm xoay ở điểm nắm và giải vị trí thân bị nhấc từ điểm đó. Tách tay gần của bên vật ra một lớp để cánh tay nằm trước đối thủ còn thân và tay xa nằm sau.

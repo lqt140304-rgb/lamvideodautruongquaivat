@@ -5,6 +5,7 @@
 // staff = goc TUYET DOI cua gay (nguoc kim dong ho, 0 = gay dung thang, dau to len tren, 90 = nam ngang dau to ve ben trai nguoi xem, 180 = dau to xuong dat).
 // staffG = diem cam doc theo gay tinh tu dau tren (don vi, mac dinh 1666 = tay gan dau duoi); staffL = ti le chieu dai (go ngan khi gay chi ve may quay).
 // "Tien lai gan may quay" = tang zoom + ts (than phong) + squat (ha hong, dui tu co ngan) + tay reach/fs (co ngan theo truc tay).
+import {FormPart} from '../VS04Paint';
 import React from 'react';
 import {staticFile} from 'remotion';
 import {B_FRONT} from './NguuViewsParts';
@@ -67,8 +68,8 @@ const Part: React.FC<{id: string; back?: boolean}> = ({id, back = false}) => {
   const sprite = id === 'head' && !useBack ? 'bovine'
     : id.startsWith('arm') && id.endsWith('_lo') ? id.replace('_lo', '_fitted') : id;
   const plate = id.startsWith('paul') || id === 'chest' || id === 'skirt' || id.endsWith('_lo');
-  return <image href={staticFile(`chars/nguu-views/${useBack ? 'back' : 'front'}_${sprite}.png`)}
-    x={b[0]} y={b[1]} width={b[2]} height={b[3]} style={plate ? {filter: 'brightness(.9) saturate(.77)'} : undefined} />;
+  return <FormPart src={staticFile(`chars/nguu-views/${useBack ? 'back' : 'front'}_${sprite}.png`)}
+    box={b} part={id} back={back} filter={plate ? 'brightness(.9) saturate(.77)' : undefined} />;
 };
 const rot = (c: readonly number[], a: number) => `translate(${c[0]} ${c[1]}) rotate(${a}) translate(${-c[0]} ${-c[1]})`;
 

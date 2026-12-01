@@ -1,6 +1,7 @@
 // Loi chung cua roi Minotaur nhin CHINH DIEN / SAU LUNG (khop cau). Dung qua MinotaurFrontRig.tsx va MinotaurBackRig.tsx.
 // Toa do: goc ve = ban ve chinh dien (tam than x=595, mat dat y~910). Goc quay (do): DUONG = ra NGOAI/len (tay giang, chan doa ra) cho ca hai ben.
 // "near" = tay cam riu (tay phai cua Minotaur: o ben TRAI nguoi xem khi nhin truc dien, ben PHAI khi nhin sau lung).
+import {FormPart} from '../VS04Paint';
 import React from 'react';
 import {staticFile} from 'remotion';
 import {B_FRONT, B_BACK} from './MinotaurViewsParts';
@@ -53,7 +54,7 @@ type PartProps = {view: 'front' | 'back'; id: string};
 const Part: React.FC<PartProps> = ({view, id}) => {
   const b = (view === 'front' ? B_FRONT : B_BACK)[id];
   if (!b) return null;
-  return <image href={staticFile(`chars/minotaur-views/${view}_${id}.png`)} x={b[0]} y={b[1]} width={b[2]} height={b[3]} />;
+  return <FormPart src={staticFile(`chars/minotaur-views/${view}_${id}.png`)} box={b} part={id} back={view === 'back'} />;
 };
 const rot = (c: readonly number[], a: number) => `translate(${c[0]} ${c[1]}) rotate(${a}) translate(${-c[0]} ${-c[1]})`;
 

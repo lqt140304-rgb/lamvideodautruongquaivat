@@ -66,3 +66,24 @@ Cảnh 55–57 giữ nguyên: sau màn đấu sức, sừng Minotaur nứt, Ngư
 - Thư viện `lib/PowerUp.tsx`: `PowerUp` (tụ lực nhiều tầng, mục 2), `Transform` (lột xác từng phần, mục 3), `BeamClash` (hai luồng đẩy nhau, cảnh 73). Composition xem thử `PowerUpDemo`.
 - Số cảnh: 66 sau 35, 67 sau 38, 68 sau 44, 69–72 sau 64, 73 sau 55 (xem `epvs04/timing.json`).
 - Chụp still `--scale=2`, `npx tsc -p .`, `pixguard` nếu sửa file dùng chung; KHÔNG render video; không tự chạy `eleven.py`. Ghi kết quả vào cuối file này, commit + push.
+
+## 7. Kết quả Codex (2026-12-01)
+
+### Tờ mẫu và rối
+
+Bốn tờ mẫu nền xám có góc cạnh, trước, sau, cận đầu và vũ khí hoặc mẫu vật liệu. Ảnh lấy từ composition `VS04FormSheets`, khung 0–3 theo thứ tự dưới đây.
+
+- [Chúa Tể Mê Cung](../ref/vs04-chua-te-me-cung.webp) — xoắn ốc Minoa khắc trên lông, nét sáng chạy dọc hoa văn theo khớp vai và tay.
+- [Huyết Mạch Bò Thần](../ref/vs04-huyet-mach-bo-than.webp) — sừng đồng đỏ, lông trắng bạc, vệt điện xanh bám da, hơi nước bám mõm và sóng lướt sát móng. Tỉ lệ tăng từ 1 lên 4/3 quanh điểm trụ chân.
+- [Bình Thiên Đại Thánh](../ref/vs04-binh-thien-dai-thanh.webp) — giáp vàng, mặt vằn, Hỗn Thiết Côn kéo dài có vằn lửa, tường vân trước và sau thân.
+- [Bạch Ngưu Hoả Diệm](../ref/vs04-bach-nguu-hoa-diem.webp) — rối bò bốn chân mới với khớp cổ, đầu, đuôi, chân và gối. Lửa trên sống lưng và mạch dung nham trên sườn chạy theo con bò.
+
+`VS04FormRig` nhận hình thái, góc nhìn, pose và tiến độ lột xác. Cảnh 53 và 58 có thể dùng trực tiếp `WhiteBullRig` với `fire={0}` nếu cần nguyên hình trước khi lửa xuất hiện. Các rối cũ bật diện mạo mới qua lớp bọc `VS04FormRig`.
+
+### Demo và kiểm tra
+
+- `PowerUpDemo` lần lượt thử Song Phủ Lốc Xoáy, Huyết Mạch Bò Thần, Bạch Ngưu Hoả Diệm và đấu sức. `PowerUp` cấp nhịp cho pose và cận tay, `Transform` cấp tiến độ sừng, mắt, lớp phủ và thân, `BeamClash` nối hai điểm phát động vào điểm va trượt qua lại. Người dựng cảnh có thể truyền mốc giây từ `beat(subs, i)`.
+- Đã đối chiếu bảng kịch bản 01–73 và thứ tự chiếu trong timing: 35 → 66, 38 → 67, 44 → 68, 64 → 69 → 70 → 71 → 72 và 55 → 73. Các id có lời khớp với tên file giọng trong timing.
+- Chụp still `--scale=2` (3840 × 2160) cho bốn tờ mẫu và các mốc tụ lực, cận tay, tên chiêu, tung, va chạm, dư chấn, sừng đổi màu, lột xác, hiện hình và đấu sức. PNG lưu ở `spike-remotion/out/vs04/`.
+- `npx tsc -p .` đạt. `pixguard.sh check` đạt 10/10 khung chuẩn của #001, #002 và vs01.
+- Phạm vi dựng của mục 6 là thư viện, rối và composition thử độc lập. Motion và âm thanh của các cảnh chính thức chờ lượt dựng vs04. Kiểm tra hình bằng still, không xuất video hay gọi ElevenLabs trong phần việc này.

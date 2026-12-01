@@ -1,3 +1,4 @@
+import {FormPart} from '../VS04Paint';
 import React from 'react';
 import {staticFile} from 'remotion';
 import jointParts from './parts-joints.json';
@@ -193,7 +194,7 @@ const Part: React.FC<{id: string; dark?: boolean}> = ({id, dark}) => {
   const [x, y, w, h] = B[id];
   const bronze = /^(chest|pelvis|pauldron|arm_.*up|forearm|thigh|shin|knee_)/.test(id);
   const filter = `${bronze ? 'saturate(.72) hue-rotate(-9deg) brightness(.87)' : ''} ${dark ? 'brightness(.79)' : ''}`.trim();
-  return <image href={staticFile(`chars/nguu/${id}.png`)} x={x} y={y} width={w} height={h} style={filter ? {filter} : undefined} />;
+  return <FormPart src={staticFile(`chars/nguu/${id}.png`)} box={[x, y, w, h]} part={id} side filter={filter} />;
 };
 const J: React.FC<{c: P2; a: number; layer?: string; children: React.ReactNode}> = ({c, a, layer, children}) =>
   <g data-rig-layer={layer} transform={`rotate(${-a} ${c[0]} ${c[1]})`}>{children}</g>;
