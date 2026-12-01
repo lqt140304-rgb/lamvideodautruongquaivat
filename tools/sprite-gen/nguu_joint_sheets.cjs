@@ -40,7 +40,8 @@ async function bundleRig() {
   return require(bundle);
 }
 
-function verify({NGUU_LIMITS, NGUU_SMASH_FRAMES, NGUU_SIGNATURE_KINDS, nguuPose, nguuRigGeom, nguuSmashPose}) {
+function verify({NGUU_LIMITS, NGUU_SMASH_FRAMES, NGUU_SIGNATURE_KINDS, NGUU_HON_THIET_CON_FRAMES,
+  nguuPose, nguuRigGeom, nguuSmashPose, nguuHonThietConPose}) {
   const planted = nguuRigGeom(nguuSmashPose(0));
   for (let frame = 0; frame < NGUU_SMASH_FRAMES; frame += 0.25) {
     const geom = nguuRigGeom(nguuSmashPose(frame));
@@ -67,6 +68,18 @@ function verify({NGUU_LIMITS, NGUU_SMASH_FRAMES, NGUU_SIGNATURE_KINDS, nguuPose,
           `${kind} ${frame} sole ${side} misses y target`);
       }
     }
+  }
+  const initial = nguuRigGeom(nguuHonThietConPose(0));
+  for (let frame = 0; frame < NGUU_HON_THIET_CON_FRAMES; frame += 0.25) {
+    const geom = nguuRigGeom(nguuHonThietConPose(frame));
+    for (const side of ['N', 'F']) {
+      assert.ok(geom[`ankle${side}`].every((value, i) => Math.abs(value - initial[`ankle${side}`][i]) < tolerance),
+        `Hỗn Thiết Côn ${frame}: foot ${side} slides`);
+      assert.ok(Math.abs(geom[`sole${side}`]) < tolerance, `Hỗn Thiết Côn ${frame}: sole ${side} lifts`);
+    }
+    assert.ok(geom.staffBottom <= 0, `Hỗn Thiết Côn ${frame}: staff crosses the floor`);
+    assert.ok(geom.fist.every((value, i) => Math.abs(value - geom.staffGrip[i]) < tolerance),
+      `Hỗn Thiết Côn ${frame}: staff slides out of grip`);
   }
   for (const [side, start, end] of [['N', 0, 22], ['F', 18, 39]]) {
     const reference = nguuRigGeom(nguuPose('walk', start))[`ankle${side}`];
@@ -142,7 +155,7 @@ async function main() {
   const rig = await bundleRig();
   verify(rig);
   const {svg, NGUU_LIMITS, NGUU_SMASH_FRAMES, NGUU_SIGNATURE_KINDS, nguuPose, nguuSmashPose,
-    nguuFrontPose, nguuFrontGeom, nguuBackPose, mixNguuFront} = rig;
+    nguuFrontPose, nguuFrontGeom, nguuBackPose, mixNguuFront, nguuHonThietConPose} = rig;
   const sheets = [];
   const add = (name, ...args) => sheets.push([name, html(svg, ...args)]);
   add('01-10-dang', kinds.map(kind => ({title: kind, pose: nguuPose(kind, 14)})), 5, 360, 275);
@@ -178,6 +191,12 @@ async function main() {
   for (const [view, pose] of [['front', nguuFrontPose], ['back', nguuBackPose]]) {
     assert.ok(nguuFrontGeom(pose('roar', 14)).bottomInFrame < 0, `${view} roar staff crosses floor`);
     add('06-' + view, viewKinds.map(kind => ({title: kind, pose: pose(kind, 14), view})), 3, 420, 350, -1480);
+  }
+  add('10-hon-thiet-con', [0, 8, 13, 17, 20, 22, 24, 26, 28, 32, 38, 47].map(frame => ({
+    title: `F${String(frame).padStart(2, '0')}`, pose: nguuHonThietConPose(frame),
+  })), 6, 360, 310, -1200);
+  for (const [frame, label] of [[17, 'Dồn thế'], [24, 'Chạm đòn'], [28, 'Nhún giật'], [42, 'Về thủ']]) {
+    add(`11-hon-thiet-con-F${frame}`, [{title: label, pose: nguuHonThietConPose(frame)}], 1, 1080, 850, -1200);
   }
   add('07-chan-ngang', ['crouch', 'kneel'].map(kind => ({title: kind, pose: nguuPose(kind, 14)})), 2, 540, 420);
   const start = nguuFrontPose('chopUp', 14), finish = nguuFrontPose('chopDown', 14);

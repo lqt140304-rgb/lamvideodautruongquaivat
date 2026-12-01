@@ -41,14 +41,14 @@ export type NguuPose = {
   armN: number; elbowN: number; staff: number; armB: number; elbowB: number;
   legN: number; kneeN: number; legF: number; kneeF: number;
   pelvis?: number; neck?: number; jaw?: number; wristN?: number; wristB?: number;
-  cape2?: number; cape3?: number; mane?: number; shift?: number; braceGrip?: number;
+  cape2?: number; cape3?: number; mane?: number; shift?: number; braceGrip?: number; yaw?: number; turn?: number;
   // Plant coordinates are sheet x-values in the rig's parent frame. Lift is in sheet units.
   footNX?: number; footFX?: number; liftN?: number; liftF?: number; footPitchF?: number;
 };
 const BASE: Required<NguuPose> = {
   lean: 0, head: 0, breath: 0.5, cape: -7, drop: 38, armN: 0, elbowN: 0, staff: 0,
   armB: 0, elbowB: 0, legN: 0, kneeN: 0, legF: 0, kneeF: 0, pelvis: 0, neck: 0,
-  jaw: 1, wristN: 0, wristB: 0, cape2: 0, cape3: 0, mane: 0, shift: 0, braceGrip: 0,
+  jaw: 1, wristN: 0, wristB: 0, cape2: 0, cape3: 0, mane: 0, shift: 0, braceGrip: 0, yaw: 0, turn: 0,
   footNX: 1120, footFX: 755, liftN: 0, liftF: 0, footPitchF: 0,
 };
 
@@ -152,12 +152,49 @@ export const nguuSmashPose = (frame: number): NguuPose => {
   };
 };
 
+export const NGUU_HON_THIET_CON_FRAMES = 48;
+export const NGUU_HON_THIET_CON_HIT = 24;
+export const nguuHonThietConPose = (frame: number): NguuPose => {
+  const landmarks = [-2, 8, 17, 24, 28, 35, 47];
+  const keys = [
+    nguuPose('stand', 0, {yaw: -5}),
+    nguuPose('guard', 8, {lean: -5, pelvis: -3, drop: 46, shift: -14, armN: 57, elbowN: 69,
+      armB: -28, elbowB: 45, wristN: 7, neck: 6, head: -5, yaw: -9, T: 56}),
+    nguuPose('overhead', 17, {lean: -16, pelvis: -6, drop: 48, shift: -21, armN: 158, elbowN: 37,
+      armB: -42, elbowB: 27, wristN: -23, neck: 7, head: -10, yaw: -18, T: 74}),
+    nguuPose('smash', 24, {lean: 20, pelvis: 6, drop: 54, shift: 20, armN: 40, elbowN: 37,
+      armB: -40, elbowB: 25, wristN: 25, neck: -9, head: -13, yaw: 18, jaw: 25, T: 128}),
+    nguuPose('smash', 28, {lean: 11, pelvis: 3, drop: 56, shift: 14, armN: 30, elbowN: 59,
+      armB: -24, elbowB: 39, wristN: -6, neck: -12, head: -16, yaw: 13, jaw: 19, T: 96}),
+    nguuPose('guard', 35, {lean: 8, pelvis: 2, drop: 49, shift: 7, armN: 35, elbowN: 56,
+      armB: 25, elbowB: 59, wristN: -13, neck: -6, head: -5, yaw: 6, jaw: 3, T: 91}),
+    nguuPose('stand', 47, {yaw: -5}),
+  ];
+  const at = (f: number) => {
+    const index = landmarks.findIndex((time) => f < time);
+    if (index <= 0) return keys[index === 0 ? 0 : keys.length - 1];
+    return mixNguu(keys[index - 1], keys[index], smooth((f - landmarks[index - 1]) / (landmarks[index] - landmarks[index - 1])));
+  };
+  const p = at(frame), arm = at(frame - 0.85), gaze = at(frame - 1.5);
+  const capeRoot = at(frame - 2), capeMid = at(frame - 3), capeTip = at(frame - 4);
+  const wantedTilt = p.staff - p.armN - p.elbowN - (p.wristN ?? 0) + p.lean + (p.pelvis ?? 0);
+  return {
+    ...p, turn: 1, armN: arm.armN, elbowN: arm.elbowN, wristN: arm.wristN,
+    staff: wantedTilt + arm.armN + arm.elbowN + (arm.wristN ?? 0) - p.lean - (p.pelvis ?? 0),
+    neck: gaze.neck, head: gaze.head, jaw: gaze.jaw,
+    cape: capeRoot.cape - 0.2 * capeRoot.lean + 0.28 * Math.min(0, capeRoot.lean),
+    cape2: (capeMid.cape2 ?? 0) - 0.34 * capeMid.lean,
+    cape3: (capeTip.cape3 ?? 0) - 0.23 * capeTip.lean,
+    mane: (capeMid.mane ?? 0) + 0.3 * (p.lean - capeMid.lean),
+  };
+};
+
 const Part: React.FC<{id: string; dark?: boolean}> = ({id, dark}) => {
   const [x, y, w, h] = B[id];
   return <image href={staticFile(`chars/nguu/${id}.png`)} x={x} y={y} width={w} height={h} style={dark ? {filter: 'brightness(.79)'} : undefined} />;
 };
-const J: React.FC<{c: P2; a: number; children: React.ReactNode}> = ({c, a, children}) =>
-  <g transform={`rotate(${-a} ${c[0]} ${c[1]})`}>{children}</g>;
+const J: React.FC<{c: P2; a: number; layer?: string; children: React.ReactNode}> = ({c, a, layer, children}) =>
+  <g data-rig-layer={layer} transform={`rotate(${-a} ${c[0]} ${c[1]})`}>{children}</g>;
 
 type JointOverrides = Partial<Record<Joint, number>>;
 // Lower contact points measured from the boot sprites, relative to the ankle.
@@ -230,9 +267,12 @@ const resolve = (input: NguuPose, debug?: JointOverrides) => {
   const near = solveLeg('N', p, angle, debug), far = solveLeg('F', p, angle, debug);
   const toLocal = (q: P2): [number, number] => [(q[0] - X0) * S + p.shift, (q[1] - Y0) * S + p.drop];
   const chestPivot = rotate(PV.chest, PV.pelvis, -angle.pelvis);
+  const yaw = Math.max(-18, Math.min(18, p.yaw ?? 0)) * R;
+  const projectedWidth = Math.cos(yaw), shear = Math.sin(yaw) * 0.44;
   const chest = (q: P2) => {
     const r = rotate(q, PV.chest, -angle.chest - angle.pelvis);
-    return [r[0] + chestPivot[0] - PV.chest[0], r[1] + chestPivot[1] - PV.chest[1]] as P2;
+    return [chestPivot[0] + (r[0] - PV.chest[0]) * projectedWidth + (r[1] - PV.chest[1]) * shear,
+      r[1] + chestPivot[1] - PV.chest[1]] as P2;
   };
   const arm = (q: P2) => chest(rotate(rotate(rotate(q, PV.wristN, angle.wristN), PV.elbowN, angle.elbowN), PV.shN, angle.armN));
   const freeFist = chest(rotate(rotate(rotate([806, 1173], PV.wristB, angle.wristB), PV.elbowB, angle.elbowB), PV.shB, angle.armB));
@@ -245,12 +285,12 @@ const resolve = (input: NguuPose, debug?: JointOverrides) => {
   const staffRotation = staffTilt + armPitch;
   const staff = (q: P2) => toLocal(arm(rotate(q, PV.fist, -staffRotation)));
   const staffBottom = (staffClearance(fist[1], staffTilt) - Y0) * S + p.drop;
-  return {p, angle, near, far, chestPivot, staffRotation, staff, staffBottom, fist: toLocal(fist),
+  return {p, angle, near, far, chestPivot, projectedWidth, shear, staffRotation, staff, staffBottom, fist: toLocal(fist),
     freeFist: toLocal(freeFist), head, toLocal};
 };
 
 type LegSolution = ReturnType<typeof solveLeg>;
-const Leg: React.FC<{side: 'N' | 'F'; pose: LegSolution}> = ({side, pose}) => {
+const Leg: React.FC<{side: 'N' | 'F'; pose: LegSolution; turn: boolean}> = ({side, pose, turn}) => {
   const h = PV[`hip${side}`], k = PV[`knee${side}`], a = PV[`ankle${side}`];
   // At deep flexion the strapped plate hinges toward the thigh, lifting its spur.
   const padFollow = Math.max(0.2, Math.min(1, (113 - pose.knee) / 43));
@@ -260,7 +300,7 @@ const Leg: React.FC<{side: 'N' | 'F'; pose: LegSolution}> = ({side, pose}) => {
         <Part id={`thigh${side}`} />
         <J c={k} a={pose.kneeRotation}>
           <J c={a} a={pose.ankle}><Part id={`ankle${side}`} /></J>
-          <Part id={`shin${side}`} />
+          <Part id={`shin${side}${turn ? 'Turn' : ''}`} />
         </J>
         <J c={k} a={pose.kneeRotation * padFollow}>
           <Part id={side === 'N' ? 'knee_near' : 'knee_far'} dark={side === 'F'} />
@@ -271,16 +311,18 @@ const Leg: React.FC<{side: 'N' | 'F'; pose: LegSolution}> = ({side, pose}) => {
 };
 
 export const NguuRig: React.FC<{pose: NguuPose; flip?: boolean; jointPreview?: JointOverrides}> = ({pose, flip = false, jointPreview}) => {
-  const {p, angle: a, near, far, chestPivot, staffRotation} = resolve(pose, jointPreview);
+  const {p, angle: a, near, far, chestPivot, projectedWidth, shear, staffRotation} = resolve(pose, jointPreview);
   const breath = 1 + 0.01 * (1 + Math.max(0, Math.min(1, p.breath)));
-  const chestMotion = `translate(${chestPivot[0] - PV.chest[0]} ${chestPivot[1] - PV.chest[1]})`;
+  const chestMotion = `translate(${chestPivot[0]} ${chestPivot[1]}) matrix(${projectedWidth} 0 ${shear} 1 0 0) translate(${-PV.chest[0]} ${-PV.chest[1]})`;
   const chestScale = `translate(${PV.chest[0]} ${PV.chest[1]}) scale(${breath * 1.19} ${breath}) translate(${-PV.chest[0]} ${-PV.chest[1]})`;
+  const turn = p.turn > 0.5;
+  const capeLength = turn ? 0.74 : 0.78;
   const farGrip = <J c={PV.wristB} a={a.wristB}><Part id="wristB" /><Part id="fistB" /></J>;
   return (
     <g transform={`${flip ? 'scale(-1 1) ' : ''}translate(${p.shift} ${p.drop}) scale(${S}) translate(${-X0} ${-Y0})`}>
       <g transform={chestMotion}>
         <J c={PV.chest} a={-a.chest - a.pelvis}>
-          <g transform={`translate(${PV.cape[0]} ${PV.cape[1]}) scale(1 .78) translate(${-PV.cape[0]} ${-PV.cape[1]})`}>
+          <g transform={`translate(${PV.cape[0]} ${PV.cape[1]}) scale(1 ${capeLength}) translate(${-PV.cape[0]} ${-PV.cape[1]})`}>
             <J c={PV.cape} a={a.cape}>
               <J c={PV.cape2} a={a.cape2}>
                 <J c={PV.cape3} a={a.cape3}><Part id="cape3" /></J>
@@ -290,21 +332,24 @@ export const NguuRig: React.FC<{pose: NguuPose; flip?: boolean; jointPreview?: J
             </J>
           </g>
           <J c={PV.neck} a={a.mane}><Part id="mane" /></J>
-          <J c={PV.shB} a={a.armB}>
+          <J c={PV.shB} a={a.armB} layer="far-arm">
             <Part id="arm_far_up" dark />
             <J c={PV.elbowB} a={a.elbowB}>
               <Part id="forearmB" />
               {p.braceGrip < 0.5 && farGrip}
             </J>
           </J>
+          {turn && <J c={PV.shB} a={0.24 * a.armB}>
+            <g transform={`translate(${205 - 68 * shear} 254) scale(.65)`}><Part id="pauldron" dark /></g>
+          </J>}
         </J>
       </g>
-      <Leg side="F" pose={far} />
-      <Leg side="N" pose={near} />
+      <Leg side="F" pose={far} turn={turn} />
+      <Leg side="N" pose={near} turn={turn} />
       <J c={PV.pelvis} a={-a.pelvis}><Part id="pelvis" /></J>
       <g transform={chestMotion}>
         <J c={PV.chest} a={-a.chest - a.pelvis}>
-          <g transform={chestScale}><Part id="chest" /></g>
+          <g data-rig-layer="torso" transform={chestScale}><Part id="chest" /></g>
           <J c={PV.neck} a={a.neck}>
             <Part id="throat" />
             <J c={PV.head} a={a.head}>
@@ -312,7 +357,7 @@ export const NguuRig: React.FC<{pose: NguuPose; flip?: boolean; jointPreview?: J
               <Part id="skull" />
             </J>
           </J>
-          <J c={PV.shN} a={a.armN}>
+          <J c={PV.shN} a={a.armN} layer="near-arm">
             <Part id="arm_up" />
             <J c={PV.elbowN} a={a.elbowN}>
               <Part id="forearmN" /><Part id="arm_elbow" />
@@ -336,6 +381,7 @@ export const nguuRigGeom = (p: NguuPose) => {
   const mouthLower = rotate([1139, 372], PV.jaw, 8 - rig.angle.jaw);
   return {
     fist: rig.fist, freeFist: rig.freeFist, staffTip: rig.staff(STAFF_LONG), staffFoot: rig.staff(STAFF_SHORT),
+    staffGrip: rig.staff(PV.fist),
     staffBottom: rig.staffBottom,
     mouth: rig.toLocal(rig.head([(1152 + mouthLower[0]) / 2, (345 + mouthLower[1]) / 2])),
     horn: rig.toLocal(rig.head([994, 36])),

@@ -109,6 +109,12 @@ for side, old, x, ankle, ankle_w, base in [
     part(f"shin{side}", extent(x-244, 1339, x+307, 1764), f"leg_{old}_lo",
          [(x-244, 1339), (x+307, 1339), (x+307, ankle-5), (x-244, ankle-5)],
          [(x, 1458, 118 if side == "N" else 102, 116, base), (x, ankle, ankle_w, 70, base)], dark=dark)
+    # Use dark boot fur for the rounded shin overlap in oblique action.
+    part(f"shin{side}Turn", extent(x-244, 1339, x+307, 1764), f"leg_{old}_lo",
+         [(x-244, 1339), (x+307, 1339), (x+307, ankle-21),
+          (x+82, ankle-8), (x, ankle+6), (x-91, ankle-10), (x-244, ankle-24)],
+         [(x, 1458, 118 if side == "N" else 102, 116, base),
+          (x, ankle-11, ankle_w, 66, (f"leg_{old}_lo", (x-70, 1741, 143, 34)))], dark=dark)
     part(f"ankle{side}", extent(x-231, 1584, x+306, 1812), f"leg_{old}_lo",
          [(x-231, ankle-8), (x+306, ankle-8), (x+306, 1812), (x-231, 1812)],
          [(x, ankle, ankle_w, 83, base)], dark=dark)
