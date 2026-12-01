@@ -2,8 +2,8 @@
 
 Kênh video về sinh vật huyền thoại:
 - Tập lẻ khổ dọc 9:16: #001 rồng châu Âu, #002 rồng phương Đông.
-- Chuỗi đối đầu "ĐẤU TRƯỜNG QUÁI VẬT" khổ ngang 16:9, 8–9+ phút. vs01 là rồng châu Âu vs rồng phương Đông (đã duyệt). vs02 là Hydra vs phượng hoàng (đang dựng; Hydra dùng lại rối của Short #003).
-- Đề xuất tiếp (chưa duyệt, ĐỪNG nhầm số tập): vs03 Hydra vs Cửu Anh và vs04 Minotaur vs Ngưu Ma Vương, cùng 3 short giới thiệu (Cửu Anh, Minotaur, Ngưu Ma Vương). Xem `docs/de-xuat-vs03-vs04/README.md`.
+- Chuỗi đối đầu "ĐẤU TRƯỜNG QUÁI VẬT" khổ ngang 16:9, 8–9+ phút. vs01 là rồng châu Âu vs rồng phương Đông (đã duyệt). vs02 là Hydra vs phượng hoàng (TẠM GÁC từ 2026-12-01, đã dựng dở; Hydra dùng lại rối của Short #003).
+- Việc ưu tiên (người dùng chốt 2026-12-01): làm xong 2 trận đối đầu, KHÔNG làm 3 short giới thiệu: vs04 Minotaur vs Ngưu Ma Vương TRƯỚC (rối đã có), rồi vs03 Hydra vs Cửu Anh. Kịch bản đề xuất phải sửa theo góp ý mới (bỏ thẻ chỉ số, lời đọc tự nhiên có từ nối, lật kèo) và được duyệt lại trước khi tạo giọng. Short Skinwalker tạm dừng. Xem `docs/de-xuat-vs03-vs04/README.md`.
 
 Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 
