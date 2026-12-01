@@ -72,3 +72,20 @@ Same image as the attached car-door foreground, identical framing and style, but
 ```
 
 **Phần code sẽ thêm khi có lớp mới** (không cần vẽ): đầu nghiêng thêm thật chậm, giật một nhịp; vết hơi thở trên kính phập phồng; nụ cười rõ dần khi mắt loé; chữ "CỘC" bật ra theo từng tiếng gõ.
+
+## Vòng 3 (2026-12-01): tờ mẫu cho RỐI CẮT GIẤY (nét thường), giữ tạo hình đáng sợ
+
+Chốt: hình là rối cắt giấy nét mực liền như vs02, chỉ mượn bố cục manga. Tờ mẫu này để vẽ lại thành rối bằng code; gửi kèm `spike-remotion/public/skinwalker/monster.png` làm chuẩn tạo hình.
+
+```
+Character reference sheet for a 2D paper cut-out puppet animation, of the exact creature in the attached image (keep its design: dead dried coyote skin worn as a hood, crude stitches on the snout, EMPTY coyote eye holes, torn ear, matted fur; under the hood a deep black shadow with two tiny white eye-shine dots and a too-wide human grin with flat human teeth; impossibly long bony fingers with an extra joint).
+
+Plain flat light-gray background (#C8C9CD), no scenery, small view labels only, no other text.
+Style: layered paper cut-out puppet, each body part a separate flat piece with a SOLID crisp dark ink outline around every piece (no sketchy or dashed lines), subtle paper and fur texture, muted desaturated colors: dusty gray-brown pelt, pale gray-beige bony skin, black shadow inside the hood. Limbs drawn as clearly separate segments (upper arm, forearm, hand, thigh, shin, foot) so the joints can be rigged.
+
+Body: very tall and gaunt (about 2.4 m), hunched, arms reaching below the knees, digitigrade canine-like legs, the pelt hangs down the back with the coyote tail dragging.
+
+Views in one row, same scale, shared ground line: SIDE standing, SIDE running on all fours, FRONT, BACK, HEAD CLOSE-UP (three-quarter, showing the grin and the empty coyote eye holes), HAND (open, palm forward).
+
+Uncanny and threatening, not cute, not a werewolf, no blood, no gore, no tribal or Native American ornaments.
+```
