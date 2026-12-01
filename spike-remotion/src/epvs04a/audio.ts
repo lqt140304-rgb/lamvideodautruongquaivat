@@ -2,6 +2,7 @@
 import type {Cue} from '../episode';
 import * as Open from './scenes/Open';
 import * as R1 from './scenes/Round1';
+import * as R2 from './scenes/Round2';
 
-export const PARTS = [Open, R1];
+export const PARTS = [Open, R1, R2];
 export const SFX: Record<number, Cue[]> = Object.assign({}, ...PARTS.map(p => p.CUES));

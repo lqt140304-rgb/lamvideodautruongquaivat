@@ -14,6 +14,7 @@ import {CeilingDust, WallCrack} from '../../lib/StoneFx';
 import {RoundTitle, Scoreboard} from '../../lib/VersusHud';
 import {Plane} from '../../lib/Stage';
 import {VShot, vcam} from '../../lib/VShot';
+import {Arrow, slow} from '../bits';
 import {SCENES as OLD} from '../../epvs04/scenes/Round1';
 import {Crater, DustBurst, HalfWall, Pile} from '../../epvs04/Breach';
 import {FLOOR, MazeSet, Mino, MinoFront, Nguu, NguuFront, RED, Round, Shout, VS04_SIDES} from '../../epvs04/kit';
@@ -69,11 +70,11 @@ const Rim = (part: 0 | 1 | 2): Shot => ({f}) => {
 };
 
 // 23-24: another blow, Minotaur gives ground step by step; then from above he is seen backing into the narrow way on purpose.
-const Lure: Shot = ({f, subs, dur}) => {
-  const t = s(f), D = s(dur), hit = .7, high = t > D * .45;
+const Lure = (hi: boolean): Shot => ({f, subs, dur}) => {
+  const t = s(f) + (hi ? 3.6 : 0), D = s(dur) + (hi ? 3.6 : 0), hit = .7, high = hi;
   const H: Hit[] = [{t: hit, power: 2, kind: 'staff', x: 820, y: FLOOR, victim: 'nguu', dmg: 0}];
-  const back = seg(t, 1, D), cam = high ? vcam(t, [[D * .45, 960, 520, 0, 0, 7, 0], [D, 960, 520, 140, 0, 8, 0]]) : withShake(vcam(t, [[0, 960, 540, 160, 0, -4, 0], [D * .45, 900, 540, 220, 2, -4, 0]], [[hit, 22]]), t, H);
-  return <VShot cam={cam} bg="#060c13" over={<><Round n={1} /><ImpactFx t={t} hits={H} />{high && beat(subs, Math.min(2, subs.length - 1)) < t && <Shout t={t} at={beat(subs, Math.min(2, subs.length - 1))} text="ĐANG DỤ!" y={210} size={110} />}</>}>
+  const back = seg(t, 1, D), cam = high ? vcam(t, [[3.6, 960, 520, 0, 0, 7, 0], [D, 960, 520, 140, 0, 8, 0]]) : withShake(vcam(t, [[0, 960, 540, 160, 0, -4, 0], [D * .45, 900, 540, 220, 2, -4, 0]], [[hit, 22]]), t, H);
+  return <VShot cam={cam} bg="#060c13" over={<><Round n={1} /><ImpactFx t={t} hits={H} />{high && (3.6 + beat(subs, 2)) < t && <Shout t={t} at={(3.6 + beat(subs, 2))} text="ĐANG DỤ!" y={210} size={110} />}</>}>
     <MazeSet gate={high} state="intact" layout="narrow" view={high ? 'front' : 'side'} round={1} f={f} cam={cam} front={false}>
       <Crater x={CRATER_A} r={230} k={1} /><Crater x={820} r={170} k={seg(t, hit, hit + .08)} seed={4} />
       <Nguu x={1220} s={.9} flip pose={nguuSmashPose(Math.min(60, (hitstop(t, H) - hit) * 30 + 24))} f={f} />
@@ -159,11 +160,11 @@ const Replay = (at: number): Shot => ({f, subs, dur}) => <AbsoluteFill>
 
 export const SCENES: Record<number, Shot> = {
   16: OLD[10], 17: from(OLD[9], 0), 18: Smash(false), 19: Smash(true),
-  20: Rim(0), 21: Rim(1), 22: Rim(2), 23: Lure, 24: Lure,
-  25: from(OLD[11], 3.5), 26: from(OLD[11], 6.1), 27: OLD[12], 28: from(OLD[12], 0, [0, .05, .1]),
+  20: Rim(0), 21: Rim(1), 22: Rim(2), 23: Lure(false), 24: Lure(true),
+  25: from(OLD[11], 3.5), 26: from(OLD[11], 6.1), 27: from(OLD[12], 0, [0, 1.39, 2.3]), 28: from(OLD[12], 0, [0, .05, .1]),
   29: Ram(false), 30: Ram(true), 31: Shrink, 32: Through,
   33: Rubble(0), 34: Rubble(1), 35: Rubble(2), 36: Rubble(3),
   37: from(OLD[15], 0, [0, 1.6], 13.5 * 30), 38: from(OLD[15], 2.7, [0, 1.6], 13.5 * 30),
-  39: Replay(3.5), 40: Replay(6.1), 41: OLD[16], 42: Card2,
+  39: slow(Lure(true), 0, .5, t => <><Arrow d="M700 760Q560 600 380 520" k={seg(t, .8, 2.2)} /><Arrow d="M700 760Q840 600 1040 520" k={seg(t, 1.6, 3)} /></>), 40: Replay(6.1), 41: OLD[16], 42: Card2,
 };
 export const CUES: Record<number, Cue[]> = {};
