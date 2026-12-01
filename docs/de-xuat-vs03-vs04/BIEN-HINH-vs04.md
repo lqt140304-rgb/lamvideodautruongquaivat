@@ -106,3 +106,9 @@ Lỗi thấy ở `PowerUpDemo`: hào quang chỉ là đốm mờ giữa thân, c
 - Bình Thiên Đại Thánh: mây thành cụm tường vân quanh chân và sau vai; mặt vằn thay hình sao.
 - `WhiteBullSheet`: tờ mẫu MỚI của Bạch Ngưu Hoả Diệm (gù cao, sừng chĩa trước, bờm, mạch dung nham). CHỜ DUYỆT; rối `WhiteBullRig` cũ chưa thay.
 - Còn: vòng tay Bò Thần góc trước còn bạc, chân Ngưu góc ngang ngắn và giáp tay tròn (cần sprite mới). Ảnh ở `out/vs04-motion/`; `tsc` đạt, `pixguard` 10/10; chưa xem chuyển động trong Studio.
+
+#### Bạch Ngưu Hoả Diệm: tờ mẫu ĐÃ DUYỆT, đã thành rối (2026-12-01)
+
+- `WhiteBullRig` thay bằng bản mới, giữ API cũ: hông và gối từng chân, cổ, đầu, đuôi; lửa và mạch dung nham theo `fire`, mắt theo `parts.eye`. Tờ mẫu nay là khung 3 của `VS04FormSheets`, bỏ `WhiteBullSheet`.
+- `whiteBullMuzzle(pose)` trả điểm phun ở mõm, xoay theo cổ và đầu; `PowerUpDemo` dùng cho luồng lửa.
+- Still 2× ở `out/white-bull/`; `tsc` đạt, `pixguard` 10/10. Chưa có dáng bước, húc, gầm riêng; chân chưa khoá mặt đất bằng IK.

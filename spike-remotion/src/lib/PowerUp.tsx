@@ -80,7 +80,7 @@ export const Transform: React.FC<{
     {active && <Scr>
       <path d={`M${x - 250} ${y - 30}Q${x} ${y - 115} ${x + 250} ${y - 29}M${x - 204} ${y - 79}Q${x} ${y + 28} ${x + 204} ${y - 84}`}
         fill="none" stroke={move.color} strokeWidth="4" opacity={.45 * column * (.75 + .25 * Math.sin(f / 8))} />
-      <MenaceLetters x={x + 430} y={y - 40} f={f} color={move.color} word="RẦM" k={rim} />
+      <MenaceLetters x={x + 640} y={y - 40} f={f} color={move.color} word="RẦM" k={rim} />
       <MoveName t={t} at={at + 5.8} y={800} {...move} />
     </Scr>}
   </>;

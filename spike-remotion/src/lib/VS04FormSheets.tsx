@@ -18,7 +18,7 @@ export const VS04FormSheets: React.FC = () => {
   const ref = useRef<SVGSVGElement>(null);
   useRigImageGate(ref, form);
   const fire = form === 'fire', heaven = form === 'heaven';
-  const displayScale = fire ? .85 : heaven ? .50 : form === 'tide' ? .395 : .47;
+  const displayScale = fire ? .78 : heaven ? .50 : form === 'tide' ? .395 : .47;
   return (
     <svg ref={ref} width="1920" height="1080" viewBox="0 0 1920 1080" style={{background: '#66666a', display: 'block'}}>
       <g fill="#fff3df" fontFamily="Arial">
@@ -33,7 +33,7 @@ export const VS04FormSheets: React.FC = () => {
         </g>
       ))}
       <FormPaint.Provider value={{form, parts: FULL_FORM, f: 0}}>
-        {fire ? <g transform="translate(1642 505) scale(1.7)" stroke="#282127" strokeWidth="4" strokeLinejoin="round"><BullHead /></g>
+        {fire ? <g transform="translate(1600 420) scale(.85)"><BullHead /></g>
           : <FormPart
             src={staticFile(heaven ? 'chars/nguu/skull.png' : 'chars/minotaur/headUpper.png')}
             part={heaven ? 'skull' : 'headUpper'} box={[1454, 237, 276, 296]} side />}

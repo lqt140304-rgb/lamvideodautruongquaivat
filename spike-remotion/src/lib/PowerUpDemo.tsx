@@ -2,7 +2,7 @@ import React, {useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {minoGripPoint, minoHornTip, minoPose} from '../chars/MinotaurRig';
 import {NguuRig, nguuPose} from '../chars/nguu/NguuRig';
-import {WhiteBullRig} from '../chars/WhiteBullRig';
+import {WhiteBullRig, whiteBullMuzzle} from '../chars/WhiteBullRig';
 import {FormPaint} from '../chars/VS04Paint';
 import {FORMS, VS04FormRig} from '../chars/VS04FormRig';
 import {useRigImageGate} from '../chars/useRigImageGate';
@@ -46,8 +46,7 @@ export const PowerUpDemo: React.FC = () => {
   const bullHead = -12 * guard;
   const bullSize = 1.25;
   const tideSize = .58;
-  const bullMuzzleX = 215 + 18 * Math.cos(bullHead * Math.PI / 180) + 33 * Math.sin(bullHead * Math.PI / 180);
-  const bullMuzzleY = -215 + 18 * Math.sin(bullHead * Math.PI / 180) - 33 * Math.cos(bullHead * Math.PI / 180);
+  const [bullMuzzleX, bullMuzzleY] = whiteBullMuzzle({head: bullHead});
 
   return <AbsoluteFill ref={root} style={{background: '#282332'}}>
     <Stage cam={{}}>
@@ -117,7 +116,7 @@ export const PowerUpDemo: React.FC = () => {
     {shot === 'clash' && <>
       <Scene>
         <Fighter x={tideX} size={tideSize}><VS04FormRig form="tide" f={f} mino={clashPose} aura={guard} /></Fighter>
-        <Fighter x={fireX} size={bullSize} shadow={320}><VS04FormRig form="fire" f={f} flip aura={guard} bull={{head: bullHead, tail: 12 * Math.sin(t * 6)}} /></Fighter>
+        <Fighter x={fireX} size={bullSize} shadow={320}><VS04FormRig form="fire" f={f} flip aura={guard} bull={{head: bullHead, tail: 12 * Math.sin(t * 6), neck: 3 * Math.sin(t * 4), legs: [14, 10, 18 + 6 * Math.sin(t * 4), 16 * Math.sin(t * 4)], knees: [-18, -8, -22, -14 * Math.sin(t * 4)]}} /></Fighter>
       </Scene>
       <BeamClash t={t} at={0} left={{origin: [tideX + tideSize * 4 / 3 * hx, 844 + tideSize * 4 / 3 * hy], color: FORMS.tide.color, kind: 'tide'}}
         right={{origin: [fireX - bullSize * bullMuzzleX, 844 + bullSize * bullMuzzleY], color: FORMS.fire.color, kind: 'fire'}} ground={844} />
