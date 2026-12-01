@@ -46,3 +46,26 @@ Vertical 9:16 black-and-white horror manga ink, on a flat pure green (#00FF00) b
 - Nét dày ở lớp gần, mảnh ở lớp xa. Thu nhỏ cỡ điện thoại vẫn đọc ra đôi mắt.
 - Ra người cao gầy trùm da sói, không ra người sói.
 - Chữ tượng thanh tiếng Việt có thể sai dấu: nếu sai, bỏ chữ trong ảnh, Remotion tự vẽ chữ.
+
+## Vòng 2 (2026-12-01): con quái chưa đủ đáng sợ
+
+Bản 1 bị chê chưa kinh dị. Nguyên nhân: đầu sói sạch, cân đối, nhìn như linh vật; viền trắng dày như sticker; cả thân lộ rõ, được chiếu sáng đều; mặt là hình bầu dục đen với 2 chấm nên trông như nhân vật hoạt hình.
+Hướng sửa: da sói là da CHẾT (khô, rách, khâu vụng, hốc mắt sói trống), lộ một nét người sai sai (miệng người cười quá rộng, răng người), giải phẫu sai (ngón tay quá dài, thừa đốt), che bớt (chỉ ló một phần sau mép kính), áp sát kính (da bẹt, hơi thở đọng mờ trên kính), nét gai và gạch chéo thô thay cho viền sạch.
+
+**Lớp 2 bản mới — nhân vật** (gửi kèm ảnh nền và khung cửa để đúng góc)
+```
+Vertical 9:16 (1080x1920), black-and-white horror manga ink in the style of classic Japanese horror manga panels (original, not imitating a specific artist), on a flat pure green (#00FF00) background for cut-out. Nothing else: no window frame, no background, no text.
+
+Close-up of an uncanny creature pressed against an invisible car window, seen from inside the car. It wears the DEAD, dried skin of a coyote as a hood: the coyote head is flattened and stiff, lips shrunken back over dry teeth, EMPTY eye holes, one ear torn, crude stitches along the snout, matted clumped fur drawn with scratchy hatching. Under the hood, in deep solid black shadow, a human-like face: two tiny pure-white eye-shine dots, and a too-wide human smile with too many flat human teeth, the only part catching light. The head is tilted at an unnatural angle (about 25 degrees).
+
+One hand pressed flat on the glass: fingers far too long with one extra joint each, knuckles bony, cracked dark nails; the palm skin flattens against the glass. A small patch of breath fog on the glass in front of the mouth (draw it as soft white screentone).
+
+The face enters from the lower right and is partly cut off by the image edge: we see only the smile, the eyes and the hood, not the whole body. Rough, scratchy, nervous ink lines, heavy cross-hatching, large solid blacks, no clean sticker-like outline. Disturbing and wrong, not cute, not a werewolf, no blood, no gore, no tribal or Native American ornaments.
+```
+
+**Lớp 1 bản mới — khung cửa KHÔNG có chữ** (chữ tượng thanh sẽ vẽ bằng code, bật ra đúng lúc gõ)
+```
+Same image as the attached car-door foreground, identical framing and style, but remove the "CỘC CỘC CỘC" text completely. Keep the window opening flat pure green (#00FF00).
+```
+
+**Phần code sẽ thêm khi có lớp mới** (không cần vẽ): đầu nghiêng thêm thật chậm, giật một nhịp; vết hơi thở trên kính phập phồng; nụ cười rõ dần khi mắt loé; chữ "CỘC" bật ra theo từng tiếng gõ.
