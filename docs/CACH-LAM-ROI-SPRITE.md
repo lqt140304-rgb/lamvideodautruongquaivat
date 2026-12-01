@@ -40,3 +40,13 @@ Composition `SpriteRigDemo` trong Studio chạy cả hai rối ở góc ngang, c
 - Hai rối góc ngang đã tách cổ chân, cổ tay, hàm, cổ/đầu và ngực/hông. Khi dựng cảnh, lấy `minoSmashPose` hoặc `nguuSmashPose` theo số frame để dùng lại nhịp dồn lực và chuyển động trễ. Khi đặt đích bàn chân riêng, kiểm tra đích nằm trong tầm với và trong biên độ gối/cổ chân.
 - Chưa đo thời gian render. Trước khi dựng hàng loạt, render một đoạn `--frame-range` có Minotaur + Ngưu sau khi người dùng duyệt, dùng `--gl=angle` và so với vs01.
 - Nhân vật mới: ưu tiên góc ngang + chính diện, các góc ít dùng làm ảnh tĩnh để tiết kiệm công.
+
+## Nhận xét Claude về Minotaur và Ngưu (2026-12-01) — VIỆC CHO CODEX
+Người dùng giao Codex sửa. Xem bằng composition `SpriteRigDemo` (khung 120, 165, 186, 330, 360, 504). Rối dùng cho vs04 (kịch bản đã duyệt, giọng đã có), nên sửa trước khi dựng cảnh. Xếp theo mức nặng:
+1. **Minotaur góc ngang và chính diện/sau lưng như hai con khác nhau.** Góc ngang: bò gù khổng lồ, lưng như núi, đầu thấp trước gù. Chính diện: người tập thể hình thon, đầu nhỏ, không có gù. Thống nhất tỉ lệ và khối (gù, vai, cỡ đầu, cỡ tay) giữa mọi góc; cỡ hiển thị cũng phải khớp (demo dùng scale .54 góc ngang và .48 chính diện).
+2. **Ngưu Ma Vương không ra con bò.** Mặt đen nhỏ như khỉ đột, sừng đen lẫn vào lông, giáp vàng chia khối vuông như rô-bốt đồ chơi. Cần đầu bò to, góc cạnh, mõm rõ, sừng sáng màu tách khỏi nền lông; giáp bớt khối hộp. Đối chiếu tiêu chí "đầu góc cạnh, thân to, cổ và chân khoẻ, uy nghiêm, không ngáo" trong CLAUDE.md.
+3. **Khớp tay Ngưu chính diện bị hở**: đoạn giáp tay trên / tay dưới tách rời, lộ khe (rõ ở dáng nâng gậy). Trái luật khớp liền.
+4. **Tay xa của Minotaur góc ngang** (dáng thăm dò, bổ) thò ra sau gù như khúc cụt có vòng vàng, không nối vào vai. Giấu sau thân hoặc nối vai.
+5. **Dáng gầm chính diện và sau lưng** dang thẳng hai tay ngang như chữ T, cứng, không đáng sợ. Gầm nên khom, đầu chồm tới, vai nhô, tay co.
+6. **Ngưu chính diện "bổ về phía máy"** không đọc ra là bổ: gậy chĩa xuống như đang chống. Cần đầu gậy hướng về máy, có phối cảnh (đầu gậy to dần).
+Sau khi sửa: chụp lại đúng các khung trên ở `--scale=2`, so trước/sau, ghi kết quả vào đây.
