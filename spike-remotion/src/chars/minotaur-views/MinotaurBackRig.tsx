@@ -12,11 +12,16 @@ export const BACK_KINDS = (f: number): Record<MinoViewKind, Partial<ViewPose>> =
   const o = (k: MinoViewKind, ov: Partial<ViewPose>): Partial<ViewPose> => ({...F[k], mouth: 0, ...ov});
   return {
     stand: o('stand', {}),
-    charge: o('charge', {zoom: 0.9, ts: 0.98, ty: 6, dip: 0.6, headS: 0.98}),
+    charge: o('charge', {
+      zoom: .9, ts: .98, ty: 6, dip: .6, headS: .98,
+      tail: 10 + 13 * Math.sin((f - 2) * .22),
+      tailMid: 19 * Math.sin((f - 3) * .22),
+      tailTip: 25 * Math.sin((f - 4) * .22),
+    }),
     headbutt: o('headbutt', {zoom: 0.92, ts: 1.02, ty: 14, headS: 1, squat: 30}),
-    roar: o('roar', {zoom: 1.04, dip: -0.8, headS: 1.04}),
+    roar: o('roar', {zoom: 1.04, dip: -.92, headS: 1.02, head: -12, mouth: .82 + .16 * Math.sin(f * .42)}),
     chopUp: o('chopUp', {dip: -0.2}),
-    chopDown: o('chopDown', {zoom: 0.95, ts: 1.05, ty: 14, reachN: 1.05, fsN: 0.8, axeS: 0.95, headS: 1, dip: 0.6}),
+    chopDown: o('chopDown', {zoom: .95, ts: 1.05, ty: 14, axeS: .88, axeDepth: -.55, gripX: 590, headS: 1, dip: .6}),
     guard: o('guard', {}),
     stagger: o('stagger', {zoom: 1.04, ts: 1.02, tr: 13, roll: 5, dip: 0.4, head: 9}),
     stompUp: o('stompUp', {dip: -0.2}),

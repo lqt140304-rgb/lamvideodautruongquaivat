@@ -43,4 +43,9 @@ export const B_BACK: Record<string, [number, number, number, number]> = {
   strap: [468.67, 145.33, 232, 214.67],
   belt: [494.67, 346.67, 200.67, 49.33],
   head: [462.67, 8, 261.33, 354],
+  muzzle: [632, 111, 137, 116],
+  jaw: [632, 121, 132, 116],
+  tailBase: [543.33, 429, 113, 122],
+  tailMid: [543.33, 511, 113, 127],
+  tailTip: [543.33, 598, 113, 230],
 };

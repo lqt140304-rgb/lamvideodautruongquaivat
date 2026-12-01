@@ -43,6 +43,7 @@ export type MinoPose = {
   tailMid?: number; tailTip?: number; mane?: number;
   footNX?: number; footFX?: number; footNY?: number; footFY?: number;
   footNTilt?: number; footFTilt?: number;
+  offGripBlend?: number; offGripOffset?: number; offGripShoulder?: number;
 };
 const BASIC_KINDS = ['stand', 'walk', 'crouch', 'overhead', 'smash', 'guard', 'roar', 'kneel', 'stagger', 'lunge'] as const;
 const SIGNATURE_KINDS = ['mazeListen', 'scrapeSnort', 'destinyHorn', 'hornCharge'] as const;
@@ -52,6 +53,7 @@ const BASE = {
   lean: 0, head: 0, breath: 1, tail: 0, drop: 9, armN: 0, elbowN: 0, axe: 0, armB: 0, elbowB: 0,
   legN: 0, kneeN: 0, legF: 0, kneeF: 0, shift: 0, pelvis: 0, neck: 0, jaw: 0, wristN: 0, wristB: 0,
   tailMid: 0, tailTip: 0, mane: 0, footNX: 152, footFX: 640, footNY: 0, footFY: 0, footNTilt: 0, footFTilt: 0,
+  offGripBlend: 0, offGripOffset: 0, offGripShoulder: 0,
 } satisfies Required<MinoPose>;
 
 const wave = (f: number) => Math.sin(f * 0.12);
@@ -89,9 +91,11 @@ export const minoPose = (kind: MinoKind, f: number, extras: Partial<MinoPose> = 
       armN: 14 * w, elbowN: 14, armB: -20 * w, elbowB: 15, axe: -6,
     },
     crouch: {lean: 16, head: -9, drop: 72, shift: 13, armN: -33, elbowN: 31, axe: -31, armB: -29, elbowB: 32},
-    overhead: {lean: -16, head: 6, neck: -5, drop: 25, shift: -23, armN: 112, elbowN: 34, axe: 138, armB: -65, elbowB: 18, wristN: 10},
+    overhead: {lean: -16, head: 6, neck: -5, drop: 25, shift: -23, armN: 112, elbowN: 34, axe: 138,
+      armB: -65, elbowB: 18, wristN: 10, offGripBlend: 1, offGripOffset: -86, offGripShoulder: 62},
     smash: {lean: 20, head: -9, neck: -5, drop: 48, shift: 52, armN: 4, elbowN: 2, axe: -61, armB: -50, elbowB: 6, wristN: 5},
-    guard: {lean: 5, head: -5, drop: 32, armN: 18, elbowN: 28, axe: -76, armB: 39, elbowB: 58, wristB: 13},
+    guard: {lean: 5, head: -5, drop: 32, armN: -45, elbowN: 134, axe: -76,
+      armB: 39, elbowB: 58, wristB: 13, offGripBlend: 1, offGripOffset: -89, offGripShoulder: 192},
     roar: {lean: -12, head: 11, neck: 11, jaw: 28 + 6 * s, armN: -14, elbowN: 4, axe: -43, armB: -48, elbowB: 18, wristB: -16},
     kneel: {lean: 17, head: -18, neck: -7, drop: 111, footNX: 151, footFX: 420, footFTilt: -50,
       armN: -30, elbowN: 13, axe: -117, armB: -16, elbowB: 15, wristN: -5},
@@ -196,7 +200,28 @@ const axeTransform = (p: MinoPose, a: Record<Joint, number>) => {
       if (clearance(intended + change) >= 2) { aim = intended + change; break; }
     }
   }
-  return {local: -aim + a.chest - a.pelvis - a.shoulderN - a.elbowN - a.wristN, clearance: clearance(aim)};
+  return {local: -aim + a.chest - a.pelvis - a.shoulderN - a.elbowN - a.wristN, clearance: clearance(aim), hand, aim};
+};
+
+const FIST_B: Point = [246, 592];
+const offGrip = (p: MinoPose, a: Record<Joint, number>, axe: ReturnType<typeof axeTransform>) => {
+  const blend = Math.min(1, Math.max(0, p.offGripBlend ?? 0));
+  const shoulder = p.offGripShoulder ?? 0;
+  const shaft = spin([axe.hand[0], axe.hand[1] + (p.offGripOffset ?? 0)], axe.hand, -axe.aim);
+  if (!blend) return {shaft, shoulder, blend, arm: a.shoulderB, elbow: a.elbowB, wrist: a.wristB};
+  const [x, y] = spin(spin(shaft, PV.pelvis, -a.pelvis), PV.chest, a.chest);
+  const target: Point = [x - shoulder, y];
+  const l = distance(PV.shB, PV.elbowB), r = distance(PV.elbowB, FIST_B);
+  const d = distance(PV.shB, target);
+  const flex = Math.acos(Math.max(-1, Math.min(1, (d*d - l*l - r*r) / (2*l*r))));
+  const root = axis(PV.shB, target) - Math.atan2(r*Math.sin(flex), l + r*Math.cos(flex));
+  const u = axis(PV.shB, PV.elbowB), v = axis(PV.elbowB, FIST_B);
+  return {
+    shaft, shoulder, blend,
+    arm: bounds('shoulderB', a.shoulderB + ((root - u) / R - a.shoulderB) * blend),
+    elbow: bounds('elbowB', a.elbowB + ((flex + u - v) / R - a.elbowB) * blend),
+    wrist: a.wristB * (1 - blend),
+  };
 };
 
 // Hông/gối lấy từ đích cổ chân trong hệ tọa độ sân. Xoay bàn chân bù góc ống chân.
@@ -251,6 +276,13 @@ export const minoFootGeom = (p: MinoPose, side: 'N' | 'F') => {
   };
 };
 export const minoAxeClearance = (p: MinoPose) => axeTransform(p, minoRigAngles(p)).clearance;
+export const minoOffGripError = (p: MinoPose) => {
+  const a = minoRigAngles(p);
+  const g = offGrip(p, a, axeTransform(p, a));
+  const hand = spin(spin(spin(FIST_B, PV.wristB, g.wrist), PV.elbowB, g.elbow), PV.shB, g.arm);
+  const far = spin(spin([hand[0] + g.shoulder, hand[1]], PV.chest, -a.chest), PV.pelvis, a.pelvis);
+  return distance(far, g.shaft);
+};
 
 const Part: React.FC<{id: string; dark?: boolean}> = ({id, dark}) => {
   const [x, y, w, h] = B[id];
@@ -270,6 +302,21 @@ export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPre
   const a = minoRigAngles(p);
   if (limitPreview) a[limitPreview.joint] = MINO_LIMITS[limitPreview.joint][limitPreview.end];
   const axe = axeTransform(p, a);
+  const second = offGrip(p, a, axe);
+  const offArm = (visible: 'limb' | 'fist') => (
+    <g transform={`translate(${second.shoulder} 0)`}>
+      <J c={PV.shB} a={second.arm}>
+        {visible === 'limb' && <Part id="arm_back_up" dark />}
+        <J c={PV.elbowB} a={second.elbow}>
+          {visible === 'limb' && <Part id="arm_back_lo" dark />}
+          <J c={PV.wristB} a={second.wrist}>
+            {((visible === 'limb' && second.blend < .5) || (visible === 'fist' && second.blend >= .5)) &&
+              <><Part id="wristB" /><Part id="fist_back" /></>}
+          </J>
+        </J>
+      </J>
+    </g>
+  );
   const breath = 1 + Math.min(2, Math.max(1, p.breath)) / 100;
   const leg = (side: 'N' | 'F') => (
     <J c={PV[`hip${side}`]} a={a[`hip${side}`]}>
@@ -296,13 +343,7 @@ export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPre
         <Part id="pelvis" />
         {leg('N')}
         <J c={PV.chest} a={-a.chest}>
-          <J c={PV.shB} a={a.shoulderB}>
-            <Part id="arm_back_up" dark />
-            <J c={PV.elbowB} a={a.elbowB}>
-              <Part id="arm_back_lo" dark />
-              <J c={PV.wristB} a={a.wristB}><Part id="wristB" /><Part id="fist_back" /></J>
-            </J>
-          </J>
+          {offArm('limb')}
           <J c={PV.neck} a={a.neck}><Part id="neck" /></J>
           <J c={PV.mane} a={a.mane}><Part id="mane" /></J>
           <g transform={`translate(${PV.chest.join(' ')}) scale(${breath}) translate(${-PV.chest[0]} ${-PV.chest[1]})`}>
@@ -328,6 +369,7 @@ export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPre
               </J>
             </J>
           </J>
+          {second.blend >= .5 && offArm('fist')}
         </J>
         <J c={PV.kilt} a={-0.15 * a.chest + 0.32 * (p.footFTilt ?? 0)}><Part id="kilt" /><Part id="belt" /></J>
       </J>

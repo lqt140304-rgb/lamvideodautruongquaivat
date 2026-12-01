@@ -14,28 +14,28 @@ export const FRONT_KINDS = (f: number): Record<MinoViewKind, Partial<ViewPose>> 
     stand: {breath: 1 + s, head: 1.5 * s, armN: 7 + s, armF: 7 - s, tail: 5 * s, hipL: 4, hipR: 4, squat: 4},
     // lao thang vao may quay: than chom, cui dau, mot chan buoc len, tay vung (tay riu giang cao phia sau, tay kia dam ve phia may)
     charge: {zoom: 1.1, ts: 1.12, ty: 8, tr: 5, squat: 20, head: -3, dip: 0.85, headS: 1.1, tail: 14,
-      armN: 125, elbowN: -35, wristN: 0, axe: 150, axeS: 0.9, axeZ: 0,
-      armF: 22, elbowF: -45, reachF: 1.18, fsF: 0.8, farTop: 1,
+      armN: 125, elbowN: -35, wristN: 0, axe: 150, axeS: .9, axeDepth: -.48, axeZ: 0,
+      armF: 22, elbowF: -35, reachF: 1.24, fsF: .64, farTop: 1,
       hipL: 10, thL: 0.7, kneeL: -6, hipR: 12, thR: 1, kneeR: 0, ankL: 14},
     // cui dau hui: dau thu vao vai, sung huong ve may quay, hai tay giang ra sau/hong, chan rong, nguoi hup xuong
-    headbutt: {zoom: 1.18, ts: 1.2, ty: 18, squat: 34, tr: -3, head: 0, dip: 1, headS: 1.22, tail: 16, y: 6,
-      armN: 36, elbowN: -20, axe: 12, axeS: 1.05, axeZ: 0, fsN: 0.85, armF: 38, elbowF: -20, fsF: 0.85,
-      hipL: 22, kneeL: -14, hipR: 22, kneeR: -14, thL: 1, thR: 1},
+    headbutt: {zoom: 1.11, ts: 1.14, ty: 13, squat: 30, tr: -7, head: 4, dip: 1.25, headS: 1.42, tail: 16, y: 6,
+      armN: 41, elbowN: -20, axe: -45, axeS: .75, axeDepth: -.22, axeZ: 0, fsN: .74, armF: 36, elbowF: -20, fsF: .88,
+      hipL: 24, kneeL: -16, hipR: 12, kneeR: -8, thL: .81, thR: 1},
     // gam: ngua dau, mieng mo, hai tay giang, rieu gio cao, nguc uon
     roar: {zoom: 1.05, ts: 1.14, ty: -4, squat: 8, head: 0, dip: -1, headS: 1.06, mouth: 1, tail: 10 + 4 * w, breath: 3,
       armN: 78, elbowN: 25, wristN: 10, axe: 175, axeS: 0.68, axeZ: 0, armF: 80, elbowF: 22, wristF: 0,
       hipL: 12, hipR: 12, kneeL: -4, kneeR: -4},
     // gio rieu cao sau dau (chuan bi): can nguoi ngua ra sau, tay cam rieu vuot cao
     chopUp: {zoom: 0.97, ts: 1.04, ty: -6, tr: -4, squat: 10, head: 0, dip: -0.35, headS: 1, mouth: 0.25,
-      armN: 158, elbowN: 8, wristN: 0, axe: 160, axeS: 0.62, axeZ: 0, armF: 52, elbowF: 28, farTop: 0,
+      axe: 90, axeS: .79, axeDepth: -.18, axeZ: 1, gripBlend: 1, gripY: 5, gripSpan: 154,
       hipL: 12, hipR: 8, kneeL: -2, thL: 1},
     // dap rieu xuong huong may quay: nguoi chom ve phia truoc (phong to), tay co ngan theo truc (huong ve may), rieu to len, dap xuong phia truoc chan
     chopDown: {zoom: 1.12, ts: 1.22, ty: 26, tr: 5, squat: 34, head: 2, dip: 0.9, headS: 1.18, mouth: 0.3,
-      armN: 22, elbowN: -4, wristN: 0, reachN: 1.3, fsN: 0.62, axe: 3, axeS: 1.12, axeZ: 1, armF: 40, elbowF: -22, fsF: 0.8, reachF: 1.1, farTop: 1,
+      axe: 39, axeS: 1.07, axeDepth: .92, axeZ: 1, gripBlend: 1, gripX: 560, gripY: 367, gripSpan: 108,
       hipL: 18, kneeL: -10, hipR: 18, kneeR: -10},
     // thu: rieu ngang truoc nguc, hai tay co lai, nguoi thap, chan rong
     guard: {zoom: 1.02, ts: 1.05, ty: 6, squat: 22, tr: 0, head: 0, dip: 0.3,
-      armN: 36, elbowN: -128, wristN: 6, axe: 90, axeS: 0.72, axeZ: 1, armF: 36, elbowF: -128, wristF: -6, farTop: 0,
+      axe: 90, axeS: .78, axeZ: 1, gripBlend: 1, gripY: 321, gripSpan: 160,
       hipL: 18, kneeL: -10, hipR: 18, kneeR: -10},
     // lao dao lui: nga ra sau (xa may quay), nghieng, tay vung, dau ngua
     stagger: {zoom: 0.93, ts: 0.97, ty: -4, tr: -13, roll: -5, squat: 6, head: -9, dip: -0.55, headS: 0.97, mouth: 0.35,

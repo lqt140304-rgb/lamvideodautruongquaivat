@@ -18,8 +18,14 @@ async function main() {
       import React from 'react';
       import {renderToStaticMarkup} from 'react-dom/server';
       import {MinotaurRig} from ${JSON.stringify(rigSource.replaceAll('\\', '/'))};
+      import {MinotaurFrontRig} from './src/chars/minotaur-views/MinotaurFrontRig';
+      import {MinotaurBackRig} from './src/chars/minotaur-views/MinotaurBackRig';
       export * from ${JSON.stringify(rigSource.replaceAll('\\', '/'))};
-      export const svg = (props) => renderToStaticMarkup(React.createElement(MinotaurRig, props));
+      export {minoFrontPose, mixMinoFront} from './src/chars/minotaur-views/MinotaurFrontRig';
+      export {minoBackPose} from './src/chars/minotaur-views/MinotaurBackRig';
+      export {minoViewGripGeom} from './src/chars/minotaur-views/MinotaurViewsCore';
+      export const svg = ({view, ...props}) => renderToStaticMarkup(React.createElement(
+        view === 'front' ? MinotaurFrontRig : view === 'back' ? MinotaurBackRig : MinotaurRig, props));
     `, resolveDir: root},
     bundle: true,
     platform: 'node',
@@ -34,7 +40,8 @@ async function main() {
       },
     }],
   });
-  const {svg, MINO_KINDS, MINO_LIMITS, minoPose, minoSmashPose, minoRigAngles, minoFootGeom, minoAxeClearance} = require(bundle);
+  const {svg, MINO_KINDS, MINO_LIMITS, minoPose, minoSmashPose, minoRigAngles, minoFootGeom, minoAxeClearance,
+    minoFrontPose, mixMinoFront, minoBackPose, minoViewGripGeom, minoOffGripError} = require(bundle);
   const tolerance = .001;
   const attack = Array.from({length: 12}, (_, f) => minoSmashPose(f));
   for (let f = 0; f <= 11; f += .125) {
@@ -64,6 +71,21 @@ async function main() {
     }
   }
 
+  for (const [view, sample] of [['front', minoFrontPose], ['back', minoBackPose]]) {
+    const poses = ['guard', 'chopUp', 'chopDown'].map(kind => sample(kind, 7));
+    for (let t = 0; t < 1; t += .05) poses.push(mixMinoFront(poses[1], poses[2], t));
+    for (const p of poses) {
+      const g = minoViewGripGeom(p, view);
+      const x = g.far[0] - g.near[0], y = g.far[1] - g.near[1], r = g.angle*Math.PI/180;
+      assert.ok(Math.abs(x*Math.cos(r) + y*Math.sin(r)) < tolerance
+        && Math.abs(Math.hypot(x,y) - p.gripSpan) < tolerance, JSON.stringify({view, gripY:p.gripY, ...g}));
+    }
+  }
+  for (const kind of ['guard', 'overhead']) {
+    const error = minoOffGripError(minoPose(kind, 7));
+    assert.ok(error < tolerance, JSON.stringify({kind, error}));
+  }
+
   const browser = process.env.RIG_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
   const profile = path.join(out, 'edge');
   const sheets = [
@@ -73,6 +95,21 @@ async function main() {
       ['Nhấc móng chuẩn bị cào đất', {pose: minoPose('scrapeSnort', 6)}],
       ['Gồng Sừng Định Mệnh', {pose: minoPose('destinyHorn', 7)}],
       ['Húc thấp xuyên hành lang', {pose: minoPose('hornCharge', 7)}],
+    ]],
+    ['khop-va-chieu-sau', 3, 455, 405, [
+      ['Thủ rìu hai tay', {view:'front', pose:minoFrontPose('guard', 7)}],
+      ['Giơ rìu hai tay', {view:'front', pose:minoFrontPose('chopUp', 7)}],
+      ['Bổ rìu hai tay', {view:'front', pose:minoFrontPose('chopDown', 7)}],
+      ['Cú bổ · giữa nhịp', {view:'front', pose:mixMinoFront(minoFrontPose('chopUp', 7),minoFrontPose('chopDown', 7),.55)}],
+      ['Húc vào tiền cảnh', {view:'front', pose:minoFrontPose('headbutt', 7)}],
+      ['Gầm · hàm nhìn từ sau', {view:'back', pose:minoBackPose('roar', 4)}],
+      ...[0, 5, 10].map(f => [`Lao xa · đuôi trễ · f ${f}`, {view:'back', pose:minoBackPose('charge', f)}]),
+      ['Thủ rìu · góc ngang', {pose:minoPose('guard', 7)}],
+      ['Giơ rìu · góc ngang', {pose:minoPose('overhead', 7)}],
+      ['Giơ rìu · góc sau', {view:'back', pose:minoBackPose('chopUp', 7)}],
+      ['Lao vào tiền cảnh', {view:'front', pose:minoFrontPose('charge', 7)}],
+      ['Bổ rìu · góc sau', {view:'back', pose:minoBackPose('chopDown', 7)}],
+      ['Gầm · hàm khép', {view:'back', pose:minoBackPose('roar', 4, {mouth:0})}],
     ]],
     ['bien-do', 6, 320, 330, Object.entries(MINO_LIMITS).flatMap(([joint, range]) =>
       range.map((angle, end) => [`${joint} · ${angle}°`, {
@@ -92,8 +129,9 @@ async function main() {
     const destination = path.join(out, name + '.png');
     const html = path.join(out, name + '.html');
     const [width, height] = [cols * w, Math.ceil(panels.length / cols) * h];
+    const viewBox = name === 'khop-va-chieu-sau' ? '-875 -1480 1750 1600' : '-760 -1350 1850 1510';
     const cells = panels.map(([label, props]) => `<div><header>${label}</header>
-      <svg viewBox="-760 -1350 1850 1510" width="${w}" height="${h - 35}" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox="${viewBox}" width="${w}" height="${h - 35}" preserveAspectRatio="xMidYMid meet">
         <line x1="-910" y1="0" x2="1190" y2="0" stroke="#ae5250" stroke-width="3"/>
         <g${name === 'silhouette' ? ' filter="url(#black)"' : ''}>${svg(props)}</g>
       </svg></div>`).join('');
