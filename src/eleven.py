@@ -213,6 +213,19 @@ SFX = {"001": {
     "impact_frame": ("sharp anime impact frame hit, crack with a reversed boom, punchy", 1),
     "meteor_dive": ("fiery meteor diving and exploding on impact, huge boom with fire roar", 3),
     "boulder_slam": ("huge boulder rolling down a slope then slamming to a stop, deep crash", 4),
+}, "vs04": {  # all SOFTEN, no PUNCH: user found vs01 hits too loud over the voice
+    # Codex list (docs/de-xuat-vs03-vs04/VIEC-HIEU-UNG-vs04.md)
+    "hit_horn": ("Single heavy bull horn impact against stone, sharp focused stone crack over a deep thump, grit ejects once, no voice or music", 1.3),
+    "hit_staff": ("Heavy iron staff whipping across the air and striking stone, hard metallic knock, low body, loose stone chips scatter sideways, no voice or music", 1.6),
+    "wall_crack_spread": ("Close dry masonry fracture, a short initial snap followed by smaller cracks spreading through plaster and limestone, no collapse", 2),
+    "wall_collapse_chain": ("Massive limestone wall breaking in a staggered sequence, seven uneven slab impacts with a rolling low rumble, then dust and pebbles settle", 4.5),
+    "ceiling_grit_fall": ("Dry ceiling grit and small pebbles cascading onto stone tiles, several sparse hard taps beneath a soft powder hiss", 2),
+    "stone_scrape_staff": ("Brief iron staff scraping rough limestone, gritty metallic rasp with two tiny sharp ticks, no electrical sound", 0.9),
+    "stone_scrape_horn": ("Bone horn grazing rough stone, dry gritty scrape and a few loose chips, no metallic ring", 0.8),
+    # channel signature "Giay va Muc" (lib/PaperInk.tsx), reused in every later episode
+    "paper_rip": ("one fast violent rip of a thick sheet of paper, close, with a soft low thump underneath, no voice or music", 0.8),
+    "seal_stamp": ("heavy wooden seal stamp pressed hard onto paper on a wooden table, one solid dull thump, no voice or music", 0.7),
+    "arena_logo": ("short sonic logo: three powerful taiko drum hits in rhythm then one deep gong swell, epic, clean, no voice", 2.5),
 }}
 
 # ---- music cues per episode: name -> (prompt, scenes covered)

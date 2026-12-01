@@ -1,4 +1,15 @@
 {
- "sfx": [],
+ "sfx": [
+  "arena_logo",
+  "ceiling_grit_fall",
+  "hit_horn",
+  "hit_staff",
+  "paper_rip",
+  "seal_stamp",
+  "stone_scrape_horn",
+  "stone_scrape_staff",
+  "wall_collapse_chain",
+  "wall_crack_spread"
+ ],
  "music": []
 }
