@@ -13,10 +13,10 @@ import {Post} from './CamFx';
 import {OrnDefs, OrnateFrame} from './Ornament';
 import {HudDefs, EuEmblem, EastEmblem} from './VersusHud';
 
-export type HitKind = 'claw' | 'bite' | 'tail' | 'slam' | 'fire' | 'bolt' | 'water';
-export type Side = 'eu' | 'east';
+export type HitKind = 'claw' | 'bite' | 'tail' | 'slam' | 'fire' | 'bolt' | 'water' | 'horn' | 'staff';
+export type Side = 'eu' | 'east' | 'mino' | 'nguu';
 // x, y = impact point in 1920x1080 SCREEN px (where it lands in the picture); victim loses dmg HP (0..100 scale)
-export type Hit = {t: number; power: 1 | 2 | 3; kind: HitKind; x: number; y: number; victim: Side; dmg: number};
+export type Hit = {t: number; power: 1 | 2 | 3; kind: HitKind; x: number; y: number; victim: Side; dmg: number; dir?: -1 | 1};
 
 const FREEZE = [0, 0.07, 0.11, 0.16]; // s of puppet freeze by power (2 / 3 / 5 frames)
 const SHAKE = [0, 6, 14, 28]; // px
@@ -62,7 +62,7 @@ export const impactPost = (t: number, hits: Hit[]): Post => {
 };
 
 // ------------------------------------------------------------------ SFX
-const KIND_SFX: Record<HitKind, string> = {claw: 'hit_claw', bite: 'hit_bite', tail: 'hit_tail', slam: 'hit_heavy', fire: 'hit_heavy', bolt: 'lightning_sizzle', water: 'hit_water'};
+const KIND_SFX: Record<HitKind, string> = {claw: 'hit_claw', bite: 'hit_bite', tail: 'hit_tail', slam: 'hit_heavy', fire: 'hit_heavy', bolt: 'lightning_sizzle', water: 'hit_water', horn: 'hit_horn', staff: 'hit_staff'};
 export const hitCues = (hits: Hit[]): Cue[] => hits.flatMap((h) => [
   {name: KIND_SFX[h.kind], t: h.t, vol: [0, 0.65, 0.85, 1][h.power]},
   ...(h.power >= 2 ? [{name: 'sub_thump', t: h.t, vol: h.power === 3 ? 1 : 0.75}] : []),
@@ -70,8 +70,8 @@ export const hitCues = (hits: Hit[]): Cue[] => hits.flatMap((h) => [
 ]);
 
 // ------------------------------------------------------------------ screen-space burst (VShot `over`)
-const TINT: Record<Side, string> = {eu: '#ffb060', east: '#8fe4ff'}; // spark colour = the victim's side
-const LIFE: Record<HitKind, number> = {claw: 0.45, bite: 0.45, tail: 0.5, slam: 0.9, fire: 0.7, bolt: 0.5, water: 0.7};
+const TINT: Record<Side, string> = {eu: '#ffb060', east: '#8fe4ff', mino: '#e6a96f', nguu: '#e6bc78'}; // spark colour = the victim's side
+const LIFE: Record<HitKind, number> = {claw: 0.45, bite: 0.45, tail: 0.5, slam: 0.9, fire: 0.7, bolt: 0.5, water: 0.7, horn: 0.52, staff: 0.62};
 type B = {h: Hit; d: number; u: number; ps: number; c: string; f?: number};
 
 // white hit spark (first ~4 frames): spiky star
@@ -250,7 +250,29 @@ const Fire: React.FC<B> = ({h, d, u, ps}) => (
   </g>
 );
 
-const BURST: Record<HitKind, React.FC<B>> = {claw: Claw, bite: Bite, tail: Tail, slam: Slam, water: Water, bolt: Bolt, fire: Fire};
+const DirectedStone: React.FC<B> = ({h, d, u, ps, c}) => {
+  const horn = h.kind === 'horn';
+  const dir = h.dir ?? (h.victim === 'mino' ? -1 : 1);
+  return <g transform={`translate(${h.x} ${h.y}) scale(${dir * ps} ${ps})`} opacity={1 - u}>
+    {horn ? <path d="M-142 13 -76 -19 0 0 -72 22Z" fill={c} opacity={Math.max(0, 1 - 6 * u)} /> :
+      <g fill="none" strokeLinecap="round" opacity={Math.max(0, 1 - 2.6 * u)}>
+        <path d="M-274 -215 Q-193 -32 0 0 Q83 17 130 -16" stroke={c} strokeWidth="22" />
+        <path d="M-274 -215 Q-193 -32 0 0 Q83 17 130 -16" stroke="#fff1d7" strokeWidth="5" />
+      </g>}
+    {Array.from({length: 9}, (_, i) => {
+      const speed = 250 + 710 * rnd(i + 91);
+      const x = speed * d * (horn || i % 3 !== 0 ? 1 : -1);
+      const y = -(100 + rnd(i + 13) * (horn ? 340 : 430)) * d + 830 * d * d;
+      const r = 4 + 13 * rnd(i + 29);
+      return <path key={i} d={`M${-r},0 ${r * .25},${-r} ${r},${r * .24} 0,${r}Z`}
+        transform={`translate(${x} ${y}) rotate(${i * 31 + d * 430})`} fill={i % 2 ? '#a48a70' : '#58493e'} stroke="#3e322c" strokeWidth="2" />;
+    })}
+    {Array.from({length: 5}, (_, i) => <ellipse key={i} cx={-(62 + i * 50) * u} cy={(i - 2) * 13 * u}
+      rx={(19 + i * 2) * (1 + 2 * u)} ry={9 + 27 * u} fill="#c5a789" opacity={u * .47} />)}
+  </g>;
+};
+
+const BURST: Record<HitKind, React.FC<B>> = {claw: Claw, bite: Bite, tail: Tail, slam: Slam, water: Water, bolt: Bolt, fire: Fire, horn: DirectedStone, staff: DirectedStone};
 
 // per hit: shake (camera) + spark + ONE kind burst (that is the 2-strong-FX budget). Follows the screen shake so it sticks to the target.
 export const ImpactFx: React.FC<{t: number; hits: Hit[]; follow?: boolean}> = ({t, hits, follow = true}) => {

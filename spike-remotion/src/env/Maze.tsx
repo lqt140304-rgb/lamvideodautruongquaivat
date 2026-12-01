@@ -2,6 +2,8 @@ import React, {useId} from 'react';
 import {inVis, visBox} from '../lib/Cull';
 import {Plane, type Cam} from '../lib/Stage';
 import {lerp, rnd} from '../lib/common';
+import {StoneSparks, WallCrack} from '../lib/StoneFx';
+export {WallCrack} from '../lib/StoneFx';
 import {FarBirds} from './GreeceProps';
 
 export type MazeState = 'intact' | 'closing' | 'ruined';
@@ -81,15 +83,10 @@ export const MazeBack: React.FC<MazeProps> = ({f, state, view = 'side', cam, lig
   return <Plane z={-90}><Corridor {...{view, drive, f, light, id}} closing={state === 'closing'} /></Plane>;
 };
 
-export const MazeFront: React.FC<MazeProps> = ({f, state, view = 'side', closing, scrape}) => {
+export const MazeFront: React.FC<MazeProps> = ({f, state, view = 'side', cam, closing, scrape}) => {
   const squeeze = state === 'closing' ? clamp(closing ?? (1 + Math.sin(f * .024)) / 2) : 0;
-  const sparks = scrape && scrape.age >= 0 && scrape.age < 14 && <g opacity={1 - scrape.age / 14}>
-    {Array.from({length: 7}, (_, i) => {
-      const t = scrape.age + 1, dx = scrape.direction * (2 + rnd(i + 610) * 9), dy = -4 - rnd(i + 737) * 8;
-      const x = scrape.x + dx * t, y = scrape.y + dy * t + .46 * t * t;
-      return <path key={i} d={`M${x} ${y}l${dx * .8} ${dy * .6}`} stroke={i % 2 ? '#ffd79b' : '#ed995b'} strokeWidth="3" strokeLinecap="round" />;
-    })}
-  </g>;
+  const z = state === 'ruined' ? 150 : 125;
+  const sparks = scrape && <StoneSparks x={scrape.x} y={scrape.y} f={scrape.age} dir={scrape.direction} vis={visBox(cam, z)} />;
   if (state === 'ruined') return <Plane z={150}>
     <path d="M-550 900l423-21 143 79 100 122 166 77H-550zm3030 0-390-5-195 72-105 121-110 70h800Z" fill="#65574a" stroke="#3f3830" strokeWidth="7" />
     <path d="M-66 901l98 60 80 111-167-80m2004-80-50 63-125 87 237-107" fill="#a38b69" opacity=".82" />
@@ -182,13 +179,6 @@ const StoneGear: React.FC<{x: number; y: number; r: number; turn: number}> = ({x
     </g>
   );
 };
-
-export const WallCrack: React.FC<{x: number; y: number; size?: number; progress?: number}> = ({x, y, size = 1, progress = 1}) => (
-  <g transform={`translate(${x} ${y}) scale(${size})`} fill="none" strokeLinejoin="bevel" strokeLinecap="round" opacity={clamp(progress)}>
-    <path d="M0-8 18 11 8 37 43 63 33 100 57 123 54 161 67 192M8 37l-32-4-15 23m82 7 29-3 18 22M33 100l-31 14-10 32m62 15 25 11 7 26" stroke="#ddbea0" strokeWidth={3} transform="translate(2 -1)" opacity={0.48} />
-    <path d="M0-8 18 11 8 37 43 63 33 100 57 123 54 161 67 192M8 37l-32-4-15 23m82 7 29-3 18 22M33 100l-31 14-10 32m62 15 25 11 7 26" stroke="#423733" strokeWidth={4} />
-  </g>
-);
 
 const Corridor: React.FC<{view: MazeView; drive: number; f: number; closing: boolean; light: MazeLight; id: string}> = ({view, drive, f, closing, light, id}) => {
   const a = shots[view];

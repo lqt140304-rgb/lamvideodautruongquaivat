@@ -9,6 +9,7 @@ import {PanoDemo} from './env/GreecePano';
 import {FloorDemo} from './lib/FloorDemo';
 import {SpriteRigDemo, SPRITE_RIG_DEMO_DURATION} from './lib/SpriteRigDemo';
 import {MazeDemo, MAZE_DEMO_DURATION} from './env/MazeDemo';
+import {StoneFxDemo, STONE_FX_DEMO_DURATION} from './env/StoneFxDemo';
 import {Skinwalker08, SKIN08_DURATION} from './shorts/skinwalker/Scene08';
 import {ThumbVS01} from './thumbs/ThumbVS01';
 import {makeShort, frames, FPS} from './Short';
@@ -52,6 +53,7 @@ export const Root: React.FC = () => (
     <Composition id="FloorDemo" component={FloorDemo} durationInFrames={120} fps={30} width={1920} height={1080} />
     <Composition id="SpriteRigDemo" component={SpriteRigDemo} durationInFrames={SPRITE_RIG_DEMO_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="MazeDemo" component={MazeDemo} durationInFrames={MAZE_DEMO_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="StoneFxDemo" component={StoneFxDemo} durationInFrames={STONE_FX_DEMO_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="Skinwalker08" component={Skinwalker08} durationInFrames={SKIN08_DURATION} fps={30} width={1080} height={1920} />
     <Composition id="SetsVS02" component={SetsVS02} durationInFrames={150} fps={30} width={1920} height={1080} />
     <Composition id="ImpactDemo" component={ImpactDemo} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{set: 0}} />
