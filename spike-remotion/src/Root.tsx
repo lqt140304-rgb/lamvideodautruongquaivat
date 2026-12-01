@@ -6,6 +6,7 @@ import {AnimeDemo} from './lib/AnimeDemo';
 import {Grapple39, GRAPPLE39_FRAMES} from './epvs04/Grapple39';
 import {PowerUpDemo, POWER_UP_DEMO_DURATION} from './lib/PowerUpDemo';
 import {VS04FormSheets} from './lib/VS04FormSheets';
+import {WhiteBullSheet} from './lib/WhiteBullSheet';
 import {FxDemo, FX_DEMO_DURATION} from './lib/FxDemo';
 import {SignatureDemo, SIGNATURE_DURATION} from './epvs02/SignatureDemo';
 import {PanoDemo} from './env/GreecePano';
@@ -51,6 +52,7 @@ export const Root: React.FC = () => (
     <Composition id="ThumbVS01" component={ThumbVS01} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{v: 'A' as const}} />
     <Composition id="CastVS02" component={CastVS02} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{mode: 'sheet' as const}} />
     <Composition id="PowerUpDemo" component={PowerUpDemo} durationInFrames={POWER_UP_DEMO_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="WhiteBullSheet" component={WhiteBullSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="VS04FormSheets" component={VS04FormSheets} durationInFrames={4} fps={30} width={1920} height={1080} />
     <Composition id="AnimeDemo" component={AnimeDemo} durationInFrames={120} fps={30} width={1920} height={1080} />
     <Composition id="Grapple39" component={Grapple39} durationInFrames={GRAPPLE39_FRAMES} fps={FPS} width={1920} height={1080} />

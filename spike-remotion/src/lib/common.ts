@@ -12,6 +12,12 @@ export const rnd = (i: number) => {
 };
 // eased 0..1 progress of t between a and b (seconds or frames, same unit)
 export const seg = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {...clamp, easing: ez});
+// one roar every `period` frames: breathe in, burst, shake, let go (0..1, shake -1..1)
+export const roarBeat = (f: number, period = 48) => {
+  const u = ((f % period) + period) % period / period;
+  const inhale = seg(u, 0, .2) * (1 - seg(u, .2, .28)), burst = seg(u, .2, .29) * (1 - seg(u, .74, 1));
+  return {inhale, burst, shake: Math.sin(f * 1.9) * burst * (1 - seg(u, .5, .8))};
+};
 export const deg = (a: number) => (a * Math.PI) / 180;
 
 // rotate point (x,y) by a degrees around origin

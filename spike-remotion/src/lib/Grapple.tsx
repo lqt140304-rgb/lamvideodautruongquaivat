@@ -11,8 +11,8 @@ import {Rim, Shadow} from './Depth';
 export type GrappleBeats = {grab: number; lift: number; run: number; windup: number; slam: number; pin: number};
 const SCALE = .64;
 
-export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: number; beats: GrappleBeats; rest?: number; rim?: string; aura?: string}> =
-({t, x, floor: ground, victimX, rest = 0, rim = '#fff2c8', aura, beats: {grab, lift, run, windup, slam, pin}}) => {
+export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: number; beats: GrappleBeats; rest?: number; rim?: string; aura?: string; jolts?: number[]}> =
+({t, x, floor: ground, victimX, rest = 0, rim = '#fff2c8', aura, jolts = [], beats: {grab, lift, run, windup, slam, pin}}) => {
   const rig = useRef<SVGGElement>(null);
   useRigImageGate(rig, 'grapple');
   const f = t * FPS;
@@ -30,9 +30,14 @@ export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: nu
   // Squeeze before the lift: Mino ducks under the chin, Nguu throws the head back, so the horns clear the face.
   const clinch = reach * (1 - raised * raised) * (1 - sweep) * (1 - down);
 
-  const approach = minoPose('crouch', f, {shift: 0, armN: -40, lean: 18});
+  // Galloping weight: the body sinks on each footfall, arms pump against the legs.
+  const sink = Math.abs(Math.cos(f * .61)) * moving;
+  // Cloth, tail and mane keep going when the bodies stop dead.
+  const whip = jolts.reduce((sum, at) => sum + (t < at ? 0 : Math.exp(-(t - at) * 4) * Math.sin((t - at) * 15)), 0);
+  const approach = minoPose('crouch', f, {shift: 0, lean: 14 + 6 * stride, drop: 46 + 46 * sink, head: -9 + 7 * stride,
+    armN: -28 + 44 * stride, elbowN: 48 - 16 * stride, armB: -20 - 40 * stride, elbowB: 46});
   const hold = minoPose('crouch', f, {
-    shift: 24 * down, drop: 76 - 59 * raised + 116 * sweep + 37 * down,
+    shift: 24 * down, drop: 18 * sink * carrying + 76 - 59 * raised + 116 * sweep + 37 * down,
     lean: 20 - 26 * raised + 7 * sweep, neck: -5 - 13 * clinch, head: 5 + 12 * sweep - 24 * clinch,
     armN: -19 + 27 * raised - 27 * sweep - 9 * down, elbowN: 38 - 11 * raised - 14 * sweep - 10 * down,
     armB: 75 + 24 * raised - 21 * sweep, elbowB: 21,
@@ -41,6 +46,7 @@ export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: nu
   });
   const mino = {
     ...mixMino(approach, hold, reach),
+    tail: -24 + 16 * stride * moving + 34 * whip, tailMid: -8 + 22 * whip, tailTip: -6 - 18 * stride * moving + 26 * whip, mane: -12 * carrying + 14 * whip,
     footNX: 152 + 122 * stride * moving, footFX: 640 - 122 * stride * moving - 170 * down,
     footNY: Math.max(0, -Math.cos(f * .61)) * 82 * moving,
     footFY: Math.max(0, Math.cos(f * .61)) * 78 * moving,
@@ -53,7 +59,7 @@ export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: nu
     footNX: 1025 - 250 * raised + 430 * struggle * effort, footFX: 815 - 200 * raised - 430 * struggle * effort,
     liftN: 170 * (.5 + .5 * struggle) * effort,
     liftF: 160 * (.5 - .5 * struggle) * effort,
-    cape: -7 - 20 * carrying + 54 * sweep + 5 * struggle * effort, jaw: 5 + 15 * effort,
+    cape: -7 - 20 * carrying + 54 * sweep + 5 * struggle * effort + 30 * whip, cape2: 5 * struggle * effort + 15 * whip, cape3: -18 * whip, mane: 12 * whip, jaw: 5 + 15 * effort,
   });
 
   // The near hand and the chest anchor share a point even as the victim rotates around the grip.

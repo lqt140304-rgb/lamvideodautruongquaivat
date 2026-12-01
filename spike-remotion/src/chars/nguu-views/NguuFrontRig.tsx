@@ -6,6 +6,7 @@
 // staffG = diem cam doc theo gay tinh tu dau tren (don vi, mac dinh 1666 = tay gan dau duoi); staffL = ti le chieu dai (go ngan khi gay chi ve may quay).
 // "Tien lai gan may quay" = tang zoom + ts (than phong) + squat (ha hong, dui tu co ngan) + tay reach/fs (co ngan theo truc tay).
 import {FormPart} from '../VS04Paint';
+import {roarBeat} from '../../lib/common';
 import React from 'react';
 import {staticFile} from 'remotion';
 import {B_FRONT} from './NguuViewsParts';
@@ -302,7 +303,7 @@ export const NguuViewRig: React.FC<{pose: NguuViewPose; view?: 'front' | 'back'}
 export type NguuViewKind = 'stand' | 'charge' | 'roar' | 'chopUp' | 'chopDown' | 'guard' | 'stagger' | 'stompUp' | 'stompDown';
 export type NguuFrontKind = NguuViewKind;
 export const FRONT_KINDS = (f: number): Record<NguuViewKind, Partial<NguuViewPose>> => {
-  const s = Math.sin(f * 0.12), w = Math.sin(f * 0.5);
+  const s = Math.sin(f * 0.12), w = Math.sin(f * 0.5), r = roarBeat(f);
   return {
     // thi uy: chan rong, gay chong thang canh ben, tay kia buong hoi giang, cui dau nhin lom lom, tho cham
     stand: {breath: 1 + s, head: 1.2 * s, dip: 0.25, zoom: 1.02, ts: 1.03, squat: 50, cape: 2 * s, hipL: 7, hipR: 7, kneeL: -3, kneeR: -3,
@@ -313,10 +314,10 @@ export const FRONT_KINDS = (f: number): Record<NguuViewKind, Partial<NguuViewPos
       armF: 24, elbowF: -48, reachF: 1.07, fsF: 0.82, handDepthF: -0.1, farTop: 1,
       hipL: 12, thL: 0.75, kneeL: -8, hipR: 14, thR: 1, ankL: 14},
     // gam: ngua dau, mieng mo, nguc uon, hai tay giang, gay gio thang len troi
-    roar: {zoom: 1.04, ts: 1.14, ty: 28, tr: 7, squat: 93, head: -11, dip: 0.8,
-      headS: 1.1, mouth: 1, breath: 3, cape: 8 + 3 * w,
-      armN: 37, elbowN: -57, wristN: 6, staff: 23, staffS: 0.78, staffG: 1550,
-      armF: 33, elbowF: -75, wristF: 11, hipL: 10, hipR: 15, kneeL: -4, kneeR: -6},
+    roar: {zoom: 1 + .07 * r.burst, ts: 1.06 + .13 * r.burst, ty: 28 - 14 * r.inhale + 14 * r.burst, tr: 4 + 3 * r.burst + 1.5 * r.shake, squat: 84 - 14 * r.inhale + 24 * r.burst, head: -5 - 6 * r.burst + 3 * r.shake, dip: .3 - .5 * r.inhale + .7 * r.burst,
+      headS: 1.03 + .17 * r.burst, mouth: .1 + .9 * r.burst, breath: 1 + 2 * r.inhale + 2 * r.burst, cape: 6 + 10 * r.burst + 3 * w,
+      armN: 33 + 12 * r.burst, elbowN: -57, wristN: 6, staff: 23, staffS: 0.78, staffG: 1550,
+      armF: 33 + 18 * r.burst, elbowF: -75 + 28 * r.burst, wristF: 11, hipL: 10, hipR: 15, kneeL: -4, kneeR: -6},
     // gio gay cao (chuan bi): can nguoi ngua ra sau, hai tay vuot gay qua dau, gay nghieng ra sau
     chopUp: {zoom: 0.98, ts: 1.05, ty: -14, tr: -4, squat: 56, head: 0, dip: -0.3, headS: 1, mouth: 0.25,
       armN: 185, elbowN: -22, wristN: 10, staff: 78, staffG: 1150, staffS: 0.82,

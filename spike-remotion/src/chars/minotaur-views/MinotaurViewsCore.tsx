@@ -51,10 +51,13 @@ export const mixView = (a: ViewPose, b: ViewPose, t: number): ViewPose => {
 };
 
 type PartProps = {view: 'front' | 'back'; id: string};
+// Pulls the front and back fur to the side rig's orange-brown.
+const FUR = 'saturate(1.5) hue-rotate(-5deg) brightness(1.08)';
 const Part: React.FC<PartProps> = ({view, id}) => {
   const b = (view === 'front' ? B_FRONT : B_BACK)[id];
   if (!b) return null;
-  return <FormPart src={staticFile(`chars/minotaur-views/${view}_${id}.png`)} box={b} part={id} back={view === 'back'} />;
+  return <FormPart src={staticFile(`chars/minotaur-views/${view}_${id}.png`)} box={b} part={id} back={view === 'back'}
+    filter={/belt|kilt|strap/.test(id) ? undefined : FUR} />;
 };
 const rot = (c: readonly number[], a: number) => `translate(${c[0]} ${c[1]}) rotate(${a}) translate(${-c[0]} ${-c[1]})`;
 

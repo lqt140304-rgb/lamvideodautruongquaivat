@@ -16,16 +16,20 @@ export const FORMS = {
   fire: {name: 'Bạch Ngưu Hoả Diệm', color: '#ff8843', drama: ['#5a0f3a', '#ff6a1f']},
 } as const;
 
-const CloudRibbon: React.FC<{f: number; opacity: number; behind?: boolean}> = ({f, opacity, behind}) => {
-  const shape = behind
-    ? 'M-319 -342Q-295 -480 -113 -504Q-41 -512 85 -500Q249 -480 307 -374Q248 -419 194 -415Q210 -434 181 -441Q154 -447 147 -426Q140 -405 163 -394Q111 -412 48 -420Q-102 -439 -233 -388Z'
-    : 'M-311 -244Q-233 -166 -87 -174Q26 -181 110 -239Q188 -292 265 -280Q318 -270 307 -221Q300 -188 260 -197Q235 -203 240 -223Q246 -235 258 -226Q246 -245 225 -234Q144 -185 52 -151Q-57 -110 -174 -147Q-261 -174 -311 -244Z';
-  return <g transform={`translate(${9 * Math.sin(f / 18 + (behind ? 2 : 0))} ${5 * Math.sin(f / 15)})`} opacity={opacity}>
-    <path d={shape} fill={behind ? '#c58743' : '#ffca75'} fillOpacity={behind ? .52 : .84} stroke="#49303b" strokeWidth="6" />
-    <path d={behind ? 'M-284 -387Q-136 -513 107 -467Q222 -445 275 -399' : 'M-278 -215Q-147 -128 13 -163Q101 -182 200 -248Q245 -276 285 -252'}
-      fill="none" stroke="#fff1b1" strokeWidth="4" strokeLinecap="round" strokeDasharray="65 18 9 14" strokeDashoffset={-f * 1.35} />
-  </g>;
-};
+// Auspicious cloud: scalloped bank with inked curls. Low banks roll round the feet, two rise behind the shoulders.
+const CLOUD = 'M-92 22Q-112 2 -88 -10Q-90 -38 -58 -38Q-44 -66 -8 -54Q22 -72 44 -44Q78 -48 80 -18Q108 -8 92 22Q0 34 -92 22Z';
+const CURLS = 'M-62 6Q-70 -18 -46 -20Q-28 -18 -34 -4Q-42 4 -48 -6M-6 -8Q-14 -36 12 -38Q32 -34 24 -18Q16 -10 8 -20M38 8Q32 -14 54 -16Q70 -12 62 2Q54 8 50 -2';
+const CloudRibbon: React.FC<{f: number; opacity: number; behind?: boolean}> = ({f, opacity, behind}) => (
+  <g opacity={opacity}>
+    {(behind ? [[-190, -330, .95], [205, -380, 1.05], [-250, -30, 1.1], [240, -24, 1.15]] : [[-170, 14, .85], [30, 24, .7], [195, 18, .9]]).map(([x, y, s], i) => (
+      <g key={i} transform={`translate(${x + 14 * Math.sin(f / 20 + i * 1.7)} ${y + 6 * Math.sin(f / 13 + i)}) scale(${i % 2 ? -s : s} ${s})`} strokeLinejoin="round" strokeLinecap="round">
+        <path d={CLOUD} fill={behind ? '#d89a45' : '#ffd488'} stroke="#49303b" strokeWidth="6" />
+        <path d={CLOUD} transform="translate(0 4) scale(.8 .7)" fill={behind ? '#efbd68' : '#fff0c0'} />
+        <path d={CURLS} fill="none" stroke="#a2552a" strokeWidth="5" />
+      </g>
+    ))}
+  </g>
+);
 
 export const VS04FormRig: React.FC<{
   form: FormVS04; f: number; view?: 'side' | 'front' | 'back'; flip?: boolean; ambient?: boolean;

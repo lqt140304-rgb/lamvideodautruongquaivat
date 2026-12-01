@@ -98,3 +98,11 @@ Lỗi thấy ở `PowerUpDemo`: hào quang chỉ là đốm mờ giữa thân, c
 - Hạn mức: aura + chữ tính 1 hiệu ứng mạnh, đổi nền tính 1. Cảnh 39 có aura đỏ lúc siết và lúc đè (`aura` của `Grapple`); nhịp vỡ tường không bật.
 - Still 2× ở `out/aura/`; `tsc` đạt, `pixguard` 10/10. Chưa render.
 - CÒN LỖI: rối `WhiteBullRig` (Bạch Ngưu Hoả Diệm) trông như bò sữa hiền, sừng nhỏ, chân khối hộp: trái luật "thần thú uy nghiêm", cần làm lại tờ mẫu và rối.
+
+### Sửa mô hình và chuyển động (2026-12-01)
+
+- Màu: lông Minotaur góc trước, sau kéo về cam nâu của góc ngang (`FUR` trong `MinotaurViewsCore`). Huyết Mạch Bò Thần phủ lông bạc đủ gù, hông, chân; khoen mũi góc ngang trở lại vàng.
+- Chuyển động: `roarBeat` (hít, bùng, rung, lắng) cho gầm ngang, trước, sau; lao chính diện và sau lưng có bước chạy; bổ về máy đưa lưỡi rìu to sát ống kính; thủ thế đổi trọng tâm. Cảnh 39: thân nhún theo bước, tay đánh, áo choàng, đuôi, bờm còn đà sau mỗi cú va (`jolts`).
+- Bình Thiên Đại Thánh: mây thành cụm tường vân quanh chân và sau vai; mặt vằn thay hình sao.
+- `WhiteBullSheet`: tờ mẫu MỚI của Bạch Ngưu Hoả Diệm (gù cao, sừng chĩa trước, bờm, mạch dung nham). CHỜ DUYỆT; rối `WhiteBullRig` cũ chưa thay.
+- Còn: vòng tay Bò Thần góc trước còn bạc, chân Ngưu góc ngang ngắn và giáp tay tròn (cần sprite mới). Ảnh ở `out/vs04-motion/`; `tsc` đạt, `pixguard` 10/10; chưa xem chuyển động trong Studio.

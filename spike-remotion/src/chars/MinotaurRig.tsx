@@ -1,3 +1,4 @@
+import {roarBeat} from '../lib/common';
 import {FormPart} from './VS04Paint';
 import React from 'react';
 import {staticFile} from 'remotion';
@@ -84,7 +85,7 @@ const scrapeFoot = (f: number) => {
 export const minoPose = (kind: MinoKind, f: number, extras: Partial<MinoPose> = {}): MinoPose => {
   const s = wave(f), phase = f / 38, w = Math.sin(2 * Math.PI * phase);
   const nearWalk = walkFoot(phase), farWalk = walkFoot(phase + .5);
-  const scrape = scrapeFoot(f);
+  const scrape = scrapeFoot(f), r = roarBeat(f);
   const k: Record<MinoKind, Partial<MinoPose>> = {
     stand: {lean: s, neck: 2 * s, armN: 1.2 * s, armB: -2 * s},
     walk: {
@@ -99,7 +100,7 @@ export const minoPose = (kind: MinoKind, f: number, extras: Partial<MinoPose> = 
     smash: {lean: 20, head: -9, neck: -5, drop: 48, shift: 52, armN: 4, elbowN: 2, axe: -61, armB: -12, elbowB: 28, wristN: 5},
     guard: {lean: 5, head: -5, drop: 32, armN: -45, elbowN: 134, axe: -76,
       armB: 39, elbowB: 58, wristB: 13, offGripBlend: 1, offGripOffset: -89, offGripShoulder: 192},
-    roar: {lean: -12, head: 11, neck: 11, jaw: 28 + 6 * s, armN: -14, elbowN: 4, axe: -43, armB: -48, elbowB: 18, wristB: -16},
+    roar: {lean: -4 - 12 * r.inhale + 15 * r.burst, head: 4 + 10 * r.inhale + 4 * r.burst + 4 * r.shake, neck: 4 + 8 * r.inhale - 6 * r.burst, jaw: 3 + 30 * r.burst, shift: -14 * r.inhale + 26 * r.burst, drop: 14 + 26 * r.burst, armN: -14 - 14 * r.burst, elbowN: 4, axe: -43, armB: -48, elbowB: 18, wristB: -16},
     kneel: {lean: 17, head: -18, neck: -7, drop: 111, footNX: 151, footFX: 420, footFTilt: -50,
       armN: -30, elbowN: 13, axe: -117, armB: -16, elbowB: 15, wristN: -5},
     stagger: {lean: -20, head: 16, neck: 4, jaw: 14, shift: -22, drop: 36, armN: -4, elbowN: 11, axe: -87, armB: -65, elbowB: 30, wristB: -17},

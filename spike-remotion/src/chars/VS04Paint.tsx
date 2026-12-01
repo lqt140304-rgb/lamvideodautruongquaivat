@@ -25,10 +25,11 @@ export const FormPart: React.FC<{src: string; box: Box; part: string; side?: boo
     if (!paint) return image(filter);
     const {form, parts, f} = paint;
     const head = part === 'headUpper' || part === 'head' || part === 'skull';
-    const hide = /^(head|jaw|neck|chest|torso|mane|arm|wrist|fist|leg|thigh|shin|tail|ankle)/.test(part);
+    const hide = /^(head|jaw|neck|chest|torso|mane|mantle|hump|muzzle|pelvis|elbow|arm|fist|foot|leg|thigh|shin|tail|ankle)/.test(part);
     const armor = /^(chest|pelvis|paul|thigh|shin|knee|skirt|bracer|forearm)/.test(part);
     const recolor = form === 'tide' && hide ? 'grayscale(1) brightness(2.25) contrast(.82) sepia(.18) hue-rotate(145deg)'
       : form === 'heaven' && armor ? 'brightness(1.42) saturate(1.52)' : undefined;
+    const ring = side && part === 'headUpper' && form === 'tide';
     const eye = side ? (part === 'skull' ? [[.607, .428]] : [[.624, .50]])
       : form === 'heaven' ? [[.385, .345], [.613, .345]] : [[.392, .535], [.62, .535]];
     const horns = side
@@ -76,8 +77,9 @@ export const FormPart: React.FC<{src: string; box: Box; part: string; side?: boo
             <path d="M30 37L39 45 36 54 47 61 53 73M49 36L52 42 61 47 70 55 75 54"
               opacity={parts.coat * (.82 + .18 * Math.sin(f / 4)) * (1 - parts.body)} stroke="#ffac61" strokeWidth="1.8" />
           </g>}
+          {ring && <circle cx="82.0" cy="72.5" r="6" fill="none" stroke="#d7a43a" strokeWidth="2.6" opacity={parts.coat} />}
           {head && !back && eye.map(([ex, ey], i) => <g key={i} opacity={parts.eye} transform={`translate(${ex * 100} ${ey * 100})`}>
-            {form === 'heaven' && <path d="M-10 -9L0 -5 10 -9 5 -3 9 2 2 1 -3 8 -5 0Z" fill="#fff1ce" stroke="#4d2728" strokeWidth=".75" />}
+            {form === 'heaven' && <path d={[-1, 1].map(s => `M${s * 3} -7Q${s * 8} -13 ${s * 13} -11Q${s * 9} -9 ${s * 6} -5ZM${s * 4} 5Q${s * 9} 6 ${s * 12} 12Q${s * 7} 11 ${s * 2} 8Z`).join('')} fill="#ffb02e" stroke="#4d2728" strokeWidth=".6" />}
             <path d="M-3.8 -1.3L4.4 -2.4 1.1 2.3 -2.2 2Z" fill={form === 'maze' ? '#ff513d' : form === 'tide' ? '#a6ffff' : '#ff9a3d'} stroke="#341919" strokeWidth=".65" />
           </g>)}
           {form === 'heaven' && part === 'staff2' && <path d="M35 14Q61 12 56 9L67 12 59 15 35 17ZM33 73Q56 72 64 68L58 73 62 75 33 76Z"
