@@ -73,7 +73,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 
 ## Tiêu chí người dùng đặt ra (chuỗi đối đầu)
 - Khung "ĐẤU TRƯỜNG QUÁI VẬT": hai quái vật được chọn ngẫu nhiên, có menu chọn nhân vật kiểu game đối kháng (tự thiết kế, không chép game nào).
-- Mở đầu ngắn: vào trận đánh trong khoảng 1 phút. Chỉ số, điểm yếu, vật phẩm trình bày bằng giao diện game, không kéo dài.
+- Mở đầu ngắn: vào trận đánh trong khoảng 1 phút. KHÔNG màn so sánh thẻ chỉ số (người dùng bỏ 2026-12-01, thấy dài dòng; vs01 đã duyệt giữ nguyên). Điểm yếu, vật phẩm hiện bằng nhãn game nhỏ đúng lúc dùng trong trận.
 - Mỗi hiệp có:
   - đoạn thị uy: gầm gừ, mỗi con một kiểu riêng;
   - chiêu đặc biệt màu mè: tối màn, hiện tên chiêu, gồng chiêu rồi mới tung.
