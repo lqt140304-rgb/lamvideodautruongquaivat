@@ -119,3 +119,9 @@ Lỗi thấy ở `PowerUpDemo`: hào quang chỉ là đốm mờ giữa thân, c
 - `lib/BeamClash.tsx` tách khỏi `PowerUp`: cột nước cuộn sóng và bện lửa dung nham, hai dải xoắn, vòng áp lực, quầng chạm, vách lực răng cưa, nước và lửa bắn ngược, đất nứt, đá bay. Hai bên đẩy qua lại mạnh dần.
 - Minotaur: váy và đai vẽ dưới đầu và tay ở góc ngang; đai, đuôi vẽ dưới tay ở góc trước, sau.
 - Still 2× ở `out/title-clash/`; `tsc` đạt, `pixguard` 10/10. Nhịp cần xem trong Studio.
+
+### Chiêu triệu hồi nguyên thần (thử, 2026-12-01)
+
+- `lib/SpiritSummon.tsx`, xem `SpiritDemo` (2 đoạn × 6,8 s): vòng ấn → đôi mắt mở trong tối → nguyên thần trồi lên → xoè sáu tay, tên chiêu → loạt đấm vào ống kính → cú chốt → tan. Thân dùng rối chính diện nhuộm màu năng lượng, không chép nhân vật nào.
+- Tên "Nguyên Thần Mê Cung", "Pháp Tướng Bình Thiên" là ĐỀ XUẤT, chưa có trong kịch bản đã duyệt và chưa có giọng. Chưa gắn vào cảnh nào.
+- Loạt đấm chỉ là một dải vẽ lại mỗi 2 khung; loé trắng 1 khung. Still 2× ở `out/spirit/`; chưa xem nhịp trong Studio.

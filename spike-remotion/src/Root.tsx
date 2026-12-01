@@ -11,6 +11,7 @@ import {SignatureDemo, SIGNATURE_DURATION} from './epvs02/SignatureDemo';
 import {PanoDemo} from './env/GreecePano';
 import {FloorDemo} from './lib/FloorDemo';
 import {SpriteRigDemo, SPRITE_RIG_DEMO_DURATION} from './lib/SpriteRigDemo';
+import {SpiritDemo, SPIRIT_DEMO_DURATION} from './lib/SpiritDemo';
 import {MazeDemo, MAZE_DEMO_DURATION} from './env/MazeDemo';
 import {StoneFxDemo, STONE_FX_DEMO_DURATION} from './env/StoneFxDemo';
 import {PaperInkDemo, PAPER_INK_DEMO_DURATION} from './lib/PaperInkDemo';
@@ -59,6 +60,7 @@ export const Root: React.FC = () => (
     <Composition id="PanoDemo" component={PanoDemo} durationInFrames={660} fps={30} width={1920} height={1080} />
     <Composition id="FloorDemo" component={FloorDemo} durationInFrames={120} fps={30} width={1920} height={1080} />
     <Composition id="SpriteRigDemo" component={SpriteRigDemo} durationInFrames={SPRITE_RIG_DEMO_DURATION} fps={30} width={1920} height={1080} />
+    <Composition id="SpiritDemo" component={SpiritDemo} durationInFrames={SPIRIT_DEMO_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="MazeDemo" component={MazeDemo} durationInFrames={MAZE_DEMO_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="StoneFxDemo" component={StoneFxDemo} durationInFrames={STONE_FX_DEMO_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="PaperInkDemo" component={PaperInkDemo} durationInFrames={PAPER_INK_DEMO_DURATION} fps={30} width={1920} height={1080} />
