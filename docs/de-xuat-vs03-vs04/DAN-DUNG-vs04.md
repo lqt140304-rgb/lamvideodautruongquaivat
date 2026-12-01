@@ -37,10 +37,10 @@ Mỗi con một bộ aura riêng, dùng ở: thị uy đầu hiệp, gồng chi�
 Thủ pháp aura: chậm lại (đổi tốc độ), đá vụn nhỏ lơ lửng quanh chân, gió thổi một hướng, ngược sáng, máy thấp đẩy chậm, nhạc lặng đi một nhịp.
 
 **Đề xuất thêm 3 cảnh aura không lời** (nối cuối bảng, `[chèn sau N]`, cần duyệt):
-- **66 Ra sân** [chèn sau 7], 6 s: hai con bước vào từ hai đầu hành lang, máy thấp, ngược sáng, bụi lơ lửng; dừng ở thế đối đầu khung chia đôi.
-- **67 Đứng dậy** [chèn sau 33], 3 s: Minotaur sau khi lật kèo hiệp 3 quay lưng bước đi chậm, hơi thở đỏ, máy thấp sau lưng.
-- **68 Nguyên hình** [chèn sau 52], 4 s: Ngưu khổng lồ hiện từ mây, máy dưới chân lia lên tận đầu (`crane(up)` + `wormsEye`), Minotaur bé xíu ở góc khung.
-Tổng thêm khoảng 15 s (8:33 → ~8:48).
+- **74 Ra sân** [chèn sau 7], 6 s: hai con bước vào từ hai đầu hành lang, máy thấp, ngược sáng, bụi lơ lửng; dừng ở thế đối đầu khung chia đôi.
+- **75 Đứng dậy** [chèn sau 33], 3 s: Minotaur sau khi lật kèo hiệp 3 quay lưng bước đi chậm, hơi thở đỏ, máy thấp sau lưng.
+- **76 Nguyên hình** [chèn sau 52], 4 s: Ngưu khổng lồ hiện từ mây, máy dưới chân lia lên tận đầu (`crane(up)` + `wormsEye`), Minotaur bé xíu ở góc khung.
+Tổng thêm khoảng 15 s. (Số 66–73 đã dùng cho cảnh biến hình trong `BIEN-HINH-vs04.md`; số hàng phải liền mạch vì `eleven.py`/`timing_v2.py` đánh số theo vị trí hàng.)
 
 ## 3. Dấu ấn riêng của kênh (VFX + SFX) — "Giấy và Ấn"
 
@@ -67,7 +67,7 @@ Thứ tự theo timing (63 sau 23, 64 sau 54, 65 sau 60). Cột "góc" dùng tê
 | 04 Giới thiệu | mỗi con một góc thấp ngược sáng (aura ngắn) | uy |
 | 06 Đấu trường | nhìn thẳng từ trên xuống mê cung như bản đồ, rồi cần cẩu hạ xuống hành lang | choáng ngợp, quy mô |
 | 07 Luật | máy trôi dọc hành lang, đuốc | bình |
-| 66 Ra sân (mới) | khung chia đôi, máy thấp, ngược sáng | aura |
+| 74 Ra sân (mới) | khung chia đôi, máy thấp, ngược sáng | aura |
 | 08 Thẻ hiệp 1 | | |
 | 09 Thị uy | Minotaur: máy thấp, bụi rơi từ trần; Ngưu: góc ngang, xoay gậy | aura, khác kiểu |
 | 10 Khổng lồ | máy thấp từ chân Ngưu lia lên đầu chạm trần | áp đảo |
@@ -93,7 +93,7 @@ Thứ tự theo timing (63 sau 23, 64 sau 54, 65 sau 60). Cột "góc" dùng tê
 | 31 Bản sao ra tay | góc ngang, tia lửa khi sừng sượt vách | |
 | 32 Đòn | khung chia đôi → hợp làm một lúc húc; xé khung | lật kèo |
 | 33 Kết hiệp | Ấn | |
-| 67 Đứng dậy (mới) | máy thấp sau lưng Minotaur bước đi, hơi thở đỏ | aura |
+| 75 Đứng dậy (mới) | máy thấp sau lưng Minotaur bước đi, hơi thở đỏ | aura |
 | 35 Thị uy H4 | Minotaur góc thấp; Ngưu thở dốc góc cao | đảo vị thế |
 | 36 Khép lại | nhìn từ trên xuống: tường dịch chuyển như bàn cờ, Ngưu chạy lạc | ngột ngạt |
 | 37 Chiêu Chúa Tể Mê Cung | dolly zoom vào Ngưu khi bốn bức tường ép tới | ngạt thở |
@@ -110,7 +110,7 @@ Thứ tự theo timing (63 sau 23, 64 sau 54, 65 sau 60). Cột "góc" dùng tê
 | 49 Đòn | crash zoom vào vết xước, dừng hình | đau |
 | 50 Kết hiệp | Ấn | |
 | 52 Thị uy H6 | Minotaur gầm, dơi bay vọt; khung chia đôi với Ngưu | cao trào |
-| 68 Nguyên hình (mới) | máy dưới chân lia lên tận đầu Ngưu khổng lồ, Minotaur bé ở góc | aura lớn nhất |
+| 76 Nguyên hình (mới) | máy dưới chân lia lên tận đầu Ngưu khổng lồ, Minotaur bé ở góc | aura lớn nhất |
 | 53 Đối mặt | góc thấp giữa hai con, gió thổi bụi | |
 | 54 Giẫm đạp | máy thấp sát đất, chân khổng lồ giẫm xuống sát máy | nguy hiểm |
 | 64 Bật nhảy | máy theo Minotaur chạy lên dốc đá, đổi tốc độ lúc húc mõm | bất ngờ |

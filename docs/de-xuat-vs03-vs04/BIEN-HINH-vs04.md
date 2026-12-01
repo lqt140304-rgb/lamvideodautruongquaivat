@@ -1,4 +1,4 @@
-# Biến hình và chiêu thức kiểu anime chiến đấu cho vs04 (đề xuất, CHƯA DUYỆT)
+# Biến hình và chiêu thức kiểu anime chiến đấu cho vs04 (ĐÃ DUYỆT 2026-12-01, giọng đã tạo)
 
 Người dùng (2026-12-01): muốn trận đánh như anime chiến đấu dài kỳ: nhân vật khai thác nguồn sức mạnh, biến sang hình thái chiến đấu mới, chiêu mới ngầu hơn, cảnh tung chiêu nhiều tầng, không đơn giản.
 Chỉ mượn NGỮ PHÁP chung của thể loại (gồng, hào quang, biến hình theo cấp, đấu sức hai luồng năng lượng); hình thái, màu, tên chiêu là của kênh, lấy từ thần thoại gốc. Không chép tạo hình, tên hay cảnh của tác phẩm nào.
@@ -38,19 +38,19 @@ Nhịp chuẩn cho cả hai lần biến hình lớn:
 4. Lột xác từng phần: sừng → mắt → lông/giáp → cả thân (mỗi phần một nhịp trống).
 5. Hiện hình mới: máy thấp, ngược sáng, đứng yên 2 s (aura), tên hình thái hiện lớn.
 
-## 4. Kịch bản thêm (nối cuối bảng, [chèn sau N], cần duyệt rồi mới tạo giọng)
+## 4. Kịch bản thêm (đã thêm vào bảng là cảnh 66–73, giọng đã tạo; tổng vs04 9:40)
 Giữ nguyên các cảnh và giọng đã có; chỉ thêm hàng mới. Lời đọc viết tự nhiên, có từ nối.
 
 | số | tên | chèn sau | hình (tóm tắt) | lời đọc |
 |---|---|---|---|---|
-| 69 | H4 Chúa Tể thức tỉnh | 35 | Minotaur đặt tay lên vách, hoa văn xoắn ốc phát sáng đỏ lan khắp mê cung, tường rung theo nhịp thở nó | Tới hiệp bốn, Minotaur mới cho thấy vì sao nó là chúa tể nơi này. Nó đặt tay lên vách, và cả mê cung bắt đầu thở theo nó. |
-| 70 | H4 Song Phủ Lốc Xoáy | 38 | tung chiêu nhiều tầng: rìu đôi xoay thành lốc đá cuốn Ngưu vào vách | Chưa hết đâu. Nó xoay cây rìu đôi nhanh tới mức cả hành lang biến thành một cơn lốc đá. |
-| 71 | H5 Bình Thiên Đại Thánh | 44 | biến hình cấp 1 của Ngưu: giáp hoá vàng, mây tường vân quấn thân, mặt vằn hiện rõ, gậy dài ra | Ngưu Ma Vương đứng dậy, và lần này nó không cười nữa. Bạn nên nhớ, trong Tây Du Ký nó từng tự xưng là Bình Thiên Đại Thánh, ngang hàng với trời. Và đây là lúc nó cho thấy cái danh hiệu ấy không phải để khoe. |
-| 72 | H6 Bị dồn | 64 | Minotaur gục sau cú giẫm, sừng mẻ, thở dốc; hình ảnh mờ con bò trắng giữa biển chồng lên | Tưởng như đã hết. Nhưng đừng quên Minotaur là con của ai. Cha nó là con bò trắng của thần biển Poseidon, và dòng máu ấy vẫn chảy trong người nó. |
-| 73 | H6 Huyết Mạch Bò Thần | 72 | (không lời, 8 s) màn biến hình lớn nhất tập, nhạc riêng: cột sáng xanh biển, sừng → mắt → lông lột xác, hiện hình mới ngược sáng, tên hình thái | |
-| 74 | H6 Địa Chấn Poseidon | 73 | giậm móng, mặt đất nứt thành sóng đá cuộn về phía Ngưu khổng lồ, Ngưu khuỵu một gối | Lần đầu tiên trong trận, chính Ngưu Ma Vương phải quỳ xuống. |
-| 75 | H6 Bạch Ngưu Hoả Diệm | 74 | biến hình cuối của Ngưu: lửa cam chảy trên lưng như núi lửa, đá lửa rơi từ trời (Hoả Diệm Sơn Giáng Thế) | Vậy mà nó vẫn còn một hình thái nữa. Con bò trắng mang theo ngọn lửa của Hoả Diệm Sơn, ngọn núi lửa mà cả nhà nó canh giữ. |
-| 76 | H6 Đấu sức | 55 | Sừng Định Mệnh · Tận Cùng (sao chổi xanh biển) đâm vào luồng lửa của Ngưu; hai luồng đẩy qua đẩy lại giữa màn, mặt đất vỡ dưới chân | Hai luồng sức mạnh đâm sầm vào nhau. Nước biển đối đầu núi lửa. Một giây, hai giây… không con nào chịu lùi. |
+| 66 | H4 Chúa Tể thức tỉnh | 35 | Minotaur đặt tay lên vách, hoa văn xoắn ốc phát sáng đỏ lan khắp mê cung, tường rung theo nhịp thở nó | Tới hiệp bốn, Minotaur mới cho thấy vì sao nó là chúa tể nơi này. Nó đặt tay lên vách, và cả mê cung bắt đầu thở theo nó. |
+| 67 | H4 Song Phủ Lốc Xoáy | 38 | tung chiêu nhiều tầng: rìu đôi xoay thành lốc đá cuốn Ngưu vào vách | Chưa hết đâu. Nó xoay cây rìu đôi nhanh tới mức cả hành lang biến thành một cơn lốc đá. |
+| 68 | H5 Bình Thiên Đại Thánh | 44 | biến hình cấp 1 của Ngưu: giáp hoá vàng, mây tường vân quấn thân, mặt vằn hiện rõ, gậy dài ra | Ngưu Ma Vương đứng dậy, và lần này nó không cười nữa. Bạn nên nhớ, trong Tây Du Ký nó từng tự xưng là Bình Thiên Đại Thánh, ngang hàng với trời. Và đây là lúc nó cho thấy cái danh hiệu ấy không phải để khoe. |
+| 69 | H6 Bị dồn | 64 | Minotaur gục sau cú giẫm, sừng mẻ, thở dốc; hình ảnh mờ con bò trắng giữa biển chồng lên | Tưởng như đã hết. Nhưng đừng quên Minotaur là con của ai. Cha nó là con bò trắng của thần biển Poseidon, và dòng máu ấy vẫn chảy trong người nó. |
+| 70 | H6 Huyết Mạch Bò Thần | 69 | (không lời, 8 s) màn biến hình lớn nhất tập, nhạc riêng: cột sáng xanh biển, sừng → mắt → lông lột xác, hiện hình mới ngược sáng, tên hình thái | |
+| 71 | H6 Địa Chấn Poseidon | 70 | giậm móng, mặt đất nứt thành sóng đá cuộn về phía Ngưu khổng lồ, Ngưu khuỵu một gối | Lần đầu tiên trong trận, chính Ngưu Ma Vương phải quỳ xuống. |
+| 72 | H6 Bạch Ngưu Hoả Diệm | 71 | biến hình cuối của Ngưu: lửa cam chảy trên lưng như núi lửa, đá lửa rơi từ trời (Hoả Diệm Sơn Giáng Thế) | Vậy mà nó vẫn còn một hình thái nữa. Con bò trắng mang theo ngọn lửa của Hoả Diệm Sơn, ngọn núi lửa mà cả nhà nó canh giữ. |
+| 73 | H6 Đấu sức | 55 | Sừng Định Mệnh · Tận Cùng (sao chổi xanh biển) đâm vào luồng lửa của Ngưu; hai luồng đẩy qua đẩy lại giữa màn, mặt đất vỡ dưới chân | Hai luồng sức mạnh đâm sầm vào nhau. Nước biển đối đầu núi lửa. Một giây, hai giây… không con nào chịu lùi. |
 
 Cảnh 55–57 giữ nguyên: sau màn đấu sức, sừng Minotaur nứt, Ngưu giáng gậy, kết quả như đã duyệt.
 Ước tính thêm khoảng 75–90 s (8:33 → khoảng 9:50–10:00), vẫn trong khung "8–9+ phút" và là pha đánh mới chứ không kéo giãn.
@@ -59,4 +59,10 @@ Cảnh 55–57 giữ nguyên: sau màn đấu sức, sừng Minotaur nứt, Ngư
 - Rối (Codex): Minotaur hình thái Chúa Tể (hoa văn phát sáng trên rối cũ) và Huyết Mạch Bò Thần (lông trắng bạc, sừng đồng đỏ, to hơn); Ngưu Bình Thiên Đại Thánh (giáp vàng, mây quấn) và Bạch Ngưu Hoả Diệm (bò trắng khổng lồ có lửa). Làm tờ mẫu trước theo luật.
 - Thư viện: `PowerUp` (tụ lực nhiều tầng), `Transform` (lột xác từng phần), `BeamClash` (hai luồng đẩy nhau), mở rộng `MoveName`.
 - Tiếng: nhạc riêng cho màn biến hình, tiếng tụ lực, tiếng hai luồng đấu sức; vẫn bật `duck` để không lấn giọng.
-- Cập nhật `DAN-DUNG-vs04.md`: biến hình 73 và 75 dùng máy thấp ngược sáng; đấu sức 76 dùng khung chia đôi rồi hợp làm một.
+- Cập nhật `DAN-DUNG-vs04.md`: biến hình 70 và 72 dùng máy thấp ngược sáng; đấu sức 73 dùng khung chia đôi rồi hợp làm một.
+
+## 6. Việc cho Codex (người dùng duyệt 2026-12-01)
+- Tờ mẫu rồi rối cho 4 hình thái ở mục 1 (Chúa Tể Mê Cung, Huyết Mạch Bò Thần, Bình Thiên Đại Thánh, Bạch Ngưu Hoả Diệm). Hình thái cấp 1 có thể là lớp phủ trên rối cũ (hoa văn phát sáng, giáp đổi màu); hình thái cuối cần tạo hình mới. Bò trắng khổng lồ của Ngưu cũng dùng cho cảnh 53 và 58.
+- Thư viện `lib/PowerUp.tsx`: `PowerUp` (tụ lực nhiều tầng, mục 2), `Transform` (lột xác từng phần, mục 3), `BeamClash` (hai luồng đẩy nhau, cảnh 73). Composition xem thử `PowerUpDemo`.
+- Số cảnh: 66 sau 35, 67 sau 38, 68 sau 44, 69–72 sau 64, 73 sau 55 (xem `epvs04/timing.json`).
+- Chụp still `--scale=2`, `npx tsc -p .`, `pixguard` nếu sửa file dùng chung; KHÔNG render video; không tự chạy `eleven.py`. Ghi kết quả vào cuối file này, commit + push.

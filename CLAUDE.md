@@ -3,7 +3,7 @@
 Kênh video về sinh vật huyền thoại:
 - Tập lẻ khổ dọc 9:16: #001 rồng châu Âu, #002 rồng phương Đông.
 - Chuỗi đối đầu "ĐẤU TRƯỜNG QUÁI VẬT" khổ ngang 16:9, 8–9+ phút. vs01 là rồng châu Âu vs rồng phương Đông (đã duyệt). vs02 là Hydra vs phượng hoàng (TẠM GÁC từ 2026-12-01, đã dựng dở; Hydra dùng lại rối của Short #003).
-- Việc ưu tiên (người dùng chốt 2026-12-01): làm xong 2 trận đối đầu, KHÔNG làm 3 short giới thiệu: vs04 Minotaur vs Ngưu Ma Vương TRƯỚC (rối đã có), rồi vs03 Hydra vs Cửu Anh. Kịch bản đề xuất phải sửa theo góp ý mới (bỏ thẻ chỉ số, lời đọc tự nhiên có từ nối, lật kèo) và được duyệt lại trước khi tạo giọng. vs04: kịch bản đã sửa và DUYỆT 2026-12-01 (Ngưu Ma Vương thắng), giọng đã tạo (`epvs04`, id `vs04`). Short Skinwalker tạm dừng. Xem `docs/de-xuat-vs03-vs04/README.md`.
+- Việc ưu tiên (người dùng chốt 2026-12-01): làm xong 2 trận đối đầu, KHÔNG làm 3 short giới thiệu: vs04 Minotaur vs Ngưu Ma Vương TRƯỚC (rối đã có), rồi vs03 Hydra vs Cửu Anh. Kịch bản đề xuất phải sửa theo góp ý mới (bỏ thẻ chỉ số, lời đọc tự nhiên có từ nối, lật kèo) và được duyệt lại trước khi tạo giọng. vs04: kịch bản đã sửa và DUYỆT 2026-12-01 (Ngưu Ma Vương thắng), giọng đã tạo (`epvs04`, id `vs04`); thêm biến hình kiểu anime chiến đấu cảnh 66–73 (đã duyệt, 9:40, xem `docs/de-xuat-vs03-vs04/BIEN-HINH-vs04.md`). Short Skinwalker tạm dừng. Xem `docs/de-xuat-vs03-vs04/README.md`.
 
 Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 
@@ -33,6 +33,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
    - Cảnh không lời ghi "(không lời, N s)". vs01 và vs02 kéo dài cảnh này ×1,2 (`SILENT_STRETCH` trong `timing_v2.py`); thẻ hiệp 2 s giữ nguyên.
    - Cảnh bỏ: cột hình bắt đầu bằng "(BỎ)". Giữ hàng để số không lệch.
    - Cảnh thêm sau: nối cuối bảng, ghi "[chèn sau N]" để sắp vào đúng chỗ.
+   - Số hàng PHẢI liền mạch 1, 2, 3…: `eleven.py` và `timing_v2.py` đánh số theo VỊ TRÍ hàng, không đọc cột số. Nhảy số (ví dụ 65 → 69) làm file giọng và timing lệch.
 2. `python src/eleven.py --ep <id> vo|sfx|music`: tạo giọng đọc ElevenLabs (Nhật Phong), tiếng động, nhạc.
    - Tiếng động thường được làm dịu (SOFTEN). Tiếng đòn đánh vs01 dùng chuỗi PUNCH (bảng `FILTERS`).
   - Tiếng động và nhạc KHÔNG được lấn giọng đọc (người dùng: vs01 bị chê tiếng động to, lấn giọng). Từ vs04 bật `duck` trong `ep<id>/index.ts` (gợi ý `duck: 0.35`): tiếng động và nhạc tự hạ khi có lời (`voiceK` trong `Short.tsx`). Tập cũ không bật, giữ nguyên.

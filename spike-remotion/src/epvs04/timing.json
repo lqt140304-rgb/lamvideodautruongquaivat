@@ -684,6 +684,30 @@
   "subs": []
  },
  {
+  "id": 66,
+  "audio": "vo/66.mp3",
+  "voice": 8.08,
+  "dur": 8.58,
+  "design": 8.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.082,
+    "text": "Tới hiệp bốn,"
+   },
+   {
+    "t0": 1.082,
+    "t1": 4.359,
+    "text": "Minotaur mới cho thấy vì sao nó là chúa tể nơi này."
+   },
+   {
+    "t0": 4.359,
+    "t1": 8.08,
+    "text": "Nó đặt tay lên vách, và cả mê cung bắt đầu thở theo nó."
+   }
+  ]
+ },
+ {
   "id": 36,
   "audio": "vo/36.mp3",
   "voice": 10.56,
@@ -757,6 +781,30 @@
     "t0": 4.702,
     "t1": 7.6,
     "text": "Chừng đó thì chưa đủ, nó cần nhiều hơn một cú đập."
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "audio": "vo/67.mp3",
+  "voice": 4.72,
+  "dur": 5.22,
+  "design": 6.5,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.062,
+    "text": "Chưa hết đâu."
+   },
+   {
+    "t0": 1.062,
+    "t1": 2.974,
+    "text": "Nó xoay cây rìu đôi nhanh tới mức cả"
+   },
+   {
+    "t0": 2.974,
+    "t1": 4.72,
+    "text": "hành lang biến thành một cơn lốc đá."
    }
   ]
  },
@@ -850,6 +898,45 @@
   "dur": 6.0,
   "design": 6.0,
   "subs": []
+ },
+ {
+  "id": 68,
+  "audio": "vo/68.mp3",
+  "voice": 13.6,
+  "dur": 14.1,
+  "design": 14.776,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.742,
+    "text": "Ngưu Ma Vương đứng dậy, và lần này nó không cười nữa."
+   },
+   {
+    "t0": 3.742,
+    "t1": 4.705,
+    "text": "Bạn nên nhớ,"
+   },
+   {
+    "t0": 4.705,
+    "t1": 8.403,
+    "text": "trong Tây Du Ký nó từng tự xưng là Bình Thiên Đại Thánh,"
+   },
+   {
+    "t0": 8.403,
+    "t1": 9.9,
+    "text": "ngang hàng với trời."
+   },
+   {
+    "t0": 9.9,
+    "t1": 11.849,
+    "text": "Và đây là lúc nó cho thấy cái"
+   },
+   {
+    "t0": 11.849,
+    "t1": 13.6,
+    "text": "danh hiệu ấy không phải để khoe."
+   }
+  ]
  },
  {
   "id": 45,
@@ -1098,6 +1185,81 @@
   ]
  },
  {
+  "id": 69,
+  "audio": "vo/69.mp3",
+  "voice": 9.12,
+  "dur": 9.62,
+  "design": 10.431,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.508,
+    "text": "Tưởng như đã hết."
+   },
+   {
+    "t0": 1.508,
+    "t1": 4.496,
+    "text": "Nhưng đừng quên Minotaur là con của ai."
+   },
+   {
+    "t0": 4.496,
+    "t1": 7.25,
+    "text": "Cha nó là con bò trắng của thần biển Poseidon,"
+   },
+   {
+    "t0": 7.25,
+    "t1": 9.12,
+    "text": "và dòng máu ấy vẫn chảy trong người nó."
+   }
+  ]
+ },
+ {
+  "id": 70,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 71,
+  "audio": "vo/71.mp3",
+  "voice": 3.04,
+  "dur": 3.54,
+  "design": 4.638,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.04,
+    "text": "Lần đầu tiên trong trận, chính Ngưu Ma Vương phải quỳ xuống."
+   }
+  ]
+ },
+ {
+  "id": 72,
+  "audio": "vo/72.mp3",
+  "voice": 7.68,
+  "dur": 8.18,
+  "design": 8.914,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.46,
+    "text": "Vậy mà nó vẫn còn một hình thái nữa."
+   },
+   {
+    "t0": 2.46,
+    "t1": 5.678,
+    "text": "Con bò trắng mang theo ngọn lửa của Hoả Diệm Sơn,"
+   },
+   {
+    "t0": 5.678,
+    "t1": 7.68,
+    "text": "ngọn núi lửa mà cả nhà nó canh giữ."
+   }
+  ]
+ },
+ {
   "id": 55,
   "audio": "vo/55.mp3",
   "voice": 6.72,
@@ -1118,6 +1280,30 @@
     "t0": 4.761,
     "t1": 6.72,
     "text": "cú húc từng hạ gục mọi kẻ đi lạc."
+   }
+  ]
+ },
+ {
+  "id": 73,
+  "audio": "vo/73.mp3",
+  "voice": 7.36,
+  "dur": 7.86,
+  "design": 7.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.472,
+    "text": "Hai luồng sức mạnh đâm sầm vào nhau."
+   },
+   {
+    "t0": 2.472,
+    "t1": 4.452,
+    "text": "Nước biển đối đầu núi lửa."
+   },
+   {
+    "t0": 4.452,
+    "t1": 7.36,
+    "text": "Một giây, hai giây… không con nào chịu lùi."
    }
   ]
  },
