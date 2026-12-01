@@ -1,5 +1,7 @@
 # ĐỀ XUẤT — SHORT PHÂN TÍCH: SKINWALKER (9:16, mục tiêu 55–65 s)
 
+> **TẠM DỪNG (2026-12-01):** người dùng gác Skinwalker để làm xong Minotaur / Ngưu Ma Vương và Hydra vs Cửu Anh trước. Đã có: kịch bản duyệt, giọng đọc `epsw01` (70,7 s), thử cảnh 08 (`Skinwalker08`). Khi làm lại: rối cắt giấy nét thường + bố cục manga, tờ mẫu theo `PROMPT-TO-MAU.md` vòng 3.
+
 Chưa duyệt, chưa đánh số tập. Khuôn mới (2026-12-01): phân tích quái theo khung "quy tắc sống sót", không kể chuyện dài, không thẻ chỉ số.
 
 ## Vì sao chọn
