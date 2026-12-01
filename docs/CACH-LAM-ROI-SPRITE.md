@@ -69,3 +69,9 @@ Sau khi sửa: chụp lại đúng các khung trên ở `--scale=2`, so trước
 1. **Ngưu góc ngang (`NguuRig`) vẫn là bản cũ**: mặt đen nhỏ, sừng nhỏ, giáp vàng tươi; góc chính diện đã là mặt bò xám, sừng ngà, giáp đồng. Đồng bộ góc ngang theo chính diện (mặt, sừng, màu giáp). Nặng nhất vì góc ngang dùng nhiều nhất.
 2. Minotaur chính diện dáng nâng rìu (`chopUp`, khung ~300) nhỏ hơn hẳn các dáng khác, tay che kín mặt.
 3. (nhẹ) Giáp tay Ngưu còn chia khúc tròn như rô-bốt.
+
+#### Kết quả vòng 2
+
+- Ngưu góc ngang có đầu bò xám, mõm và hàm riêng, sừng ngà, giáp đồng tối hơn và giáp cẳng tay liền mảng. Đã kiểm lại các dáng nghiêng và chuỗi Hỗn Thiết Côn bằng trình kiểm hình học của rối.
+- Minotaur chính diện nâng rìu với thân và thế trụ lớn hơn, cán rìu và hai nắm tay cao hơn để lộ mắt và mõm. So khung 300 trước và sau ở `spike-remotion/out/minotaur-rig/`; bộ still 3840 × 2160 ở `spike-remotion/out/sprite-round2/`.
+- `npx tsc -p .` đạt. `pixguard` khớp 10/10 khung đã duyệt.

@@ -27,9 +27,9 @@ export const FRONT_KINDS = (f: number): Record<MinoViewKind, Partial<ViewPose>> 
       mouth: .89 + .09 * w, tail: 10 + 4 * w, breath: 2.5,
       armN: 29, elbowN: -71, wristN: 4, axe: 145, axeS: .68, axeZ: 0,
       armF: 46, elbowF: -66, wristF: 2, hipL: 16, hipR: 21, kneeL: -10, kneeR: -13},
-    // gio rieu cao sau dau (chuan bi): can nguoi ngua ra sau, tay cam rieu vuot cao
-    chopUp: {zoom: 0.97, ts: 1.04, ty: -6, tr: -4, squat: 10, head: 0, dip: -0.35, headS: 1, mouth: 0.25,
-      axe: 90, axeS: .79, axeDepth: -.18, axeZ: 1, gripBlend: 1, gripY: 5, gripSpan: 154,
+    // Giơ rìu chéo trên gù, chừa khoảng hở quanh mặt và hai sừng.
+    chopUp: {zoom: 1.08, ts: 1.11, ty: -6, tr: -4, squat: 16, head: 0, dip: .03, headS: 1.07, mouth: .25,
+      axe: 101, axeS: .79, axeDepth: -.18, axeZ: 1, gripBlend: 1, gripY: -35, gripSpan: 176,
       hipL: 12, hipR: 8, kneeL: -2, thL: 1},
     // dap rieu xuong huong may quay: nguoi chom ve phia truoc (phong to), tay co ngan theo truc (huong ve may), rieu to len, dap xuong phia truoc chan
     chopDown: {zoom: 1.12, ts: 1.22, ty: 26, tr: 5, squat: 34, head: 2, dip: 0.9, headS: 1.18, mouth: 0.3,

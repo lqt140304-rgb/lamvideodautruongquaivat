@@ -192,6 +192,9 @@ async function main() {
     assert.ok(nguuFrontGeom(pose('roar', 14)).bottomInFrame < 0, `${view} roar staff crosses floor`);
     add('06-' + view, viewKinds.map(kind => ({title: kind, pose: pose(kind, 14), view})), 3, 420, 350, -1480);
   }
+  for (const [kind, label] of [['stand', 'Góc ngang · Đứng'], ['roar', 'Góc ngang · Gầm'], ['overhead', 'Góc ngang · Nâng gậy']]) {
+    add(`09-side-${kind}`, [{title: label, pose: nguuPose(kind, 14)}], 1, 950, 850, -1150);
+  }
   add('10-hon-thiet-con', [0, 8, 13, 17, 20, 22, 24, 26, 28, 32, 38, 47].map(frame => ({
     title: `F${String(frame).padStart(2, '0')}`, pose: nguuHonThietConPose(frame),
   })), 6, 360, 310, -1200);

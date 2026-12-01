@@ -21,7 +21,7 @@ export const BACK_KINDS = (f: number): Record<MinoViewKind, Partial<ViewPose>> =
     headbutt: o('headbutt', {zoom: 0.92, ts: 1.02, ty: 14, headS: 1, squat: 30}),
     roar: o('roar', {zoom: 1.02, dip: .18, headS: 1.02, head: -10, mouth: .82 + .16 * Math.sin(f * .42),
       armF: 55, elbowF: -52, armN: 38, elbowN: -76}),
-    chopUp: o('chopUp', {dip: -0.2}),
+    chopUp: o('chopUp', {zoom: .97, ts: 1.04, squat: 10, dip: -.2, headS: 1, axe: 90, gripY: 5, gripSpan: 154}),
     chopDown: o('chopDown', {zoom: .95, ts: 1.05, ty: 14, axeS: .88, axeDepth: -.55, gripX: 590, headS: 1, dip: .6}),
     guard: o('guard', {}),
     stagger: o('stagger', {zoom: 1.04, ts: 1.02, tr: 13, roll: 5, dip: 0.4, head: 9}),

@@ -191,7 +191,9 @@ export const nguuHonThietConPose = (frame: number): NguuPose => {
 
 const Part: React.FC<{id: string; dark?: boolean}> = ({id, dark}) => {
   const [x, y, w, h] = B[id];
-  return <image href={staticFile(`chars/nguu/${id}.png`)} x={x} y={y} width={w} height={h} style={dark ? {filter: 'brightness(.79)'} : undefined} />;
+  const bronze = /^(chest|pelvis|pauldron|arm_.*up|forearm|thigh|shin|knee_)/.test(id);
+  const filter = `${bronze ? 'saturate(.72) hue-rotate(-9deg) brightness(.87)' : ''} ${dark ? 'brightness(.79)' : ''}`.trim();
+  return <image href={staticFile(`chars/nguu/${id}.png`)} x={x} y={y} width={w} height={h} style={filter ? {filter} : undefined} />;
 };
 const J: React.FC<{c: P2; a: number; layer?: string; children: React.ReactNode}> = ({c, a, layer, children}) =>
   <g data-rig-layer={layer} transform={`rotate(${-a} ${c[0]} ${c[1]})`}>{children}</g>;
@@ -360,7 +362,7 @@ export const NguuRig: React.FC<{pose: NguuPose; flip?: boolean; jointPreview?: J
           <J c={PV.shN} a={a.armN} layer="near-arm">
             <Part id="arm_up" />
             <J c={PV.elbowN} a={a.elbowN}>
-              <Part id="forearmN" /><Part id="arm_elbow" />
+              <Part id="forearmN" /><Part id="bracer" />
               <J c={PV.wristN} a={a.wristN}>
                 <Part id="wristN" />
                 <J c={PV.fist} a={-staffRotation}><Part id="staff2" /></J>
@@ -378,14 +380,14 @@ export const NguuRig: React.FC<{pose: NguuPose; flip?: boolean; jointPreview?: J
 
 export const nguuRigGeom = (p: NguuPose) => {
   const rig = resolve(p);
-  const mouthLower = rotate([1139, 372], PV.jaw, 8 - rig.angle.jaw);
+  const mouthLower = rotate([1204, 417], PV.jaw, 8 - rig.angle.jaw);
   return {
     fist: rig.fist, freeFist: rig.freeFist, staffTip: rig.staff(STAFF_LONG), staffFoot: rig.staff(STAFF_SHORT),
     staffGrip: rig.staff(PV.fist),
     staffBottom: rig.staffBottom,
-    mouth: rig.toLocal(rig.head([(1152 + mouthLower[0]) / 2, (345 + mouthLower[1]) / 2])),
-    horn: rig.toLocal(rig.head([994, 36])),
-    nose: rig.toLocal(rig.head([1180, 300])), feet: [0, 0] as [number, number],
+    mouth: rig.toLocal(rig.head([(1211 + mouthLower[0]) / 2, (387 + mouthLower[1]) / 2])),
+    horn: rig.toLocal(rig.head([1040, 23])),
+    nose: rig.toLocal(rig.head([1268, 345])), feet: [0, 0] as [number, number],
     ankleN: rig.toLocal(rig.near.foot), ankleF: rig.toLocal(rig.far.foot),
     footPitchN: rig.near.footPitch, footPitchF: rig.far.footPitch,
     soleN: rig.toLocal(rig.near.foot)[1] + S * soleReach('N', rig.near.footPitch),
