@@ -8,10 +8,11 @@ import {B_FRONT, B_BACK} from './MinotaurViewsParts';
 export const X0 = 595, Y0 = 910;
 const mxp = (p: readonly [number, number]): [number, number] => [1190 - p[0], p[1]];
 const HIP = [515, 560] as const, KNEE = [480, 676] as const, ANK = [472, 830] as const;
-const SH = [418, 240] as const, ELB = [408, 350] as const, WR = [416, 468] as const;
+const SHOULDER_LIFT = 32;
+const SH = [418, 240 - SHOULDER_LIFT] as const, ELB = [408, 350 - SHOULDER_LIFT] as const, WR = [416, 468 - SHOULDER_LIFT] as const;
 const NECK = [595, 190] as const, WAIST = [595, 500] as const;
 const THIGH = 116; // chieu dai dui (hip->knee) dung de tinh do co ngan khi ngoi xuong
-const GRIP = [416, 492] as const; // tâm hàng ngón tay trên sprite nắm đấm
+const GRIP = [416, 492 - SHOULDER_LIFT] as const; // tâm hàng ngón tay trên sprite nắm đấm
 const AXE_B = [682 - 837, 296 - 420, 348, 584] as const; // hop riu tuong doi diem cam (837,420)
 type Point = readonly [number, number];
 type Side = 'L' | 'R';
@@ -108,7 +109,8 @@ const weaponArms = (p: ViewPose, nearSide: Side) => {
       ? {arm: p.armN, elbow: p.elbowN, wrist: p.wristN, reach: p.reachN, fs: p.fsN}
       : {arm: p.armF, elbow: p.elbowF, wrist: p.wristF, reach: p.reachF, fs: p.fsF};
     const lift = clamp((90 - center[1]) / 90, 0, 1);
-    const linked = lockedArm(side, target, 1 + .12 * lift + direction * depth * .09);
+    const reachDown = clamp((center[1] - 255) / 110, 0, 1);
+    const linked = lockedArm(side, target, 1 + .12 * lift + .1 * reachDown + direction * depth * .09);
     return {
       arm: lerp(free.arm, linked.arm, blend), elbow: lerp(free.elbow, linked.elbow, blend),
       wrist: lerp(free.wrist, linked.wrist, blend), reach: lerp(free.reach, linked.reach, blend), fs: lerp(free.fs, linked.fs, blend),
@@ -128,15 +130,19 @@ const Arm: React.FC<ArmPose & {view: 'front' | 'back'; side: Side; part?: 'limb'
   const [sh, el, wr] = armPivots(p.side);
   const V = p.view, S = p.side;
   const fs = Math.max(0.2, p.fs);
+  const lift = `translate(0 ${-SHOULDER_LIFT})`;
   return (
     <g transform={`translate(${sh[0]} ${sh[1]}) scale(${p.reach}) translate(${-sh[0]} ${-sh[1]})`}>
       <g transform={`translate(${sh[0]} ${sh[1]}) rotate(${s * p.arm}) scale(1 ${fs}) translate(${-sh[0]} ${-sh[1]})`}>
-        {p.part !== 'fist' && <Part view={V} id={`arm${S}_up`} />}
+        <g transform={`translate(${el[0]} ${el[1]}) scale(1 ${1 / fs}) translate(${-el[0]} ${-el[1]})`}>
+          {p.part !== 'fist' && <g transform={`translate(${el[0] - ELB[0]} 0) ${lift}`}><Part view={V} id="elbow_cap" /></g>}
+        </g>
+        {p.part !== 'fist' && <g transform={lift}><Part view={V} id={`arm${S}_up`} /></g>}
         <g transform={`translate(${el[0]} ${el[1]}) scale(1 ${1 / fs}) translate(${-el[0]} ${-el[1]})`}>
           <g transform={rot(el, s * p.elbow)}>
-            {p.part !== 'fist' && <Part view={V} id={`arm${S}_lo`} />}
+            {p.part !== 'fist' && <g transform={lift}><Part view={V} id={`arm${S}_lo`} /></g>}
             <g transform={rot(wr, s * p.wrist)}>
-              {p.part !== 'limb' && <Part view={V} id={`fist${S}`} />}
+              {p.part !== 'limb' && <g transform={lift}><Part view={V} id={`fist${S}`} /></g>}
             </g>
           </g>
         </g>
@@ -196,8 +202,9 @@ export const MinotaurViewRig: React.FC<{view: 'front' | 'back'; pose: ViewPose; 
   const farSide: 'L' | 'R' = axeSide === 'L' ? 'R' : 'L';
   const breath = 1 + 0.006 * p.breath;
   const thEff = (th: number) => Math.max(0.25, Math.min(1, th) - p.squat / THIGH);
-  const dipY = p.dip >= 0 ? 24 * p.dip : 10 * p.dip;
-  const headSy = p.headS * (p.dip >= 0 ? 1 - 0.14 * p.dip : 1 - 0.05 * p.dip);
+  const dipY = 65 + (p.dip >= 0 ? 24 * p.dip : 10 * p.dip);
+  const headSx = 1.35 * p.headS;
+  const headSy = 1.17 * p.headS * (p.dip >= 0 ? 1 - 0.14 * p.dip : 1 - 0.05 * p.dip);
   const tailPiv = V === 'front' ? [595, 540] : [595, 446];
   const tail = <g transform={rot(tailPiv, p.tail)}>
     {V === 'front' ? <Part view={V} id="tail" /> : <>
@@ -224,30 +231,39 @@ export const MinotaurViewRig: React.FC<{view: 'front' | 'back'; pose: ViewPose; 
     <Arm key={side} view={V} side={side} {...arms[side === axeSide ? 0 : 1]} part={part} />
   );
   const head = (
-    <g transform={`translate(0 ${dipY}) ${rot(NECK, p.head)} translate(${NECK[0]} ${NECK[1]}) scale(${p.headS} ${headSy}) translate(${-NECK[0]} ${-NECK[1]})`}>
+    <g transform={`translate(0 ${dipY}) ${rot(NECK, p.head)} translate(${NECK[0]} ${NECK[1]}) scale(${headSx} ${headSy}) translate(${-NECK[0]} ${-NECK[1]})`}>
       {V === 'back' && <BackJaw open={p.mouth} />}
       <Part view={V} id="head" />
       {V === 'front' && <MouthOpen o={p.mouth} />}
     </g>
   );
   const strap = <Part view={V} id="strap" />;
-  const belt = <Part view={V} id="belt" />;
+  const belt = <g transform="translate(0 -24)"><Part view={V} id="belt" /></g>;
+  const hump = <g transform="translate(595 205) scale(1.2 1.9) translate(-595 -205)">
+    <Part view={V} id={V === 'front' ? 'mantle' : 'hump'} />
+  </g>;
   return (
     <g transform={`translate(${p.x} ${p.y}) rotate(${p.roll}) scale(${p.zoom}) translate(${-X0} ${-Y0})`}>
       <g>
         {V === 'front' && tail}
         <g transform={`translate(0 ${p.squat})`}>
-          {legs}
-          <Part view={V} id="pelvis" />
-          <g transform={`translate(${p.tx} ${p.ty}) ${rot(WAIST, p.tr)} translate(${WAIST[0]} ${WAIST[1]}) scale(${p.ts * breath}) translate(${-WAIST[0]} ${-WAIST[1]})`}>
-            <Part view={V} id="torso" />
-            <Part view={V} id="chest_fur" />
-            <Part view={V} id="kilt" />
+          <g transform="translate(595 0) scale(1.11 1) translate(-595 0)">
+            {legs}
+            <Part view={V} id="pelvis" />
+          </g>
+          <g transform={`translate(${p.tx} ${p.ty}) ${rot(WAIST, p.tr)} translate(${WAIST[0]} ${WAIST[1]}) scale(${1.2 * p.ts * breath} ${p.ts * breath}) translate(${-WAIST[0]} ${-WAIST[1]})`}>
+            {hump}
+            <g transform="translate(0 165) scale(1 .86) translate(0 -165)">
+              <Part view={V} id="torso" />
+              <Part view={V} id="chest_fur" />
+              {V === 'front' && strap}
+            </g>
+            <g transform="translate(595 -24) scale(1.06 1) translate(-595 0)"><Part view={V} id="kilt" /></g>
             {p.axeZ < .5 && weapon}
             {armOrder.map(side => mkArm(side, 'limb'))}
             {p.axeZ >= .5 && weapon}
             {armOrder.map(side => mkArm(side, 'fist'))}
-            {V === 'front' ? <>{strap}<Part view={V} id="mantle" />{belt}{head}</> : <>{tail}{head}{strap}{belt}</>}
+            {V === 'front' ? <>{belt}{head}</> : <>{tail}{head}{strap}{belt}</>}
           </g>
         </g>
       </g>

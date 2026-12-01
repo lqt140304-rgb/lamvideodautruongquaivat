@@ -53,7 +53,7 @@ const BASE = {
   lean: 0, head: 0, breath: 1, tail: 0, drop: 9, armN: 0, elbowN: 0, axe: 0, armB: 0, elbowB: 0,
   legN: 0, kneeN: 0, legF: 0, kneeF: 0, shift: 0, pelvis: 0, neck: 0, jaw: 0, wristN: 0, wristB: 0,
   tailMid: 0, tailTip: 0, mane: 0, footNX: 152, footFX: 640, footNY: 0, footFY: 0, footNTilt: 0, footFTilt: 0,
-  offGripBlend: 0, offGripOffset: 0, offGripShoulder: 0,
+  offGripBlend: 0, offGripOffset: 0, offGripShoulder: 68,
 } satisfies Required<MinoPose>;
 
 const wave = (f: number) => Math.sin(f * 0.12);
@@ -93,7 +93,7 @@ export const minoPose = (kind: MinoKind, f: number, extras: Partial<MinoPose> = 
     crouch: {lean: 16, head: -9, drop: 72, shift: 13, armN: -33, elbowN: 31, axe: -31, armB: -29, elbowB: 32},
     overhead: {lean: -16, head: 6, neck: -5, drop: 25, shift: -23, armN: 112, elbowN: 34, axe: 138,
       armB: -65, elbowB: 18, wristN: 10, offGripBlend: 1, offGripOffset: -86, offGripShoulder: 62},
-    smash: {lean: 20, head: -9, neck: -5, drop: 48, shift: 52, armN: 4, elbowN: 2, axe: -61, armB: -50, elbowB: 6, wristN: 5},
+    smash: {lean: 20, head: -9, neck: -5, drop: 48, shift: 52, armN: 4, elbowN: 2, axe: -61, armB: -12, elbowB: 28, wristN: 5},
     guard: {lean: 5, head: -5, drop: 32, armN: -45, elbowN: 134, axe: -76,
       armB: 39, elbowB: 58, wristB: 13, offGripBlend: 1, offGripOffset: -89, offGripShoulder: 192},
     roar: {lean: -12, head: 11, neck: 11, jaw: 28 + 6 * s, armN: -14, elbowN: 4, axe: -43, armB: -48, elbowB: 18, wristB: -16},
@@ -206,7 +206,7 @@ const axeTransform = (p: MinoPose, a: Record<Joint, number>) => {
 const FIST_B: Point = [246, 592];
 const offGrip = (p: MinoPose, a: Record<Joint, number>, axe: ReturnType<typeof axeTransform>) => {
   const blend = Math.min(1, Math.max(0, p.offGripBlend ?? 0));
-  const shoulder = p.offGripShoulder ?? 0;
+  const shoulder = p.offGripShoulder ?? BASE.offGripShoulder;
   const shaft = spin([axe.hand[0], axe.hand[1] + (p.offGripOffset ?? 0)], axe.hand, -axe.aim);
   if (!blend) return {shaft, shoulder, blend, arm: a.shoulderB, elbow: a.elbowB, wrist: a.wristB};
   const [x, y] = spin(spin(shaft, PV.pelvis, -a.pelvis), PV.chest, a.chest);

@@ -1,6 +1,6 @@
 """Build the articulated rear Minotaur sprites from the painted rear sheet."""
 from pathlib import Path
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2] / 'spike-remotion/public/chars/minotaur-views'
 SCALE = 3
@@ -50,6 +50,19 @@ draw.line(pts(edge+lower[:24]),fill='#351d14',width=3*SCALE)
 draw.line(pts(curve((41,75),(61,83),(88,73),(102,62))),fill='#88573b',width=3*SCALE)
 draw.polygon(pts([(91,44),(98,44),(95,39)]),fill='#c69a6f')
 save(jaw,'jaw')
+
+# The rear view continues the front shoulder mane, with the light from the opposite side.
+mantle = Image.open(ROOT / 'front_mantle.png').convert('RGBA')
+ImageEnhance.Brightness(ImageOps.mirror(mantle)).enhance(.9).save(ROOT / 'back_hump.png')
+
+# Uninked overlapping elbows. The limb art supplies the outer line.
+for view in ('front', 'back'):
+    fur = Image.open(ROOT / f'{view}_armL_lo.png').convert('RGBA').crop((32, 43, 130, 134))
+    fur = fur.resize((110 * SCALE, 104 * SCALE), Image.Resampling.BICUBIC)
+    contour = Image.new('L', fur.size)
+    ImageDraw.Draw(contour).ellipse(pts([(2, 2), (108, 102)]), fill=255)
+    fur.putalpha(contour)
+    fur.resize((165, 156), Image.Resampling.LANCZOS).save(ROOT / f'{view}_elbow_cap.png')
 
 # Keep a continuous paint surface and cap the internal ends around the pivots.
 source = Image.open(ROOT / 'back_tail.png').convert('RGBA').resize((113*SCALE, 398*SCALE),Image.Resampling.LANCZOS)

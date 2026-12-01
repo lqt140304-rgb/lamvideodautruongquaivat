@@ -89,6 +89,18 @@ async function main() {
   const browser = process.env.RIG_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
   const profile = path.join(out, 'edge');
   const sheets = [
+    ['minotaur-ba-goc', 3, 400, 520, [
+      ['Ngang', {pose:minoPose('stand', 7)}],
+      ['Chính diện', {view:'front', pose:minoFrontPose('stand', 7)}],
+      ['Sau lưng', {view:'back', pose:minoBackPose('stand', 7)}],
+    ]],
+    ['minotaur-ngang', 1, 1200, 1200, [['Ngang', {pose:minoPose('stand', 7)}]]],
+    ['minotaur-chinh-dien', 1, 1200, 1200, [['Chính diện', {view:'front', pose:minoFrontPose('stand', 7)}]]],
+    ['minotaur-sau-lung', 1, 1200, 1200, [['Sau lưng', {view:'back', pose:minoBackPose('stand', 7)}]]],
+    ['minotaur-gam-chinh-dien', 1, 1200, 1200, [['Gầm · chính diện', {view:'front', pose:minoFrontPose('roar', 7)}]]],
+    ['minotaur-gam-sau-lung', 1, 1200, 1200, [['Gầm · sau lưng', {view:'back', pose:minoBackPose('roar', 7)}]]],
+    ['minotaur-tham-do', 1, 1200, 1200, [['Thăm dò · ngang', {pose:minoPose('mazeListen', 7)}]]],
+    ['minotaur-bo-riu', 1, 1200, 1200, [['Bổ rìu · ngang', {pose:minoSmashPose(8)}]]],
     ['10-dang', 5, 376, 345, MINO_KINDS.slice(0, 10).map(kind => [kind, {pose: minoPose(kind, kind === 'walk' ? 10 : 7)}])],
     ['dang-dac-trung', 2, 590, 410, [
       ['Nghe động trong mê cung', {pose: minoPose('mazeListen', 7)}],
@@ -129,12 +141,17 @@ async function main() {
     const destination = path.join(out, name + '.png');
     const html = path.join(out, name + '.html');
     const [width, height] = [cols * w, Math.ceil(panels.length / cols) * h];
-    const viewBox = name === 'khop-va-chieu-sau' ? '-875 -1480 1750 1600' : '-760 -1350 1850 1510';
-    const cells = panels.map(([label, props]) => `<div><header>${label}</header>
+    const portrait = name.startsWith('minotaur-');
+    const cells = panels.map(([label, props]) => {
+      const viewBox = name === 'minotaur-bo-riu' ? '-620 -1100 1620 1180'
+        : portrait ? (props.view ? '-640 -985 1280 1045' : '-580 -985 1280 1045')
+        : name === 'khop-va-chieu-sau' ? '-875 -1480 1750 1600' : '-760 -1350 1850 1510';
+      return `<div><header>${label}</header>
       <svg viewBox="${viewBox}" width="${w}" height="${h - 35}" preserveAspectRatio="xMidYMid meet">
         <line x1="-910" y1="0" x2="1190" y2="0" stroke="#ae5250" stroke-width="3"/>
         <g${name === 'silhouette' ? ' filter="url(#black)"' : ''}>${svg(props)}</g>
-      </svg></div>`).join('');
+      </svg></div>`;
+    }).join('');
     fs.writeFileSync(html, `<!DOCTYPE html><meta charset="utf-8">
       <style>html,body{margin:0;background:#c5c6c8;overflow:hidden;font:600 16px Arial,sans-serif;color:#241d19}
       main{display:grid;grid-template-columns:repeat(${cols},${w}px)}

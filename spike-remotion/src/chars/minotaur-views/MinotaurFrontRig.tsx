@@ -11,7 +11,8 @@ export const FRONT_KINDS = (f: number): Record<MinoViewKind, Partial<ViewPose>> 
   const s = Math.sin(f * 0.12), w = Math.sin(f * 0.5);
   return {
     // dung thi uy: hai chan rong, tay buong xuoi nhung hoi giang, tho
-    stand: {breath: 1 + s, head: 1.5 * s, armN: 7 + s, armF: 7 - s, tail: 5 * s, hipL: 4, hipR: 4, squat: 4},
+    stand: {breath: 1 + s, head: 1.5 * s, armN: 8 + s, elbowN: -19, armF: 13 - s, elbowF: -34,
+      tail: 5 * s, hipL: 8, hipR: 8, squat: 18, axe: -11, axeS: .92},
     // lao thang vao may quay: than chom, cui dau, mot chan buoc len, tay vung (tay riu giang cao phia sau, tay kia dam ve phia may)
     charge: {zoom: 1.1, ts: 1.12, ty: 8, tr: 5, squat: 20, head: -3, dip: 0.85, headS: 1.1, tail: 14,
       armN: 125, elbowN: -35, wristN: 0, axe: 150, axeS: .9, axeDepth: -.48, axeZ: 0,
@@ -22,9 +23,10 @@ export const FRONT_KINDS = (f: number): Record<MinoViewKind, Partial<ViewPose>> 
       armN: 41, elbowN: -20, axe: -45, axeS: .75, axeDepth: -.22, axeZ: 0, fsN: .74, armF: 36, elbowF: -20, fsF: .88,
       hipL: 24, kneeL: -16, hipR: 12, kneeR: -8, thL: .81, thR: 1},
     // gam: ngua dau, mieng mo, hai tay giang, rieu gio cao, nguc uon
-    roar: {zoom: 1.05, ts: 1.14, ty: -4, squat: 8, head: 0, dip: -1, headS: 1.06, mouth: 1, tail: 10 + 4 * w, breath: 3,
-      armN: 78, elbowN: 25, wristN: 10, axe: 175, axeS: 0.68, axeZ: 0, armF: 80, elbowF: 22, wristF: 0,
-      hipL: 12, hipR: 12, kneeL: -4, kneeR: -4},
+    roar: {zoom: 1.03, ts: 1.09, ty: 9, tr: -5, squat: 28, head: 3, dip: .45, headS: 1.09,
+      mouth: .89 + .09 * w, tail: 10 + 4 * w, breath: 2.5,
+      armN: 29, elbowN: -71, wristN: 4, axe: 145, axeS: .68, axeZ: 0,
+      armF: 46, elbowF: -66, wristF: 2, hipL: 16, hipR: 21, kneeL: -10, kneeR: -13},
     // gio rieu cao sau dau (chuan bi): can nguoi ngua ra sau, tay cam rieu vuot cao
     chopUp: {zoom: 0.97, ts: 1.04, ty: -6, tr: -4, squat: 10, head: 0, dip: -0.35, headS: 1, mouth: 0.25,
       axe: 90, axeS: .79, axeDepth: -.18, axeZ: 1, gripBlend: 1, gripY: 5, gripSpan: 154,
