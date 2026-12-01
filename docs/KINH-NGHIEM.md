@@ -97,3 +97,14 @@ Hai video: short hoạt hình "tên trộm chỉ dịch đồ đạc" (9:16, 58 
 - Giao việc cho phiên con: giao theo con/góc, nói rõ luật khớp nối và lớp, buộc xem PNG kết quả. Giới hạn 5 giờ API có thể cắt giữa chừng (2 trong 3 phiên con dừng); luôn lưu từng vòng ra file nên không mất việc.
 - **Chuẩn hình dạng rối của repo (đối chiếu 2026-12-01)**: SVG vẽ bằng mã Python bên ngoài (nét lông, `feDisplacementMap`, nhiều `feGaussianBlur`) chỉ dùng làm TỜ DUYỆT HÌNH/mẫu. Rối thật phải theo `chars/Phoenix.tsx`: file TSX, toạ độ cục bộ, mảnh phẳng có màu từ bảng màu hằng, viền riêng từng mảnh (`OLW`/`ILW`), tham số dáng (`Pose`, `kind`), `Rig` `ink="solid"`. Tờ duyệt càng dày chi tiết càng khó đổi thành rối: nên duyệt hình khối và màu trên tờ rồi dựng rối phẳng ngay, đừng đẩy chi tiết lông/vảy vào rối.
 - SVG radialGradient mặc định theo khung bao của hình: hình sao/chữ thập lệch tâm thì có cánh bị tắt sáng sớm. Dùng `gradientUnits="userSpaceOnUse"` đặt tâm ở giữa chữ thập. Khói phát sáng: tâm gradient màu trắng mờ trên nền tối trông như lỗ xám, nên để tâm cùng màu khói.
+
+## Phân tích video tham khảo: series TikTok "WHAT IF.." (2026-12-01)
+Truyện kinh dị dân gian Việt (Ma Da, thầy pháp, người nón lá), 9:16, 3:50, 24 fps, 3D tô kiểu hoạt hình. Chỉ xem hình (58 khung), chưa nghe kỹ tiếng; không lưu khung hình lên repo.
+- Cảnh tối vẫn đọc được: nền đêm mưa xanh đen, chủ thể luôn có một nguồn sáng (nến, gương, vòng phép) hoặc viền sáng màu riêng (Ma Da viền xanh ngọc khi hoá mạnh). Áp dụng: `Rim` trong `lib/Depth.tsx`, mỗi quái vật một màu viền khi gồng hoặc hoá mạnh.
+- Phụ đề Việt to, Anh nhỏ ngay dưới, nằm ở 1/4 dưới màn; từ khoá tô đỏ ("giờ là MỘT!", "Chín—"). Áp dụng được: tô màu 1–2 từ khoá mỗi câu quan trọng, làm cờ tuỳ chọn ở phụ đề. Phụ đề tiếng Anh là đổi định hướng kênh: chưa làm khi người dùng chưa quyết.
+- Đếm nhịp tạo căng thẳng ("Một… Hai… Ba… Chín—", câu cuối bị cắt ngang). Hợp với Hydra mọc cổ ở vs02.
+- Mở bằng vòng quay chọn ngẫu nhiên vài giây ("VÒNG QUAY SINH TỬ") → "PHẦN TRƯỚC" tóm tắt → thẻ thương hiệu → vào truyện. Menu chọn đấu thủ của Đấu trường có thể rút ngắn theo kiểu này.
+- Chia nhiều phần, kết bằng móc treo (người lạ xuất hiện, chum dán bùa). Nếu đánh TikTok/Shorts có thể cắt vs thành phần, nhưng 9:16 phải dựng lại bố cục.
+- Hô tên chiêu kèm vòng phép ("Thiên la địa võng!") trùng hướng `MoveName` trong `lib/Anime.tsx`.
+- Đề tài ma quỷ dân gian Việt có người xem: gợi ý nội dung cho tập sau, cần người dùng duyệt.
+- Không theo: 3D thật (cần thêm gói, mất chất cắt giấy).
