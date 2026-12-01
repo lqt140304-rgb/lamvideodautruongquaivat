@@ -36,6 +36,32 @@ export const ScreenCrack: React.FC<{x: number; y: number; k: number; seed?: numb
   </g>;
 };
 
+// Each piece of cracked pane shows the picture shifted, dimmed and colour-split, like real broken glass.
+// A DOM layer: put it above the picture and under ScreenCrack, with the same x, y, k and seed.
+export const ScreenRefract: React.FC<{x: number; y: number; k: number; seed?: number; amount?: number}> = ({x, y, k, seed = 1, amount = 1}) => {
+  const id = 'rf' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  if (k <= 0) return null;
+  const node = web(x, y, seed), reach = Math.ceil(k * (RINGS.length - 1)), bands = reach > 3 ? [[1, 3], [3, reach]] : [[1, Math.max(2, reach)]];
+  return <>
+    {Array.from({length: RAYS}, (_, i) => bands.map(([a, b], j) => {
+      const n = i * 2 + j;
+      if (rnd(seed + n * 23) < .18) return null;
+      const pts = [node(i, a), node(i + 1, a), ...(b - a > 1 ? [node(i + 1, a + 1)] : []), node(i + 1, b), node(i, b), ...(b - a > 1 ? [node(i, a + 1)] : [])];
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), L = Math.max(-60, Math.min(...xs) - 60), T = Math.max(-60, Math.min(...ys) - 60), W = Math.min(1980, Math.max(...xs) + 60) - L, H = Math.min(1140, Math.max(...ys) + 60) - T;
+      if (W < 8 || H < 8) return null;
+      const s = k * amount, dx = (rnd(seed + n * 5) - .5) * 88 * s, dy = (rnd(seed + n * 7) - .5) * 70 * s;
+      return <React.Fragment key={n}>
+        <svg width={0} height={0} style={{position: 'absolute'}}><filter id={`${id}${n}`} x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
+          <feOffset in="SourceGraphic" dx={dx} dy={dy} result="a" /><feOffset in="SourceGraphic" dx={dx + 9 * s} dy={dy} result="b" />
+          <feColorMatrix in="a" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r" /><feColorMatrix in="b" values="0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="gb" />
+          <feBlend in="r" in2="gb" mode="screen" result="m" /><feComponentTransfer in="m">{['R', 'G', 'B'].map(ch => React.createElement(`feFunc${ch}`, {key: ch, type: 'linear', slope: .82 + .36 * rnd(seed + n * 3)}))}</feComponentTransfer>
+        </filter></svg>
+        <div style={{position: 'absolute', left: L, top: T, width: W, height: H, backdropFilter: `url(#${id}${n})`, clipPath: `polygon(${pts.map(q => `${q[0] - L}px ${q[1] - T}px`).join(',')})`}} />
+      </React.Fragment>;
+    }))}
+  </>;
+};
+
 // The whole pane bursts: shards lift, tumble toward the lens and fall, uncovering whatever is drawn beneath.
 // age in seconds since the burst; colours paint what was "printed" on the pane.
 export const ScreenShatter: React.FC<{x: number; y: number; age: number; seed?: number; colors: readonly [string, string]; lit?: string; life?: number}> = ({x, y, age, seed = 1, colors, lit = '#fff6d8', life = .85}) => {

@@ -9,11 +9,11 @@ import {nguuRigGeom} from '../../chars/nguu/NguuRig';
 import {MazeShadow} from '../../env/Maze';
 import {minoGallop, minoHitFront, nguuHitFromBehind, nguuSweep, nguuWalk} from '../moves';
 import {beat, INK, lerp, rnd, seg} from '../../lib/common';
-import {DramaBackdrop, MenaceLetters} from '../../lib/BattleAura';
+import {AirWarp, DramaBackdrop, MenaceLetters} from '../../lib/BattleAura';
 import {hitstop, ImpactFx, withShake, type Hit} from '../../lib/Impact';
 import {MoveTitle} from '../../lib/MoveTitle';
 import {ArenaSeal} from '../../lib/PaperInk';
-import {ScreenCrack, ScreenShatter} from '../../lib/ScreenBreak';
+import {ScreenCrack, ScreenRefract, ScreenShatter} from '../../lib/ScreenBreak';
 import {Plane} from '../../lib/Stage';
 import {CeilingDust, StoneSparks, WallCrack} from '../../lib/StoneFx';
 import {RoundTitle, Scoreboard} from '../../lib/VersusHud';
@@ -40,7 +40,7 @@ const Shot9: React.FC<SceneProps> = ({f}) => {
   const cam = mino ? vcam(u, [[0, 1080, 880, 440, 5, -6, -4], [1.2, 960, 520, 20, 0, -4, 0], [3.6, 960, 490, 110, -2, -4, 3]], [[1.65, 22]])
     : vcam(u, [[0, 860, 560, -60, -5, -3, 4], [3.6, 960, 500, 60, 3, -4, -2]]);
   const ring = seg(u, .2, .5) * (1 - seg(u, 2.3, 2.7));
-  return <VShot cam={cam} bg="#060c13" over={<><Round n={1} />
+  return <VShot cam={cam} bg="#060c13" fx={<AirWarp x={960} y={520} rx={760} ry={600} f={f} k={mino ? seg(u, 1.5, 1.9) : .8 * seg(u, .3, .8)} />} over={<><Round n={1} />
     {mino ? <MenaceLetters x={470} y={760} f={f} color={RED} word="GỪ" k={seg(u, 1.6, 1.9)} dir={-1} size={120} /> : <MenaceLetters x={1450} y={760} f={f} color={GOLD} word="HỪ" k={seg(u, 2.4, 2.8)} size={120} />}</>}>
     <MazeSet gate={mino} state="intact" view="low" round={mino ? 1 : 2} f={f} cam={cam} front={false}>
       {mino ? <>
@@ -146,7 +146,7 @@ const Shot14: React.FC<SceneProps> = ({f, subs, dur}) => {
       : vcam(u, [[0, 960, 880, 420, 0, -6, 3], [1, 960, 600, 300, 0, -6, 0], [D - rise, 960, 520, 360, 0, -5, -1]]);
   const contact = 1290 - nguuRigGeom(nguuSweep(0, 0)).staffTip[0] * .74;
   const free = seg(t, b1 * .6, b1 * .66);
-  return <VShot cam={cam} bg="#140d06" over={<><Round n={1} />{part === 'sweep' && <ImpactFx t={t} hits={H} />}{part === 'up' && <MenaceLetters x={1430} y={720} f={f} color={RED} word="GỪ" k={seg(u, .4, .8)} />}
+  return <VShot cam={cam} bg="#140d06" fx={part === 'tear' ? <ScreenRefract x={960} y={560} seed={77} k={.5 * free} /> : part === 'up' ? <AirWarp x={960} y={480} rx={760} ry={600} f={f} k={seg(u, .5, 1.1)} /> : null} over={<><Round n={1} />{part === 'sweep' && <ImpactFx t={t} hits={H} />}{part === 'up' && <MenaceLetters x={1430} y={720} f={f} color={RED} word="GỪ" k={seg(u, .4, .8)} />}
     {part === 'tear' && <ScreenCrack x={960} y={560} seed={77} k={.5 * free} color="#fff3b4" />}</>}>
     {part === 'tear' ? <Plane>
       <g><DramaBackdrop cx={960} cy={540} f={f} colors={DRAMA_N} /></g>
@@ -176,7 +176,7 @@ const Shot15: React.FC<SceneProps> = ({f, subs, dur}) => {
     : part === 'charge' ? vcam(u, [[0, 1060, 900, 500, -4, -7, 5], [2, 960, 880, 420, 2, -6, -3]], [[.35, 14], [.95, 18], [1.5, 22]])
       : part === 'title' ? vcam(u, [[0, 900, 520, 80, -3, 0, 3], [2, 960, 520, 180, 2, 0, -2]]) : vcam(u, [[0, 960, 540, 60, 0, 0, 0], [1, 960, 540, 180, 0, 0, 4]], [[0, part === 'burst' ? 34 : 12]]);
   const burn = seg(t, .6, b1);
-  return <VShot cam={cam} bg="#130403" flash={part === 'burst' && u < .05 ? 1 : 0} flashColor="#fffdf0" over={<><Round n={1} />
+  return <VShot cam={cam} bg="#130403" fx={part === 'lens' ? <ScreenRefract x={960} y={520} seed={9} k={seg(u, .1, hit - st)} /> : part === 'bow' || part === 'title' ? <AirWarp x={part === 'bow' ? 960 : 900} y={520} rx={800} ry={620} f={f} k={burn} /> : null} flash={part === 'burst' && u < .05 ? 1 : 0} flashColor="#fffdf0" over={<><Round n={1} />
     <MenaceLetters x={420} y={760} f={f} color={RED} word="GỪ" k={part === 'bow' ? seg(u, .4, .8) : 0} dir={-1} size={120} />
     {part === 'lens' && <ScreenCrack x={960} y={520} seed={9} k={seg(u, .1, hit - st)} color="#ffd27a" />}
     {part === 'burst' && <ScreenShatter x={960} y={520} seed={9} age={u} colors={DRAMA_M} lit="#ffd27a" life={.7} />}
@@ -191,7 +191,7 @@ const Shot15: React.FC<SceneProps> = ({f, subs, dur}) => {
         {[.35, .95, 1.5].map(a => <DustBurst key={a} x={900} y={930} f={(u - a) * 30} seed={a * 100} spread={300} flat={.2} />)}
       </g>}
       {part === 'title' && <><MinoFront x={860} y={760 + 60 * u} s={.5 + .22 * u} kind="charge" f={f} aura={1} /><g style={{filter: 'brightness(.3)'}} transform="translate(1570 1290) scale(.66)"><NguuBackRig pose={nguuBackPose('guard', f)} /></g></>}
-      {part === 'lens' && <MinoFront x={960} y={lerp(980, 1900, seg(u, 0, hit - st) ** 2)} s={lerp(.9, 2.6, seg(u, 0, hit - st) ** 2)} kind="headbutt" f={f} aura={1} shadow={false} />}
+      {part === 'lens' && <MinoFront x={960} y={lerp(980, 2450, seg(u, 0, hit - st) ** 2)} s={lerp(.9, 2.6, seg(u, 0, hit - st) ** 2)} kind="headbutt" f={f} aura={1} shadow={false} />}
       {part === 'burst' && <>
         {/* from behind Minotaur: Ngưu driven back through the masonry, staff across the chest */}
         <path d={Array.from({length: 22}, (_, i) => { const a = i / 22 * 6.283, r = (i % 2 ? 300 : 400) * (1 + .3 * rnd(i)); return `${i ? 'L' : 'M'}${960 + Math.cos(a) * r * 1.2} ${480 + Math.sin(a) * r}`; }).join('') + 'Z'} fill="#150708" stroke={INK} strokeWidth="18" />

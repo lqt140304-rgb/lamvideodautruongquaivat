@@ -5,8 +5,8 @@ import type {SceneProps} from '../../scenes/types';
 import {minoHornTip, minoPose} from '../../chars/MinotaurRig';
 import {NguuHeadMark} from './marks';
 import {beat, INK, lerp, rnd, seg} from '../../lib/common';
-import {DramaBackdrop, MenaceLetters} from '../../lib/BattleAura';
-import {ScreenCrack, ScreenShatter} from '../../lib/ScreenBreak';
+import {AirWarp, DramaBackdrop, MenaceLetters} from '../../lib/BattleAura';
+import {ScreenCrack, ScreenRefract, ScreenShatter} from '../../lib/ScreenBreak';
 import {OrnateFrame} from '../../lib/Ornament';
 import {Plane} from '../../lib/Stage';
 import {GoldText, HudDefs} from '../../lib/VersusHud';
@@ -32,7 +32,7 @@ const Shot1: React.FC<SceneProps> = ({f, dur}) => {
   const edge = (side: number) => Array.from({length: 15}, (_, i) => { const u = i / 14; return [280 + u * 1360, 700 - u * 520 + side * open * (20 + 190 * Math.sin(u * 3.14)) * (.7 + .6 * rnd(i + side * 9))]; });
   const hole = [...edge(-1), ...edge(1).reverse()].map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join('') + 'Z';
   const spike = 1 - seg(t, WIDE + .1, WIDE + .35), gaze = 8 + 12 * Math.sin(t * 9);
-  return <VShot cam={cam} bg="#060c13" vig={.85} flash={t > WIDE && t < WIDE + .08 ? .9 : t > RIP && t < RIP + .05 ? .5 : 0} over={<>
+  return <VShot cam={cam} bg="#060c13" vig={.85} fx={part === 'rush' ? <><AirWarp x={960} y={460} rx={980} ry={620} f={f} /><ScreenRefract x={960} y={560} seed={17} k={seg(t, .42, BREAK)} /></> : null} flash={t > WIDE && t < WIDE + .08 ? .9 : t > RIP && t < RIP + .05 ? .5 : 0} over={<>
     {part === 'rush' && <ScreenCrack x={960} y={560} seed={17} k={seg(t, .42, BREAK)} />}
     {part === 'face' && <ScreenShatter x={960} y={560} seed={17} age={t - BREAK} colors={['#2c0618', '#b01f2c']} life={.6} />}
     {open > 0 && <g>
@@ -113,7 +113,7 @@ const Shot4: React.FC<SceneProps> = ({f, subs}) => {
     : vcam(u, [[0, 960, 900, 420, who === 'mino' ? -4 : 4, -6, who === 'mino' ? 4 : -4], [1.5, 960, 520, -10, 0, -4, 0], [8, 960, 500, 70, 0, -3, 0]], [[(who === 'mino' ? name1 : name2) - start, 16]]);
   const named = who === 'mino' ? seg(t, name1, name1 + .15) : seg(t, name2, name2 + .15);
   const roar = (a: number) => t > a && t < a + 1.5 ? 10 + (t - a) * 22 : 4;
-  return <VShot cam={cam} bg="#060c13" over={<>
+  return <VShot cam={cam} bg="#060c13" fx={who !== 'both' && <AirWarp x={960} y={470} rx={720} ry={560} f={f} k={named} />} over={<>
     {who !== 'both' && <Shout t={t} at={who === 'mino' ? name1 : name2} text={who === 'mino' ? 'MINOTAUR' : 'NGƯU MA VƯƠNG'} y={830} size={150} color={who === 'mino' ? '#ffb59a' : '#ffe0a0'} />}
     {who === 'mino' && <text x={960} y={160} textAnchor="middle" fontFamily="Arial" fontWeight={800} fontSize={44} letterSpacing={8} fill="#ffb59a" stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={seg(t, b1, b1 + .3)}>ĐẢO CRETE · CHÚA TỂ MÊ CUNG</text>}
     {who === 'nguu' && <text x={960} y={160} textAnchor="middle" fontFamily="Arial" fontWeight={800} fontSize={44} letterSpacing={8} fill="#ffe0a0" stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={seg(t, b2, b2 + .3)}>TÂY DU KÝ · 72 PHÉP BIẾN HOÁ</text>}

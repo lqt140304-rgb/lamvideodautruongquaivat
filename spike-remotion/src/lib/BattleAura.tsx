@@ -81,3 +81,21 @@ export const AuraColumn: React.FC<{x: number; y: number; f: number; color: strin
     <path d={shape(w * .34, 29)} fill="#fff8df" fillOpacity=".8" />
   </g>;
 };
+
+// Heat shimmer in the air round a burning fighter, like a road in the sun. DOM layer, screen px; the middle stays clear.
+export const AirWarp: React.FC<{x: number; y: number; rx: number; ry: number; f: number; k?: number}> = ({x, y, rx, ry, f, k = 1}) => {
+  const id = uid();
+  if (k <= 0) return null;
+  // Noise melts from one field to the next, so the air ripples instead of flickering.
+  const cell = Math.floor(f / 9) + 3, melt = (1 - Math.cos((f / 9 % 1) * Math.PI)) / 2;
+  const mask = 'radial-gradient(closest-side, transparent 48%, #000 66%, #000 82%, transparent 100%)';
+  return <>
+    <svg width={0} height={0} style={{position: 'absolute'}}><filter id={id} x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".007 .022" numOctaves="1" seed={cell} result="n1" />
+      <feTurbulence type="fractalNoise" baseFrequency=".007 .022" numOctaves="1" seed={cell + 1} result="n2" />
+      <feComposite in="n1" in2="n2" operator="arithmetic" k2={1 - melt} k3={melt} result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale={34 * k} xChannelSelector="R" yChannelSelector="G" />
+    </filter></svg>
+    <div style={{position: 'absolute', left: x - rx, top: y - ry, width: rx * 2, height: ry * 2, backdropFilter: `url(#${id})`, WebkitMaskImage: mask, maskImage: mask}} />
+  </>;
+};

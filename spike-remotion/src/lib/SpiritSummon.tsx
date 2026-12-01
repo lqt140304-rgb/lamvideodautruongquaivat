@@ -3,10 +3,10 @@
 // rush at the lens 4.0, weapon at the lens 5.2, foe blown toward us 5.5, wide from behind the caster 6.2..7.2.
 import React from 'react';
 import {Scr} from './CamFx';
-import {BattleAura, DramaBackdrop, MenaceLetters} from './BattleAura';
+import {AirWarp, BattleAura, DramaBackdrop, MenaceLetters} from './BattleAura';
 import {SpinRing, WeaponCloseup, type Weapon} from './WeaponCloseup';
 import {MoveTitle, type Motif} from './MoveTitle';
-import {ScreenCrack, ScreenShatter} from './ScreenBreak';
+import {ScreenCrack, ScreenRefract, ScreenShatter} from './ScreenBreak';
 import {INK, lerp, rnd, seg} from './common';
 
 export const SPIRIT_DURATION = 7.2;
@@ -159,6 +159,10 @@ export const SpiritSummon: React.FC<{
       </Scr>
       {cut && shot !== 'grip' && <div style={{position: 'absolute', inset: -300, background: shot === 'blow' ? '#fffdf0' : look.lit, opacity: shot === 'blow' ? 1 : .4}} />}
     </div>
+    {shot === 'front' && <AirWarp x={960} y={520} rx={760} ry={640} f={f} k={seg(u, 0, .3)} />}
+    {shot === 'over' && <AirWarp x={960} y={430} rx={820} ry={560} f={f} k={rise} />}
+    {(shot === 'rush' || shot === 'thrust') && [[.12, 520, 360], [.45, 1420, 620], [.8, 860, 760]].map(([d, x, y], i) => <ScreenRefract key={i} x={x} y={y} seed={50 + i * 40} k={seg(age, B.rush + d, B.rush + d + .06) * .42} amount={1.2} />)}
+    {shot === 'thrust' && <ScreenRefract x={1330} y={640} seed={7} k={seg(u, .1, .26)} />}
     <Scr>
       {/* Damage on the pane: the rush punches it, the weapon cracks it through, the blow bursts it. */}
       {shot === 'over' && <ScreenCrack x={1010} y={790} seed={31} k={seg(age, B.arms + .63, B.arms + .7) * .6} color={look.lit} opacity={1 - seg(age, B.arms + .95, B.arms + 1.2)} />}

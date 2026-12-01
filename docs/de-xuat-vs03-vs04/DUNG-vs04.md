@@ -6,3 +6,4 @@
 - Còn thiếu: nhạc, `gear_grind`, `power_charge`, `title_slam`, tiếng menu chọn (chờ phép tạo ElevenLabs); cảnh 39 chưa gắn vào khung tập (đang là composition thử).
 - Chỉ kiểm bằng still; chưa xem chuyển động, chưa nghe. `tsc` đạt, `pixguard` 10/10.
 - 2026-12-01 (góp ý hiệp 1): hook mới "Ai đang mặc da ai?" (Minotaur lao vỡ màn, con thứ hai bị rách mặt lộ mắt vàng); `epvs04/moves.ts`: côn cầm hai tay (`twoHands`), `nguuSweep`, `nguuWalk`, `minoGallop`, `nguuHitFromBehind`, `minoHitFront`.
+- Kính vỡ: `ScreenRefract` (mỗi mảnh lệch hình, tách màu, đổi sáng; lớp DOM dùng `backdrop-filter`, đặt dưới `ScreenCrack` cùng x, y, k, seed). Aura: `AirWarp` (không khí méo như hơi nóng, giữa người để sạch), đặt ở `fx` của VShot.
