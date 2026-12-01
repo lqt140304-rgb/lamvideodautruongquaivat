@@ -125,3 +125,11 @@ Lỗi thấy ở `PowerUpDemo`: hào quang chỉ là đốm mờ giữa thân, c
 - `lib/SpiritSummon.tsx`, xem `SpiritDemo` (2 đoạn × 6,8 s): vòng ấn → đôi mắt mở trong tối → nguyên thần trồi lên → xoè sáu tay, tên chiêu → loạt đấm vào ống kính → cú chốt → tan. Thân dùng rối chính diện nhuộm màu năng lượng, không chép nhân vật nào.
 - Tên "Nguyên Thần Mê Cung", "Pháp Tướng Bình Thiên" là ĐỀ XUẤT, chưa có trong kịch bản đã duyệt và chưa có giọng. Chưa gắn vào cảnh nào.
 - Loạt đấm chỉ là một dải vẽ lại mỗi 2 khung; loé trắng 1 khung. Still 2× ở `out/spirit/`; chưa xem nhịp trong Studio.
+
+#### Đạo diễn lại góc máy tung chiêu (2026-12-01)
+
+Người dùng: tung chiêu KHÔNG nhìn ngang hai con đứng hai bên, trông như game theo lượt; tay, vũ khí, dáng tung chiêu phải cầu kỳ.
+- `lib/WeaponCloseup.tsx`: bàn tay siết và vũ khí vẽ phối cảnh đâm vào ống kính (Hỗn Thiết Côn, rìu đôi), `SpinRing` vệt xoay quanh người.
+- `SpiritSummon` 7,2 s, 7 góc: cận tay siết → chính diện thấp → qua vai đối thủ (nguyên thần mọc, tên chiêu) → loạt đấm vào máy → vũ khí đâm ống kính → đối thủ văng về phía máy → sau lưng chủ. Mỗi góc có đẩy máy, nghiêng máy. Không góc nào nhìn ngang.
+- Hạn mức: 7 góc trong 7,2 s dưới mức 3–4 s một cú máy và có góc chủ quan; chỉ dùng cho chiêu lớn nhất, tối đa 1 lần mỗi con.
+- `PowerUpDemo` (Song Phủ, đấu sức) vẫn nhìn ngang. Still 2× ở `out/spirit/`; `tsc` đạt, `pixguard` 10/10.

@@ -1,13 +1,15 @@
 // "Nguyên thần": a fighter calls up its giant many-armed spirit, which strikes for it. Own design, built from our own rigs.
-// Phases (s): seal 0, eyes .9, rise 1.5, arms 2.5 (title), rush 4.0, blow 5.35, fade 5.75..6.8.
+// Never side-on. Grip close-up 0, low front .95 (weapon ring), over the foe's shoulder 1.7 (it rises, arms + title 2.6),
+// rush at the lens 4.0, weapon at the lens 5.2, foe blown toward us 5.5, wide from behind the caster 6.2..7.2.
 import React from 'react';
 import {Scr} from './CamFx';
 import {BattleAura, DramaBackdrop, MenaceLetters} from './BattleAura';
+import {SpinRing, WeaponCloseup, type Weapon} from './WeaponCloseup';
 import {MoveTitle, type Motif} from './MoveTitle';
 import {INK, lerp, rnd, seg} from './common';
 
-export const SPIRIT_DURATION = 6.8;
-export const SPIRIT_BEATS = {eyes: .9, rise: 1.5, arms: 2.5, rush: 4, blow: 5.35, fade: 5.75};
+export const SPIRIT_DURATION = 7.2;
+export const SPIRIT_BEATS = {front: .95, over: 1.7, arms: 2.6, rush: 4, thrust: 5.2, blow: 5.5, after: 6.2};
 export type SpiritLook = {name: string; motif: Motif; color: string; dark: string; lit: string; drama: readonly [string, string]};
 // arm fan 0..1, and which pair of arms (0 = front pair, higher = further behind)
 export type SpiritBody = (pair: number, fan: number, strike: number) => React.ReactNode;
@@ -51,71 +53,102 @@ const FistAtLens: React.FC<{x: number; y: number; s: number; from: readonly [num
   </g>;
 };
 
+export type CastView = {who: 'caster' | 'foe'; view: 'front' | 'back'; kind: 'guard' | 'roar' | 'chopUp' | 'stagger' | 'charge'};
+// Places a rig by its feet, sized by the height it should roughly have on screen.
+const At: React.FC<React.PropsWithChildren<{x: number; y: number; h: number; rot?: number}>> = ({x, y, h, rot = 0, children}) => <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${h / 900})`}>{children}</g>;
+
 export const SpiritSummon: React.FC<{
-  t: number; at: number; f: number; look: SpiritLook; origin: readonly [number, number]; target: readonly [number, number]; spiritScale: number;
-  body: SpiritBody; children: (s: {strike: number; hit: number; gather: number}) => React.ReactNode;
-}> = ({t, at, f, look, origin: [x, y], target: [tx, ty], spiritScale, body, children}) => {
+  t: number; at: number; f: number; look: SpiritLook; weapon: Weapon; spiritScale: number; body: SpiritBody;
+  // Rigs drawn feet at 0,0 and about 900 units tall.
+  rig: (v: CastView) => React.ReactNode; backdrop: (view: 'low' | 'front' | 'high') => React.ReactNode;
+}> = ({t, at, f, look, weapon, spiritScale, body, rig, backdrop}) => {
   const id = 'sp' + React.useId().replace(/[^a-zA-Z0-9]/g, ''), age = t - at, B = SPIRIT_BEATS, step = Math.floor(f / 2);
-  if (age < 0 || age > SPIRIT_DURATION) return <>{children({strike: 0, hit: 0, gather: 0})}</>;
-  const gather = seg(age, 0, .9) * (1 - seg(age, B.fade, SPIRIT_DURATION));
-  const rise = seg(age, B.rise, B.rise + .65), fan = seg(age, B.arms, B.arms + .3), gone = seg(age, B.fade, SPIRIT_DURATION - .2);
-  const strike = seg(age, B.blow - .12, B.blow) * (1 - gone), hit = seg(age, B.blow, B.blow + .12) * (1 - seg(age, B.blow + .5, B.fade + .5));
-  const rush = age >= B.rush && age < B.blow - .12, rushing = seg(age, B.rush, B.rush + .15);
-  const land = age - (B.rise + .62), jolt = land > 0 && land < .35 ? Math.sin(land * 90) * 16 * (1 - land / .35) : 0;
-  const boom = age - B.blow, quake = boom > 0 && boom < .5 ? Math.sin(boom * 100) * 30 * (1 - boom / .5) : rush ? Math.sin(f * 2.6) * 6 : 0;
-  // It looms over its master, then lunges with the final blow.
-  const sx = lerp(x, tx - 230, .55 * strike), sy = y + 150 + 60 * strike, scale = spiritScale * lerp(.55, 1, rise) * (1 + .16 * strike) * (1 + .05 * gone);
-  const eyes = seg(age, B.eyes, B.eyes + .12) * (1 - rise), dim = seg(age, 0, .5) * (1 - gone);
-  const drama = Math.max(fan * (1 - seg(age, B.rush - .15, B.rush)) * .92, rushing * (1 - seg(age, B.blow + .45, B.blow + .6)));
+  if (age < 0 || age >= SPIRIT_DURATION) return null;
+  const shot = age < B.front ? 'grip' : age < B.over ? 'front' : age < B.rush ? 'over' : age < B.thrust ? 'rush' : age < B.blow ? 'thrust' : age < B.after ? 'blow' : 'after';
+  const start = {grip: 0, front: B.front, over: B.over, rush: B.rush, thrust: B.thrust, blow: B.blow, after: B.after}[shot];
+  const u = age - start, cut = u < .034, fan = seg(age, B.arms, B.arms + .3), rise = seg(age, B.over, B.over + .6);
+  const kick = u < .3 && shot !== 'grip' ? Math.sin(u * 95) * (shot === 'blow' ? 34 : 15) * (1 - u / .3) : shot === 'rush' ? Math.sin(f * 2.6) * 7 : 0;
+  // One slow move per shot, so each cut lands on a moving frame.
+  const push = {grip: lerp(1.12, 1.26, seg(u, 0, .95)), front: lerp(1.22, 1.08, seg(u, 0, .75)), over: lerp(1.16, 1, seg(u, 0, 2.3)), rush: 1.04, thrust: lerp(1.16, 1.6, (u / .3) ** 2), blow: lerp(1.3, 1.02, seg(u, 0, .5)), after: lerp(1, 1.1, u)}[shot];
+  const roll = {grip: lerp(-9, 3, u), front: lerp(7, -3, seg(u, 0, .75)), over: lerp(-4, 2, u / 2.3), rush: -3, thrust: lerp(-9, 6, u / .3), blow: lerp(-10, 4, seg(u, 0, .7)), after: lerp(3, 0, u)}[shot];
+  const ghost = (x: number, y: number, scale: number, k: number, strike: number, a = 1) => <g opacity={a} mask={`url(#${id}mask)`}>
+    <BattleAura f={f} color={look.color} hot={look.lit} k={k} size={34}><Ghost id={`${id}g`} look={look}>
+      {[2, 1, 0].map(pair => (pair === 0 || fan > 0) && <g key={pair} opacity={pair ? fan : 1} transform={`translate(${x} ${y}) scale(${scale})`}>{body(pair, fan, strike)}</g>)}
+    </Ghost></BattleAura></g>;
+  const flames = (x: number, y: number, k: number, w = 400) => <g strokeLinejoin="round">{Array.from({length: 15}, (_, i) => {
+    const v = (i - 7) / 7, px = x + v * w, base = y + 8 + w * .2 * Math.sqrt(1 - v * v), h = (60 + 230 * rnd(i * 5 + step) * (1 - .5 * v * v)) * k;
+    return <path key={i} d={`M${px - 26} ${base}Q${px - 64} ${base - h * .4} ${px - 8 + 70 * (rnd(i + step + 3) - .5)} ${base - h}Q${px + 4} ${base - h * .5} ${px + 30} ${base - h * .62}Q${px + 60} ${base - h * .2} ${px + 34} ${base}Z`} fill={i % 3 ? look.color : look.lit} stroke={INK} strokeWidth="6" />;
+  })}</g>;
+  const streaks = (cx: number, cy: number, n: number) => Array.from({length: n}, (_, i) => {
+    const a = i / n * 6.283 + rnd(i + step) * .2, r0 = 420 + 260 * rnd(i + step + 5);
+    return <path key={i} d={`M${cx + Math.cos(a) * r0} ${cy + Math.sin(a) * r0}L${cx + Math.cos(a) * 1500} ${cy + Math.sin(a) * 1500}`} stroke={i % 3 ? look.color : look.lit} strokeWidth={3 + 7 * rnd(i)} opacity=".75" />;
+  });
+  const flare = <BattleAura f={f} color={look.color} hot={look.lit} k={.8} size={30}>{rig({who: 'caster', view: 'front', kind: shot === 'front' ? 'chopUp' : 'roar'})}</BattleAura>;
   return <>
-    <Scr>
-      <rect x={-200} y={-200} width={2320} height={1480} fill="#07040c" opacity={.68 * dim} />
-      <DramaBackdrop cx={rush || strike ? tx - 260 : x} cy={430} f={f} k={drama} colors={look.drama} />
-    </Scr>
-    <div style={{position: 'absolute', inset: 0, transform: `translate(${jolt + quake}px, ${(jolt - quake) * .6}px)`}}>
+    <div style={{position: 'absolute', inset: 0, transform: `translate(${kick}px, ${-kick * .6}px) rotate(${roll}deg) scale(${push * 1.06})`}}>
+      {backdrop(shot === 'front' ? 'low' : shot === 'after' ? 'high' : 'front')}
       <Scr>
         <defs>
-          <linearGradient id={`${id}fade`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y - 240} y2={y - 20}><stop stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-          <mask id={`${id}mask`} maskUnits="userSpaceOnUse" x={-400} y={-500} width={2800} height={1900}><rect x={-400} y={-500} width={2800} height={1900} fill={`url(#${id}fade)`} /></mask>
+          <linearGradient id={`${id}fade`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="640" y2="850"><stop stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <mask id={`${id}mask`} maskUnits="userSpaceOnUse" x={-600} y={-700} width={3200} height={2300}><rect x={-600} y={-700} width={3200} height={2300} fill={`url(#${id}fade)`} /></mask>
         </defs>
-        <Seal x={x} y={y + 6} k={gather} f={f} look={look} />
-        {/* eyes open in the dark before anything else */}
-        {eyes > 0 && <g transform={`translate(${x} ${y - 560})`} opacity={eyes}>{[-1, 1].map(s => <g key={s} transform={`scale(${s} ${seg(age, B.eyes, B.eyes + .2)})`}>
-          <path d="M34-6L190-62 154 28 62 40Z" fill={INK} stroke={look.color} strokeWidth="10" /><path d="M66 8L160-36 138 16Z" fill={look.lit} /></g>)}</g>}
-        {rise > 0 && gone < 1 && <g opacity={1 - gone} mask={`url(#${id}mask)`}>
-          <BattleAura f={f} color={look.color} hot={look.lit} k={rise} size={34}>
-            <Ghost id={`${id}g`} look={look}>
-              {[2, 1, 0].map(pair => (pair === 0 || fan > 0) && <g key={pair} opacity={pair ? fan : 1} transform={`translate(${sx} ${sy + (1 - rise) * 300}) scale(${scale})`}>{body(pair, fan, strike)}</g>)}
-            </Ghost>
-          </BattleAura>
-        </g>}
-        {/* energy licking up from the seal hides where the spirit ends */}
-        {rise > 0 && gone < 1 && <g opacity={1 - gone} strokeLinejoin="round">{Array.from({length: 15}, (_, i) => {
-          const v = (i - 7) / 7, px = x + v * 400, base = y + 8 + 84 * Math.sqrt(1 - v * v), h = (60 + 250 * rnd(i * 5 + step) * (1 - .5 * v * v)) * rise;
-          return <path key={i} d={`M${px - 26} ${base}Q${px - 64} ${base - h * .4} ${px - 8 + 70 * (rnd(i + step + 3) - .5)} ${base - h}Q${px + 4} ${base - h * .5} ${px + 30} ${base - h * .62}Q${px + 60} ${base - h * .2} ${px + 34} ${base}Z`} fill={i % 3 ? look.color : look.lit} stroke={INK} strokeWidth="6" opacity=".92" />;
-        })}</g>}
-      </Scr>
-      {!rush && children({strike, hit, gather})}
-      <Scr>
-        {rush && <>
-          {Array.from({length: 18}, (_, i) => {
-            // A fresh volley every two frames; the newest fists are the biggest.
-            const q = step * 3 + i * 17, near = i / 17;
-            return <FistAtLens key={i} look={look} from={[x + 240 + 80 * (rnd(q) - .5), 520 + 160 * (rnd(q + 1) - .5)]} x={lerp(620, 1800, rnd(q + 2))} y={lerp(130, 820, rnd(q + 3))} s={lerp(.36, 1.5, near * near) * (.85 + .3 * rnd(q + 4))} flip={i % 2 === 0} rot={(rnd(q + 5) - .5) * 50} />;
-          })}
-          {Array.from({length: 26}, (_, i) => { const px = 1920 * rnd(i + step), py = 1080 * rnd(i + step + 50); return <path key={i} d={`M${px} ${py}L${px + (px - x - 240) * .22} ${py + (py - 520) * .22}`} stroke={look.lit} strokeWidth={3 + 6 * rnd(i)} strokeLinecap="round" />; })}
+        <rect x={-600} y={-500} width={3120} height={2100} fill="#07040c" opacity={shot === 'after' ? .45 * (1 - u) : .62} />
+        <DramaBackdrop cx={960} cy={shot === 'blow' ? 430 : 520} f={f} colors={look.drama} k={shot === 'over' ? fan * .9 : shot === 'front' || shot === 'after' ? 0 : 1} />
+        {shot === 'grip' && <>
+          {streaks(1200, 420, 34)}
+          <WeaponCloseup weapon={weapon} f={f} color={look.color} lit={look.lit} charge={seg(u, .25, .8)} transform={`translate(${lerp(820, 900, u)} ${lerp(640, 560, u)}) rotate(${lerp(-58, -27, seg(u, 0, .55))}) scale(.86)`} />
         </>}
-        <MenaceLetters x={x - 420} y={y - 120} f={f} color={look.color} word="GẦM" k={rise * (1 - seg(age, B.rush - .2, B.rush))} dir={-1} size={104} />
-        {rush && <g transform={`translate(1370 230) rotate(${-8 + 5 * (rnd(step) - .5)}) scale(${1 + .08 * rnd(step + 4)})`} fontFamily="Segoe UI Black, Arial, sans-serif" fontWeight={900} textAnchor="middle" fontSize="160">
-          <text stroke={INK} strokeWidth="44" strokeLinejoin="round" x="8" y="10">RẦM RẦM</text><text fill={look.lit} stroke={look.color} strokeWidth="6">RẦM RẦM</text></g>}
-        {boom >= 0 && boom < .9 && <g transform={`translate(${tx} ${ty - 260})`} strokeLinejoin="round">
-          {[0, 1].map(i => { const u = Math.min(1, boom / .7 + i * .0 - i * .12); return u > 0 && <ellipse key={i} rx={180 + 900 * u} ry={120 + 520 * u} fill="none" stroke={i ? look.color : look.lit} strokeWidth={44 * (1 - u)} />; })}
-          <path d={`M${Array.from({length: 30}, (_, i) => { const a = i / 30 * 6.283, r = i % 2 ? 110 : 330 + 220 * rnd(i + step); return `${Math.cos(a) * r * (1 + boom)} ${Math.sin(a) * r * .8 * (1 + boom)}`; }).join('L')}Z`} fill={look.lit} stroke={INK} strokeWidth="12" opacity={1 - seg(boom, .2, .5)} />
-          {Array.from({length: 22}, (_, i) => { const a = rnd(i) * 6.283, d = boom * (500 + 900 * rnd(i + 3)); return <path key={i} transform={`translate(${Math.cos(a) * d} ${Math.sin(a) * d + 700 * boom * boom}) rotate(${boom * 500 * (rnd(i + 8) - .5)}) scale(${.6 + 1.2 * rnd(i + 5)})`} d="M-28-12L-4-30 30-16 26 18-6 28Z" fill={i % 3 ? '#5f4440' : look.color} stroke={INK} strokeWidth="5" opacity={1 - seg(boom, .5, .9)} />; })}
-        </g>}
-        {boom >= 0 && boom < .034 && <rect x={-200} y={-200} width={2320} height={1480} fill="#fffdf0" />}
-        <MoveTitle t={t} at={at + B.arms + .05} y={800} name={look.name} motif={look.motif} color={look.color} />
+        {shot === 'front' && <>
+          {/* worm's eye: it towers, the weapon ring passes behind and in front */}
+          <g transform="translate(960 520)" opacity={.9}>{[-1, 1].map(s => <g key={s} transform={`translate(0 -330) scale(${s * 1.35} ${1.35 * seg(u, .3, .45)})`}><path d="M60-6L250-84 206 34 92 52Z" fill={INK} stroke={look.color} strokeWidth="11" /><path d="M96 10L216-52 186 20Z" fill={look.lit} /></g>)}</g>
+          <Seal x={960} y={930} k={seg(u, 0, .4) * 1.7} f={f} look={look} />
+          <SpinRing x={960} y={560} r={700} f={f} k={seg(u, .05, .3)} color={look.color} lit={look.lit} back />
+          <At x={960} y={1040 - 60 * u} h={790}>{flare}</At>
+          <SpinRing x={960} y={560} r={700} f={f} k={seg(u, .05, .3)} color={look.color} lit={look.lit} />
+          {flames(960, 960, seg(u, .2, .6), 760)}
+        </>}
+        {shot === 'over' && <>
+          <Seal x={960} y={800} k={.8} f={f} look={look} />
+          {ghost(960, 1000 + (1 - rise) * 260, spiritScale * lerp(.6, 1.06, rise), rise, 0)}
+          <At x={960} y={800} h={430}>{flare}</At>
+          {flames(960, 760, rise, 420)}
+          <MenaceLetters x={430} y={720} f={f} color={look.color} word="GẦM" k={rise} dir={-1} size={110} />
+          {/* the foe's back fills the near corner */}
+          <g style={{filter: 'brightness(.34)'}}><At x={1600 + 40 * u} y={1290} h={1080} rot={4}>{rig({who: 'foe', view: 'back', kind: 'guard'})}</At></g>
+        </>}
+        {shot === 'rush' && <>
+          {ghost(960, 1010, spiritScale * 1.22, 1, 0)}
+          {Array.from({length: 20}, (_, i) => {
+            const q = step * 3 + i * 17, near = i / 19, a = rnd(q + 2) * 6.283, r = 180 + 640 * near * rnd(q + 3);
+            return <FistAtLens key={i} look={look} from={[960 + Math.cos(a) * 190, 480 + Math.sin(a) * 120]} x={960 + Math.cos(a) * r * 1.35} y={500 + Math.sin(a) * r * .72} s={lerp(.34, 1.65, near * near) * (.85 + .3 * rnd(q + 4))} flip={i % 2 === 0} rot={(rnd(q + 5) - .5) * 50} />;
+          })}
+          {streaks(960, 500, 30)}
+          <g transform={`translate(1440 210) rotate(${-8 + 5 * (rnd(step) - .5)}) scale(${1 + .08 * rnd(step + 4)})`} fontFamily="Segoe UI Black, Arial, sans-serif" fontWeight={900} textAnchor="middle" fontSize="150"><text stroke={INK} strokeWidth="44" strokeLinejoin="round" x="8" y="10">RẦM RẦM</text><text fill={look.lit} stroke={look.color} strokeWidth="6">RẦM RẦM</text></g>
+        </>}
+        {shot === 'thrust' && <>
+          {streaks(960, 500, 44)}
+          <At x={820} y={1000} h={760} rot={-8}>{flare}</At>
+          <WeaponCloseup weapon={weapon} f={f} color={look.color} lit={look.lit} charge={1} transform={`translate(${lerp(760, 1060, u / .3)} ${lerp(430, 620, u / .3)}) rotate(${lerp(8, 34, u / .3)}) scale(${lerp(.5, 1.25, u / .3)})`} />
+        </>}
+        {shot === 'blow' && <>
+          {ghost(960, 980, spiritScale * 1.2, 1, 1)}
+          <g transform="translate(960 470)" strokeLinejoin="round">
+            {[0, .1].map((d, i) => { const v = Math.min(1, Math.max(0, u - d) / .6); return <ellipse key={i} rx={200 + 1100 * v} ry={150 + 800 * v} fill="none" stroke={i ? look.color : look.lit} strokeWidth={56 * (1 - v)} />; })}
+            <path d={`M${Array.from({length: 34}, (_, i) => { const a = i / 34 * 6.283, r = i % 2 ? 190 : 520 + 300 * rnd(i + step); return `${Math.cos(a) * r * (1 + u)} ${Math.sin(a) * r * .8 * (1 + u)}`; }).join('L')}Z`} fill={look.lit} stroke={INK} strokeWidth="13" opacity={1 - seg(u, .25, .55)} />
+          </g>
+          {/* the foe comes off its feet toward the lens */}
+          <At x={lerp(960, 1120, u / .7)} y={lerp(930, 1260, u / .7)} h={lerp(560, 1250, (u / .7) ** .7)} rot={lerp(-6, -34, u / .7)}>{rig({who: 'foe', view: 'front', kind: 'stagger'})}</At>
+          {Array.from({length: 26}, (_, i) => { const a = rnd(i) * 6.283, d = 160 + u * (600 + 1200 * rnd(i + 3)); return <path key={i} transform={`translate(${960 + Math.cos(a) * d} ${470 + Math.sin(a) * d * .8}) rotate(${u * 600 * (rnd(i + 8) - .5)}) scale(${(.6 + 1.4 * rnd(i + 5)) * (1 + u * 1.6)})`} d="M-28-12L-4-30 30-16 26 18-6 28Z" fill={i % 3 ? '#5f4440' : look.color} stroke={INK} strokeWidth="5" />; })}
+        </>}
+        {shot === 'after' && <>
+          <At x={1240} y={720} h={300} rot={-78}>{rig({who: 'foe', view: 'front', kind: 'stagger'})}</At>
+          <ellipse cx={1180} cy={740} rx={300} ry={60} fill="#2a1a18" opacity=".7" />
+          {ghost(560, 1080, spiritScale * .95, 1 - u, 0, Math.max(0, .75 * (1 - u * 1.2)))}
+          <At x={560} y={1180} h={1000}>{rig({who: 'caster', view: 'back', kind: 'guard'})}</At>
+        </>}
       </Scr>
+      {cut && shot !== 'grip' && <div style={{position: 'absolute', inset: -300, background: shot === 'blow' ? '#fffdf0' : look.lit, opacity: shot === 'blow' ? 1 : .4}} />}
     </div>
+    <Scr><MoveTitle t={t} at={at + B.arms + .05} y={800} name={look.name} motif={look.motif} color={look.color} /></Scr>
   </>;
 };
