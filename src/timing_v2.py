@@ -13,7 +13,10 @@ SCRIPTS = {"001": "KICH-BAN-001-v2-ke-chuyen.md", "002": "KICH-BAN-002-rong-phuo
            "vs01": "KICH-BAN-VS01-rong-chau-au-vs-rong-phuong-dong.md",
            "vs02": "KICH-BAN-VS02-hydra-vs-phuong-hoang.md",
            "sw01": "docs/de-xuat-skinwalker/KICH-BAN-DE-XUAT-skinwalker.md",
-           "vs04": "docs/de-xuat-vs03-vs04/KICH-BAN-DE-XUAT-minotaur-vs-nguu-ma-vuong.md"}
+           "vs04": "docs/de-xuat-vs03-vs04/KICH-BAN-DE-XUAT-minotaur-vs-nguu-ma-vuong.md",
+           # vs04 split in two parts (2026-12-02)
+           "vs04a": "docs/de-xuat-vs03-vs04/KICH-BAN-vs04a-phan1-me-cung-cua-minotaur.md",
+           "vs04b": "docs/de-xuat-vs03-vs04/KICH-BAN-vs04b-phan2-dap-nat-me-cung.md"}
 EP = sys.argv[sys.argv.index("--ep") + 1] if "--ep" in sys.argv else "001"
 SCRIPT = ROOT / SCRIPTS[EP]
 VO = ROOT / "spike-remotion" / "public" / f"ep{EP}" / "vo"
@@ -32,7 +35,7 @@ def read_lines():
 
 # silent action shots: "(không lời, N s)" in the picture column. vs01 voice came out short (245.8 s), so action
 # shots (not the 2 s round cards) are stretched to reach 8:00-9:00 instead of padding with silence.
-SILENT_STRETCH = {"vs01": 1.2, "vs02": 1.2, "vs04": 1.2}
+SILENT_STRETCH = {"vs01": 1.2, "vs02": 1.2, "vs04": 1.2, "vs04a": 1.2, "vs04b": 1.2}
 # hand-set subtitle starts (real s) where the voice has no pause at the text split: {ep: {row: {chunk: t0}}}
 SUB_T0 = {"vs01": {4: {2: 2.85}}}
 
