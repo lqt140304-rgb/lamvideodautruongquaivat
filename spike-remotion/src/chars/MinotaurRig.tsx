@@ -44,8 +44,10 @@ export type MinoPose = {
   footNX?: number; footFX?: number; footNY?: number; footFY?: number;
   footNTilt?: number; footFTilt?: number;
 };
-export type MinoKind = 'stand' | 'walk' | 'crouch' | 'overhead' | 'smash' | 'guard' | 'roar' | 'kneel' | 'stagger' | 'lunge';
-export const MINO_KINDS: readonly MinoKind[] = ['stand', 'walk', 'crouch', 'overhead', 'smash', 'guard', 'roar', 'kneel', 'stagger', 'lunge'];
+const BASIC_KINDS = ['stand', 'walk', 'crouch', 'overhead', 'smash', 'guard', 'roar', 'kneel', 'stagger', 'lunge'] as const;
+const SIGNATURE_KINDS = ['mazeListen', 'scrapeSnort', 'destinyHorn', 'hornCharge'] as const;
+export const MINO_KINDS = [...BASIC_KINDS, ...SIGNATURE_KINDS] as const;
+export type MinoKind = (typeof MINO_KINDS)[number];
 const BASE = {
   lean: 0, head: 0, breath: 1, tail: 0, drop: 9, armN: 0, elbowN: 0, axe: 0, armB: 0, elbowB: 0,
   legN: 0, kneeN: 0, legF: 0, kneeF: 0, shift: 0, pelvis: 0, neck: 0, jaw: 0, wristN: 0, wristB: 0,
@@ -64,9 +66,20 @@ const walkFoot = (cycle: number) => {
   return {x: WALK_STRIDE * (step + ease(swing)), lift: 27 * Math.sin(Math.PI * swing)};
 };
 
+// The front hoof lifts forward, then scrapes backward. The rear hoof stays planted.
+const scrapeFoot = (f: number) => {
+  const cycle = f / 26 - Math.floor(f / 26);
+  if (cycle < .45) {
+    const swing = cycle / .45;
+    return {x: 635 + 92 * ease(swing), lift: 50 * Math.sin(Math.PI * swing), tilt: -13 * Math.sin(Math.PI * swing)};
+  }
+  return {x: 727 - 92 * ease((cycle - .45) / .55), lift: 0, tilt: 0};
+};
+
 export const minoPose = (kind: MinoKind, f: number, extras: Partial<MinoPose> = {}): MinoPose => {
   const s = wave(f), phase = f / 38, w = Math.sin(2 * Math.PI * phase);
   const nearWalk = walkFoot(phase), farWalk = walkFoot(phase + .5);
+  const scrape = scrapeFoot(f);
   const k: Record<MinoKind, Partial<MinoPose>> = {
     stand: {lean: s, neck: 2 * s, armN: 1.2 * s, armB: -2 * s},
     walk: {
@@ -84,6 +97,23 @@ export const minoPose = (kind: MinoKind, f: number, extras: Partial<MinoPose> = 
       armN: -30, elbowN: 13, axe: -117, armB: -16, elbowB: 15, wristN: -5},
     stagger: {lean: -20, head: 16, neck: 4, jaw: 14, shift: -22, drop: 36, armN: -4, elbowN: 11, axe: -87, armB: -65, elbowB: 30, wristB: -17},
     lunge: {lean: 20, head: -7, drop: 47, shift: 72, footNX: 147, footFX: 776, armN: 12, elbowN: 12, axe: -82, armB: -69, elbowB: 14},
+    mazeListen: {
+      lean: -9, neck: 18 + 3 * s, head: 8, shift: -8, drop: 26,
+      armN: -27, elbowN: 6, wristN: -8, axe: -19, armB: -35, elbowB: 68, wristB: 16,
+    },
+    scrapeSnort: {
+      lean: 9 + 3 * s, neck: -11, head: -9, jaw: 6 + 4 * s, shift: -11, drop: 53,
+      footFX: scrape.x, footFY: scrape.lift, footFTilt: scrape.tilt,
+      armN: -21, elbowN: 12, axe: -99, armB: -51, elbowB: 19,
+    },
+    destinyHorn: {
+      lean: 19, neck: -18, head: -19, jaw: 2, shift: 9 + 4 * s, drop: 92,
+      footNX: 125, footFX: 697, armN: -36, elbowN: 60, axe: 111, armB: -28, elbowB: 32,
+    },
+    hornCharge: {
+      lean: 20, pelvis: -4, neck: -14, head: -18, jaw: 8, shift: 93, drop: 50,
+      footNX: 169, footFX: 800, armN: -66, elbowN: 85, axe: 137, armB: -77, elbowB: 10,
+    },
   };
   const lean = extras.lean ?? k[kind].lean ?? 0;
   return {

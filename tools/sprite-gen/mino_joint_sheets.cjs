@@ -67,7 +67,13 @@ async function main() {
   const browser = process.env.RIG_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
   const profile = path.join(out, 'edge');
   const sheets = [
-    ['10-dang', 5, 376, 345, MINO_KINDS.map(kind => [kind, {pose: minoPose(kind, kind === 'walk' ? 10 : 7)}])],
+    ['10-dang', 5, 376, 345, MINO_KINDS.slice(0, 10).map(kind => [kind, {pose: minoPose(kind, kind === 'walk' ? 10 : 7)}])],
+    ['dang-dac-trung', 2, 590, 410, [
+      ['Nghe động trong mê cung', {pose: minoPose('mazeListen', 7)}],
+      ['Nhấc móng chuẩn bị cào đất', {pose: minoPose('scrapeSnort', 6)}],
+      ['Gồng Sừng Định Mệnh', {pose: minoPose('destinyHorn', 7)}],
+      ['Húc thấp xuyên hành lang', {pose: minoPose('hornCharge', 7)}],
+    ]],
     ['bien-do', 6, 320, 330, Object.entries(MINO_LIMITS).flatMap(([joint, range]) =>
       range.map((angle, end) => [`${joint} · ${angle}°`, {
         pose: minoPose('stand', 0, ['elbowB','wristB'].includes(joint) ? {armB: -66, elbowB: 22} : {}),
