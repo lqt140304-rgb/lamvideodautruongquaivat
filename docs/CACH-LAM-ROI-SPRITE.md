@@ -21,12 +21,13 @@ Dùng khi muốn nhân vật nhìn như tranh vẽ (lông, cơ, bóng) mà vẫn
 |---|---|---|---|
 | Minotaur | `chars/MinotaurRig.tsx` (+ `MinotaurSprite.tsx` cũ) | ngang, 10 dáng, khớp cầu | `docs/ref/minotaur-10-poses-v3.png` |
 | Minotaur | `chars/minotaur-views/` | chính diện, sau lưng, 10 dáng mỗi hướng | `docs/ref/bang-dang-chinh-dien-v2.png`, `bang-dang-sau-lung.png` |
+| Ngưu Ma Vương | `chars/nguu-views/NguuFrontRig.tsx` | chính diện, 9 dáng (stand, roar, guard, chopUp, chopDown, stagger, charge, stompUp, stompDown) | `docs/ref/nguu-chinh-dien-sua-v2.png` |
 | Ngưu Ma Vương | `chars/nguu/NguuRig.tsx` | ngang, 10 dáng (gối còn kiểu cắt chồng 28 đv, chưa khớp cầu) | `docs/ref/nguu-10-poses.png` |
-PNG ở `public/chars/{minotaur,minotaur-views,nguu}/`. Hydra và Cửu Anh có rối sprite nhưng cổ/đầu xoay cứng, chưa đưa lên repo.
+PNG ở `public/chars/{minotaur,minotaur-views,nguu,nguu-views}/`. Hydra và Cửu Anh có rối sprite nhưng cổ/đầu xoay cứng, chưa đưa lên repo.
 
 ## Việc còn mở
 - Rìu hai tay thật (dáng thủ, giơ rìu); đầu sau lưng chưa có hàm mở; cú bổ/húc mới là phóng to + co ngắn, chưa có chiều sâu thật.
 - Rìu tiền cảnh `chopDown` vượt khung: đặt máy lùi khi dùng.
-- Ngưu: chưa có góc sau lưng; ngồi thấp và quỳ còn lún chân nhẹ (hệ số `drop`).
+- Ngưu chính diện: tay xa không nắm gậy; giáp vai xoay 0.2 lần góc tay; gậy chopUp/chopDown có thể vượt khung (đặt máy lùi). Ngưu chưa có góc sau lưng; ngồi thấp và quỳ còn lún chân nhẹ (hệ số `drop`).
 - Chưa chạy `npx tsc -p .` và chưa thử trong Studio; chưa đo thời gian render. Trước khi dựng hàng loạt: render một đoạn `--frame-range` có Minotaur + Ngưu (cần người dùng duyệt, `--gl=angle`) và so với vs01.
 - Nhân vật mới: ưu tiên góc ngang + chính diện, các góc ít dùng làm ảnh tĩnh để tiết kiệm công.
