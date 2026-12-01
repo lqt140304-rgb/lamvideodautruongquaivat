@@ -133,3 +133,10 @@ TikTok 9:16, 2:44, đồ hoạ Roblox đơn giản, kể ngôi thứ nhất "tô
 - Cắt khoảng 2 s một lần nhưng cùng bối cảnh, cùng nhân vật, nên không mệt mắt.
 - Video dài 2:44 vẫn ổn vì luôn có câu hỏi chưa trả lời. Độ dài không phải vấn đề nếu có câu hỏi treo.
 - **Áp vào kênh:** short phân tích có thể khoác khung "quy tắc sống sót" (mỗi quy tắc lộ một năng lực); gieo một chi tiết lạ ở đầu và trả ở cuối; thử phụ đề từng cụm to giữa màn làm cờ tuỳ chọn.
+
+## Bài học 2026-12-01 (video tham khảo "20 repo dựng video" và góp ý âm thanh)
+- **Bộ đếm luôn hiện trên màn** ("05/20") giữ người xem tới hết vì biết còn bao nhiêu. Áp vào vs: chữ nhỏ "HIỆP x/6" ở góc trên suốt trận (từ vs04).
+- **Kêu gọi lưu video** ở cuối: lượt lưu là tín hiệu mạnh với TikTok. vs04 thêm cảnh 65 "Lưu lại" (chèn sau 60).
+- Công cụ trong video đó: Remotion, FFmpeg, Mediabunny đã có; GSAP/Anime/Motion, three.js/R3F, Rive/Lottie, Howler, Satori không cần hoặc trái luật (cài npm mới, 3D).
+- **Tiếng động to lấn giọng** (người dùng chê vs01): không có hạ tiếng khi có lời; chuỗi PUNCH còn tăng trầm và bù âm lượng. Từ vs04 bật `duck` (tiếng động + nhạc tự hạ khi có lời, `voiceK` trong `Short.tsx`). Chưa đo bằng render: khi được duyệt render tiếng, nghe lại một đoạn có đòn đánh chồng lời.
+- Người dùng bỏ: cắt vs thành clip ngắn, đổi kiểu phụ đề.

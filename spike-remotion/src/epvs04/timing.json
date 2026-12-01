@@ -1241,6 +1241,25 @@
   ]
  },
  {
+  "id": 65,
+  "audio": "vo/65.mp3",
+  "voice": 6.48,
+  "dur": 6.98,
+  "design": 8.017,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.463,
+    "text": "Nếu thấy trận này đáng xem lại, thì bấm lưu video nhé."
+   },
+   {
+    "t0": 3.463,
+    "t1": 6.48,
+    "text": "Lần sau muốn coi lại cú lật kèo ở hiệp năm là có ngay."
+   }
+  ]
+ },
+ {
   "id": 61,
   "audio": "vo/61.mp3",
   "voice": 6.8,

@@ -16,4 +16,5 @@ export type Episode = {
   sfxGain?: number; // overrides Short.tsx SFX_GAIN (0.6) for this episode
   width?: number; height?: number; // default 1080x1920 portrait; vs episodes are 1920x1080
   hook?: boolean; // true: scene 1 starts at full brightness (no fade-in), action from frame 0
+  duck?: number; // opt-in (vs04+): sfx and music gain while the narrator speaks; user: vs01 effects drowned the voice
 };

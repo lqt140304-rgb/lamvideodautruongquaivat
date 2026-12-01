@@ -8,6 +8,10 @@ export const frames = (s: SceneTiming) => Math.round(s.dur * FPS);
 // animations were timed against "design" seconds; stretch them to the real voice length
 const SFX_GAIN = 0.6; // effects sit under the voice; default, an episode can override with sfxGain
 const stretch = (s: Timing) => s.design / s.dur;
+const DUCK_RAMP = 6; // frames to dip before a line starts and to recover after it ends
+// 1 while the narrator speaks (any [a, b] voice span, in global frames), ramping to 0 within DUCK_RAMP outside
+export const voiceK = (g: number, voice: [number, number][]) =>
+  voice.reduce((k, [a, b]) => Math.max(k, 1 - (g < a ? a - g : g > b ? g - b : 0) / DUCK_RAMP), 0);
 
 const Subtitle: React.FC<{s: SceneTiming; t: number; wide: boolean}> = ({s, t, wide}) => {
   const cur = s.subs.find((x) => t >= x.t0 && t < x.t1 + 0.15) ?? null;
@@ -29,6 +33,9 @@ export const makeShort = (ep: Episode) => {
   const START = T.reduce<number[]>((acc, s, i) => [...acc, i === 0 ? 0 : acc[i - 1] + frames(T[i - 1])], []);
   const has = (dir: 'sfx' | 'music', name: string) => ep.assets[dir].includes(name);
   const src = (p: string) => staticFile(`ep${ep.id}/${p}`);
+  const VOICE: [number, number][] = ep.duck === undefined ? [] : T.flatMap((s, i) => s.audio ? s.subs.map((x): [number, number] => [START[i] + x.t0 * FPS, START[i] + x.t1 * FPS]) : []);
+  const duckAt = (g: number) => (ep.duck === undefined ? 1 : 1 - (1 - ep.duck) * voiceK(g, VOICE));
+  const startOf = new Map(T.map((s, i) => [s.id, START[i]]));
 
   const SceneSfx: React.FC<{s: Timing}> = ({s}) => {
     const k = stretch(s), n = frames(s);
@@ -40,7 +47,7 @@ export const makeShort = (ep: Episode) => {
           return (
             <Sequence key={i} from={from} durationInFrames={n - from}>
               <Audio src={src(`sfx/${c.name}.mp3`)} loop={c.bed}
-                volume={(fr) => (ep.sfxGain ?? SFX_GAIN) * c.vol * (c.bed ? interpolate(fr, [0, 12, n - from - 12, n - from], [0, 1, 1, 0], clamp) : 1)} />
+                volume={(fr) => (ep.sfxGain ?? SFX_GAIN) * c.vol * duckAt((startOf.get(s.id) ?? 0) + from + fr) * (c.bed ? interpolate(fr, [0, 12, n - from - 12, n - from], [0, 1, 1, 0], clamp) : 1)} />
             </Sequence>
           );
         })}
@@ -81,7 +88,7 @@ export const makeShort = (ep: Episode) => {
           return (
             <Sequence key={m.name} from={from} durationInFrames={len}>
               <Audio src={src(`music/${m.name}.mp3`)} loop
-                volume={(fr) => m.vol * interpolate(fr, [0, X, len - X, len], [from === 0 ? 1 : 0, 1, 1, b >= TOTAL ? 1 : 0], clamp)
+                volume={(fr) => m.vol * duckAt(from + fr) * interpolate(fr, [0, X, len - X, len], [from === 0 ? 1 : 0, 1, 1, b >= TOTAL ? 1 : 0], clamp)
                   * (b >= TOTAL ? interpolate(fr, [len - 2 * FPS, len], [1, 0], clamp) : 1)} />
             </Sequence>
           );

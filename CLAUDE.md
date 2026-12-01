@@ -35,6 +35,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
    - Cảnh thêm sau: nối cuối bảng, ghi "[chèn sau N]" để sắp vào đúng chỗ.
 2. `python src/eleven.py --ep <id> vo|sfx|music`: tạo giọng đọc ElevenLabs (Nhật Phong), tiếng động, nhạc.
    - Tiếng động thường được làm dịu (SOFTEN). Tiếng đòn đánh vs01 dùng chuỗi PUNCH (bảng `FILTERS`).
+  - Tiếng động và nhạc KHÔNG được lấn giọng đọc (người dùng: vs01 bị chê tiếng động to, lấn giọng). Từ vs04 bật `duck` trong `ep<id>/index.ts` (gợi ý `duck: 0.35`): tiếng động và nhạc tự hạ khi có lời (`voiceK` trong `Short.tsx`). Tập cũ không bật, giữ nguyên.
 3. `python src/timing_v2.py --ep <id>`: sinh `spike-remotion/src/ep<id>/timing.json`, phụ đề khớp khoảng lặng, và `assets.json`.
 4. Remotion trong `spike-remotion/src`:
    - `ep<id>/{index.ts, audio.ts, scenes/*.tsx}`. Mỗi file cảnh xuất `SCENES` và `CUES`.
