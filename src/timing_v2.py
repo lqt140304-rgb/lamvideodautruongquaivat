@@ -30,7 +30,8 @@ def read_rows():
 
 
 def read_lines():
-    return [r.split("|")[-2].strip() for r in read_rows()]  # last column = narration
+    # last column = narration; [tags] are ElevenLabs v3 delivery cues for the voice only, never shown in subtitles
+    return [re.sub(r"\s*\[[^\]]*\]\s*", " ", r.split("|")[-2]).strip() for r in read_rows()]
 
 
 # silent action shots: "(không lời, N s)" in the picture column. vs01 voice came out short (245.8 s), so action
