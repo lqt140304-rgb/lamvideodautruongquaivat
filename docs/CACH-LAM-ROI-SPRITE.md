@@ -26,6 +26,12 @@ PNG ở `public/chars/{minotaur,minotaur-views,nguu}/`. Hydra và Cửu Anh có 
 
 Từ gốc repo, chạy `node tools/sprite-gen/mino_joint_sheets.cjs` hoặc `node tools/sprite-gen/nguu_joint_sheets.cjs` để kiểm IK và xuất lại bảng dáng, biên độ, dải 12 khung và bóng đen. Các bảng được lưu trong `out/` trên máy.
 
+## Dáng đặc trưng góc ngang
+
+- Minotaur qua `minoPose`: `mazeListen` nghe động trong mê cung, `scrapeSnort` nhấc móng rồi cào đất, `destinyHorn` ghìm người gồng sừng, `hornCharge` hạ sừng húc thấp.
+- Ngưu Ma Vương qua `nguuPose`: `staffTap3` gõ Hỗn Thiết Côn ba nhịp, `ceilingAim` ngắm giếng trời, `wallBrace` chống vách ép, `royalMock` cười khẩy khiêu chiến.
+- Hai bộ dáng dùng lại rối và được xuất thành bảng riêng cạnh bảng 10 dáng cơ bản.
+
 ## Việc còn mở
 - Rìu hai tay thật (dáng thủ, giơ rìu); đầu sau lưng chưa có hàm mở; cú bổ/húc mới là phóng to + co ngắn, chưa có chiều sâu thật.
 - Rìu tiền cảnh `chopDown` vượt khung: đặt máy lùi khi dùng.

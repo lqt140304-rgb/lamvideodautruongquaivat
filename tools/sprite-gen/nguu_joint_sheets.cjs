@@ -35,7 +35,7 @@ async function bundleRig() {
   return require(bundle);
 }
 
-function verify({NGUU_LIMITS, NGUU_SMASH_FRAMES, nguuPose, nguuRigGeom, nguuSmashPose}) {
+function verify({NGUU_LIMITS, NGUU_SMASH_FRAMES, NGUU_SIGNATURE_KINDS, nguuPose, nguuRigGeom, nguuSmashPose}) {
   const planted = nguuRigGeom(nguuSmashPose(0));
   for (let frame = 0; frame < NGUU_SMASH_FRAMES; frame += 0.25) {
     const geom = nguuRigGeom(nguuSmashPose(frame));
@@ -47,7 +47,7 @@ function verify({NGUU_LIMITS, NGUU_SMASH_FRAMES, nguuPose, nguuRigGeom, nguuSmas
     }
     assert.ok(geom.staffBottom <= 0, `smash ${frame} staff crosses the floor`);
   }
-  for (const kind of kinds) {
+  for (const kind of [...kinds, ...NGUU_SIGNATURE_KINDS]) {
     for (let frame = 0; frame < 72; frame += 0.25) {
       const pose = nguuPose(kind, frame);
       const geom = nguuRigGeom(pose);
@@ -70,19 +70,27 @@ function verify({NGUU_LIMITS, NGUU_SMASH_FRAMES, nguuPose, nguuRigGeom, nguuSmas
       assert.ok(actual.every((value, i) => Math.abs(value - reference[i]) < tolerance), `walk ${frame} foot ${side} slips`);
     }
   }
+  for (const frame of [6, 15, 24]) {
+    assert.ok(nguuRigGeom(nguuPose('staffTap3', frame)).staffBottom >= -3);
+    assert.ok(nguuRigGeom(nguuPose('staffTap3', frame - 3)).staffBottom <= -30);
+  }
+  const brace = nguuRigGeom(nguuPose('wallBrace', 14));
+  const staffSlope = (brace.staffTip[1] - brace.staffFoot[1]) / (brace.staffTip[0] - brace.staffFoot[0]);
+  const distanceToShaft = Math.abs(brace.freeFist[1] - brace.fist[1] - (brace.freeFist[0] - brace.fist[0]) * staffSlope);
+  assert.ok(distanceToShaft < 14 && brace.fist[0] - brace.freeFist[0] > 100);
 }
 
-const html = (svg, cells, cols, width, height) => `<!doctype html><meta charset="utf-8">
+const html = (svg, cells, cols, width, height, top = -1100) => `<!doctype html><meta charset="utf-8">
 <style>
   body {margin:0;background:#ded8cb;font:14px Arial;color:#242322;}
-  main {display:grid;grid-template-columns:repeat(${cols},${width}px);}
+  main {display:grid;width:max-content;grid-template-columns:repeat(${cols},${width}px);}
   article {box-sizing:border-box;border:1px solid #bbb2a3;}
   h2 {font-size:14px;margin:0;height:23px;padding:5px 8px 0;box-sizing:border-box;}
   svg {display:block;}
 </style>
 <main>${cells.map(({title, pose, jointPreview, silhouette}) => `
   <article><h2>${title}</h2>
-    <svg width="${width - 2}" height="${height}" viewBox="-670 -1100 1790 1210" xmlns="http://www.w3.org/2000/svg">
+    <svg width="${width - 2}" height="${height}" viewBox="-670 ${top} 1790 ${110 - top}" xmlns="http://www.w3.org/2000/svg">
       <line x1="-670" x2="1120" y1="0" y2="0" stroke="#76756f" stroke-width="3"/>
       <g ${silhouette ? 'style="filter:brightness(0)"' : ''}>${svg({pose, jointPreview})}</g>
     </svg>
@@ -128,7 +136,7 @@ async function capture(sheets) {
 async function main() {
   const rig = await bundleRig();
   verify(rig);
-  const {svg, NGUU_LIMITS, NGUU_SMASH_FRAMES, nguuPose, nguuSmashPose} = rig;
+  const {svg, NGUU_LIMITS, NGUU_SMASH_FRAMES, NGUU_SIGNATURE_KINDS, nguuPose, nguuSmashPose} = rig;
   const sheets = [];
   const add = (name, ...args) => sheets.push([name, html(svg, ...args)]);
   add('01-10-dang', kinds.map(kind => ({title: kind, pose: nguuPose(kind, 14)})), 5, 360, 275);
@@ -149,6 +157,10 @@ async function main() {
     {title: 'Ra đòn · F24', pose: nguuSmashPose(24)},
     {title: 'Trúng đòn · stagger', pose: nguuPose('stagger', 14)},
   ].map(cell => ({...cell, silhouette: true})), 3, 470, 338);
+  const signatureTitles = ['Gõ gậy thị uy', 'Ngắm giếng trời', 'Chống vách ép', 'Cười khẩy khiêu chiến'];
+  add('05-dang-dac-trung', NGUU_SIGNATURE_KINDS.map((kind, i) => ({
+    title: signatureTitles[i], pose: nguuPose(kind, i === 0 ? 15 : 14),
+  })), 4, 380, 340, -1640);
   if (!process.argv.includes('--check-only')) await capture(sheets);
 }
 
