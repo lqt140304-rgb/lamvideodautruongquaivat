@@ -108,6 +108,14 @@ Truyện kinh dị dân gian Việt (Ma Da, thầy pháp, người nón lá), 9:
 - Hô tên chiêu kèm vòng phép ("Thiên la địa võng!") trùng hướng `MoveName` trong `lib/Anime.tsx`.
 - Đề tài ma quỷ dân gian Việt có người xem: gợi ý nội dung cho tập sau, cần người dùng duyệt.
 - Không theo: 3D thật (cần thêm gói, mất chất cắt giấy).
+- **Cách kể chuyện** (đọc phụ đề mỗi 2 s):
+  - Thở phào rồi lật kèo khoảng 30–40 s một lần, 5 lần trong 3:50: "đã về" → "không về một mình"; bà đồng phong ấn → "vòng ấn tự mở" → hai hồn "giờ là MỘT!"; kính chiếu yêu bị nuốt → bà đồng gục; cao nhân xuất hiện; cuối: "có kẻ đã đến trước cơn mưa".
+  - Ngôi "bạn": người xem là nạn nhân nên mỗi lần lật kèo là chuyện của chính họ.
+  - Đồng hồ bằng lời: Ma Da đếm "Hai… Ba…" rồi "Một… Tám…", "Chín—" bị cắt ngang. Căng mà không cần thanh máu.
+  - Phép có luật và đồ vật cụ thể (ba hồn bảy vía, hình nhân thế mạng, kính chiếu yêu, Thiên la địa võng, chum dán bùa); mỗi chiêu có cách chống, mỗi lần thua có lý do.
+  - Sức mạnh qua môi trường: mưa dừng trước vành nón; lưới "co lại một nấc" mỗi bước. Không nói thẳng "rất mạnh".
+  - Câu 2–6 chữ, ngắt bằng "…", cảm thán ở đòn ("Ấn!", "bà đồng gục!"); khoảng lặng không chữ trước và sau khoảnh khắc lớn; thoại để dành tới cuối để giới thiệu nhân vật mới.
+- **Áp vào kênh:** mỗi hiệp vs có ít nhất một lần đổi thế trước khi chốt tỉ số; đếm bằng lời cho Hydra mọc cổ hoặc phượng hoàng tái sinh; nói luật sớm rồi trả công ở hiệp sau; tả sức mạnh qua môi trường; lời đọc đoạn đánh câu ngắn; đặt cảnh không lời ngay trước chiêu đặc biệt; cuối vs hé lộ cặp sau; Short hồ sơ có thể dùng ngôi "bạn".
 
 ## Nâng cấp rối sprite góc ngang (Minotaur và Ngưu Ma Vương)
 
