@@ -14,7 +14,7 @@ const LOOK: Record<'mino' | 'nguu', SpiritLook> = {
   nguu: {name: 'PHÁP TƯỚNG BÌNH THIÊN', motif: 'heaven', color: '#ffb52e', dark: '#4b1464', lit: '#fff3b4', drama: ['#2f0d4c', '#c98a1c']},
 };
 const SHOT = Math.round(SPIRIT_DURATION * 30);
-export const SPIRIT_DEMO_DURATION = SHOT * 2;
+export const SPIRIT_DEMO_DURATION = SHOT * 3;
 
 // Pairs of arms: the front pair guards, the two behind fan up and out.
 const minoBody = (f: number): SpiritBody => (pair, fan, strike) => <MinotaurFrontRig pose={minoFrontPose(strike > .5 ? 'chopDown' : 'roar', 24, pair === 0 ? {head: 2 * Math.sin(f / 9)}
@@ -26,12 +26,12 @@ const Mino: React.FC<{v: CastView; f: number}> = ({v, f}) => <g transform="scale
 const Nguu: React.FC<{v: CastView; f: number}> = ({v, f}) => <g transform="scale(.5)">{v.view === 'front' ? <NguuFrontRig pose={nguuFrontPose(v.kind, v.kind === 'roar' ? 24 : f)} /> : <NguuBackRig pose={nguuBackPose(v.kind, f)} />}</g>;
 
 export const SpiritDemo: React.FC = () => {
-  const frame = useCurrentFrame(), who = frame < SHOT ? 'mino' : 'nguu', f = frame % SHOT, t = f / 30;
+  const frame = useCurrentFrame(), part = Math.min(2, Math.floor(frame / SHOT)), who = part === 1 ? 'nguu' : 'mino', f = frame % SHOT, t = f / 30;
   const root = useRef<HTMLDivElement>(null);
   useRigImageGate(root, frame);
   const mino = who === 'mino';
   return <AbsoluteFill ref={root} style={{background: '#0d0a12', overflow: 'hidden'}}>
-    <SpiritSummon t={t} at={0} f={f} look={LOOK[who]} weapon={mino ? 'axe' : 'staff'} spiritScale={.86} body={mino ? minoBody(f) : nguuBody(f)}
+    <SpiritSummon t={t} at={0} f={f} look={part === 2 ? {...LOOK.mino, name: 'SONG PHỦ LỐC XOÁY'} : LOOK[who]} summon={part < 2} weapon={mino ? 'axe' : 'staff'} spiritScale={.86} body={mino ? minoBody(f) : nguuBody(f)}
       rig={v => (v.who === 'caster') === mino ? <Mino v={v} f={f} /> : <Nguu v={v} f={f} />}
       backdrop={view => <Stage cam={{}}><MazeBack state={mino ? 'closing' : 'ruined'} view={view} round={mino ? 4 : 6} f={f} closing={.35} /></Stage>} />
   </AbsoluteFill>;

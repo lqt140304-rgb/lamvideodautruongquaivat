@@ -5,6 +5,8 @@ import {beat, clamp, FPS} from '../lib/common';
 import {Grapple} from '../lib/Grapple';
 import {type Hit, hitstop, withShake} from '../lib/Impact';
 import {chain, chaseBehind, wormsEye} from '../lib/Shots';
+import {Scr} from '../lib/CamFx';
+import {ScreenCrack} from '../lib/ScreenBreak';
 import {Plane, Stage, Vignette} from '../lib/Stage';
 import {vcam} from '../lib/VShot';
 import type {Key} from '../scenes/types';
@@ -63,5 +65,7 @@ export const Grapple39: React.FC = () => {
       </Plane>
     </Stage>
     <Vignette k={.7} />
+    {/* The slam is heavy enough to crack the picture. */}
+    <Scr><ScreenCrack x={1130} y={720} seed={4} k={interpolate(t, [beats.slam, beats.slam + .1], [0, .5], clamp)} color="#ffd9b0" opacity={interpolate(t, [beats.slam + .5, beats.slam + .9], [1, 0], clamp)} /></Scr>
   </AbsoluteFill>;
 };

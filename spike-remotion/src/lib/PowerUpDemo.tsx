@@ -1,5 +1,7 @@
 import React, {useRef} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {MinotaurFrontRig, minoFrontPose} from '../chars/minotaur-views/MinotaurFrontRig';
+import {FormPaint as Paint, FULL_FORM} from '../chars/VS04Paint';
 import {minoGripPoint, minoHornTip, minoPose} from '../chars/MinotaurRig';
 import {NguuRig, nguuPose} from '../chars/nguu/NguuRig';
 import {WhiteBullRig, whiteBullMuzzle} from '../chars/WhiteBullRig';
@@ -10,10 +12,12 @@ import {BEAM_CLASH_DURATION, BeamClash} from './BeamClash';
 import {POWER_UP_DURATION, PowerUp, TRANSFORM_DURATION, Transform} from './PowerUp';
 import {lerp, rnd, seg} from './common';
 import {SpeedLines} from './CamFx';
-import {DramaBackdrop} from './BattleAura';
+import {ScreenShatter} from './ScreenBreak';
+import {BattleAura, DramaBackdrop} from './BattleAura';
 import {Stage} from './Stage';
 import {MazeBack} from '../env/Maze';
 
+const FACE = .9;
 const chargeEnd = Math.round(POWER_UP_DURATION * 30);
 const tideEnd = chargeEnd + TRANSFORM_DURATION * 30;
 const fireEnd = tideEnd + TRANSFORM_DURATION * 30;
@@ -115,12 +119,24 @@ export const PowerUpDemo: React.FC = () => {
       </Fighter></Scene>}
     </Transform>}
     {shot === 'clash' && <>
+      {/* Faces first: two slanted panels from below, then the pane bursts onto the wide. */}
+      <div style={{position: 'absolute', inset: 0, transform: `rotate(${lerp(-5, 4, t / 4.6)}deg) scale(${1.12 + .06 * Math.sin(t * 1.3)})`}}>
       <Scene>
         <Fighter x={tideX} size={tideSize}><VS04FormRig form="tide" f={f} mino={clashPose} aura={guard} /></Fighter>
         <Fighter x={fireX} size={bullSize} shadow={320}><VS04FormRig form="fire" f={f} flip aura={guard} bull={{head: bullHead, tail: 12 * Math.sin(t * 6), neck: 3 * Math.sin(t * 4), legs: [14, 10, 18 + 6 * Math.sin(t * 4), 16 * Math.sin(t * 4)], knees: [-18, -8, -22, -14 * Math.sin(t * 4)]}} /></Fighter>
       </Scene>
-      <BeamClash t={t} at={0} left={{origin: [tideX + tideSize * 4 / 3 * hx, 844 + tideSize * 4 / 3 * hy], color: FORMS.tide.color, kind: 'tide'}}
+      <BeamClash t={t - .4} at={0} left={{origin: [tideX + tideSize * 4 / 3 * hx, 844 + tideSize * 4 / 3 * hy], color: FORMS.tide.color, kind: 'tide'}}
         right={{origin: [fireX - bullSize * bullMuzzleX, 844 + bullSize * bullMuzzleY], color: FORMS.fire.color, kind: 'fire'}} ground={844} />
+      </div>
+      {t < FACE && <Scene>
+        <defs><clipPath id="faceL"><path d="M-20-20H1180L760 1100H-20Z" /></clipPath><clipPath id="faceR"><path d="M1200-20H1940V1100H780Z" /></clipPath></defs>
+        <g clipPath="url(#faceL)"><DramaBackdrop cx={430} cy={560} f={f} colors={FORMS.tide.drama} />
+          <g transform={`translate(${lerp(200, 330, t / FACE)} 2330) scale(2.4)`}><Paint.Provider value={{form: 'tide', parts: FULL_FORM, f}}><BattleAura f={f} color={FORMS.tide.color} k={1} size={22}><MinotaurFrontRig pose={minoFrontPose('roar', 24, {head: -6})} /></BattleAura></Paint.Provider></g></g>
+        <g clipPath="url(#faceR)"><DramaBackdrop cx={1460} cy={560} f={f + 3} colors={FORMS.fire.drama} />
+          <g transform={`translate(${lerp(1600, 1440, t / FACE)} 1260) scale(3)`}><VS04FormRig form="fire" f={f} view="front" aura={.8} bull={{head: 5}} /></g></g>
+        <path d="M1190-20L770 1100" stroke="#0b0807" strokeWidth="34" /><path d="M1190-20L770 1100" stroke="#fffbe6" strokeWidth="12" />
+      </Scene>}
+      <Scene><ScreenShatter x={960} y={540} seed={21} age={t - FACE} colors={[FORMS.tide.drama[1], FORMS.fire.drama[1]]} /></Scene>
     </>}
   </AbsoluteFill>;
 };

@@ -6,6 +6,7 @@ import {Scr} from './CamFx';
 import {BattleAura, DramaBackdrop, MenaceLetters} from './BattleAura';
 import {SpinRing, WeaponCloseup, type Weapon} from './WeaponCloseup';
 import {MoveTitle, type Motif} from './MoveTitle';
+import {ScreenCrack, ScreenShatter} from './ScreenBreak';
 import {INK, lerp, rnd, seg} from './common';
 
 export const SPIRIT_DURATION = 7.2;
@@ -60,8 +61,10 @@ const At: React.FC<React.PropsWithChildren<{x: number; y: number; h: number; rot
 export const SpiritSummon: React.FC<{
   t: number; at: number; f: number; look: SpiritLook; weapon: Weapon; spiritScale: number; body: SpiritBody;
   // Rigs drawn feet at 0,0 and about 900 units tall.
+  // summon = false plays the same staging as a plain weapon technique: whirling blades instead of spirit and fists.
+  summon?: boolean;
   rig: (v: CastView) => React.ReactNode; backdrop: (view: 'low' | 'front' | 'high') => React.ReactNode;
-}> = ({t, at, f, look, weapon, spiritScale, body, rig, backdrop}) => {
+}> = ({t, at, f, look, weapon, spiritScale, body, rig, backdrop, summon = true}) => {
   const id = 'sp' + React.useId().replace(/[^a-zA-Z0-9]/g, ''), age = t - at, B = SPIRIT_BEATS, step = Math.floor(f / 2);
   if (age < 0 || age >= SPIRIT_DURATION) return null;
   const shot = age < B.front ? 'grip' : age < B.over ? 'front' : age < B.rush ? 'over' : age < B.thrust ? 'rush' : age < B.blow ? 'thrust' : age < B.after ? 'blow' : 'after';
@@ -71,7 +74,7 @@ export const SpiritSummon: React.FC<{
   // One slow move per shot, so each cut lands on a moving frame.
   const push = {grip: lerp(1.12, 1.26, seg(u, 0, .95)), front: lerp(1.22, 1.08, seg(u, 0, .75)), over: lerp(1.16, 1, seg(u, 0, 2.3)), rush: 1.04, thrust: lerp(1.16, 1.6, (u / .3) ** 2), blow: lerp(1.3, 1.02, seg(u, 0, .5)), after: lerp(1, 1.1, u)}[shot];
   const roll = {grip: lerp(-9, 3, u), front: lerp(7, -3, seg(u, 0, .75)), over: lerp(-4, 2, u / 2.3), rush: -3, thrust: lerp(-9, 6, u / .3), blow: lerp(-10, 4, seg(u, 0, .7)), after: lerp(3, 0, u)}[shot];
-  const ghost = (x: number, y: number, scale: number, k: number, strike: number, a = 1) => <g opacity={a} mask={`url(#${id}mask)`}>
+  const ghost = (x: number, y: number, scale: number, k: number, strike: number, a = 1) => summon && <g opacity={a} mask={`url(#${id}mask)`}>
     <BattleAura f={f} color={look.color} hot={look.lit} k={k} size={34}><Ghost id={`${id}g`} look={look}>
       {[2, 1, 0].map(pair => (pair === 0 || fan > 0) && <g key={pair} opacity={pair ? fan : 1} transform={`translate(${x} ${y}) scale(${scale})`}>{body(pair, fan, strike)}</g>)}
     </Ghost></BattleAura></g>;
@@ -100,7 +103,7 @@ export const SpiritSummon: React.FC<{
         </>}
         {shot === 'front' && <>
           {/* worm's eye: it towers, the weapon ring passes behind and in front */}
-          <g transform="translate(960 520)" opacity={.9}>{[-1, 1].map(s => <g key={s} transform={`translate(0 -330) scale(${s * 1.35} ${1.35 * seg(u, .3, .45)})`}><path d="M60-6L250-84 206 34 92 52Z" fill={INK} stroke={look.color} strokeWidth="11" /><path d="M96 10L216-52 186 20Z" fill={look.lit} /></g>)}</g>
+          <g transform="translate(960 520)" opacity={summon ? .9 : 0}>{[-1, 1].map(s => <g key={s} transform={`translate(0 -330) scale(${s * 1.35} ${1.35 * seg(u, .3, .45)})`}><path d="M60-6L250-84 206 34 92 52Z" fill={INK} stroke={look.color} strokeWidth="11" /><path d="M96 10L216-52 186 20Z" fill={look.lit} /></g>)}</g>
           <Seal x={960} y={930} k={seg(u, 0, .4) * 1.7} f={f} look={look} />
           <SpinRing x={960} y={560} r={700} f={f} k={seg(u, .05, .3)} color={look.color} lit={look.lit} back />
           <At x={960} y={1040 - 60 * u} h={790}>{flare}</At>
@@ -118,7 +121,14 @@ export const SpiritSummon: React.FC<{
         </>}
         {shot === 'rush' && <>
           {ghost(960, 1010, spiritScale * 1.22, 1, 0)}
-          {Array.from({length: 20}, (_, i) => {
+          {!summon && <>
+            {[0, 1, 2, 3].map(i => <SpinRing key={i} x={960} y={260 + i * 190} r={380 + i * 150} f={f * (1.6 + i * .3)} k={1} color={look.color} lit={look.lit} tilt={.26} back />)}
+            <At x={960} y={1010} h={640}>{flare}</At>
+            {[0, 1, 2, 3].map(i => <SpinRing key={i} x={960} y={260 + i * 190} r={380 + i * 150} f={f * (1.6 + i * .3)} k={1} color={look.color} lit={look.lit} tilt={.26} />)}
+            {Array.from({length: 4}, (_, i) => { const a = f * .42 + i * 1.571, near = (Math.sin(a) + 1) / 2; return <WeaponCloseup key={i} weapon={weapon} f={f} color={look.color} lit={look.lit} charge={1} bare transform={`translate(${960 + Math.cos(a) * 820} ${420 + near * 330}) rotate(${a * 57 + 90}) scale(${.16 + .34 * near})`} />; })}
+            {Array.from({length: 34}, (_, i) => { const a = f * .3 * (1 + rnd(i)) + i, r = 300 + 720 * rnd(i + 4); return <path key={i} d="M-28-12L-4-30 30-16 26 18-6 28Z" fill={i % 3 ? '#6f524a' : look.color} stroke={INK} strokeWidth="5" transform={`translate(${960 + Math.cos(a) * r} ${100 + 860 * rnd(i + 9) + Math.sin(a) * r * .2}) rotate(${f * 14 + i * 40}) scale(${.5 + 1.3 * rnd(i + 2)})`} />; })}
+          </>}
+          {summon && Array.from({length: 20}, (_, i) => {
             const q = step * 3 + i * 17, near = i / 19, a = rnd(q + 2) * 6.283, r = 180 + 640 * near * rnd(q + 3);
             return <FistAtLens key={i} look={look} from={[960 + Math.cos(a) * 190, 480 + Math.sin(a) * 120]} x={960 + Math.cos(a) * r * 1.35} y={500 + Math.sin(a) * r * .72} s={lerp(.34, 1.65, near * near) * (.85 + .3 * rnd(q + 4))} flip={i % 2 === 0} rot={(rnd(q + 5) - .5) * 50} />;
           })}
@@ -149,6 +159,13 @@ export const SpiritSummon: React.FC<{
       </Scr>
       {cut && shot !== 'grip' && <div style={{position: 'absolute', inset: -300, background: shot === 'blow' ? '#fffdf0' : look.lit, opacity: shot === 'blow' ? 1 : .4}} />}
     </div>
-    <Scr><MoveTitle t={t} at={at + B.arms + .05} y={800} name={look.name} motif={look.motif} color={look.color} /></Scr>
+    <Scr>
+      {/* Damage on the pane: the rush punches it, the weapon cracks it through, the blow bursts it. */}
+      {shot === 'over' && <ScreenCrack x={1010} y={790} seed={31} k={seg(age, B.arms + .63, B.arms + .7) * .6} color={look.lit} opacity={1 - seg(age, B.arms + .95, B.arms + 1.2)} />}
+      {(shot === 'rush' || shot === 'thrust') && [[.12, 520, 360], [.45, 1420, 620], [.8, 860, 760]].map(([d, x, y], i) => <ScreenCrack key={i} x={x} y={y} seed={50 + i * 40} k={seg(age, B.rush + d, B.rush + d + .06) * .42} color={look.lit} />)}
+      {shot === 'thrust' && <ScreenCrack x={1330} y={640} seed={7} k={seg(u, .1, .26)} color={look.lit} />}
+      {shot === 'blow' && <ScreenShatter x={1330} y={640} seed={7} age={u} colors={look.drama} lit={look.lit} />}
+      <MoveTitle t={t} at={at + B.arms + .05} y={800} name={look.name} motif={look.motif} color={look.color} />
+    </Scr>
   </>;
 };

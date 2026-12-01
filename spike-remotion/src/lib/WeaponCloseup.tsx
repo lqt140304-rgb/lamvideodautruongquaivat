@@ -31,7 +31,7 @@ const Hand: React.FC<{weapon: Weapon; squeeze: number}> = ({weapon, squeeze}) =>
   </g>;
 };
 
-export const WeaponCloseup: React.FC<{weapon: Weapon; f: number; color: string; lit: string; charge: number; transform?: string}> = ({weapon, f, color, lit, charge, transform}) => {
+export const WeaponCloseup: React.FC<{weapon: Weapon; f: number; color: string; lit: string; charge: number; transform?: string; bare?: boolean}> = ({weapon, f, color, lit, charge, transform, bare}) => {
   const step = Math.floor(f / 2), run = (f * 26) % 300;
   return <g transform={transform} strokeLinejoin="round" strokeLinecap="round" stroke={INK}>
     {charge > 0 && Array.from({length: 13}, (_, i) => {
@@ -63,7 +63,7 @@ export const WeaponCloseup: React.FC<{weapon: Weapon; f: number; color: string; 
       </>}
     {/* highlight racing down the shaft */}
     <path d={slice(-900 + run * 5, -820 + run * 5, -.8, .8)} fill="#fff" opacity=".55" stroke="none" />
-    <g transform="translate(-150 14) rotate(-6)"><Hand weapon={weapon} squeeze={charge} /></g>
+    {!bare && <g transform="translate(-150 14) rotate(-6)"><Hand weapon={weapon} squeeze={charge} /></g>}
   </g>;
 };
 
