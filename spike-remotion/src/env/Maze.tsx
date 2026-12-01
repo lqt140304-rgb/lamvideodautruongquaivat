@@ -32,12 +32,11 @@ const Ruins: React.FC<{f: number; view: MazeView; light: MazeLight; cam?: Cam}> 
     <Plane z={-560}>
       <defs><linearGradient id="maze-aegean" x2="0%" y2="100%"><stop stopColor="#467589"/><stop offset=".8" stopColor="#d4d5b6"/></linearGradient></defs>
       <rect {...EXTENT} fill="url(#maze-aegean)" />
-      <path d={`M-350 ${horizon+95}l520-155 215 80 186-52 226 97 370-35 266-145 207 125 380-75v300H-350z`} fill="#809da0" />
-      <path d={`M-350 ${horizon+116}l527-134 182 97 227-59 213 68 383-24 265-123 204 98 436-61v220H-350z`} fill="#607e84" />
+      <AegeanDistance horizon={horizon} f={f} />
       <FarBirds x={615} y={248} f={f} color="#385460" />
-      <g transform={`translate(${1540 - f % 290 * .6} 205)`} stroke="#abc4c5" strokeWidth="4">
-        <path d="M-75 87q-22-23 19-40 32-55 104-42 44-37 115-10 51-29 132 13 118-5 158 38l-28 38Z" fill="#5f7e87" />
-        <path d="M-48 66h233q53 0 52-29c-2-21-43-22-53 4m83 30h111l21-22h-41l-16 15h20m-332-13c15-37 84-38 82-9-1 13-29 22-43 5" fill="none" />
+      <g transform={`translate(${1535 - f * .17} 174)`} stroke="#abc4c5" strokeWidth="4">
+        <path d="M-125 105q45-27 87-31 18-42 70-36 42-52 113-24 54-36 127-4 119-2 166 61-156 51-308 17-135 29-255 17Z" fill="#526b79" opacity=".76" />
+        <path d="M-54 77q76-7 119-31 38-16 69 3-3 21-33 12m29 15q95 5 124-32 30-35-24-28m30 67q87 1 138-27" fill="none" opacity=".66" />
       </g>
     </Plane>
     <Plane z={-235}>
@@ -64,6 +63,7 @@ const Ruins: React.FC<{f: number; view: MazeView; light: MazeLight; cam?: Cam}> 
     <Plane>
       <path d={`M-650 ${horizon+225}L960 ${horizon+118}l1610 107v1175H-650z`} fill="#a28d71" />
       <BrokenCourt horizon={horizon} />
+      <path d="M1042 839q179-43 469-52m-427 67q185-47 412-54m-963 17q94 16 168 5m-165 9q102 20 176 5" fill="none" stroke="#5c493d" strokeWidth="5" opacity=".55" />
       <g transform={view === 'side' ? 'translate(-68 10)' : view === 'low' ? 'translate(55 -55)' : undefined} stroke="#51443b" strokeLinejoin="round" strokeWidth="4">
         <path d="M-90 819L135 702 207 583 315 499 340 433 514 496 603 638 803 753 885 835Z" fill="#78614f" />
         <path d="M-90 819l225-117 72-119 108-84 25-66 87 67-87 75-53 131-130 109Z" fill="#b49a77" />
@@ -89,9 +89,30 @@ const Ruins: React.FC<{f: number; view: MazeView; light: MazeLight; cam?: Cam}> 
         <path d="M-50-329l36 24 20-14 39 27m-90 31 34 16 38-8" fill="none" stroke="#533730" strokeWidth="6" />
       </g>
       <WashOverlay x={light.x} />
+      <g fill="#eac89b" opacity=".44">
+        {Array.from({length: 22}, (_, i) => <ellipse key={i} cx={235 + ((rnd(i + 511) * 1450 + f * (1.3 + rnd(i + 513))) % 1470)} cy={735 + rnd(i + 570) * 121 - 28 * Math.sin(f * .023 + i)} rx={1.5 + rnd(i + 591) * 4} ry={1.3} />)}
+      </g>
     </Plane>
   </>;
 };
+
+const AegeanDistance: React.FC<{horizon: number; f: number}> = ({horizon, f}) => (
+  <>
+    <g transform={`translate(${f * .13} 0)`}>
+      <path d="M-420 225q106-47 214-54 68-57 181-37 118-69 238-21 125-20 228 31 169 3 247 54-160-16-241 11-174-42-344 9-187-26-330 22Z" fill="#dae1d5" opacity=".56" />
+      <path d="M-320 215q103-37 221-26 141-42 263-18 138-27 250 4-181 12-268 39-293-10-466 29ZM700 133q111-53 240-28 121-33 219 5l126 19q-229 4-358 34-101-24-227-30Z" fill="#f0e1c7" opacity=".53" />
+    </g>
+    <g transform={`translate(0 ${horizon})`}>
+      <path d="M-500 133l217-129 162 25L49-43l139 44 204-148 66 24 129-64 101 45 117 7 185 121 174-17 97-74 91 47 121-89 132 104 152-25 143 61 282 21v209H-500Z" fill="#78959b" />
+      <path d="M49-43l139 44 204-148 66 24-89 43-45 63-118 67Zm409-80 129-64 101 45 117 7 185 121-196-68-74 10-128-84Zm803 18 91 47 121-89 132 104-119-61-112 95Z" fill="#a5b7b5" />
+      <path d="M-419 188l233-84 122 9 232-107 82 29 158-53 163 68 114-18 173 109 186-18 201-103 123 37 149-45 87 59 144 14 226 100v111H-419Z" fill="#586f77" />
+      <path d="M-186 104l122 9 232-107-65 57-56 21-71 48Zm354-98 82 29 158-53 163 68-131-18-66 28-105 2Zm880 117 197-103 123 37-111-9-89 70Zm320-66 149-45 87 59-87-27-74 47Z" fill="#7d9290" />
+      <path d="M-120 158l128-22 95-73m125-12 43 21 75-5 36 21m826 20 57-32 82-8m164-20 62 35 108 21" fill="none" stroke="#a0a596" strokeWidth="5" opacity=".4" />
+      <path d="M-430 210q225-75 420-65 192 14 392-13 190-24 333 47 278 22 508-39 304-39 696 79v135H-430Z" fill="#778576" />
+      <path d="M-430 213q250-46 413-46 189 15 339 5l-140 56-218-8-394 48Zm1022-44q165 11 302 33 161 4 330-42 158-25 317 5-219-3-344 67-183 46-362 2Z" fill="#a4a58a" opacity=".7" />
+    </g>
+  </>
+);
 
 const BrokenWing: React.FC<{x: number; y: number; scale: number; flip?: boolean}> = ({x, y, scale, flip}) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})`} strokeLinejoin="round">
@@ -101,9 +122,15 @@ const BrokenWing: React.FC<{x: number; y: number; scale: number; flip?: boolean}
     <path d="M-224-385l219-4 132 4 47 25 74-8v46l-92 9-44-29-336 13Z" fill="#7c4338" />
     <path d="M-226-338l338-13 53 28 85-7" fill="none" stroke="#667b77" strokeWidth="9" />
     <path d="M-275-263h561m-561 80h560m-560 85h560m-560-358h441m-331-66v61m113 73v49m-91 67v80m132 0v84m150-85v81" fill="none" stroke="#725f50" strokeWidth="4" opacity=".62" />
+    <path d="M-362-346l85-52v72l-85 37Zm0 119 86-29v64l-86 27Zm0 111 86-19v62l-86 10Z" fill="#473d35" opacity=".46" />
+    <g opacity=".57">
+      <path d="M-261-508l89 3-18 29-69 8Zm173 75 119-4-14 22-95 13Zm236 72 80 10-25 29-58 1ZM-250-225l54-14 37 23-23 16-76 8Zm400 34 119-10v49l-82 8-37-18Zm35 97 42-16 44 9-6 22-88 4Z" fill="#b99a7b" />
+      <path d="M-254-472l53-15 25 7m321 138 57 1 23-9m-478 117 41 17 51-2m318 59 34 8 70-13" fill="none" stroke="#d5b594" strokeWidth="4" />
+    </g>
     <g transform={flip ? 'translate(61 -460) scale(-.83 .83)' : 'translate(-239 -460) scale(.83)'}><MythFrieze broken /></g>
     <Passage x={-61} y={-21} s={1.22} />
     <WallCrack x={154} y={-438} progress={1} size={1.25} />
+    <path d="M208-195l-31 32 21 10-21 29m28-76 18-14m-466 103 34-16 18 11 26-22" fill="none" stroke="#4f423a" strokeWidth="4" />
     <path d="M-275-10l58-36 65 22 72 16 64-18 72 19 119-33 116 30v33h-566Z" fill="#746353" />
   </g>
 );
@@ -327,6 +354,16 @@ const Corridor: React.FC<{view: MazeView; drive: number; f: number; closing: boo
         return (
           <g key={i} clipPath={`url(#${id}${wall})`}>
             <rect {...EXTENT} fill={`url(#${id}${i ? 'east' : 'west'})`} />
+            <g strokeWidth="3">
+              {Array.from({length: 6}, (_, row) => Array.from({length: 10}, (_, col) => {
+                const key = row * 10 + col, x = base[i] - 460 + col * 139 + (row % 2) * 65, y = 202 + row * 91;
+                const w = 102 + rnd(key + i * 77) * 30;
+                return <g key={key} transform={`translate(${x} ${y}) skewY(${i ? 6 : -6})`} opacity={.14 + rnd(key+330) * .16}>
+                  <path d={`M0 0h${w}l-7 67-16 9H7Z`} fill={key % 3 ? '#705241' : '#d2ad85'} stroke="#322b27" />
+                  <path d={`M8 7h${w-14}M8 7l3 58`} stroke="#ead0aa" fill="none" />
+                </g>;
+              }))}
+            </g>
             <path d={`M${edge} 145 ${base[i]} 189 ${far[i]} ${a.roof}V${a.roof+35}L${base[i]} 250 ${edge} 218Z`} fill="#76443b" />
             <path d={`M${edge} 191 ${base[i]} 228 ${far[i]} ${a.roof+24}`} stroke="#ac886d" fill="none" strokeWidth={5} />
             <path d={`M${edge} 637 ${base[i]} 735 ${far[i]} ${floor-35}v45L${base[i]} 855 ${edge} 854Z`} fill="#5e554e" opacity=".7" />
