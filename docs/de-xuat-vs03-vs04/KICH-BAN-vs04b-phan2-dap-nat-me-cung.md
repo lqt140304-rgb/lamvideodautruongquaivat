@@ -86,7 +86,10 @@ Tiếp nối Phần 1 (`KICH-BAN-vs04a-phan1-me-cung-cua-minotaur.md`). Mở b�
 | 80 | Hỏi lại | Hai thẻ Minotaur / Ngưu Ma Vương, dấu tích xanh đỏ nhấp nháy. | Bạn đứng về phe nào từ đầu? Nếu thấy Minotaur đáng lẽ phải thắng, để lại lý do ở phần bình luận. |
 | 81 | Mồi cặp sau | Hai cánh cổng đấu trường mở: một bên bóng Griffin và Kraken, bên kia Đại Bằng và Thuồng luồng. | Còn trận tiếp theo, bạn muốn xem ai? Griffin đấu Đại Bằng, hay Kraken đấu Thuồng luồng? Chọn ở bình luận nha! |
 | 82 | Lưu lại | Biểu tượng lưu (dấu kẹp sách) nảy lên giữa màn kèm tiếng "tách" nhẹ. | Trận này đáng xem lại đấy. Bấm lưu video, lần sau muốn coi lại cú lật kèo ở hiệp năm là có ngay. |
-| 83 | Kết | (không lời, 4 s) Cổng đóng, đấu trường mờ dần, chữ "ĐẤU TRƯỜNG QUÁI VẬT" nhỏ ở đáy. |  |
+| 83 | CTA phần 1 | Thẻ video Phần 1 (Minotaur trong mê cung) hiện bên trái, thẻ trận rồng châu Âu đấu rồng phương Đông bên phải, khung giấy viền mực. | Chưa xem phần một? Video ở ngay đây. Còn trận rồng châu Âu đấu rồng phương Đông thì nằm ngay bên cạnh. |
+| 84 | CTA đăng ký | Nút "ĐĂNG KÝ" cắt giấy nảy lên cạnh huy hiệu kênh, quả chuông rung, dấu triện "ĐẤU TRƯỜNG QUÁI VẬT" đóng xuống. | Đăng ký kênh để xem trận tiếp theo của Đấu Trường Quái Vật. |
+| 85 | Kết | (không lời, 4 s) Cổng đóng, đấu trường mờ dần, chữ "ĐẤU TRƯỜNG QUÁI VẬT" nhỏ ở đáy. |  |
+| 86 | Màn hình kết thúc | (không lời, 10 s) Màn hình kết thúc giữ yên cho thẻ YouTube: khung giấy hai ô trống (video đề xuất, nút đăng ký), nền mê cung đổ nát lúc hoàng hôn, khói mỏng. |  |
 
 ## Hậu quả trên sân
 | Hậu quả | Từ | Còn thấy ở |

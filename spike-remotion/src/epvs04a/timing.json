@@ -1672,5 +1672,37 @@
     "text": "Phần hai sẽ có câu trả lời."
    }
   ]
+ },
+ {
+  "id": 118,
+  "audio": "vo/118.mp3",
+  "voice": 5.28,
+  "dur": 5.78,
+  "design": 6.914,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.814,
+    "text": "Phần hai lên sóng sớm thôi."
+   },
+   {
+    "t0": 1.814,
+    "t1": 3.34,
+    "text": "Bấm đăng ký và bật chuông,"
+   },
+   {
+    "t0": 3.34,
+    "t1": 5.28,
+    "text": "để không lỡ lúc cả mê cung bị đập nát."
+   }
+  ]
+ },
+ {
+  "id": 119,
+  "audio": null,
+  "voice": 0,
+  "dur": 12.0,
+  "design": 12.0,
+  "subs": []
  }
 ]

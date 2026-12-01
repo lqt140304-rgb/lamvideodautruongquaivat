@@ -121,6 +121,8 @@ Theo dàn ý đã duyệt `DAN-Y-vs04-2-PHAN.md` (2026-12-02). Mở đầu là `
 | 115 | H5 khựng | (không lời, 2 s) Hai mũi sừng vào khung rồi khựng lại; Ngưu ngẩng lên, ánh sáng trên mặt. |  |
 | 116 | H5 cười | Dừng hình: Ngưu nhếch mép cười (`grin`). | Khoan đã… sao nó lại cười? |
 | 117 | Còn tiếp | Chữ "CÒN TIẾP · PHẦN 2: ĐẬP NÁT MÊ CUNG" trên cổng gỗ. | Nó vừa nhìn thấy gì? Đoán thử ở phần bình luận. Phần hai sẽ có câu trả lời. |
+| 118 | CTA đăng ký | Nút "ĐĂNG KÝ" cắt giấy nảy lên cạnh huy hiệu kênh, quả chuông rung; bóng Minotaur và Ngưu Ma Vương đứng hai bên, quay mặt vào nhau. | Phần hai lên sóng sớm thôi. Bấm đăng ký và bật chuông, để không lỡ lúc cả mê cung bị đập nát. |
+| 119 | Màn hình kết thúc | (không lời, 10 s) Màn hình kết thúc giữ yên cho thẻ YouTube: khung giấy hai ô trống (video đề xuất, nút đăng ký), nền mê cung nhìn từ trên mờ, đuốc chập chờn. |  |
 
 ## Hậu quả trên sân (ghi vào `envAt`, hiện lại ở mọi cảnh sau cùng chỗ)
 | Hậu quả | Từ hàng | Còn thấy ở |
