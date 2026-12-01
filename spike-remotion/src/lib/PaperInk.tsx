@@ -8,58 +8,99 @@ const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
 
 const CREAM = '#f3ead8', INK = '#0d0b0c', SEAL = '#b3121b';
 
-/** Xé khung: t, at tính bằng giây. Khung rách dọc đường qua (cx, cy) theo góc `angle`, mở trong ~4 khung rồi liền lại.
- * Chỉ dùng cho đòn quyết định, tối đa 1 lần mỗi hiệp (thay khung tranh in). */
-export const PaperTear: React.FC<{t: number; at: number; cx?: number; cy?: number; angle?: number; gap?: number; seed?: number; children: React.ReactNode}> =
-  ({t, at, cx, cy, angle = -62, gap = 70, seed = 1, children}) => {
+type P = [number, number];
+const qb = (a: P, c: P, b: P, u: number): P => [(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]];
+const pts = (ps: P[]) => ps.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+/** Vết rách theo NHÁT CHÉM: t, at tính bằng giây; `at` = lúc lưỡi vũ khí đi qua `from`.
+ * Vết rách chạy from → via → to trong `sweep` khung (bằng thời gian lưỡi vũ khí đi hết quỹ đạo), há ra, rồi khép lại để lại vết sẹo mờ.
+ * from / via / to lấy theo quỹ đạo đầu vũ khí của rối (toạ độ màn hình). Tối đa 1 lần mỗi hiệp (thay khung tranh in). */
+export const PaperTear: React.FC<{t: number; at: number; from: P; to: P; via?: P; width?: number; sweep?: number; seed?: number; children: React.ReactNode}> =
+  ({t, at, from, to, via, width = 78, sweep = 3, seed = 1, children}) => {
   const {width: W, height: H} = useVideoConfig();
   const f = (t - at) * FPS;
-  const k = interpolate(f, [0, 1, 4, 6], [0, 1, 1, 0], clamp);
-  const scraps = f >= 0 && f < 24;
-  if (k <= 0 && !scraps) return <>{children}</>;
-  const x0 = cx ?? W / 2, y0 = cy ?? H / 2;
-  const a = (angle * Math.PI) / 180, dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx;
-  const L = W + H;
-  // đường rách răng cưa dọc trục
-  const edge: [number, number][] = [];
-  for (let s = -L, i = 0; s <= L; s += 46, i++) {
-    const o = (rnd(seed * 97 + i) - 0.5) * 34;
-    edge.push([x0 + dx * s + nx * o, y0 + dy * s + ny * o]);
-  }
-  const half = (side: 1 | -1) => [...edge, ...[...edge].reverse().map(([x, y]) => [x + nx * L * 2 * side, y + ny * L * 2 * side] as [number, number])];
-  const clip = (pts: [number, number][]) => `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
-  const off = (gap / 2) * k;
-  const Half: React.FC<{side: 1 | -1}> = ({side}) => (
-    <AbsoluteFill style={{clipPath: clip(half(side)), transform: `translate(${nx * off * side}px, ${ny * off * side}px) rotate(${side * 0.6 * k}deg)`}}>{children}</AbsoluteFill>
-  );
-  const line = edge.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  if (f < 0 || f > 45) return <>{children}</>;
+  const c: P = via ?? [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+  const head = interpolate(f, [0, sweep], [0.12, 1], {...clamp, easing: Easing.out(Easing.quad)});
+  const open = interpolate(f, [0, 2, sweep + 5, sweep + 10], [0, 1, 1, 0], clamp);
+  const scar = interpolate(f, [sweep + 8, sweep + 11, 45], [0, 0.55, 0], clamp);
+  const N = 46;
+  const S = Array.from({length: N + 1}, (_, i) => (i / N) * head);
+  const P0 = S.map((u) => qb(from, c, to, u));
+  const nrm = S.map((u) => {
+    const a = qb(from, c, to, Math.max(0, u - 0.01)), b = qb(from, c, to, Math.min(1, u + 0.01));
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    return [-dy / l, dx / l] as P;
+  });
+  // độ há: 0 ở hai đầu, rộng nhất giữa nhát chém; răng cưa riêng cho từng mép
+  const half = S.map((_, i) => (width / 2) * open * Math.sin((Math.PI * i) / N) ** 0.7);
+  const jag = (side: number, i: number) => (rnd(seed * 31 + i * 2 + side) - 0.5) * (4 + half[i] * 0.45) * Math.sin((Math.PI * i) / N);
+  const edge = (side: 1 | -1) => P0.map(([x, y], i) => {
+    const d = half[i] + jag(side, i);
+    return [x + nrm[i][0] * side * d, y + nrm[i][1] * side * d] as P;
+  });
+  const out = (e: P[], side: 1 | -1, k: number) => e.map(([x, y], i) => {
+    const r = (5 + rnd(seed * 7 + i * 3 + side) * 10) * k * Math.min(1, half[i] / 6);
+    return [x + nrm[i][0] * side * r, y + nrm[i][1] * side * r] as P;
+  });
+  const L = edge(1), R = edge(-1);
+  const mid = P0[Math.floor(N / 2)];
+  // mép giấy quăn lật vào trong vết rách
+  const flaps = ([[0.3, 1], [0.52, -1], [0.74, 1]] as const).map(([u, side]) => {
+    const i = Math.round(u * N), e = side === 1 ? L : R, a = e[Math.max(0, i - 3)], b = e[Math.min(N, i + 3)];
+    const tip: P = [e[i][0] - nrm[i][0] * side * half[i] * 0.8, e[i][1] - nrm[i][1] * side * half[i] * 0.8];
+    return {a, b, tip};
+  });
+  const dir: P = [to[0] - from[0], to[1] - from[1]], dl = Math.hypot(dir[0], dir[1]) || 1;
   return (
-    <AbsoluteFill style={{background: INK}}>
-      {k > 0 ? <>
-        {/* nền mực lộ ra sau vết rách */}
-        <AbsoluteFill style={{background: `radial-gradient(ellipse 38% 26% at ${x0}px ${y0}px, ${SEAL} 0%, #5a0a0e 45%, ${INK} 80%)`, opacity: k}} />
-        <Half side={1} /><Half side={-1} />
-        {/* mép giấy rách: thớ giấy trắng ngà */}
-        <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-          {([1, -1] as const).map((side) => (
-            <polyline key={side} points={line} fill="none" stroke={CREAM} strokeWidth={7} strokeLinejoin="round"
-              transform={`translate(${nx * off * side} ${ny * off * side})`} opacity={k} />
+    <AbsoluteFill>
+      {children}
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+        <defs>
+          <radialGradient id={`tear-ink-${seed}`} cx={mid[0]} cy={mid[1]} r={dl * 0.55} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor={SEAL} /><stop offset=".45" stopColor="#4a080c" /><stop offset="1" stopColor={INK} />
+          </radialGradient>
+        </defs>
+        {open > 0.02 && <>
+          {/* bóng của mép giấy bị nhấc lên, đổ ra quanh vết rách */}
+          <polygon points={pts([...out(L, 1, 1.6), ...out(R, -1, 1.6).reverse()])} fill="#000" opacity={0.28 * open} />
+          {/* lỗ rách lộ mực */}
+          <polygon points={pts([...L, ...[...R].reverse()])} fill={`url(#tear-ink-${seed})`} />
+          {/* bóng trong lòng vết rách dưới mép trên */}
+          <polygon points={pts([...L, ...L.map(([x, y], i) => [x - nrm[i][0] * 10 * open, y - nrm[i][1] * 10 * open] as P).reverse()])} fill="#000" opacity={0.45} />
+          {/* lõi giấy trắng xơ ở hai mép */}
+          {([[L, 1], [R, -1]] as const).map(([e, side]) => (
+            <polygon key={side} points={pts([...e, ...out(e, side, 1).reverse()])} fill={CREAM} stroke="#3a2c24" strokeWidth={1.2} strokeLinejoin="round" />
           ))}
-        </svg>
-      </> : children}
-      {/* giấy vụn bay ra từ đường rách */}
-      {scraps && (
-        <svg width={W} height={H} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
-          {Array.from({length: 16}, (_, i) => {
-            const s = (rnd(seed * 13 + i) - 0.5) * 700, side = i % 2 ? 1 : -1, v = 9 + rnd(i + 5) * 14;
-            const px = x0 + dx * s + nx * side * v * f, py = y0 + dy * s + ny * side * v * f + 0.9 * f * f;
-            const r = 9 + rnd(i + 9) * 12, rot = (rnd(i + 3) - 0.5) * 40 * f;
-            const op = interpolate(f, [0, 2, 16, 24], [0, 1, 1, 0], clamp);
-            return <polygon key={i} points={`${-r},${-r * 0.6} ${r * 0.8},${-r * 0.4} ${r},${r * 0.7} ${-r * 0.5},${r * 0.5}`}
-              transform={`translate(${px} ${py}) rotate(${rot})`} fill={i % 5 ? CREAM : '#d9c7a4'} stroke="#2a2220" strokeWidth={1.5} opacity={op} />;
-          })}
-        </svg>
-      )}
+          {/* thớ giấy thò vào lòng vết rách */}
+          {([[L, 1], [R, -1]] as const).flatMap(([e, side]) => e.map(([x, y], i) => {
+            const r0 = rnd(seed * 3 + i * 5 + side);
+            if (r0 < 0.45 || i < 2 || i > N - 2) return null;
+            // thớ giấy lệch hướng và dài ngắn khác nhau, không đều như vạch thước
+            const len = (2 + rnd(seed * 11 + i + side) * 9) * open, sk = (rnd(seed * 17 + i - side) - 0.5) * 1.2;
+            const ux = -nrm[i][0] * side + nrm[i][1] * sk, uy = -nrm[i][1] * side - nrm[i][0] * sk;
+            return <line key={`${side}-${i}`} x1={x} y1={y} x2={x + ux * len} y2={y + uy * len} stroke={CREAM} strokeWidth={0.8 + r0 * 1.4} strokeLinecap="round" />;
+          }))}
+          {/* mép quăn: mặt sau tờ giấy màu ngà sậm */}
+          {open > 0.3 && flaps.map(({a, b, tip}, i) => (
+            <polygon key={i} points={pts([a, tip, b])} fill="#d9c7a4" stroke="#3a2c24" strokeWidth={1.2} strokeLinejoin="round" opacity={Math.min(1, (open - 0.3) * 2)} />
+          ))}
+        </>}
+        {/* vết sẹo mờ sau khi khép */}
+        {scar > 0 && <polyline points={pts(P0)} fill="none" stroke="#2a201c" strokeWidth={2.5} strokeDasharray="14 6" opacity={scar} />}
+        {/* giấy vụn văng theo hướng vung */}
+        {f < 24 && Array.from({length: 18}, (_, i) => {
+          const u = rnd(seed * 13 + i) * head, g = f - u * 3;
+          if (g < 0) return null;
+          const [x0, y0] = qb(from, c, to, u), n = nrm[Math.min(N, Math.round((u / Math.max(head, 0.01)) * N))], side = i % 2 ? 1 : -1;
+          const v = 7 + rnd(i + 5) * 12;
+          const px = x0 + (n[0] * side * v + (dir[0] / dl) * 5) * g, py = y0 + (n[1] * side * v + (dir[1] / dl) * 5) * g + 0.8 * g * g;
+          const r = 7 + rnd(i + 9) * 10, rot = (rnd(i + 3) - 0.5) * 40 * g;
+          return <polygon key={i} points={`${-r},${-r * 0.6} ${r * 0.8},${-r * 0.4} ${r},${r * 0.7} ${-r * 0.5},${r * 0.5}`}
+            transform={`translate(${px} ${py}) rotate(${rot})`} fill={i % 4 ? CREAM : '#d9c7a4'} stroke="#2a2220" strokeWidth={1.2}
+            opacity={interpolate(g, [0, 2, 16, 24], [0, 1, 1, 0], clamp)} />;
+        })}
+      </svg>
     </AbsoluteFill>
   );
 };
