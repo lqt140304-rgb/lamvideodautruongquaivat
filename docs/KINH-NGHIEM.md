@@ -108,3 +108,8 @@ Truyện kinh dị dân gian Việt (Ma Da, thầy pháp, người nón lá), 9:
 - Hô tên chiêu kèm vòng phép ("Thiên la địa võng!") trùng hướng `MoveName` trong `lib/Anime.tsx`.
 - Đề tài ma quỷ dân gian Việt có người xem: gợi ý nội dung cho tập sau, cần người dùng duyệt.
 - Không theo: 3D thật (cần thêm gói, mất chất cắt giấy).
+
+## Nâng cấp rối sprite góc ngang (Minotaur và Ngưu Ma Vương)
+
+- Chốt đích bàn chân theo đường đất trước, rồi giải hông/gối bằng IK hai đoạn khi thân hạ hoặc dồn về trước. Kiểm cả toạ độ và độ nghiêng bàn chân giữa các khung lấy mẫu, vì bảng dáng tĩnh dễ bỏ sót trượt chân.
+- Bảng thử biên độ cho từng khớp kiểm phần bo có che mép nối ở hai đầu. Bảng bóng đen kiểm tay, vũ khí và đuôi hoặc áo choàng có đọc được qua đường viền trong ba nhịp chính.

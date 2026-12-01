@@ -19,14 +19,17 @@ Dùng khi muốn nhân vật nhìn như tranh vẽ (lông, cơ, bóng) mà vẫn
 ## Các rối hiện có (tất cả đều chưa đăng ký trong Root.tsx)
 | Nhân vật | File | Hướng | Ảnh xem thử |
 |---|---|---|---|
-| Minotaur | `chars/MinotaurRig.tsx` (+ `MinotaurSprite.tsx` cũ) | ngang, 10 dáng, khớp cầu | `docs/ref/minotaur-10-poses-v3.png` |
+| Minotaur | `chars/MinotaurRig.tsx` (+ `MinotaurSprite.tsx` cũ) | ngang, 10 dáng, IK chân, đuôi ba đoạn | `spike-remotion/out/minotaur-rig/` |
 | Minotaur | `chars/minotaur-views/` | chính diện, sau lưng, 10 dáng mỗi hướng | `docs/ref/bang-dang-chinh-dien-v2.png`, `bang-dang-sau-lung.png` |
-| Ngưu Ma Vương | `chars/nguu/NguuRig.tsx` | ngang, 10 dáng (gối còn kiểu cắt chồng 28 đv, chưa khớp cầu) | `docs/ref/nguu-10-poses.png` |
+| Ngưu Ma Vương | `chars/nguu/NguuRig.tsx` | ngang, 10 dáng, IK chân, áo choàng ba đoạn | `spike-remotion/out/nguu-joints/` |
 PNG ở `public/chars/{minotaur,minotaur-views,nguu}/`. Hydra và Cửu Anh có rối sprite nhưng cổ/đầu xoay cứng, chưa đưa lên repo.
+
+Từ gốc repo, chạy `node tools/sprite-gen/mino_joint_sheets.cjs` hoặc `node tools/sprite-gen/nguu_joint_sheets.cjs` để kiểm IK và xuất lại bảng dáng, biên độ, dải 12 khung và bóng đen. Các bảng được lưu trong `out/` trên máy.
 
 ## Việc còn mở
 - Rìu hai tay thật (dáng thủ, giơ rìu); đầu sau lưng chưa có hàm mở; cú bổ/húc mới là phóng to + co ngắn, chưa có chiều sâu thật.
 - Rìu tiền cảnh `chopDown` vượt khung: đặt máy lùi khi dùng.
-- Ngưu: chưa có góc sau lưng; ngồi thấp và quỳ còn lún chân nhẹ (hệ số `drop`).
-- Chưa chạy `npx tsc -p .` và chưa thử trong Studio; chưa đo thời gian render. Trước khi dựng hàng loạt: render một đoạn `--frame-range` có Minotaur + Ngưu (cần người dùng duyệt, `--gl=angle`) và so với vs01.
+- Hai rối góc ngang đã tách cổ chân, cổ tay, hàm, cổ/đầu và ngực/hông. Khi dựng cảnh, lấy `minoSmashPose` hoặc `nguuSmashPose` theo số frame để dùng lại nhịp dồn lực và chuyển động trễ. Khi đặt đích bàn chân riêng, kiểm tra đích nằm trong tầm với và trong biên độ gối/cổ chân.
+- Ngưu chưa có góc sau lưng.
+- Chưa thử hai rối trong Studio và chưa đo thời gian render. Trước khi dựng hàng loạt, render một đoạn `--frame-range` có Minotaur + Ngưu sau khi người dùng duyệt, dùng `--gl=angle` và so với vs01.
 - Nhân vật mới: ưu tiên góc ngang + chính diện, các góc ít dùng làm ảnh tĩnh để tiết kiệm công.
