@@ -123,3 +123,13 @@ Truyện kinh dị dân gian Việt (Ma Da, thầy pháp, người nón lá), 9:
 - Bảng thử biên độ cho từng khớp kiểm phần bo có che mép nối ở hai đầu. Bảng bóng đen kiểm tay, vũ khí và đuôi hoặc áo choàng có đọc được qua đường viền trong ba nhịp chính.
 - Với PNG đặt bằng SVG `<image>`, ảnh tĩnh Remotion có thể chụp trước khi PNG giải mã xong. Dùng `useDelayRender` để chờ các nguồn PNG xuất hiện trong cảnh. Kiểm cả giữa cú bổ và góc sau lưng khi xuất bảng.
 - Khi `pixguard` báo `DIFF`, chụp khung đó từ `Root.tsx` trước bản sửa bằng cùng môi trường local. Giữ nguyên baseline nếu sai khác đã có trước bản sửa.
+
+## Phân tích video tham khảo: truyện bí ẩn "ngôi nhà kính" kiểu Roblox (2026-12-01)
+TikTok 9:16, 2:44, đồ hoạ Roblox đơn giản, kể ngôi thứ nhất "tôi". Chỉ xem hình (82 khung, 2 s một khung), chưa nghe tiếng; không lưu khung hình lên repo.
+- Hình xấu vẫn hút: nội dung giữ chân nhờ câu chuyện bí ẩn, không nhờ đồ hoạ. Nâng hình là việc thứ yếu so với kịch bản.
+- Tiền đề là một nghịch lý nói được trong 1 câu: nhà bằng kính, nhìn xuyên mọi thứ, vậy mà vẫn giấu một bí mật. Khung 0 đã có "hợp đồng" và "luật ở đây".
+- Gieo manh mối rồi trả: bố cấm cầu thang, phòng kho, lớp sơn trắng, tường mờ → ~1:40 (60%) lộ tầng hầm, người bị xích mười năm, hàng nghìn khay cơm. Sau đó là hệ quả và cảnh cuối.
+- Phụ đề 1–2 chữ mỗi lần, rất to, giữa màn, từ khoá tô đỏ ("tái mặt", "phòng kho", "hàng nghìn", "chết trân"). Khác kiểu phụ đề cả câu ở đáy của kênh.
+- Cắt khoảng 2 s một lần nhưng cùng bối cảnh, cùng nhân vật, nên không mệt mắt.
+- Video dài 2:44 vẫn ổn vì luôn có câu hỏi chưa trả lời. Độ dài không phải vấn đề nếu có câu hỏi treo.
+- **Áp vào kênh:** short phân tích có thể khoác khung "quy tắc sống sót" (mỗi quy tắc lộ một năng lực); gieo một chi tiết lạ ở đầu và trả ở cuối; thử phụ đề từng cụm to giữa màn làm cờ tuỳ chọn.
