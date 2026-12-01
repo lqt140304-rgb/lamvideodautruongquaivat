@@ -7,7 +7,7 @@ export {WallCrack} from '../lib/StoneFx';
 import {FarBirds} from './GreeceProps';
 
 export type MazeState = 'intact' | 'closing' | 'ruined';
-export type MazeView = 'side' | 'front' | 'low';
+export type MazeView = 'side' | 'front' | 'low' | 'high';
 export type MazeLight = {x: number; y: number; color: string; ambient: string; flicker: number};
 export type MazeProps = {f: number; state: MazeState; view?: MazeView; cam?: Cam; light?: MazeLight; closing?: number;
   scrape?: {x: number; y: number; age: number; direction: -1 | 1}};
@@ -19,9 +19,10 @@ export const mazeLight = (state: MazeState, f: number): MazeLight => state === '
     flicker: 0.87 + 0.08 * Math.sin(f * 0.21) + 0.05 * Math.sin(f * 0.49)};
 
 const shots = {
-  side: {x: 1140, y: 492, roof: 222, spread: 645, drift: 0},
-  front: {x: 960, y: 456, roof: 194, spread: 582, drift: 48},
-  low: {x: 1010, y: 594, roof: 178, spread: 710, drift: 10},
+  side: {x: 1510, y: 483, roof: 165, spread: 1080, drift: 0},
+  front: {x: 960, y: 455, roof: 148, spread: 842, drift: 48},
+  low: {x: 1050, y: 646, roof: 268, spread: 960, drift: 10},
+  high: {x: 765, y: 335, roof: 105, spread: 1090, drift: 72},
 };
 
 const Ruins: React.FC<{f: number; view: MazeView; light: MazeLight; cam?: Cam}> = ({f, view, light, cam}) => {
@@ -39,12 +40,26 @@ const Ruins: React.FC<{f: number; view: MazeView; light: MazeLight; cam?: Cam}> 
         <path d="M-48 66h233q53 0 52-29c-2-21-43-22-53 4m83 30h111l21-22h-41l-16 15h20m-332-13c15-37 84-38 82-9-1 13-29 22-43 5" fill="none" />
       </g>
     </Plane>
+    <Plane z={-235}>
+      <g transform={`translate(${view === 'side' ? 145 : 345} ${horizon+218})`} opacity=".76">
+        <path d="M-400 52L-262-3 20-18 255 17 384 63 99 116-350 99Z" fill="#9c8e77"/>
+        <path d="M-270 16V-82l82-18 26 29 73-5v79Zm405-4v-112l33-14 18 14v45l90 12v61Z" fill="#776e61" stroke="#655e55" strokeWidth="4"/>
+        <path d="M-270-82l82-18 26 29-90 15Zm405-18 33-14 18 14-31 14Zm51 45 90 12-24 12-66-11Z" fill="#c1ac88"/>
+        <path d="M-250-48l149-12m-139 32l96-8m291-53v83m44-28l67 15" fill="none" stroke="#a6947b" strokeWidth="4"/>
+      </g>
+      <g transform={`translate(1575 ${horizon+167})`} opacity=".8">
+        <Column x={-70} y={22} height={132} scale={.75} dark />
+        <path d="M-37 14V-119l85 4 22 38 64-16 60 39V37Z" fill="#9d8a71" stroke="#6e6659" strokeWidth="4" />
+        <path d="M-37-119l85 4 22 38-84-10Zm107 42 64-16 60 39-61 4Z" fill="#ccb495" />
+        <path d="M-30-46L79-22l101-14M-29-4l108 21 95-19" fill="none" stroke="#726357" strokeWidth="4" />
+      </g>
+    </Plane>
     <Plane>
-      <path d={`M-650 ${horizon+124}L960 ${horizon}l1610 124v1175H-650z`} fill="#a28d71" />
+      <path d={`M-650 ${horizon+225}L960 ${horizon+118}l1610 107v1175H-650z`} fill="#a28d71" />
       <path d={`M-650 ${horizon+245}L960 ${horizon+5}l1610 240v130l-1610-135-1610 130z`} fill="#bfaa86" opacity=".54" />
       <g fill="none" stroke="#5e5346" opacity=".42" strokeWidth="4">
-        {[-560, -200, 170, 560, 960, 1340, 1730, 2120, 2500].map(x => <path key={x} d={`M960 ${horizon}L${x} 1170`} />)}
-        {[65, 115, 185, 310, 490].map(y => <path key={y} d={`M-400 ${horizon + y}Q960 ${horizon + y - 24} 2300 ${horizon + y}`} />)}
+        {[-560, -200, 170, 560, 960, 1340, 1730, 2120, 2500].map(x => <path key={x} d={`M${lerp(960,x,.21)} ${horizon+152}L${x} 1170`} />)}
+        {[185, 235, 310, 420, 570].map(y => <path key={y} d={`M-400 ${horizon + y}Q960 ${horizon + y - 24} 2300 ${horizon + y}`} />)}
       </g>
       <g transform={view === 'side' ? 'translate(-68 10)' : view === 'low' ? 'translate(55 -55)' : undefined} stroke="#51443b" strokeLinejoin="round" strokeWidth="4">
         <path d="M-90 819L135 702 207 583 315 499 340 433 514 496 603 638 803 753 885 835Z" fill="#78614f" />
@@ -92,7 +107,7 @@ export const MazeFront: React.FC<MazeProps> = ({f, state, view = 'side', cam, cl
     <path d="M-66 901l98 60 80 111-167-80m2004-80-50 63-125 87 237-107" fill="#a38b69" opacity=".82" />
     {sparks}
   </Plane>;
-  const inset = 86 + 170 * squeeze + (view === 'front' ? 22 : 0);
+  const inset = -32 + 145 * squeeze + (view === 'low' ? 48 : 0);
   return <Plane z={125}>
     <path d={`M-400 -300H${inset}l-45 392 36 315-53 278 55 350-30 380H-400z`} fill="#40322c" stroke="#322b27" strokeWidth="10" />
     <path d={`M2320 -300H${1920-inset}l37 400-16 331 37 303-49 310 37 372H2320z`} fill="#362e2c" stroke="#2d2928" strokeWidth="9" />
@@ -124,6 +139,21 @@ const Column: React.FC<{x: number; y: number; height: number; scale?: number; da
 
 const Labrys: React.FC = () => <path d="M-3 49V-36h6v85ZM-2-14c-13-1-22-9-28-19-5 13-6 29 0 42 7-10 16-18 28-19zm4 0c13-1 22-9 28-19 5 13 6 29 0 42-7-10-16-18-28-19z" fill="currentColor" />;
 const Horns: React.FC = () => <path d="M-63 12v-13c27-1 42-16 45-44 10 17 8 36-1 46h38c-9-10-11-29-1-46 3 28 18 43 45 44v13z" fill="#cfb081" stroke="#584234" strokeWidth={3} />;
+
+// Receding jambs and lit steps give the dark doorway a walkable volume.
+const Passage: React.FC<{x: number; y: number; s: number; turn?: boolean}> = ({x, y, s, turn}) => (
+  <g transform={`translate(${x} ${y}) scale(${turn ? -s : s} ${s})`}>
+    <path d="M-128 0V-266h256V0Z" fill="#8c705b" stroke="#48372f" strokeWidth="7" />
+    <path d="M-108 0v-246h215V0Z" fill="#242a2b" />
+    <path d="M-108-246l48 42v161L-108 0zm215 0-72 42v161l72 43Z" fill="#574840" />
+    <path d="M-108 0l48-43h95l72 43Z" fill="#8f7b64" />
+    <path d="M-60-43v-160h95v160-54H-60Z" fill="#34383a" />
+    <path d="M-60-43l35-21h60v21Z" fill="#67716a" />
+    <path d="M-100-7H98M-84-18H81M-71-29H59" stroke="#372e29" strokeWidth="4" />
+    <path d="M-138-268h278v24h-278Z" fill="#ac8c68" stroke="#584437" strokeWidth="5" />
+    <path d="M-108-240v229m216-229v229" stroke="#cfab7e" strokeWidth="4" opacity=".62" />
+  </g>
+);
 
 const BullFresco: React.FC = () => (
   <g>
@@ -211,6 +241,15 @@ const Corridor: React.FC<{view: MazeView; drive: number; f: number; closing: boo
           return <path key={i} d={`M-1060 ${y} Q960 ${y - 8 * t} 2970 ${y + 7 * t}`} />;
         })}
       </g>
+      <g opacity=".29">
+        {Array.from({length: 21}, (_, i) => {
+          const t = .17 + rnd(i + 410) * .64;
+          const x = a.x + (rnd(i + 422) - .5) * 2740 * t;
+          const y = lerp(floor, yNear, t), w = 60 * t + rnd(i+405) * 117 * t;
+          return <path key={i} d={`M${x} ${y}l${w*.35} ${-12*t} ${w*.85} ${7*t} ${-w*.41} ${13*t}z`}
+            fill={i%3 === 0 ? '#dbc09a' : '#59483d'} />;
+        })}
+      </g>
       {([0, 1] as const).map(i => {
         const sign = i === 0 ? -1 : 1, edge = sign < 0 ? -1100 : 3000, wall = i ? 'right' : 'left';
         return (
@@ -220,6 +259,10 @@ const Corridor: React.FC<{view: MazeView; drive: number; f: number; closing: boo
             <path d={`M${edge} 191 ${base[i]} 228 ${far[i]} ${a.roof+24}`} stroke="#ac886d" fill="none" strokeWidth={5} />
             <path d={`M${edge} 637 ${base[i]} 735 ${far[i]} ${floor-35}v45L${base[i]} 855 ${edge} 854Z`} fill="#5e554e" opacity=".7" />
             <path d={`M${edge} 649 ${base[i]} 745 ${far[i]} ${floor-28}`} stroke="#5a7476" fill="none" strokeWidth={11} />
+            <g fill="none" stroke="#be9c7c" opacity=".32" strokeWidth="3">
+              {[.2,.37,.55,.75,.95].map((row, j) => <path key={row} d={`M${edge} ${280+j*88}L${far[i]} ${lerp(a.roof, floor, row)}`} />)}
+            </g>
+            <Passage x={base[i] + sign * (view === 'side' ? 210 : 146)} y={view === 'high' ? 747 : 781} s={view === 'side' ? 1.23 : .94} turn={i === 1} />
             {Array.from({length: 11}, (_, j) => {
               const x = base[i] + sign * (45 + j * 103), y = 276 + rnd(j + i * 17) * 406;
               return <path key={j} d={`M${x} ${y}l${38 + rnd(j+70) * 86} 11-5 18-51-2-49 5Z`} fill={j % 2 ? '#6f5c4b' : '#ddbd9b'} opacity=".2" />;
@@ -239,6 +282,17 @@ const Corridor: React.FC<{view: MazeView; drive: number; f: number; closing: boo
       <path d={`M${a.x-134} 43l48 64h${176-drive*26}l38-64Z`} fill={closing ? '#91aeb4' : '#bbd8da'} />
       <path d={`M${a.x-96} 108l-14 19h${230-drive*31}l-6-19Z`} fill="#544d47" />
       <path d={rays} fill={`url(#${id}shaft)`} opacity={closing ? 0.62 : 1} />
+      {[.24,.51,.76].map((t, row) => {
+        const y = lerp(floor + 12, 786, t), head = lerp(a.roof + 54, 79, t);
+        const left = lerp(far[0], base[0], t), right = lerp(far[1], base[1], t);
+        const scale = lerp(.39,.86,t);
+        return <g key={t} opacity={.60 + t * .23}>
+          <path d={`M${left-52*scale} ${head-19}H${right+52*scale}v19l-17 12H${left-34*scale}Z`} fill={row % 2 ? '#6b453c' : '#745145'} stroke="#443632" strokeWidth="4" />
+          <path d={`M${left-31*scale} ${head+7}H${right+31*scale}`} stroke="#b08865" strokeWidth="3" opacity=".58" />
+          <Column x={left} y={y} height={(y-head)/scale} scale={scale} />
+          <Column x={right} y={y} height={(y-head)/scale} scale={scale} dark />
+        </g>;
+      })}
       {far.map((x, i) => <Column key={x} x={x} y={floor + 12} height={435 + a.drift} scale={0.52} dark={i > 0} />)}
       <path d={`M${far[0] - 34} ${floor - 149}H${far[1] + 34}v22H${far[0]-34}z`} fill="#584139" stroke="#7a6150" strokeWidth={3} />
       <g transform={`translate(${a.x} ${floor - 157}) scale(.75)`}><Horns /></g>

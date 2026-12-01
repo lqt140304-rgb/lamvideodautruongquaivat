@@ -25,3 +25,9 @@ Người dùng giao Codex (2026-12-01). Kịch bản đã duyệt: `KICH-BAN-DE-
 - `MazeDemo` trong Studio có 9 đoạn, mỗi đoạn 108 khung. Mỗi trạng thái có góc ngang, chính diện và góc thấp, có hai rối và bóng chân để xem tỷ lệ. Dùng demo để duyệt bối cảnh trước khi ghép các cảnh đánh vào timeline vs04.
 - Đã chụp và xem still 3840 × 2160 ở các khung 54, 162, 270, 378, 486, 594, 702, 810 và 918. Bảng tổng hợp ở `spike-remotion/out/maze-demo/bang-9-goc.png`.
 - `npx tsc -p .` đạt và `pixguard` khớp 10/10 ảnh. Lần kiểm này dùng ảnh tĩnh.
+
+## Vòng sửa về không gian và góc máy
+
+- Mở rộng đại sảnh và khoảng trống quanh hai rối. Hành lang có các hàng cột lùi dần, dầm lộ mặt dưới, cửa rẽ có jamb và bậc đá, cùng đường lát tụ về cửa sâu. Vách tiền cảnh chỉ ép vào vùng diễn khi tăng `closing`.
+- Bản đổ nát thêm một lớp tường và chân cột ở trung cảnh để tách dốc đá gần khỏi núi xa. Máy trượt ngang, tiến vào hoặc nghiêng theo góc để các lớp trôi khác tốc độ.
+- `MazeDemo` có 12 đoạn. Trong mỗi trạng thái, góc xiên dọc hành lang, chính diện, thấp và cao lần lượt cho thấy cửa rẽ, trục đại sảnh, mặt dưới kiến trúc và đường lát. Ảnh kiểm 3840 × 2160 nằm ở `spike-remotion/out/maze-space/`. Đây là bối cảnh SVG 2.5D đi theo bốn bố cục máy đã chuẩn bị.
