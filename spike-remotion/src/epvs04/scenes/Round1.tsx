@@ -22,7 +22,7 @@ import {SpinRing, WeaponCloseup} from '../../lib/WeaponCloseup';
 import {DustBurst, HalfWall} from '../Breach';
 import {FLOOR, GOLD, MazeSet, Mino, MinoFront, Nguu, NguuFront, RED, Round, Shout, Tag, VS04_SIDES} from '../kit';
 
-const DRAMA_M = ['#2c0618', '#b01f2c'] as const, DRAMA_N = ['#2f0d4c', '#c98a1c'] as const;
+const DRAMA_M = ['#2c0618', '#b01f2c'] as const;
 const Eyes: React.FC<{x: number; y: number; s: number; k: number}> = ({x, y, s, k}) => k <= 0 ? null : <g transform={`translate(${x} ${y}) scale(${s} ${s * k})`}>
   {[-1, 1].map(d => <g key={d} transform={`scale(${d} 1)`}><path d="M14-4L92-34 76 16 30 22Z" fill={INK} stroke={RED} strokeWidth="6" /><path d="M32 4L78-18 66 10Z" fill="#ffd27a" /></g>)}
 </g>;
@@ -64,7 +64,7 @@ const Shot10: React.FC<SceneProps> = ({f, subs, dur}) => {
   const cam = vcam(t, [[0, 960, 860, 260, 0, -6, 0], [lerp(0, b1, .6), 960, 800, 300, 0, -7, 2], [b1 + .5, 960, 330, 260, 0, -6, -2], [b2 + .4, 960, 480, 0, 0, -3, 0], [D, 960, 500, 60, 0, -2, 0]], land.map((a): [number, number] => [a, 16]));
   return <VShot cam={cam} bg="#060c13" over={<><Round n={1} /></>}>
     <MazeSet gate="g" state="intact" layout="narrow" view="front" round={1} f={f} cam={cam}>
-      <NguuFront x={960 + 14 * Math.sin(t * 3.1)} y={FLOOR + 10 - 14 * step} s={s} kind={t > b2 ? 'stand' : 'guard'} f={f} aura={.35 * seg(t, b1, b1 + .5)} />
+      <NguuFront x={960 + 14 * Math.sin(t * 3.1)} y={FLOOR + 10 - 14 * step} s={s} kind={t > b2 ? 'stand' : 'guard'} f={f} />
       <WallCrack x={560} y={150} size={1.3} progress={seg(t, b1 - .2, b1 + .8)} /><WallCrack x={1360} y={120} size={1.2} progress={seg(t, b1 + .1, b1 + 1)} />
       <CeilingDust x={960} y={30} f={(t - b1) * 30} width={760} /><CeilingDust x={960} y={30} f={(t - land[2]) * 30} width={760} seed={44} />
     </MazeSet>
@@ -105,7 +105,7 @@ const Shot11: React.FC<SceneProps> = ({f}) => {
 const Shot12: React.FC<SceneProps> = ({f, subs, dur}) => {
   const t = f / 30, D = dur / 30, b1 = beat(subs, 1), b2 = beat(subs, 2), hush = seg(t, b2 - .1, b2 + .6);
   const cam = vcam(t, [[0, 960, 520, 120, 0, -2, 2], [b1, 960, 500, 240, 0, -3, -2], [b2, 960, 420, 330, 0, -2, 0], [D, 960, 330, 470, 0, 0, 0]], [[.5, 14], [b1 + .4, 14]]);
-  return <VShot cam={cam} bg="#060c13" vig={.7 + .25 * hush} over={<><Round n={1} /><Shout t={t} at={.5} text="SAI LẦM!" y={210} size={130} until={b1} /><Tag t={t} at={b1 + .6} text="SÂN NHÀ: MINOTAUR" color={RED} />
+  return <VShot cam={cam} bg="#060c13" vig={.7 + .25 * hush} over={<><Round n={1} /><Tag t={t} at={b1 + .6} text="SÂN NHÀ: MINOTAUR" color={RED} />
     <rect width={1920} height={1080} fill="#03060b" opacity={.5 * hush} /></>}>
     <MazeSet gate="s" state="intact" layout="narrow" view="front" round={1} f={f} cam={cam}>
       <Eyes x={760} y={300} s={.75} k={seg(t, b2 + .9, b2 + 1.05)} />
@@ -146,10 +146,9 @@ const Shot14: React.FC<SceneProps> = ({f, subs, dur}) => {
       : vcam(u, [[0, 960, 880, 420, 0, -6, 3], [1, 960, 600, 300, 0, -6, 0], [D - rise, 960, 520, 360, 0, -5, -1]]);
   const contact = 1290 - nguuRigGeom(nguuSweep(0, 0)).staffTip[0] * .74;
   const free = seg(t, b1 * .6, b1 * .66);
-  return <VShot cam={cam} bg="#140d06" fx={part === 'tear' ? <ScreenRefract x={960} y={560} seed={77} k={.5 * free} /> : part === 'up' ? <AirWarp x={960} y={480} rx={760} ry={600} f={f} k={seg(u, .5, 1.1)} /> : null} over={<><Round n={1} />{part === 'sweep' && <ImpactFx t={t} hits={H} />}{part === 'up' && <MenaceLetters x={1430} y={720} f={f} color={RED} word="GỪ" k={seg(u, .4, .8)} />}
-    {part === 'tear' && <ScreenCrack x={960} y={560} seed={77} k={.5 * free} color="#fff3b4" />}</>}>
+  return <VShot cam={cam} bg="#140d06" over={<><Round n={1} />{part === 'sweep' && <ImpactFx t={t} hits={H} />}</>}>
     {part === 'tear' ? <Plane>
-      <g><DramaBackdrop cx={960} cy={540} f={f} colors={DRAMA_N} /></g>
+      <rect x={-200} y={-200} width={2320} height={1480} fill="#1a1109" />
       <WeaponCloseup weapon="staff" f={f} color={GOLD} lit="#fff3b4" charge={free} transform={`translate(${900 + 160 * free + (1 - free) * 14 * Math.sin(u * 44)} ${600 - 60 * free}) rotate(${lerp(-4, -22, free)}) scale(${1 + .22 * free})`} />
       {free < 1 && <path d="M1660-100L1640 420 1580 520 1640 640 1620 1200H2300V-100Z" fill="#8d7560" stroke={INK} strokeWidth="11" />}
       {free > 0 && Array.from({length: 30}, (_, i) => { const a = t - b1 * .6; return <path key={i} d="M-28-12L-4-30 30-16 26 18-6 28Z" fill={i % 3 ? '#8d7560' : '#c9ab85'} stroke={INK} strokeWidth="5" transform={`translate(${1640 - a * 900 * rnd(i)} ${520 + (rnd(i + 5) - .5) * 900 * a * 2 + 600 * a * a}) rotate(${a * 400 * (rnd(i) - .5)}) scale(${.6 + 1.6 * rnd(i + 2)})`} />; })}
@@ -157,7 +156,7 @@ const Shot14: React.FC<SceneProps> = ({f, subs, dur}) => {
       {part === 'sweep' ? <>
         <HalfWall x={330} near={false} f={Math.max(-1, Math.min(4, (t - at - .5) * 30))} seed={63} />
         <Mino x={lerp(contact - 150, 480, fly)} y={FLOOR - 90 * Math.sin(fly * 3.14)} s={.72} rot={-17 * Math.sin(fly * 3.14)} pose={minoHitFront(v, f)} f={f} />
-        <Nguu x={1290} s={.74} flip pose={nguuSweep(v, f)} f={f} aura={.6 * seg(pt, at - .5, at) * (1 - seg(v, .4, .9))} />
+        <Nguu x={1290} s={.74} flip pose={nguuSweep(v, f)} f={f} />
         <DustBurst x={420} y={560} f={(t - at - .5) * 30} seed={15} spread={250} />
       </> : <>
         <WallCrack x={960} y={200} size={2.4} />
@@ -176,8 +175,7 @@ const Shot15: React.FC<SceneProps> = ({f, subs, dur}) => {
     : part === 'charge' ? vcam(u, [[0, 1060, 900, 500, -4, -7, 5], [2, 960, 880, 420, 2, -6, -3]], [[.35, 14], [.95, 18], [1.5, 22]])
       : part === 'title' ? vcam(u, [[0, 900, 520, 80, -3, 0, 3], [2, 960, 520, 180, 2, 0, -2]]) : vcam(u, [[0, 960, 540, 60, 0, 0, 0], [1, 960, 540, 180, 0, 0, 4]], [[0, part === 'burst' ? 34 : 12]]);
   const burn = seg(t, .6, b1);
-  return <VShot cam={cam} bg="#130403" fx={part === 'lens' ? <ScreenRefract x={960} y={520} seed={9} k={seg(u, .1, hit - st)} /> : part === 'bow' || part === 'title' ? <AirWarp x={part === 'bow' ? 960 : 900} y={520} rx={800} ry={620} f={f} k={burn} /> : null} flash={part === 'burst' && u < .05 ? 1 : 0} flashColor="#fffdf0" over={<><Round n={1} />
-    <MenaceLetters x={420} y={760} f={f} color={RED} word="GỪ" k={part === 'bow' ? seg(u, .4, .8) : 0} dir={-1} size={120} />
+  return <VShot cam={cam} bg="#130403" fx={part === 'lens' ? <ScreenRefract x={960} y={520} seed={9} k={seg(u, .1, hit - st)} /> : part === 'bow' || part === 'title' ? <AirWarp x={960} y={520} rx={800} ry={620} f={f} k={part === 'bow' ? burn : 0} /> : null} flash={part === 'burst' && u < .05 ? 1 : 0} flashColor="#fffdf0" over={<><Round n={1} />
     {part === 'lens' && <ScreenCrack x={960} y={520} seed={9} k={seg(u, .1, hit - st)} color="#ffd27a" />}
     {part === 'burst' && <ScreenShatter x={960} y={520} seed={9} age={u} colors={DRAMA_M} lit="#ffd27a" life={.7} />}
     <MoveTitle t={t} at={title - .45} name="SỪNG ĐỊNH MỆNH" motif="maze" color={RED} y={660} /></>}>
@@ -212,7 +210,7 @@ const Shot16: React.FC<SceneProps> = ({f, subs, dur}) => {
     </>} fx={<ArenaSeal t={t} at={score + .5} x={1640} y={300} size={230} />}>
     <MazeSet gate="end" state="intact" view="low" round={1} f={f} cam={cam} front={false}>
       <g style={{filter: 'brightness(.45)'}}><NguuFront x={1380} s={.5} kind="stagger" f={f * .6} /></g>
-      <MinoFront x={700} y={FLOOR + 30} s={.66} kind={t > b1 ? 'stand' : 'roar'} f={f} pf={t > b1 ? f : Math.min(34, 6 + t * 20)} aura={.8 * (1 - seg(t, b1, b1 + .8))} />
+      <MinoFront x={700} y={FLOOR + 30} s={.66} kind={t > b1 ? 'stand' : 'roar'} f={f} pf={t > b1 ? f : Math.min(34, 6 + t * 20)} />
     </MazeSet>
   </VShot>;
 };

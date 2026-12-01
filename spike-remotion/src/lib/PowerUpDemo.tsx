@@ -13,7 +13,7 @@ import {POWER_UP_DURATION, PowerUp, TRANSFORM_DURATION, Transform} from './Power
 import {lerp, rnd, seg} from './common';
 import {SpeedLines} from './CamFx';
 import {ScreenShatter} from './ScreenBreak';
-import {AirWarp, BattleAura, DramaBackdrop} from './BattleAura';
+import {BattleAura, DramaBackdrop} from './BattleAura';
 import {Stage} from './Stage';
 import {MazeBack} from '../env/Maze';
 
@@ -127,7 +127,6 @@ export const PowerUpDemo: React.FC = () => {
       </Scene>
       <BeamClash t={t - .4} at={0} left={{origin: [tideX + tideSize * 4 / 3 * hx, 844 + tideSize * 4 / 3 * hy], color: FORMS.tide.color, kind: 'tide'}}
         right={{origin: [fireX - bullSize * bullMuzzleX, 844 + bullSize * bullMuzzleY], color: FORMS.fire.color, kind: 'fire'}} ground={844} />
-        <AirWarp x={tideX} y={600} rx={460} ry={480} f={f} k={guard} /><AirWarp x={fireX} y={580} rx={520} ry={460} f={f} k={guard} />
       </div>
       {t < FACE && <Scene>
         <defs><clipPath id="faceL"><path d="M-20-20H1180L760 1100H-20Z" /></clipPath><clipPath id="faceR"><path d="M1200-20H1940V1100H780Z" /></clipPath></defs>

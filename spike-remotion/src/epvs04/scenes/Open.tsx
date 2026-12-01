@@ -5,7 +5,7 @@ import type {SceneProps} from '../../scenes/types';
 import {minoHornTip, minoPose} from '../../chars/MinotaurRig';
 import {NguuHeadMark} from './marks';
 import {beat, INK, lerp, rnd, seg} from '../../lib/common';
-import {AirWarp, DramaBackdrop, MenaceLetters} from '../../lib/BattleAura';
+import {DramaBackdrop} from '../../lib/BattleAura';
 import {ScreenCrack, ScreenRefract, ScreenShatter} from '../../lib/ScreenBreak';
 import {OrnateFrame} from '../../lib/Ornament';
 import {Plane} from '../../lib/Stage';
@@ -32,7 +32,7 @@ const Shot1: React.FC<SceneProps> = ({f, dur}) => {
   const edge = (side: number) => Array.from({length: 15}, (_, i) => { const u = i / 14; return [280 + u * 1360, 700 - u * 520 + side * open * (20 + 190 * Math.sin(u * 3.14)) * (.7 + .6 * rnd(i + side * 9))]; });
   const hole = [...edge(-1), ...edge(1).reverse()].map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join('') + 'Z';
   const spike = 1 - seg(t, WIDE + .1, WIDE + .35), gaze = 8 + 12 * Math.sin(t * 9);
-  return <VShot cam={cam} bg="#060c13" vig={.85} fx={part === 'rush' ? <><AirWarp x={960} y={460} rx={980} ry={620} f={f} /><ScreenRefract x={960} y={560} seed={17} k={seg(t, .42, BREAK)} /></> : null} flash={t > WIDE && t < WIDE + .08 ? .9 : t > RIP && t < RIP + .05 ? .5 : 0} over={<>
+  return <VShot cam={cam} bg="#060c13" vig={.85} fx={part === 'rush' ? <><ScreenRefract x={960} y={560} seed={17} k={seg(t, .42, BREAK)} /></> : null} flash={t > WIDE && t < WIDE + .08 ? .9 : t > RIP && t < RIP + .05 ? .5 : 0} over={<>
     {part === 'rush' && <ScreenCrack x={960} y={560} seed={17} k={seg(t, .42, BREAK)} />}
     {part === 'face' && <ScreenShatter x={960} y={560} seed={17} age={t - BREAK} colors={['#2c0618', '#b01f2c']} life={.6} />}
     {open > 0 && <g>
@@ -61,7 +61,6 @@ const Shot2: React.FC<SceneProps> = ({f, subs, dur}) => {
   const cam = vcam(t, [[0, 960, 500, 300, 0, -3, -2], [b1, 960, 560, 60, 0, -2, 0], [D, 960, 560, 20, 0, 0, 0]]);
   return <VShot cam={cam} bg="#060c13" post={{gray: .55}} over={<>
     <Shout t={t} at={.5} text="NHÌN KỸ" y={220} size={130} until={b1 - .2} />
-    <Shout t={t} at={b1} text="CON NÀO THẬT?" y={220} size={120} until={b2 - .1} />
     <Shout t={t} at={b2} text="ĐÁP ÁN: HIỆP 3" y={220} size={120} color={GOLD} />
     {[610, 1310].map((x, i) => <g key={x} opacity={.45 + .55 * Math.max(0, Math.sin(t * 5 + i * 3.14))}>
       <circle cx={x} cy={560} r={300} fill="none" stroke={INK} strokeWidth="24" /><circle cx={x} cy={560} r={300} fill="none" stroke={RED} strokeWidth="13" strokeDasharray="130 22" transform={`rotate(${t * 22 * (i ? -1 : 1)} ${x} 560)`} />
@@ -113,16 +112,14 @@ const Shot4: React.FC<SceneProps> = ({f, subs}) => {
     : vcam(u, [[0, 960, 900, 420, who === 'mino' ? -4 : 4, -6, who === 'mino' ? 4 : -4], [1.5, 960, 520, -10, 0, -4, 0], [8, 960, 500, 70, 0, -3, 0]], [[(who === 'mino' ? name1 : name2) - start, 16]]);
   const named = who === 'mino' ? seg(t, name1, name1 + .15) : seg(t, name2, name2 + .15);
   const roar = (a: number) => t > a && t < a + 1.5 ? 10 + (t - a) * 22 : 4;
-  return <VShot cam={cam} bg="#060c13" fx={who !== 'both' && <AirWarp x={960} y={470} rx={720} ry={560} f={f} k={named} />} over={<>
+  return <VShot cam={cam} bg="#060c13" over={<>
     {who !== 'both' && <Shout t={t} at={who === 'mino' ? name1 : name2} text={who === 'mino' ? 'MINOTAUR' : 'NGƯU MA VƯƠNG'} y={830} size={150} color={who === 'mino' ? '#ffb59a' : '#ffe0a0'} />}
     {who === 'mino' && <text x={960} y={160} textAnchor="middle" fontFamily="Arial" fontWeight={800} fontSize={44} letterSpacing={8} fill="#ffb59a" stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={seg(t, b1, b1 + .3)}>ĐẢO CRETE · CHÚA TỂ MÊ CUNG</text>}
     {who === 'nguu' && <text x={960} y={160} textAnchor="middle" fontFamily="Arial" fontWeight={800} fontSize={44} letterSpacing={8} fill="#ffe0a0" stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={seg(t, b2, b2 + .3)}>TÂY DU KÝ · 72 PHÉP BIẾN HOÁ</text>}
     {t >= pick && <><Shout t={t} at={pick} text="BẠN THEO PHE NÀO?" y={230} size={110} color={GOLD} /><HudDefs />{VS04_SIDES.map(({emblem: E, label}, i) => <g key={label} transform={`translate(${i ? 1620 : 300} 480) scale(${seg(t, pick + .2 + i * .2, pick + .5 + i * .2) * (1 + .05 * Math.sin(t * 5 + i * 3))})`}><E x={0} y={0} r={92} /></g>)}</>}
-    {who === 'mino' && <MenaceLetters x={430} y={740} f={f} color={RED} word="GỪ" k={named} dir={-1} />}
-    {who === 'nguu' && <MenaceLetters x={1490} y={740} f={f} color={GOLD} word="HỪ" k={named} />}
   </>}>
     <MazeSet gate={who} state="intact" view={who === 'both' ? 'front' : 'low'} round={who === 'nguu' ? 2 : 1} f={f} cam={cam} front={who === 'both'}>
-      {who === 'both' ? <><MinoFront x={600} s={.6} kind="guard" f={f} aura={.4} /><NguuFront x={1320} s={.62} kind="guard" f={f} aura={.4} /></>
+      {who === 'both' ? <><MinoFront x={600} s={.6} kind="guard" f={f} /><NguuFront x={1320} s={.62} kind="guard" f={f} /></>
         : who === 'mino' ? <MinoFront x={960} y={FLOOR + 30} s={.86} kind={named ? 'roar' : 'stand'} f={f} pf={named ? roar(name1) : f} aura={named} />
           : <NguuFront x={960} y={FLOOR + 30} s={.86} kind={named ? 'roar' : 'stand'} f={f} pf={named ? roar(name2) : f} aura={named} />}
     </MazeSet>
