@@ -24,8 +24,10 @@ async function main() {
       export {minoFrontPose, mixMinoFront} from './src/chars/minotaur-views/MinotaurFrontRig';
       export {minoBackPose} from './src/chars/minotaur-views/MinotaurBackRig';
       export {minoViewGripGeom} from './src/chars/minotaur-views/MinotaurViewsCore';
-      export const svg = ({view, ...props}) => renderToStaticMarkup(React.createElement(
-        view === 'front' ? MinotaurFrontRig : view === 'back' ? MinotaurBackRig : MinotaurRig, props));
+      export const svg = ({view, ...props}, identifierPrefix) => renderToStaticMarkup(React.createElement(
+        'svg', null, React.createElement(
+          view === 'front' ? MinotaurFrontRig : view === 'back' ? MinotaurBackRig : MinotaurRig, props)),
+        {identifierPrefix}).slice(5, -6);
     `, resolveDir: root},
     bundle: true,
     platform: 'node',
@@ -41,7 +43,8 @@ async function main() {
     }],
   });
   const {svg, MINO_KINDS, MINO_LIMITS, minoPose, minoSmashPose, minoRigAngles, minoFootGeom, minoAxeClearance,
-    minoFrontPose, mixMinoFront, minoBackPose, minoViewGripGeom, minoOffGripError} = require(bundle);
+    minoFrontPose, mixMinoFront, minoBackPose, minoViewGripGeom, minoOffGripError,
+    minoHornChargePose, minoHornTip, MINO_HORN_CHARGE_DURATION, MINO_HORN_CHARGE_RELEASE, MINO_HORN_CHARGE_IMPACT} = require(bundle);
   const tolerance = .001;
   const attack = Array.from({length: 12}, (_, f) => minoSmashPose(f));
   for (let f = 0; f <= 11; f += .125) {
@@ -85,6 +88,31 @@ async function main() {
     const error = minoOffGripError(minoPose(kind, 7));
     assert.ok(error < tolerance, JSON.stringify({kind, error}));
   }
+  const planted = {};
+  const hit = minoHornChargePose(MINO_HORN_CHARGE_IMPACT);
+  const impactSvg = svg({pose:hit}, 'hit');
+  const depthLayers = ['far-arm', 'torso', 'near-arm'].map(layer => impactSvg.indexOf(`data-rig-layer="${layer}"`));
+  assert.ok(depthLayers[0] >= 0 && depthLayers[0] < depthLayers[1] && depthLayers[1] < depthLayers[2]);
+  assert.deepEqual(minoHornTip(hit), minoHornTip(minoHornChargePose(MINO_HORN_CHARGE_IMPACT + 1)));
+  for (let f = 0; f <= MINO_HORN_CHARGE_DURATION - 1; f += .125) {
+    const p = minoHornChargePose(f);
+    assert.ok(minoAxeClearance(p) >= 2, JSON.stringify({f, axe:minoAxeClearance(p)}));
+    for (const [joint, angle] of Object.entries(minoRigAngles(p))) {
+      const [min,max] = MINO_LIMITS[joint];
+      assert.ok(Number.isFinite(angle) && angle >= min && angle <= max, JSON.stringify({f, joint, angle}));
+    }
+    for (const side of ['N','F']) {
+      const foot = minoFootGeom(p, side);
+      if (p[`foot${side}Y`] > tolerance) {
+        delete planted[side];
+        assert.ok(foot.y < foot.floorY + tolerance, JSON.stringify({f, side, foot}));
+      } else {
+        assert.ok(Math.abs(foot.y - foot.floorY) < tolerance && Math.abs(foot.tilt) < tolerance, JSON.stringify({f, side, foot}));
+        if (planted[side]) assert.ok(Math.abs(foot.x - planted[side].x) < tolerance, JSON.stringify({f, side,foot,old:planted[side]}));
+        planted[side] = foot;
+      }
+    }
+  }
 
   const browser = process.env.RIG_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
   const profile = path.join(out, 'edge');
@@ -101,6 +129,13 @@ async function main() {
     ['minotaur-gam-sau-lung', 1, 1200, 1200, [['Gầm · sau lưng', {view:'back', pose:minoBackPose('roar', 7)}]]],
     ['minotaur-tham-do', 1, 1200, 1200, [['Thăm dò · ngang', {pose:minoPose('mazeListen', 7)}]]],
     ['minotaur-bo-riu', 1, 1200, 1200, [['Bổ rìu · ngang', {pose:minoSmashPose(8)}]]],
+    ['minotaur-sung-chuan-bi', 1, 1200, 1200, [['Dồn lực · Sừng Định Mệnh', {pose:minoHornChargePose(12)}]]],
+    ['minotaur-sung-lao', 1, 1200, 1200, [['Lao tới · Sừng Định Mệnh', {pose:minoHornChargePose(23)}]]],
+    ['minotaur-sung-cham', 1, 1200, 1200, [['Chạm · Sừng Định Mệnh', {pose:minoHornChargePose(MINO_HORN_CHARGE_IMPACT)}]]],
+    ['mino-sung-12', 4, 390, 320, [0,6,12,14,16,18,20,23,26,29,34,41].map(f => [
+      `${f} · ${f < MINO_HORN_CHARGE_RELEASE ? 'Dồn lực' : f < MINO_HORN_CHARGE_IMPACT ? 'Lao' : 'Chạm và hãm'}`,
+      {pose:minoHornChargePose(f)},
+    ])],
     ['10-dang', 5, 376, 345, MINO_KINDS.slice(0, 10).map(kind => [kind, {pose: minoPose(kind, kind === 'walk' ? 10 : 7)}])],
     ['dang-dac-trung', 2, 590, 410, [
       ['Nghe động trong mê cung', {pose: minoPose('mazeListen', 7)}],
@@ -142,14 +177,15 @@ async function main() {
     const html = path.join(out, name + '.html');
     const [width, height] = [cols * w, Math.ceil(panels.length / cols) * h];
     const portrait = name.startsWith('minotaur-');
-    const cells = panels.map(([label, props]) => {
-      const viewBox = name === 'minotaur-bo-riu' ? '-620 -1100 1620 1180'
+    const cells = panels.map(([label, props], index) => {
+      const viewBox = name.startsWith('minotaur-sung-') || name === 'mino-sung-12' ? '-620 -1050 1750 1130'
+        : name === 'minotaur-bo-riu' ? '-620 -1100 1620 1180'
         : portrait ? (props.view ? '-640 -985 1280 1045' : '-580 -985 1280 1045')
         : name === 'khop-va-chieu-sau' ? '-875 -1480 1750 1600' : '-760 -1350 1850 1510';
       return `<div><header>${label}</header>
       <svg viewBox="${viewBox}" width="${w}" height="${h - 35}" preserveAspectRatio="xMidYMid meet">
         <line x1="-910" y1="0" x2="1190" y2="0" stroke="#ae5250" stroke-width="3"/>
-        <g${name === 'silhouette' ? ' filter="url(#black)"' : ''}>${svg(props)}</g>
+        <g${name === 'silhouette' ? ' filter="url(#black)"' : ''}>${svg(props, 'p' + index)}</g>
       </svg></div>`;
     }).join('');
     fs.writeFileSync(html, `<!DOCTYPE html><meta charset="utf-8">
