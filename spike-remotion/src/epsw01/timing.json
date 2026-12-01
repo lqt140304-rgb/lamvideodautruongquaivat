@@ -1,0 +1,222 @@
+[
+ {
+  "id": 1,
+  "audio": "vo/01.mp3",
+  "voice": 7.68,
+  "dur": 8.18,
+  "design": 9.259,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.353,
+    "text": "Nếu phải lái xe đêm qua vùng sa mạc này,"
+   },
+   {
+    "t0": 2.353,
+    "t1": 4.25,
+    "text": "thì nhớ kỹ mấy luật sau."
+   },
+   {
+    "t0": 4.25,
+    "t1": 6.0,
+    "text": "Chỉ cần quên một điều thôi… là"
+   },
+   {
+    "t0": 6.0,
+    "t1": 7.68,
+    "text": "coi như không về nhà được nữa."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "audio": "vo/02.mp3",
+  "voice": 7.28,
+  "dur": 7.78,
+  "design": 6.983,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.805,
+    "text": "Tại sao á? Vì dân ở đây đồn rằng ngoài"
+   },
+   {
+    "t0": 2.805,
+    "t1": 5.937,
+    "text": "kia có một thứ tên là Skinwalker,"
+   },
+   {
+    "t0": 5.937,
+    "t1": 7.28,
+    "text": "tức là kẻ đội lốt da."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "audio": "vo/03.mp3",
+  "voice": 8.48,
+  "dur": 8.98,
+  "design": 11.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.081,
+    "text": "Luật đầu tiên: nếu nghe ai gọi tên mình ngoài đường,"
+   },
+   {
+    "t0": 3.081,
+    "t1": 6.439,
+    "text": "kể cả giọng đó giống hệt mẹ bạn, thì cũng đừng trả lời."
+   },
+   {
+    "t0": 6.439,
+    "t1": 8.48,
+    "text": "Bởi vì nó bắt chước được giọng của bất kỳ ai."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "audio": "vo/04.mp3",
+  "voice": 11.6,
+  "dur": 12.1,
+  "design": 12.638,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.824,
+    "text": "Thứ hai,"
+   },
+   {
+    "t0": 0.824,
+    "t1": 3.878,
+    "text": "lỡ thấy con sói nào đứng thẳng bằng hai chân bên đường,"
+   },
+   {
+    "t0": 3.878,
+    "t1": 6.083,
+    "text": "thì cứ chạy tiếp, đừng giảm tốc."
+   },
+   {
+    "t0": 6.083,
+    "t1": 9.99,
+    "text": "Nó khoác da con gì thì biến thành con đó, có khi là sói,"
+   },
+   {
+    "t0": 9.99,
+    "t1": 11.6,
+    "text": "có khi là cú, là quạ."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "audio": "vo/05.mp3",
+  "voice": 7.6,
+  "dur": 8.1,
+  "design": 8.983,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.957,
+    "text": "Còn nếu nó đã bám theo xe rồi,"
+   },
+   {
+    "t0": 1.957,
+    "t1": 4.293,
+    "text": "thì dù thế nào cũng đừng dừng lại."
+   },
+   {
+    "t0": 4.293,
+    "t1": 7.6,
+    "text": "Người ta kể nó chạy bằng bốn chân mà vẫn đuổi kịp xe hơi."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "audio": "vo/06.mp3",
+  "voice": 8.8,
+  "dur": 9.3,
+  "design": 10.776,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.872,
+    "text": "Trường hợp bị dồn tới đường cùng,"
+   },
+   {
+    "t0": 1.872,
+    "t1": 4.768,
+    "text": "thì vẫn còn một cách: gọi đúng tên thật của nó,"
+   },
+   {
+    "t0": 4.768,
+    "t1": 6.469,
+    "text": "hoặc rắc tro trắng ra."
+   },
+   {
+    "t0": 6.469,
+    "t1": 8.8,
+    "text": "Nghe nói chỉ mấy thứ đó mới làm nó chùn lại."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "audio": null,
+  "voice": 0,
+  "dur": 1.5,
+  "design": 1.5,
+  "subs": []
+ },
+ {
+  "id": 8,
+  "audio": "vo/08.mp3",
+  "voice": 6.88,
+  "dur": 7.38,
+  "design": 8.431,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.865,
+    "text": "Và đây là luật quan trọng nhất."
+   },
+   {
+    "t0": 1.865,
+    "t1": 4.069,
+    "text": "Nếu nghe có ai gõ lên cửa kính,"
+   },
+   {
+    "t0": 4.069,
+    "t1": 6.88,
+    "text": "thì đừng quay sang… Tuyệt đối đừng nhìn vào mắt nó."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "audio": "vo/09.mp3",
+  "voice": 6.88,
+  "dur": 7.38,
+  "design": 8.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.697,
+    "text": "Theo bạn,"
+   },
+   {
+    "t0": 0.697,
+    "t1": 4.346,
+    "text": "con quái vật nào mới trị được nó? Comment tên ở dưới nhé."
+   },
+   {
+    "t0": 4.346,
+    "t1": 6.88,
+    "text": "Con nào nhiều phiếu nhất, mình sẽ cho lên đấu trường."
+   }
+  ]
+ }
+]

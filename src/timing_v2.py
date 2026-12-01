@@ -11,7 +11,8 @@ from scenes_data import split_subs
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = {"001": "KICH-BAN-001-v2-ke-chuyen.md", "002": "KICH-BAN-002-rong-phuong-dong.md",
            "vs01": "KICH-BAN-VS01-rong-chau-au-vs-rong-phuong-dong.md",
-           "vs02": "KICH-BAN-VS02-hydra-vs-phuong-hoang.md"}
+           "vs02": "KICH-BAN-VS02-hydra-vs-phuong-hoang.md",
+           "sw01": "docs/de-xuat-skinwalker/KICH-BAN-DE-XUAT-skinwalker.md"}
 EP = sys.argv[sys.argv.index("--ep") + 1] if "--ep" in sys.argv else "001"
 SCRIPT = ROOT / SCRIPTS[EP]
 VO = ROOT / "spike-remotion" / "public" / f"ep{EP}" / "vo"
