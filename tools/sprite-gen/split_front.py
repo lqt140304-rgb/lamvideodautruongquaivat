@@ -3,7 +3,7 @@
 # Mat cat khop: manh tren cat phang tai tam khop + DIA TRON (ban kinh = nua be rong chi); manh duoi = phan duoi + dia tron o khop. Khong ve bong do tung chi.
 # Chay: python3 split_front.py   (can playwright qua node; render_parts.js)
 import sys, os, json, subprocess, random, math
-sys.path.insert(0,'/home/user/kich-ban/svg-nguu/src')
+sys.path.insert(0,'PATH_TO_SET')
 import bk
 from bk import *
 K=3.4; X0=340
@@ -166,8 +166,8 @@ for sd in 'LR':
     P['paul'+sd]=[(f'paul{sd}',None)]
 for k in ('capeL','capeR','capePanel','pelvis','skirt','chest','head'): P[k]=[(k,None)]
 P['torso']=[('torso_fur',None)]
-OUT='/home/user/kich-ban/sprites-nguu-views/public-chars-nguu-views'
-TMP='/tmp/claude-0/-home-user/9835cd76-712b-5f57-aa40-697277b08e67/scratchpad/ng_split'
+OUT='PATH_TO_SET'
+TMP='/tmp/split_work'
 os.makedirs(TMP,exist_ok=True)
 jobs=[]
 for n,secs in P.items():
