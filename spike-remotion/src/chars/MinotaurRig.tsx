@@ -1,76 +1,306 @@
-// Minotaur sprite rig v2: arms and legs are split at elbow/knee, so the figure can take many DIFFERENT poses (walk, crouch, overhead swing, guard, roar, kneel, stagger),
-// not just one hunched pose wobbling. Same art as MinotaurSprite.tsx (parts exported from the approved painting).
-// Local coords at scale 1: origin = ground between the feet, faces +x. Angles in degrees; + = swing FORWARD/UP (counter-clockwise on screen).
 import React from 'react';
 import {staticFile} from 'remotion';
 
+// Biên độ (độ). Gối tính từ chân duỗi, chiều gập phụ thuộc chân.
+export const MINO_LIMITS = {
+  pelvis: [-10, 10], chest: [-20, 20], neck: [-20, 24], head: [-22, 22], jaw: [0, 34],
+  shoulderN: [-70, 145], shoulderB: [-85, 135], elbowN: [0, 140], elbowB: [0, 140],
+  wristN: [-45, 55], wristB: [-45, 55], hipN: [-98, 85], hipF: [-82, 92],
+  kneeN: [0, 120], kneeF: [0, 120], ankleN: [-30, 40], ankleF: [-30, 40],
+  tailBase: [-48, 46], tailMid: [-36, 38], tailTip: [-38, 39], mane: [-15, 15],
+} as const;
+type Joint = keyof typeof MINO_LIMITS;
+type Point = readonly [number, number];
+
 const X0 = 480, Y0 = 880;
 const B: Record<string, [number, number, number, number]> = {
-  tail: [0, 484, 217, 386], pelvis: [148, 506, 587, 247], torso: [150, 0, 505, 627], kilt: [272, 406, 434, 386], belt: [322, 356, 273, 133], strap: [445, 11, 212, 411],
-  head: [555, 0, 303, 325], axe: [682, 296, 348, 584], fist_near: [768, 342, 144, 156],
-  arm_near_up: [474, 226, 304, 196], arm_near_lo: [640, 284, 226, 182], arm_back_up: [140, 180, 171, 324], arm_back_lo: [165, 358, 134, 260],
-  leg_near_up: [96, 475, 264, 312], leg_near_lo: [52, 646, 192, 269], leg_far_up: [517, 504, 209, 296], leg_far_lo: [527, 664, 193, 240],
+  pelvis: [148, 506, 587, 247], chest: [150, 0, 505, 695], kilt: [272, 406, 434, 386],
+  belt: [322, 356, 273, 133], strap: [445, 11, 212, 411], mane: [381, 0, 246, 200],
+  neck: [503, 150, 244, 231], headUpper: [555, 0, 303, 325], jaw: [657, 211, 159, 116],
+  axe: [682, 296, 348, 584], fist_near: [768, 342, 144, 156], wristN: [750, 355, 125, 113],
+  wristB: [181, 501, 125, 137], fist_back: [181, 501, 125, 137],
+  arm_near_up: [474, 226, 304, 196], arm_near_lo: [640, 284, 226, 182],
+  arm_back_up: [140, 180, 171, 324], arm_back_lo: [165, 358, 134, 260],
+  leg_near_up: [96, 475, 264, 312], shinN: [54, 646, 194, 251], ankleN: [44, 793, 226, 90],
+  leg_far_up: [517, 504, 209, 296], shinF: [527, 664, 193, 233], ankleF: [508, 790, 216, 93],
+  tailBase: [61, 474, 160, 214], tailMid: [13, 587, 140, 211], tailTip: [0, 697, 106, 171],
 };
-const PV = {tail: [170, 520], hipF: [605, 590], hipN: [260, 575], kneeF: [658, 722], kneeN: [178, 705], torso: [400, 640], shN: [550, 300], elbowN: [700, 345],
-  shB: [228, 258], elbowB: [235, 420], neck: [630, 250], fist: [837, 420], kilt: [440, 440]} as const;
+const PV = {
+  hipF: [605, 590], hipN: [260, 575], kneeF: [658, 722], kneeN: [178, 705],
+  ankleN: [152, 850], ankleF: [605, 845], pelvis: [400, 585], chest: [400, 591],
+  shN: [550, 300], elbowN: [700, 345], wristN: [800, 405], fist: [837, 420],
+  shB: [228, 258], elbowB: [235, 420], wristB: [225, 548], kilt: [440, 440],
+  neck: [580, 281], head: [655, 239], jaw: [685, 241], mane: [507, 110],
+  tailBase: [170, 520], tailMid: [104, 629], tailTip: [56, 746],
+} as const;
 
 export type MinoPose = {
-  lean: number; head: number; breath: number; tail: number; drop: number; // drop: whole body down (px), for crouch/kneel
+  lean: number; head: number; breath: number; tail: number; drop: number;
   armN: number; elbowN: number; axe: number; armB: number; elbowB: number;
+  // Legacy FK offsets are applied after IK; leave them at zero for exact foot lock.
   legN: number; kneeN: number; legF: number; kneeF: number;
+  shift?: number; pelvis?: number; neck?: number; jaw?: number; wristN?: number; wristB?: number;
+  tailMid?: number; tailTip?: number; mane?: number;
+  footNX?: number; footFX?: number; footNY?: number; footFY?: number;
+  footNTilt?: number; footFTilt?: number;
 };
 export type MinoKind = 'stand' | 'walk' | 'crouch' | 'overhead' | 'smash' | 'guard' | 'roar' | 'kneel' | 'stagger' | 'lunge';
-const BASE: MinoPose = {lean: 0, head: 0, breath: 1, tail: 0, drop: 0, armN: 0, elbowN: 0, axe: 0, armB: 0, elbowB: 0, legN: 0, kneeN: 0, legF: 0, kneeF: 0};
+export const MINO_KINDS: readonly MinoKind[] = ['stand', 'walk', 'crouch', 'overhead', 'smash', 'guard', 'roar', 'kneel', 'stagger', 'lunge'];
+const BASE = {
+  lean: 0, head: 0, breath: 1, tail: 0, drop: 9, armN: 0, elbowN: 0, axe: 0, armB: 0, elbowB: 0,
+  legN: 0, kneeN: 0, legF: 0, kneeF: 0, shift: 0, pelvis: 0, neck: 0, jaw: 0, wristN: 0, wristB: 0,
+  tailMid: 0, tailTip: 0, mane: 0, footNX: 152, footFX: 640, footNY: 0, footFY: 0, footNTilt: 0, footFTilt: 0,
+} satisfies Required<MinoPose>;
+
+const wave = (f: number) => Math.sin(f * 0.12);
+const ease = (x: number) => {
+  const t = Math.min(1, Math.max(0, x));
+  return t * t * (3 - 2 * t);
+};
+const WALK_STRIDE = 124;
+const walkFoot = (cycle: number) => {
+  const step = Math.floor(cycle), phase = cycle - step;
+  const swing = Math.max(0, 2 * phase - 1);
+  return {x: WALK_STRIDE * (step + ease(swing)), lift: 27 * Math.sin(Math.PI * swing)};
+};
+
 export const minoPose = (kind: MinoKind, f: number, extras: Partial<MinoPose> = {}): MinoPose => {
-  const s = Math.sin(f * 0.12), ph = f * 0.22, w = Math.sin(ph), w2 = Math.sin(ph + Math.PI);
+  const s = wave(f), phase = f / 38, w = Math.sin(2 * Math.PI * phase);
+  const nearWalk = walkFoot(phase), farWalk = walkFoot(phase + .5);
   const k: Record<MinoKind, Partial<MinoPose>> = {
-    stand: {lean: 0.5 * s, head: 2 * s, armN: 1.2 * s, armB: -2 * s, tail: 5 * s, legN: -s, legF: s},
-    // walk cycle: legs swing opposite, knees fold on the back-swing, arms counter-swing, body bobs
-    walk: {lean: 6, head: 3, legN: 26 * w, kneeN: -28 * Math.max(0, -Math.cos(ph)) , legF: 26 * w2, kneeF: -28 * Math.max(0, Math.cos(ph)), armN: -10 * w2, elbowN: 14, armB: 18 * w, elbowB: 18, tail: 8 * w, drop: -6 * Math.abs(Math.cos(ph)) + 4},
-    crouch: {lean: 26, head: -10, drop: 70, legN: 52, kneeN: -92, legF: 40, kneeF: -78, armN: -34, elbowN: 42, axe: -18, armB: -50, elbowB: 50, tail: 12},
-    overhead: {lean: -10, head: 14, armN: 150, elbowN: -20, axe: -34, armB: 96, elbowB: 18, legN: -16, kneeN: 6, legF: 18, kneeF: 0, tail: -8},
-    smash: {lean: 38, head: -14, armN: -8, elbowN: 8, axe: 62, armB: -26, elbowB: 12, legN: 30, kneeN: -34, legF: -18, kneeF: -10, drop: 26, tail: 16},
-    guard: {lean: 4, head: -4, armN: 14, elbowN: 56, axe: 20, armB: 52, elbowB: 80, legN: 8, kneeN: -24, legF: 24, kneeF: -24, drop: 18},
-    roar: {lean: -14, head: 26, breath: 2.2, armN: 44, elbowN: 8, axe: -52, armB: 78, elbowB: 22, legN: -6, kneeN: -6, legF: 14, kneeF: -6, tail: 12},
-    kneel: {lean: 24, head: -18, drop: 190, legN: 78, kneeN: -128, legF: 8, kneeF: -20, armN: -44, elbowN: 24, axe: -30, armB: -30, elbowB: 20, breath: 0.4},
-    stagger: {lean: -22, head: 20, armN: 60, elbowN: -20, axe: -20, armB: 40, elbowB: -16, legN: 24, kneeN: -6, legF: -16, kneeF: -22, tail: -14},
-    lunge: {lean: 34, head: -8, armN: 20, elbowN: 10, axe: 40, armB: -40, elbowB: 20, legN: 38, kneeN: -20, legF: -34, kneeF: -40, drop: 20, tail: 18},
+    stand: {lean: s, neck: 2 * s, armN: 1.2 * s, armB: -2 * s},
+    walk: {
+      lean: 6, head: 3, shift: phase * WALK_STRIDE, drop: 34,
+      footNX: 152 + nearWalk.x, footFX: 640 + farWalk.x - WALK_STRIDE / 2,
+      footNY: nearWalk.lift, footFY: farWalk.lift,
+      armN: 14 * w, elbowN: 14, armB: -20 * w, elbowB: 15, axe: -6,
+    },
+    crouch: {lean: 16, head: -9, drop: 72, shift: 13, armN: -33, elbowN: 31, axe: -31, armB: -29, elbowB: 32},
+    overhead: {lean: -16, head: 6, neck: -5, drop: 25, shift: -23, armN: 112, elbowN: 34, axe: 138, armB: -65, elbowB: 18, wristN: 10},
+    smash: {lean: 20, head: -9, neck: -5, drop: 48, shift: 52, armN: 4, elbowN: 2, axe: -61, armB: -50, elbowB: 6, wristN: 5},
+    guard: {lean: 5, head: -5, drop: 32, armN: 18, elbowN: 28, axe: -76, armB: 39, elbowB: 58, wristB: 13},
+    roar: {lean: -12, head: 11, neck: 11, jaw: 28 + 6 * s, armN: -14, elbowN: 4, axe: -43, armB: -48, elbowB: 18, wristB: -16},
+    kneel: {lean: 17, head: -18, neck: -7, drop: 111, footNX: 151, footFX: 420, footFTilt: -50,
+      armN: -30, elbowN: 13, axe: -117, armB: -16, elbowB: 15, wristN: -5},
+    stagger: {lean: -20, head: 16, neck: 4, jaw: 14, shift: -22, drop: 36, armN: -4, elbowN: 11, axe: -87, armB: -65, elbowB: 30, wristB: -17},
+    lunge: {lean: 20, head: -7, drop: 47, shift: 72, footNX: 147, footFX: 776, armN: 12, elbowN: 12, axe: -82, armB: -69, elbowB: 14},
   };
-  return {...BASE, ...k[kind], ...extras};
+  const lean = extras.lean ?? k[kind].lean ?? 0;
+  return {
+    ...BASE,
+    ...k[kind],
+    head: (k[kind].head ?? 0) + 2 * wave(f - 2),
+    breath: 1.5 + 0.5 * s,
+    tail: 7 * wave(f - 2) - 18 - 0.2 * (k[kind].drop ?? 0) - 0.25 * lean,
+    tailMid: 10 * wave(f - 3) - 6 - 0.15 * lean,
+    tailTip: 12 * wave(f - 4) - 4 - 0.2 * lean,
+    mane: 4 * wave(f - 3) - 0.23 * lean,
+    ...extras,
+  };
 };
-export const mixMino = (a: MinoPose, b: MinoPose, t: number): MinoPose =>
-  Object.fromEntries(Object.keys(a).map((key) => [key, a[key as keyof MinoPose] + (b[key as keyof MinoPose] - a[key as keyof MinoPose]) * t])) as MinoPose;
 
-const Part: React.FC<{id: string}> = ({id}) => {
+export const mixMino = (a: MinoPose, b: MinoPose, t: number): MinoPose => {
+  const from = {...BASE, ...a}, to = {...BASE, ...b};
+  return Object.fromEntries((Object.keys(BASE) as (keyof MinoPose)[]).map((key) =>
+    [key, from[key] + (to[key] - from[key]) * t])) as MinoPose;
+};
+
+// Continuous action sampled at frames 0..11 for the motion sheet.
+export const minoSmashPose = (f: number): MinoPose => {
+  const bodyAt = (frame: number) => {
+    const load = minoPose('overhead', frame, {shift: -34, drop: 29});
+    const impact = minoPose('smash', frame, {shift: 45, drop: 43, axe: 299});
+    if (frame < 5) return mixMino(minoPose('stand', frame), load, ease(frame / 5));
+    if (frame < 8) return mixMino(load, impact, ease((frame - 5) / 3));
+    return mixMino(impact, minoPose('smash', frame, {shift: 60, drop: 57, axe: 305, armN: -5, elbowN: 4}), ease((frame - 8) / 3));
+  };
+  const p = bodyAt(f), previousLean = (lag: number) => bodyAt(f - lag).lean;
+  return {
+    ...p,
+    head: bodyAt(f - 2).head,
+    mane: 4 * wave(f - 3) - 0.6 * (p.lean - previousLean(3)),
+    tail: 8 * wave(f - 2) - 22 - 0.55 * previousLean(2),
+    tailMid: 11 * wave(f - 3) - 6 - 0.48 * previousLean(3),
+    tailTip: 13 * wave(f - 4) - 4 - 0.4 * previousLean(4),
+  };
+};
+
+const R = Math.PI / 180;
+const bounds = (joint: Joint, value: number) => Math.max(MINO_LIMITS[joint][0], Math.min(MINO_LIMITS[joint][1], value));
+const axis = (a: Point, b: Point) => Math.atan2(b[0] - a[0], b[1] - a[1]);
+const distance = (a: Point, b: Point) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const spin = (point: Point, pivot: Point, angle: number): Point => {
+  const x = point[0] - pivot[0], y = point[1] - pivot[1];
+  const c = Math.cos(angle * R), s = Math.sin(angle * R);
+  return [pivot[0] + x * c + y * s, pivot[1] - x * s + y * c];
+};
+
+// Contour of the opaque axe blade and handle in sheet coordinates.
+const AXE_CONTOUR: readonly Point[] = [
+  [1019, 749], [1014, 801], [1001, 834], [980, 861], [972, 867], [816, 869],
+  [739, 867], [729, 858], [713, 838], [699, 804], [693, 755], [697, 712],
+  [811, 320], [813, 318], [828, 308], [832, 307], [842, 307], [844, 309],
+  [859, 319], [860, 319], [1015, 721],
+];
+const SOLE: Record<'N' | 'F', readonly Point[]> = {
+  N: [[70, 880], [239, 880]],
+  F: [[523, 880], [692, 880]],
+};
+const soleDepth = (side: 'N' | 'F', tilt: number) => {
+  const pivot = PV[`ankle${side}`];
+  return Math.max(...SOLE[side].map(point => spin(point, pivot, tilt)[1] - pivot[1]));
+};
+
+const axeTransform = (p: MinoPose, a: Record<Joint, number>) => {
+  const hand = spin(spin(spin(spin(spin(PV.fist, PV.wristN, a.wristN), PV.elbowN, a.elbowN),
+    PV.shN, a.shoulderN), PV.chest, -a.chest), PV.pelvis, a.pelvis);
+  // p.axe is the clockwise screen-space aim. The wrist adds a counterclockwise trim.
+  const intended = p.axe - a.wristN;
+  const clearance = (angle: number) =>
+    Y0 - p.drop - hand[1] - Math.max(...AXE_CONTOUR.map(point => spin(point, PV.fist, -angle)[1] - PV.fist[1]));
+  let aim = intended;
+  // Pick the nearest tool angle that keeps the blade out of the ground.
+  if (clearance(aim) < 2) {
+    for (let change = .5; change <= 180; change += .5) {
+      if (clearance(intended - change) >= 2) { aim = intended - change; break; }
+      if (clearance(intended + change) >= 2) { aim = intended + change; break; }
+    }
+  }
+  return {local: -aim + a.chest - a.pelvis - a.shoulderN - a.elbowN - a.wristN, clearance: clearance(aim)};
+};
+
+// Hông/gối lấy từ đích cổ chân trong hệ tọa độ sân. Xoay bàn chân bù góc ống chân.
+const solveLeg = (p: Required<MinoPose>, side: 'N' | 'F') => {
+  const h = PV[`hip${side}`], k = PV[`knee${side}`], a = PV[`ankle${side}`];
+  const worldHip = spin(h, PV.pelvis, p.pelvis);
+  const tilt = p[`foot${side}Tilt`];
+  const dx = p[`foot${side}X`] - worldHip[0] - p.shift;
+  const dy = Y0 - soleDepth(side, tilt) - p[`foot${side}Y`] - worldHip[1] - p.drop;
+  const lengthUp = distance(h, k), lengthLo = distance(k, a);
+  const cosine = (dx * dx + dy * dy - lengthUp * lengthUp - lengthLo * lengthLo) / (2 * lengthUp * lengthLo);
+  const sign = side === 'N' ? 1 : -1;
+  const flex = Math.acos(Math.max(-1, Math.min(1, cosine))) / R;
+  const knee = bounds(`knee${side}`, flex + sign * p[`knee${side}`]);
+  const bend = sign * knee * R;
+  const upper = Math.atan2(dx, dy) - Math.atan2(lengthLo * Math.sin(bend), lengthUp + lengthLo * Math.cos(bend));
+  const hip = bounds(`hip${side}`, (upper - axis(h, k)) / R - p.pelvis + p[`leg${side}`]);
+  const lower = sign * knee - (axis(k, a) - axis(h, k)) / R;
+  const ankle = bounds(`ankle${side}`, tilt - p.pelvis - hip - lower);
+  return {hip, knee, ankle};
+};
+
+export const minoRigAngles = (p: MinoPose): Record<Joint, number> => {
+  const q = {...BASE, ...p, pelvis: bounds('pelvis', p.pelvis ?? 0)};
+  const near = solveLeg(q, 'N'), far = solveLeg(q, 'F');
+  return {
+    pelvis: q.pelvis, chest: bounds('chest', p.lean), neck: bounds('neck', q.neck), head: bounds('head', p.head),
+    jaw: bounds('jaw', q.jaw), mane: bounds('mane', q.mane),
+    shoulderN: bounds('shoulderN', p.armN), shoulderB: bounds('shoulderB', p.armB),
+    elbowN: bounds('elbowN', p.elbowN), elbowB: bounds('elbowB', p.elbowB),
+    wristN: bounds('wristN', q.wristN), wristB: bounds('wristB', q.wristB),
+    hipN: near.hip, kneeN: near.knee, ankleN: near.ankle,
+    hipF: far.hip, kneeF: far.knee, ankleF: far.ankle,
+    tailBase: bounds('tailBase', p.tail), tailMid: bounds('tailMid', q.tailMid), tailTip: bounds('tailTip', q.tailTip),
+  };
+};
+
+const shinAngle = (side: 'N' | 'F', flex: number) => {
+  const h = PV[`hip${side}`], k = PV[`knee${side}`], a = PV[`ankle${side}`];
+  return (side === 'N' ? flex : -flex) - (axis(k, a) - axis(h, k)) / R;
+};
+
+export const minoFootGeom = (p: MinoPose, side: 'N' | 'F') => {
+  const a = minoRigAngles(p);
+  const h = PV[`hip${side}`], k = PV[`knee${side}`], ankle = PV[`ankle${side}`];
+  const lower = shinAngle(side, a[`knee${side}`]);
+  const world = spin(spin(spin(ankle, k, lower), h, a[`hip${side}`]), PV.pelvis, a.pelvis);
+  const tilt = lower + a[`hip${side}`] + a.pelvis + a[`ankle${side}`];
+  return {
+    x: world[0] + (p.shift ?? 0) - X0, y: world[1] + p.drop + soleDepth(side, tilt) - Y0,
+    tilt,
+  };
+};
+export const minoAxeClearance = (p: MinoPose) => axeTransform(p, minoRigAngles(p)).clearance;
+
+const Part: React.FC<{id: string; dark?: boolean}> = ({id, dark}) => {
   const [x, y, w, h] = B[id];
-  return <image href={staticFile(`chars/minotaur/${id === 'arm_near_up' || id === 'arm_near_lo' || id.startsWith('arm_back_') || id.startsWith('leg_') ? id : id}.png`)} x={x} y={y} width={w} height={h} />;
+  return <image href={staticFile(`chars/minotaur/${id}.png`)} x={x} y={y} width={w} height={h}
+    style={dark ? {filter: 'brightness(.72)'} : undefined} />;
 };
-const J: React.FC<{c: readonly [number, number]; a: number; children: React.ReactNode}> = ({c, a, children}) => <g transform={`rotate(${-a} ${c[0]} ${c[1]})`}>{children}</g>;
+const J: React.FC<{c: Point; a: number; children: React.ReactNode}> = ({c, a, children}) =>
+  <g transform={`rotate(${-a} ${c[0]} ${c[1]})`}>{children}</g>;
 
-export const MinotaurRig: React.FC<{pose: MinoPose; flip?: boolean}> = ({pose: p, flip = false}) => {
-  const breath = 1 + 0.006 * p.breath;
+type RigProps = {
+  pose: MinoPose;
+  flip?: boolean;
+  // Calibration: exercise one joint independently of IK so both stops can be photographed.
+  limitPreview?: {joint: Joint; end: 0 | 1};
+};
+export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPreview}) => {
+  const a = minoRigAngles(p);
+  if (limitPreview) a[limitPreview.joint] = MINO_LIMITS[limitPreview.joint][limitPreview.end];
+  const axe = axeTransform(p, a);
+  const breath = 1 + Math.min(2, Math.max(1, p.breath)) / 100;
+  const leg = (side: 'N' | 'F') => (
+    <J c={PV[`hip${side}`]} a={a[`hip${side}`]}>
+      <Part id={side === 'N' ? 'leg_near_up' : 'leg_far_up'} />
+      <J c={PV[`knee${side}`]} a={shinAngle(side, a[`knee${side}`])}>
+        <Part id={`shin${side}`} />
+        <J c={PV[`ankle${side}`]} a={a[`ankle${side}`]}><Part id={`ankle${side}`} /></J>
+      </J>
+    </J>
+  );
   return (
-    <g transform={`${flip ? 'scale(-1 1) ' : ''}translate(${-X0} ${-Y0 + p.drop})`}>
-      <J c={PV.tail} a={p.tail}><Part id="tail" /></J>
-      <J c={PV.hipF} a={p.legF}><Part id="leg_far_up" /><J c={PV.kneeF} a={p.kneeF}><Part id="leg_far_lo" /></J></J>
-      <Part id="pelvis" />
-      <J c={PV.hipN} a={p.legN}><Part id="leg_near_up" /><J c={PV.kneeN} a={p.kneeN}><Part id="leg_near_lo" /></J></J>
-      <g transform={`rotate(${-p.lean} ${PV.torso[0]} ${PV.torso[1]}) translate(${PV.torso[0]} ${PV.torso[1]}) scale(${breath}) translate(${-PV.torso[0]} ${-PV.torso[1]})`}>
-        <Part id="torso" />
-        <J c={PV.shN} a={p.armN}>
-          <Part id="arm_near_up" />
-          <J c={PV.elbowN} a={p.elbowN}>
-            <Part id="arm_near_lo" />
-            <J c={PV.fist} a={p.axe}><Part id="axe" /></J>
-            <Part id="fist_near" />
+    <g transform={`${flip ? 'scale(-1 1) ' : ''}translate(${-X0 + (p.shift ?? 0)} ${-Y0 + p.drop})`}>
+      <J c={PV.pelvis} a={a.pelvis}>
+        <J c={PV.tailBase} a={a.tailBase}>
+          <g transform={`translate(${PV.tailBase.join(' ')}) scale(.9) translate(${-PV.tailBase[0]} ${-PV.tailBase[1]})`}>
+            <J c={PV.tailMid} a={a.tailMid}>
+              <J c={PV.tailTip} a={a.tailTip}><Part id="tailTip" /></J>
+              <Part id="tailMid" />
+            </J>
+            <Part id="tailBase" />
+          </g>
+        </J>
+        {leg('F')}
+        <Part id="pelvis" />
+        {leg('N')}
+        <J c={PV.chest} a={-a.chest}>
+          <J c={PV.shB} a={a.shoulderB}>
+            <Part id="arm_back_up" dark />
+            <J c={PV.elbowB} a={a.elbowB}>
+              <Part id="arm_back_lo" dark />
+              <J c={PV.wristB} a={a.wristB}><Part id="wristB" /><Part id="fist_back" /></J>
+            </J>
+          </J>
+          <J c={PV.neck} a={a.neck}><Part id="neck" /></J>
+          <J c={PV.mane} a={a.mane}><Part id="mane" /></J>
+          <g transform={`translate(${PV.chest.join(' ')}) scale(${breath}) translate(${-PV.chest[0]} ${-PV.chest[1]})`}>
+            <Part id="chest" />
+            <Part id="strap" />
+          </g>
+          <J c={PV.neck} a={a.neck}>
+            <J c={PV.head} a={a.head}>
+              <J c={PV.jaw} a={-a.jaw}><Part id="jaw" /></J>
+              <Part id="headUpper" />
+            </J>
+          </J>
+          <J c={PV.shN} a={a.shoulderN}>
+            <Part id="arm_near_up" />
+            <J c={PV.elbowN} a={a.elbowN}>
+              <Part id="arm_near_lo" />
+              <J c={PV.wristN} a={a.wristN}>
+                <Part id="wristN" />
+                <J c={PV.fist} a={axe.local}>
+                  <Part id="axe" />
+                </J>
+                <Part id="fist_near" />
+              </J>
+            </J>
           </J>
         </J>
-        <J c={PV.kilt} a={-0.35 * p.lean}><Part id="kilt" /></J>
-        <Part id="belt" />
-        <Part id="strap" />
-        <J c={PV.shB} a={p.armB}><Part id="arm_back_up" /><J c={PV.elbowB} a={p.elbowB}><Part id="arm_back_lo" /></J></J>
-        <J c={PV.neck} a={p.head}><Part id="head" /></J>
-      </g>
+        <J c={PV.kilt} a={-0.15 * a.chest + 0.32 * (p.footFTilt ?? 0)}><Part id="kilt" /><Part id="belt" /></J>
+      </J>
     </g>
   );
 };
