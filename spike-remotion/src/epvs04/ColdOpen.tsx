@@ -12,7 +12,7 @@ import {StoneSparks, WallCrack} from '../lib/StoneFx';
 import {GoldText, HudDefs, Scoreboard} from '../lib/VersusHud';
 import {VShot, vcam} from '../lib/VShot';
 import {WeaponCloseup} from '../lib/WeaponCloseup';
-import {DustBurst, HalfWall} from './Breach';
+import {BURST, Crater, Debris, DustBurst, HalfWall} from './Breach';
 import {FLOOR, GOLD, MazeSet, Mino, MinoFront, Nguu, NguuFront, RED, VS04_SIDES} from './kit';
 import {minoGallop, nguuReady, nguuSweep} from './moves';
 
@@ -34,7 +34,7 @@ const spinAt = (cx: number, cy: number, half: number, rot: number) => ({x: cx - 
 // 1. Straight at us: he runs, the walls run with him, and the wall behind bursts.
 const Chase: React.FC<{t: number; f: number}> = ({t, f}) => {
   const run = Math.sin(f * .75), out = seg(t, .35, .5), near = seg(t, 0, B.vault);
-  const cam = vcam(t, [[0, 960, 560, 40, 0, 0, -4], [1.2, 900, 540, 120, 2, -3, 3], [B.vault, 1000, 520, 40, -3, -2, -3]], [[.4, 34], [.95, 14], [1.5, 16], [2.05, 18]]);
+  const cam = vcam(t, [[0, 960, 560, 40, 0, 0, -4], [1.2, 900, 540, 120, 2, -3, 3], [B.vault, 1000, 520, 40, -3, -2, -3]], [[.4, 46], [.95, 22], [1.5, 26], [2.05, 30]]);
   return <VShot cam={cam} bg="#130403">
     <MazeSet gate="chase" state="closing" view="front" round={4} f={f} cam={cam} closing={.25 + .5 * near} front>
       {out > 0 && <><path d={Array.from({length: 18}, (_, i) => { const a = i / 18 * 6.283, r = 150 + 60 * (i % 2) + 40 * rnd(i); return `${i ? 'L' : 'M'}${960 + Math.cos(a) * r} ${500 + Math.sin(a) * r * 1.1}`; }).join('') + 'Z'} fill="#120506" stroke={INK} strokeWidth="12" />
@@ -49,19 +49,20 @@ const Chase: React.FC<{t: number; f: number}> = ({t, f}) => {
 const VAULT: Hit = {t: B.vault + 1.12, power: 3, kind: 'horn', x: 1240, y: 520, victim: 'mino', dmg: 0, dir: 1};
 const Vault: React.FC<{t: number; f: number}> = ({t, f}) => {
   const H = [VAULT], u = hitstop(t, H) - B.vault, plant = .5, land = 1.45, air = seg(u, plant, land), arc = Math.sin(air * 3.1416);
-  const nx = u < plant ? lerp(600, 860, u / plant) : lerp(860, 420, air), mx = u < 1.12 ? lerp(60, 830, seg(u, 0, 1.12) ** 1.3) : 830 - 30 * seg(u, 1.2, 1.6);
-  const cam = withShake(vcam(u, [[0, 620, 560, 180, 4, -3, 3], [plant, 820, 480, 120, 0, -5, -4], [.95, 720, 400, 20, -2, -6, 5], [land, 700, 520, 120, 0, -3, 0], [2.2, 720, 520, 170, 2, -3, -2]], [[land, 16]]), t, H);
+  const nx = u < plant ? lerp(600, 860, u / plant) : lerp(860, 420, air), mx = u < 1.12 ? lerp(60, 830, seg(u, 0, 1.12) ** 1.3) : 830 + 150 * seg(u, 1.16, 1.4);
+  const cam = withShake(vcam(u, [[0, 620, 560, 180, 4, -3, 3], [plant, 820, 480, 120, 0, -5, -4], [.95, 720, 400, 20, -2, -6, 5], [land, 700, 520, 120, 0, -3, 0], [2.2, 720, 520, 170, 2, -3, -2]], [[land, 34], [1.28, 40]]), t, H);
   const stunned = u > 1.2;
   return <VShot cam={cam} bg="#130403" over={<ImpactFx t={t} hits={H} />}>
     <MazeSet gate="vault" state="closing" layout="narrow" view="side" round={4} f={f} cam={cam} closing={.6} front={false}>
-      <HalfWall x={1230} near={false} f={Math.max(-1, Math.min(4, (t - VAULT.t) * 30))} seed={71} />
+      <HalfWall x={1230} near={false} f={(t - VAULT.t) * 30} seed={71} /><Debris x={1230} near={false} f={(t - VAULT.t) * 30} seed={71} />
+      <Crater x={430} r={230} k={seg(u, land, land + .08)} />
       <Mino x={mx} s={.66} f={f} aura={stunned ? 0 : .5} pose={stunned ? mixMino(minoPose('hornCharge', f, {shift: 40}), minoPose('stagger', f, {head: 18 + 8 * Math.sin(f * .6)}), seg(u, 1.25, 1.5)) : minoGallop(f)} />
       {/* staff stays planted while he pivots over it */}
       {u > plant - .05 && u < 1.05 && <g transform={`translate(880 ${FLOOR}) rotate(${lerp(18, -64, seg(u, plant, 1.05))})`}><path d="M-9 0V-520H9V0Z" fill="#1c1a22" stroke={INK} strokeWidth="5" />{[-60, -200, -340, -480].map(y => <path key={y} d={`M-12 ${y}h24v-26h-24z`} fill="#d79a2b" stroke={INK} strokeWidth="4" />)}</g>}
       <Nguu {...spinAt(nx, FLOOR - 190 - 540 * arc, 190, air <= 0 || air >= 1 ? 0 : -360 * air)} s={.66} f={f} shadow={arc < .15} armed={u < plant || u > 1.05}
         pose={u < plant ? nguuPose('smash', f, {lean: 18, drop: 70, armN: 70, elbowN: 20, T: 160, footNX: 1120 + 220 * Math.sin(f * .8), footFX: 760 - 220 * Math.sin(f * .8), liftN: 120 * Math.max(0, Math.cos(f * .8))})
           : u < land ? nguuPose('crouch', f, {lean: 20, drop: 90, armN: 110, elbowN: 60, armB: 90, elbowB: 80, footNX: 1060, footFX: 900, liftN: 260, liftF: 220, cape: 18, cape2: 12}) : mixNguu(nguuPose('crouch', f, {drop: 120, lean: 20}), nguuReady(f), seg(u, land, land + .5))} />
-      <Dust t={t} at={B.vault + plant} x={870} /><Dust t={t} at={B.vault + land + .16} x={430} seed={8} /><Stones t={t} at={VAULT.t} x={1200} y={460} dir={-.6} />
+      <Dust t={t} at={B.vault + plant} x={870} /><Dust t={t} at={B.vault + land + .16} x={430} seed={8} /><Debris x={1230} near f={(t - VAULT.t) * 30} seed={72} />{(t - VAULT.t) * 30 < BURST && <HalfWall x={1230} near f={(t - VAULT.t) * 30} seed={71} />}<DustBurst x={1230} y={450} f={(t - VAULT.t) * 30 - BURST} seed={21} spread={420} /><Stones t={t} at={VAULT.t + .16} x={1230} y={380} dir={.5} n={26} />
     </MazeSet>
   </VShot>;
 };
@@ -70,10 +71,10 @@ const SW = .72;
 const Sweep: React.FC<{t: number; f: number}> = ({t, f}) => {
   const u = t - B.sweep, hit = .78, v = u - hit, pose = nguuSweep(Math.min(0, v), f), reach = nguuRigGeom(nguuSweep(0, 0)).staffTip[0] * SW;
   const turn = seg(u, .25, .5), mx = 470 + reach + 70, pull = v > 0 ? 9 * Math.sin(v * 60) * (1 - seg(v, 0, .4)) : 0;
-  const cam = vcam(u, [[0, 560, 560, 260, 5, -4, -5], [.5, 700, 520, 160, 2, -4, 3], [hit, 900, 500, 330, -3, -3, -3], [1.3, 960, 480, 430, -4, -3, 2]], [[hit, 26]]);
+  const cam = vcam(u, [[0, 560, 560, 260, 5, -4, -5], [.5, 700, 520, 160, 2, -4, 3], [hit, 900, 500, 330, -3, -3, -3], [1.3, 960, 480, 430, -4, -3, 2]], [[hit, 44]]);
   return <VShot cam={cam} bg="#130403">
     <MazeSet gate="sweep" state="closing" layout="narrow" view="side" round={4} f={f} cam={cam} closing={.7} front={false}>
-      <HalfWall x={1230} near={false} f={4} seed={71} />
+      <HalfWall x={1230} near={false} f={40} seed={71} /><Debris x={1230} near={false} f={90} seed={71} /><Crater x={430} r={230} k={1} /><Crater x={mx} r={200} k={seg(v, 0, .08)} seed={9} />
       <Nguu x={470 + pull} s={SW} f={f} pose={pose} />
       {/* he turns into it and takes the shaft in his fist */}
       <Mino x={mx + pull} s={.66} flip={u > .33} armed={false} f={f} aura={.6 * seg(v, 0, .3)} pose={u < .33 ? minoPose('stagger', f) : mixMino(minoPose('crouch', f), minoPose('guard', f, {armN: -10, elbowN: 20, lean: 12, drop: 60, armB: 60, jaw: 26, head: -8}), turn)} />
@@ -97,7 +98,7 @@ const Caught: React.FC<{t: number; f: number}> = ({t, f}) => {
 // 5. Swung by his own staff, once, twice, gone.
 const Swing: React.FC<{t: number; f: number}> = ({t, f}) => {
   const u = t - B.swing, a = -2.6 + 9.6 * seg(u, 0, 1.25) ** 1.25, depth = Math.sin(a), x = 960 + Math.cos(a) * 380, s = .6 + .2 * depth, y = FLOOR - 150 + 120 * depth;
-  const cam = vcam(u, [[0, 960, 520, 40, -6, -4, -5], [.6, 960, 500, 100, 5, -5, 5], [1.25, 960, 500, 0, -4, -3, -6]]);
+  const cam = vcam(u, [[0, 960, 520, 40, -6, -4, -5], [.6, 960, 500, 100, 5, -5, 5], [1.25, 960, 500, 0, -4, -3, -6]], [[.42, 26], [.7, 30], [.95, 36]]);
   const he = <Nguu {...spinAt(x, y - 120, 250 * s / .6, Math.cos(a) > 0 ? -78 : 78)} s={s} flip={Math.cos(a) < 0} f={f} shadow={false} pose={nguuPose('stagger', f, {armN: 140, elbowN: 10, armB: 130, footNX: 1000 + 120 * Math.sin(f), liftN: 120, liftF: 80, jaw: 40, cape: 18})} />;
   const spin = Math.floor(a * 2 / 3.14) % 2 === 0;
   return <VShot cam={cam} bg="#130403">
@@ -105,14 +106,14 @@ const Swing: React.FC<{t: number; f: number}> = ({t, f}) => {
       {depth < 0 && he}
       <g fill="none" strokeLinecap="round" opacity={seg(u, .1, .3)}><ellipse cx={960} cy={FLOOR - 170} rx={410} ry={130} stroke={INK} strokeWidth="34" pathLength={100} strokeDasharray="46 54" strokeDashoffset={-a * 15.9 + 46} /><ellipse cx={960} cy={FLOOR - 170} rx={410} ry={130} stroke="#f2d6a0" strokeWidth="20" pathLength={100} strokeDasharray="46 54" strokeDashoffset={-a * 15.9 + 46} /></g>
       <Mino x={960} y={FLOOR + 20} s={.7} flip={spin} armed={false} f={f} aura={.8} pose={minoPose('guard', f, {lean: -8, drop: 70, armN: 6, elbowN: 14, armB: 70, jaw: 30})} />
-      <Dust t={t} at={B.swing + .3} x={960} y={FLOOR + 30} seed={6} /><Dust t={t} at={B.swing + .8} x={960} y={FLOOR + 30} seed={16} />
+      <Crater x={960} y={FLOOR + 30} r={300} k={seg(u, .05, .2)} seed={5} /><Stones t={t} at={B.swing + .42} x={1370} y={420} n={26} seed={31} dir={.5} /><Stones t={t} at={B.swing + .7} x={550} y={420} n={26} seed={61} dir={-.5} /><Stones t={t} at={B.swing + .95} x={1370} y={420} n={30} seed={91} dir={.5} /><Dust t={t} at={B.swing + .8} x={960} y={FLOOR + 30} seed={16} />
       {depth >= 0 && he}
     </MazeSet>
   </VShot>;
 };
 const Thrown: React.FC<{t: number; f: number}> = ({t, f}) => {
   const u = t - B.thrown, k = seg(u, 0, .55) ** .8;
-  const cam = vcam(u, [[0, 960, 540, 0, 0, 0, 8], [.9, 960, 540, 60, 0, 0, -4]], [[.5, 40]]);
+  const cam = vcam(u, [[0, 960, 540, 0, 0, 0, 8], [.9, 960, 540, 60, 0, 0, -4]], [[.5, 62]]);
   return <VShot cam={cam} bg="#130403">
     <MazeSet gate="thrown" state="closing" layout="narrow" view="front" round={4} f={f} cam={cam} closing={.3}>
       <MinoFront x={960} y={720} s={.34} kind="stompDown" f={f} aura={.6} />
@@ -127,7 +128,7 @@ const Pinned: React.FC<{t: number; f: number}> = ({t, f}) => {
   const u = t - B.pinned, frozen = t >= B.stop + .55, ft = frozen ? (B.stop + .55) : t, ff = frozen ? ft * 30 : f;
   const run = seg(ft, B.run, B.stop + .5), squeeze = lerp(.62, 1, seg(ft, B.pinned, B.stop)), eff = 5 * Math.sin(ff * 1.3) * (1 - run * .7);
   const smile = seg(t, B.stop + .75, B.stop + 1.05), look = seg(t, B.stop + .05, B.stop + .4);
-  const cam = t < B.run ? vcam(u, [[0, 960, 520, 160, 0, -3, -3], [B.run - B.pinned, 960, 520, 20, 0, -2, 2]], [[.1, 24], [.75, 14], [1.4, 16]])
+  const cam = t < B.run ? vcam(u, [[0, 960, 520, 160, 0, -3, -3], [B.run - B.pinned, 960, 520, 20, 0, -2, 2]], [[.1, 24], [.75, 24], [1.4, 30]])
     : t < B.stop ? vcam(t - B.run, [[0, 960, 700, 380, 0, -4, 4], [B.stop - B.run, 960, 560, 100, 0, -3, -3]], [[.3, 12], [.65, 14], [1, 18]])
       : vcam(t - B.stop, [[0, 960, 500, 180, 0, -2, 0], [.55, 960, 420, 430, 0, 0, 0], [1.85, 960, 400, 540, 0, 0, -2]]);
   const low = t >= B.run && t < B.stop, g = lerp(0, 1, run);

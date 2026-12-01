@@ -39,8 +39,14 @@ export const HalfWall: React.FC<Wall> = ({x, near, f, seed}) => {
     <path d={q(a, b, 654, 606)} fill="#7c3a2e" strokeWidth="4" /><path d={q(a, b, 640, 630)} fill="#4f7d79" stroke="none" />
     <path d={q(a, b, top, CEIL)} fill="#84402f" strokeWidth="4" /><path d={q(a, b, CEIL + 92, CEIL + 78)} fill="#4d7f7b" stroke="none" />
     <path d={broken ? `M${edge}L${P(x, CEIL, a).join(' ')}L${P(x, CEIL, b).join(' ')}L${P(x, floor, b).join(' ')}Z` : q(a, b, floor, CEIL)} fill={`url(#${id})`} stroke="none" />
+    {/* the cut end: a wall is blocks thick, not a sheet */}
+    {!near && !broken && <>
+      <path d={poly(P(x, floor, 0), P(x + 170, floor, 0), P(x + 170, CEIL, 0), P(x, CEIL, 0))} fill="#5b3626" strokeWidth="6" />
+      {ROWS.map((y, r) => y > CEIL && <path key={r} d={`M${P(x, y, 0).join(' ')}L${P(x + 170, y, 0).join(' ')}M${P(x + (r % 2 ? 60 : 110), y, 0).join(' ')}L${P(x + (r % 2 ? 60 : 110), y + 102, 0).join(' ')}`} fill="none" strokeWidth="4" />)}
+      <path d={poly(P(x, floor, 0), P(x + 18, floor, 0), P(x + 18, CEIL, 0), P(x, CEIL, 0))} fill="#c98a5a" stroke="none" opacity=".55" />
+    </>}
     {broken && <path fill="#4a2c20" strokeWidth="5"
-      d={`M${edge}L${P(x + 110, top, a).join(' ')}L${P(x + 110, floor, a).join(' ')}Z`} />}
+      d={`M${edge}L${P(x + 190, top, a).join(' ')}L${P(x + 190, floor, a).join(' ')}Z`} />}
     {f >= 0 && !broken && <g fill="none" stroke="#120906" strokeLinecap="round">
       {Array.from({length: 7}, (_, i) => {
         const ang = (near ? -1.2 : 1.9) + i * .4, reach = (150 + 190 * rnd(seed + i)) * grow;
@@ -78,6 +84,13 @@ export const Debris: React.FC<Wall> = ({x, f, seed, near}) => {
 };
 
 // flat < 1 rolls out along the ground.
+// Persistent impact crater on the floor: sunk bowl, lifted slabs, radiating cracks. k grows 0..1 in a few frames.
+export const Crater: React.FC<{x: number; y?: number; r?: number; k: number; seed?: number}> = ({x, y = floor + 12, r = 260, k, seed = 1}) => k <= 0 ? null : <g transform={`translate(${x} ${y}) scale(${k} ${.26 * k})`} stroke={INK} strokeLinejoin="round">
+  {Array.from({length: 13}, (_, i) => { const a = i / 13 * 6.283 + .3 * rnd(seed + i), l = r * (1.2 + 1.1 * rnd(seed + i + 4)); return <path key={i} d={`M${Math.cos(a) * r * .7} ${Math.sin(a) * r * .7}L${Math.cos(a + .1) * l * .75} ${Math.sin(a + .1) * l * .75} ${Math.cos(a - .05) * l} ${Math.sin(a - .05) * l}`} fill="none" strokeWidth={26 - i % 3 * 7} />; })}
+  <ellipse rx={r} ry={r} fill="#160a08" strokeWidth="18" /><ellipse cy={r * .16} rx={r * .8} ry={r * .7} fill="#2e1710" stroke="none" />
+  {Array.from({length: 11}, (_, i) => { const a = i / 11 * 6.283, w = r * (.22 + .12 * rnd(seed + i)); return <g key={i} transform={`translate(${Math.cos(a) * r} ${Math.sin(a) * r}) scale(1 3) rotate(${(rnd(seed + i) - .5) * 30})`} strokeWidth="9"><path d={`M${-w} 8L${-w * .7} ${-w * .55} ${w * .8} ${-w * .4} ${w} 8Z`} fill="#8a6148" /><path d={`M${-w} 8L${w} 8 ${w * .8} 26 ${-w * .9} 26Z`} fill="#4a2c20" /></g>; })}
+</g>;
+
 export const DustBurst: React.FC<{x: number; y: number; f: number; seed: number; spread?: number; flat?: number}> = ({x, y, f, seed, spread = 330, flat = 1}) => {
   if (f < 0 || f > 46) return null;
   const k = 1 - Math.exp(-f / 9), low = flat < 1;
