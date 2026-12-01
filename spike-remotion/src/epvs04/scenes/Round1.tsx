@@ -2,10 +2,12 @@
 import React from 'react';
 import type {Cue} from '../../episode';
 import type {SceneProps} from '../../scenes/types';
-import {minoPose, mixMino} from '../../chars/MinotaurRig';
+import {minoPose} from '../../chars/MinotaurRig';
 import {MinotaurBackRig, minoBackPose} from '../../chars/minotaur-views/MinotaurBackRig';
 import {NguuBackRig, nguuBackPose} from '../../chars/nguu-views/NguuBackRig';
-import {mixNguu, nguuHonThietConPose, nguuPose, NGUU_HON_THIET_CON_HIT} from '../../chars/nguu/NguuRig';
+import {nguuRigGeom} from '../../chars/nguu/NguuRig';
+import {MazeShadow} from '../../env/Maze';
+import {minoGallop, minoHitFront, nguuHitFromBehind, nguuSweep, nguuWalk} from '../moves';
 import {beat, INK, lerp, rnd, seg} from '../../lib/common';
 import {DramaBackdrop, MenaceLetters} from '../../lib/BattleAura';
 import {hitstop, ImpactFx, withShake, type Hit} from '../../lib/Impact';
@@ -74,7 +76,7 @@ const Shot11: React.FC<SceneProps> = ({f}) => {
   const t = f / 30, part = t < 3.5 ? 'walk' : t < 6.1 ? 'jam' : 'behind', u = t - (part === 'walk' ? 0 : part === 'jam' ? 3.5 : 6.1);
   const cam = part === 'walk' ? vcam(u, [[0, 780, 520, 120, 3, 0, 0], [3.5, 1080, 480, 220, -2, -2, -2]], [[2.7, 18]])
     : part === 'jam' ? vcam(u, [[0, 960, 540, 0, 0, 0, 4], [2.6, 960, 540, 110, 0, 0, -3]], [[.35, 24], [1.2, 12], [1.9, 12]]) : vcam(u, [[0, 960, 520, 160, 0, -2, 0], [3.5, 960, 470, 330, 0, -2, 1]]);
-  const px = lerp(620, 1120, seg(u, 0, 2.7));
+  const walkF = Math.min(u, 2.7) * 26, px = 520 + (nguuWalk(walkF).shift ?? 0) * .92;
   const scrape = part === 'walk' && u > 1.1 && u < 2.8 ? {x: px + 330, y: 330, age: ((u - 1.1) * 30) % 14, direction: -1 as const} : undefined;
   return <VShot cam={cam} bg="#060c13" over={<><Round n={1} /><Tag t={t} at={.5} text="VẬT PHẨM: HỖN THIẾT CÔN" /></>}>
     {part === 'jam' ? <Plane>
@@ -88,7 +90,7 @@ const Shot11: React.FC<SceneProps> = ({f}) => {
       {[.35, 1.2, 1.9].map((a, i) => <StoneSparks key={a} x={i % 2 ? 1690 : 250} y={520} f={(u - a) * 30} dir={i % 2 ? -1 : 1} seed={i * 9} />)}
       {Array.from({length: 22}, (_, i) => { const a = u - .35 - .08 * i; return a > 0 && <path key={i} d="M-18-10L2-20 22-8 14 14-12 16Z" fill="#7f8f96" stroke={INK} strokeWidth="4" transform={`translate(${(i % 2 ? 1660 : 260) + (rnd(i) - .5) * 200} ${500 + 700 * a * a}) rotate(${a * 300}) scale(${.6 + rnd(i + 3)})`} />; })}
     </Plane> : <MazeSet gate={part} state="intact" layout="narrow" view={part === 'walk' ? 'side' : 'front'} round={1} f={f} cam={cam} scrape={scrape}>
-      {part === 'walk' ? <><Nguu x={px} s={.92} pose={nguuPose(u > 2.6 ? 'wallBrace' : 'walk', f, {shift: 0})} f={f} /><CeilingDust x={px + 260} y={120} f={(u - 1.2) * 30} width={300} /></>
+      {part === 'walk' ? <>{/* the rig carries its own travel */}<Nguu x={520} s={.92} pose={nguuWalk(walkF)} f={f} shadow={false} /><MazeShadow x={px} w={460} /><CeilingDust x={px + 260} y={120} f={(u - 1.2) * 30} width={300} /></>
         : <>
           {/* far in the dark a horned shape crosses and is gone */}
           <g style={{filter: 'brightness(.12)'}}><MinoFront x={lerp(1150, 720, seg(u, .4, 2.2))} y={600} s={.3} kind="charge" f={f} shadow={false} /></g>
@@ -118,15 +120,15 @@ const Shot12: React.FC<SceneProps> = ({f, subs, dur}) => {
 const Shot13: React.FC<SceneProps> = ({f, subs, dur}) => {
   const t = f / 30, D = dur / 30, b1 = beat(subs, 1), at = b1 - .12, rush = t < at - .3;
   const H: Hit[] = [{t: at, power: 3, kind: 'horn', x: 960, y: 560, victim: 'nguu', dmg: 0, dir: 1}, {t: at + .55, power: 2, kind: 'slam', x: 1500, y: 520, victim: 'nguu', dmg: 0}];
-  const pt = hitstop(t, H), u = pt - at, fly = seg(u, 0, .5), thrash = Math.sin(t * 19) * seg(u, .5, .7) * (1 - seg(t, D - .8, D));
+  const pt = hitstop(t, H), u = pt - at, fly = seg(u, 0, .5);
   const cam = rush ? vcam(t, [[0, 960, 420, 260, 0, 0, -3], [at - .3, 960, 520, 420, 0, -3, 5]]) : withShake(vcam(pt, [[at - .3, 760, 500, 150, 3, -3, -3], [at, 940, 500, 190, 0, -3, 2], [at + .6, 1140, 500, 120, -3, -2, -2], [D, 1220, 510, 220, -2, -3, 0]]), t, H);
   return <VShot cam={cam} bg="#060c13" over={<><Round n={1} /><Tag t={t} at={.1} text="VẬT PHẨM: SỪNG THÉP" color={RED} life={1.6} />{!rush && <ImpactFx t={t} hits={H} />}<Shout t={t} at={at + .1} text="TRÚNG RỒI!" y={230} size={140} until={at + 1.3} /></>}>
     <MazeSet gate={rush} state="intact" layout="narrow" view={rush ? 'front' : 'side'} round={1} f={f} cam={cam} front={rush}>
       {rush ? <><g style={{filter: `brightness(${lerp(.2, 1, seg(t, .2, 1.2))})`}}><MinoFront x={lerp(760, 960, seg(t, 0, at))} y={lerp(690, 1500, (t / at) ** 3)} s={lerp(.34, 2, (t / at) ** 3)} kind={t < .9 ? 'guard' : 'charge'} f={f} aura={seg(t, .7, 1.2)} /></g></>
         : <>
           <HalfWall x={1560} near={false} f={Math.max(-1, Math.min(4, (t - at - .55) * 30))} seed={21} />
-          <Nguu x={lerp(1080, 1400, fly)} y={FLOOR - 50 * Math.sin(fly * 3.14)} s={.82} rot={-9 * Math.sin(fly * 3.14) + 3 * thrash} pose={mixNguu(nguuPose('wallBrace', f), nguuPose('stagger', f, {head: 21 + 14 * thrash, armN: 75 + 30 * thrash, footNX: 1120 + 150 * thrash, footFX: 755 - 130 * thrash, liftN: 80 * Math.max(0, thrash)}), seg(u, 0, .12))} f={f} />
-          <Mino x={u < 0 ? lerp(200, 520, seg(pt, at - .3, at)) : lerp(520, 640, seg(u, 0, .3))} s={.68} pose={minoPose('hornCharge', f, {shift: 0})} f={f} aura={1 - seg(u, .4, 1)} />
+          <Nguu x={lerp(1080, 1400, fly)} y={FLOOR - 50 * Math.sin(fly * 3.14)} s={.82} rot={13 * Math.sin(fly * 3.14)} pose={nguuHitFromBehind(u, f)} f={f} />
+          <Mino x={u < 0 ? lerp(200, 520, seg(pt, at - .3, at)) : lerp(520, 640, seg(u, 0, .3))} s={.68} pose={u < .12 ? minoGallop(f) : minoPose('hornCharge', f, {shift: 60, lean: 20, drop: 70})} f={f} aura={1 - seg(u, .4, 1)} />
           <DustBurst x={1480} y={560} f={(t - at - .55) * 30} seed={9} spread={260} /><CeilingDust x={1480} y={110} f={(t - at - .6) * 30} width={420} />
         </>}
     </MazeSet>
@@ -137,11 +139,12 @@ const Shot13: React.FC<SceneProps> = ({f, subs, dur}) => {
 const Shot14: React.FC<SceneProps> = ({f, subs, dur}) => {
   const t = f / 30, D = dur / 30, b1 = beat(subs, 1), b2 = beat(subs, 2), b3 = beat(subs, 3), at = lerp(b1, b2, .42), rise = lerp(b2, b3, .45);
   const part = t < b1 - .15 ? 'tear' : t < rise ? 'sweep' : 'up', u = t - (part === 'tear' ? 0 : part === 'sweep' ? b1 - .15 : rise);
-  const H: Hit[] = [{t: at, power: 3, kind: 'staff', x: 900, y: 520, victim: 'mino', dmg: 0, dir: -1}, {t: at + .5, power: 2, kind: 'slam', x: 420, y: 540, victim: 'mino', dmg: 0}];
+  const H: Hit[] = [{t: at, power: 3, kind: 'staff', x: 520, y: 660, victim: 'mino', dmg: 0, dir: -1}, {t: at + .5, power: 2, kind: 'slam', x: 420, y: 540, victim: 'mino', dmg: 0}];
   const pt = hitstop(t, H), v = pt - at, fly = seg(v, 0, .5);
   const cam = part === 'tear' ? vcam(u, [[0, 960, 540, 0, 0, 0, -4], [b1, 960, 540, 130, 0, 0, 5]], [[b1 * .62, 30]])
-    : part === 'sweep' ? withShake(vcam(pt, [[b1 - .15, 1080, 500, 260, -4, -3, 3], [at, 960, 520, 300, 0, -3, -2], [at + .6, 660, 540, 200, 3, -2, 2], [rise, 640, 560, 280, 2, -4, 0]]), t, H)
+    : part === 'sweep' ? withShake(vcam(pt, [[b1 - .15, 1020, 500, 60, -4, -3, 3], [at, 900, 510, 150, 0, -3, -2], [at + .6, 720, 520, 110, 3, -2, 2], [rise, 620, 540, 240, 2, -4, 0]]), t, H)
       : vcam(u, [[0, 960, 880, 420, 0, -6, 3], [1, 960, 600, 300, 0, -6, 0], [D - rise, 960, 520, 360, 0, -5, -1]]);
+  const contact = 1290 - nguuRigGeom(nguuSweep(0, 0)).staffTip[0] * .74;
   const free = seg(t, b1 * .6, b1 * .66);
   return <VShot cam={cam} bg="#140d06" over={<><Round n={1} />{part === 'sweep' && <ImpactFx t={t} hits={H} />}{part === 'up' && <MenaceLetters x={1430} y={720} f={f} color={RED} word="GỪ" k={seg(u, .4, .8)} />}
     {part === 'tear' && <ScreenCrack x={960} y={560} seed={77} k={.5 * free} color="#fff3b4" />}</>}>
@@ -153,8 +156,8 @@ const Shot14: React.FC<SceneProps> = ({f, subs, dur}) => {
     </Plane> : <MazeSet gate={part} state="intact" layout="narrow" view={part === 'up' ? 'front' : 'side'} round={2} f={f} cam={cam} front={part === 'up'}>
       {part === 'sweep' ? <>
         <HalfWall x={330} near={false} f={Math.max(-1, Math.min(4, (t - at - .5) * 30))} seed={63} />
-        <Mino x={lerp(820, 480, fly)} y={FLOOR - 70 * Math.sin(fly * 3.14)} s={.72} rot={-12 * Math.sin(fly * 3.14)} pose={mixMino(minoPose('guard', f), minoPose('stagger', f, {armN: -4 + 30 * Math.sin(t * 17) * seg(v, .1, .3), jaw: 24, footNX: 152 + 110 * Math.sin(t * 18) * seg(v, .05, .2)}), seg(v, 0, .1))} f={f} />
-        <Nguu x={1290} s={.74} flip pose={nguuHonThietConPose(Math.max(0, NGUU_HON_THIET_CON_HIT + (pt - at) * 30))} f={f} aura={.6 * seg(pt, at - .5, at) * (1 - seg(v, .4, .9))} />
+        <Mino x={lerp(contact - 150, 480, fly)} y={FLOOR - 90 * Math.sin(fly * 3.14)} s={.72} rot={-17 * Math.sin(fly * 3.14)} pose={minoHitFront(v, f)} f={f} />
+        <Nguu x={1290} s={.74} flip pose={nguuSweep(v, f)} f={f} aura={.6 * seg(pt, at - .5, at) * (1 - seg(v, .4, .9))} />
         <DustBurst x={420} y={560} f={(t - at - .5) * 30} seed={15} spread={250} />
       </> : <>
         <WallCrack x={960} y={200} size={2.4} />

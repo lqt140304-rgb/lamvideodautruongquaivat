@@ -6,6 +6,7 @@ import {minoHornTip, minoPose} from '../../chars/MinotaurRig';
 import {NguuHeadMark} from './marks';
 import {beat, INK, lerp, rnd, seg} from '../../lib/common';
 import {DramaBackdrop, MenaceLetters} from '../../lib/BattleAura';
+import {ScreenCrack, ScreenShatter} from '../../lib/ScreenBreak';
 import {OrnateFrame} from '../../lib/Ornament';
 import {Plane} from '../../lib/Stage';
 import {GoldText, HudDefs} from '../../lib/VersusHud';
@@ -22,14 +23,37 @@ const TwoMinos: React.FC<{t: number; f: number; gap: number}> = ({t, f, gap}) =>
     <Mino x={960 + tip + gap + push} s={HS} flip pose={pose} f={f} aura={.3 * seg(t, CLASH, CLASH + .3)} />
   </>;
 };
+// Frame 0: a Minotaur is already in your face. It breaks the pane; an identical one is behind it, and something else is behind THAT face.
+const BREAK = .72, RIP = 1.55, SHUT = 2.3, WIDE = 2.55;
 const Shot1: React.FC<SceneProps> = ({f, dur}) => {
-  const t = f / 30, gap = 190 * (1 - seg(t, .3, CLASH) ** 2), D = dur / 30;
-  const cam = vcam(t, [[0, 780, 600, 250, -3, -5, 3], [CLASH, 960, 520, 180, 0, -4, 0], [D, 960, 500, 300, 0, -3, -2]], [[CLASH, 30]]);
-  return <VShot cam={cam} bg="#060c13" flash={t > CLASH && t < CLASH + .1 ? .8 : 0} over={<>
-    <Shout t={t} at={CLASH + .25} text="MỘT CON LÀ GIẢ" y={900} size={120} />
-    {t > CLASH && t < CLASH + .35 && <path d={Array.from({length: 22}, (_, i) => { const a = i / 22 * 6.283, r = i % 2 ? 70 : 210 + 150 * rnd(i); return `${i ? 'L' : 'M'}${960 + Math.cos(a) * r} ${470 + Math.sin(a) * r}`; }).join('') + 'Z'} fill="#fff3c9" stroke={INK} strokeWidth="9" opacity={1 - seg(t, CLASH + .12, CLASH + .35)} />}
+  const t = f / 30, D = dur / 30, part = t < BREAK ? 'rush' : t < WIDE ? 'face' : 'wide', open = seg(t, RIP, RIP + .1) * (1 - seg(t, SHUT - .08, SHUT));
+  const cam = part === 'rush' ? vcam(t, [[0, 960, 480, 60, 0, 0, -4], [BREAK, 960, 520, 200, 0, 0, 4]]) : part === 'face' ? vcam(t, [[BREAK, 960, 540, 0, 0, 0, 3], [RIP, 960, 540, 60, 0, 0, 0], [WIDE, 960, 540, 190, 0, 0, -3]], [[RIP, 26], [SHUT, 14]])
+    : vcam(t, [[WIDE, 960, 560, 330, 0, -4, -3], [D, 960, 520, 60, 0, -3, 0]], [[WIDE, 34]]);
+  const edge = (side: number) => Array.from({length: 15}, (_, i) => { const u = i / 14; return [280 + u * 1360, 700 - u * 520 + side * open * (20 + 190 * Math.sin(u * 3.14)) * (.7 + .6 * rnd(i + side * 9))]; });
+  const hole = [...edge(-1), ...edge(1).reverse()].map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join('') + 'Z';
+  const spike = 1 - seg(t, WIDE + .1, WIDE + .35), gaze = 8 + 12 * Math.sin(t * 9);
+  return <VShot cam={cam} bg="#060c13" vig={.85} flash={t > WIDE && t < WIDE + .08 ? .9 : t > RIP && t < RIP + .05 ? .5 : 0} over={<>
+    {part === 'rush' && <ScreenCrack x={960} y={560} seed={17} k={seg(t, .42, BREAK)} />}
+    {part === 'face' && <ScreenShatter x={960} y={560} seed={17} age={t - BREAK} colors={['#2c0618', '#b01f2c']} life={.6} />}
+    {open > 0 && <g>
+      <clipPath id="ripHole"><path d={hole} /></clipPath>
+      <path d={hole} fill="#f4e8cf" stroke={INK} strokeWidth={46} strokeLinejoin="round" /><path d={hole} fill="#f4e8cf" stroke="#f4e8cf" strokeWidth={28} strokeLinejoin="round" />
+      <g clipPath="url(#ripHole)"><rect width={1920} height={1080} fill="#2f0d4c" />
+        <g transform={`translate(960 440) scale(${3.6 + .3 * (t - RIP)})`}>
+          {Array.from({length: 18}, (_, i) => <path key={i} d={`M0 0L${Math.cos(i * .349) * 400} ${Math.sin(i * .349) * 400}L${Math.cos(i * .349 + .13) * 400} ${Math.sin(i * .349 + .13) * 400}Z`} fill="#c98a1c" opacity=".5" />)}
+          <path d="M-96 6Q-40-58 34-44Q92-30 112 8Q50 44-12 40Q-64 36-96 6Z" fill="#fff0b4" stroke={INK} strokeWidth="9" /><circle cx={gaze} r={31} fill="#ffb52e" stroke={INK} strokeWidth="6" /><path d={`M${gaze} -27q9 27 0 54q-9-27 0-54`} fill={INK} />
+          <path d="M-110-22Q-40-92 50-72Q104-56 126-16Q60-56-4-50Q-60-46-110-22Z" fill="#4b1f64" stroke={INK} strokeWidth="8" />
+        </g></g>
+      {Array.from({length: 16}, (_, i) => { const a = t - RIP, x = 300 + 1320 * rnd(i); return <path key={i} d="M-20-8L10-18 22 6-6 16Z" fill={i % 2 ? '#f4e8cf' : '#8a4a26'} stroke={INK} strokeWidth="4" transform={`translate(${x + (rnd(i + 4) - .5) * 900 * a} ${700 - (x - 280) * .38 + 900 * a * a - 400 * a * rnd(i)}) rotate(${a * 500})`} />; })}
+    </g>}
+    {part === 'wide' && <><Shout t={t} at={WIDE + .12} text="AI ĐANG MẶC DA AI?" y={880} size={128} color={GOLD} />
+      {spike > 0 && <path d={Array.from({length: 22}, (_, i) => { const a = i / 22 * 6.283, r = i % 2 ? 80 : 240 + 170 * rnd(i); return `${i ? 'L' : 'M'}${960 + Math.cos(a) * r} ${470 + Math.sin(a) * r}`; }).join('') + 'Z'} fill="#fff3c9" stroke={INK} strokeWidth="9" opacity={spike} />}</>}
   </>}>
-    <MazeSet gate="mm" state="intact" view="low" round={3} f={f} cam={cam}><TwoMinos t={t} f={f} gap={gap} /></MazeSet>
+    <MazeSet gate={part} state="intact" view="low" round={part === 'wide' ? 3 : 4} f={f} cam={cam} front={false}>
+      {part === 'rush' && <><DramaBackdrop cx={960} cy={420} f={f} colors={['#2c0618', '#b01f2c']} /><MinoFront x={960} y={lerp(1300, 2560, seg(t, 0, BREAK) ** 2)} s={lerp(1.15, 2.7, seg(t, 0, BREAK) ** 2)} kind="charge" f={f} aura={1} shadow={false} /></>}
+      {part === 'face' && <><DramaBackdrop cx={960} cy={420} f={30} colors={['#060c13', '#16283a']} /><MinoFront x={960} y={2260} s={2.45} kind="guard" f={f * .4} shadow={false} /></>}
+      {part === 'wide' && <TwoMinos t={3} f={f} gap={6 * Math.sin(t * 22)} />}
+    </MazeSet>
   </VShot>;
 };
 const Shot2: React.FC<SceneProps> = ({f, subs, dur}) => {
@@ -140,7 +164,7 @@ const Shot7: React.FC<SceneProps> = ({f, subs, dur}) => {
 
 export const SCENES = {1: Shot1, 2: Shot2, 3: Shot3, 4: Shot4, 6: Shot6, 7: Shot7};
 export const CUES: Record<number, Cue[]> = {
-  1: [{name: 'stone_scrape_horn', t: .4, vol: .5}, {name: 'hit_horn', t: CLASH, vol: 1}],
+  1: [{name: 'hit_horn', t: BREAK - .05, vol: 1}, {name: 'paper_rip', t: RIP, vol: 1}, {name: 'paper_rip', t: SHUT - .1, vol: .6}, {name: 'hit_horn', t: WIDE, vol: 1}],
   3: [{name: 'arena_logo', t: .3, vol: 1}, {name: 'seal_stamp', t: L1, vol: .8}, {name: 'seal_stamp', t: L2, vol: .8}, {name: 'paper_rip', t: L2 + .4, vol: .8}],
   6: [{name: 'ceiling_grit_fall', t: 3.1, vol: .4}],
   7: [{name: 'paper_rip', t: 12.5, vol: .3}],

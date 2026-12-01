@@ -5,3 +5,4 @@
 - Quyết định: cảnh 67 dùng Song Phủ bản mới, cảnh 68 Pháp Tướng Bình Thiên, cảnh 37 Nguyên Thần Mê Cung; chỉ lấy thêm cảnh 76, bỏ 74 và 75 (76 chưa thêm vào kịch bản).
 - Còn thiếu: nhạc, `gear_grind`, `power_charge`, `title_slam`, tiếng menu chọn (chờ phép tạo ElevenLabs); cảnh 39 chưa gắn vào khung tập (đang là composition thử).
 - Chỉ kiểm bằng still; chưa xem chuyển động, chưa nghe. `tsc` đạt, `pixguard` 10/10.
+- 2026-12-01 (góp ý hiệp 1): hook mới "Ai đang mặc da ai?" (Minotaur lao vỡ màn, con thứ hai bị rách mặt lộ mắt vàng); `epvs04/moves.ts`: côn cầm hai tay (`twoHands`), `nguuSweep`, `nguuWalk`, `minoGallop`, `nguuHitFromBehind`, `minoHitFront`.
