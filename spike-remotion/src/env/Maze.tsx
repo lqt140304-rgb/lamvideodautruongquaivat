@@ -41,6 +41,13 @@ const Ruins: React.FC<{f: number; view: MazeView; light: MazeLight; cam?: Cam}> 
       </g>
     </Plane>
     <Plane z={-235}>
+      <BrokenWing x={view === 'side' ? 218 : 295} y={horizon + 262} scale={view === 'low' ? 1.28 : 1.12} />
+      <BrokenWing x={view === 'side' ? 1655 : 1620} y={horizon + 259} scale={view === 'high' ? .9 : 1.15} flip />
+      <g opacity=".74">
+        <Column x={view === 'side' ? 915 : 735} y={horizon + 175} height={368} scale={.82} dark />
+        <Column x={view === 'side' ? 1210 : 1135} y={horizon + 176} height={235} scale={.8} dark />
+        <path d={`M${view === 'side' ? 925 : 741} ${horizon-125}l148 34 31 46-157-48z`} fill="#695752" stroke="#4e4642" strokeWidth="5" />
+      </g>
       <g transform={`translate(${view === 'side' ? 145 : 345} ${horizon+218})`} opacity=".76">
         <path d="M-400 52L-262-3 20-18 255 17 384 63 99 116-350 99Z" fill="#9c8e77"/>
         <path d="M-270 16V-82l82-18 26 29 73-5v79Zm405-4v-112l33-14 18 14v45l90 12v61Z" fill="#776e61" stroke="#655e55" strokeWidth="4"/>
@@ -56,11 +63,7 @@ const Ruins: React.FC<{f: number; view: MazeView; light: MazeLight; cam?: Cam}> 
     </Plane>
     <Plane>
       <path d={`M-650 ${horizon+225}L960 ${horizon+118}l1610 107v1175H-650z`} fill="#a28d71" />
-      <path d={`M-650 ${horizon+245}L960 ${horizon+5}l1610 240v130l-1610-135-1610 130z`} fill="#bfaa86" opacity=".54" />
-      <g fill="none" stroke="#5e5346" opacity=".42" strokeWidth="4">
-        {[-560, -200, 170, 560, 960, 1340, 1730, 2120, 2500].map(x => <path key={x} d={`M${lerp(960,x,.21)} ${horizon+152}L${x} 1170`} />)}
-        {[185, 235, 310, 420, 570].map(y => <path key={y} d={`M-400 ${horizon + y}Q960 ${horizon + y - 24} 2300 ${horizon + y}`} />)}
-      </g>
+      <BrokenCourt horizon={horizon} />
       <g transform={view === 'side' ? 'translate(-68 10)' : view === 'low' ? 'translate(55 -55)' : undefined} stroke="#51443b" strokeLinejoin="round" strokeWidth="4">
         <path d="M-90 819L135 702 207 583 315 499 340 433 514 496 603 638 803 753 885 835Z" fill="#78614f" />
         <path d="M-90 819l225-117 72-119 108-84 25-66 87 67-87 75-53 131-130 109Z" fill="#b49a77" />
@@ -81,9 +84,44 @@ const Ruins: React.FC<{f: number; view: MazeView; light: MazeLight; cam?: Cam}> 
           <path d={`M0 0l${w*.14} ${-h*.62} ${w*.47} ${-h*.38} ${w*.39} ${h*.57} ${-w*.49} ${-h*.02}Z`} fill={i % 2 ? '#c6aa85' : '#baa283'} />
         </g>;
       })}
+      <g transform="translate(1720 754) rotate(67) scale(.74)">
+        <Column x={0} y={0} height={465} />
+        <path d="M-50-329l36 24 20-14 39 27m-90 31 34 16 38-8" fill="none" stroke="#533730" strokeWidth="6" />
+      </g>
       <WashOverlay x={light.x} />
     </Plane>
   </>;
+};
+
+const BrokenWing: React.FC<{x: number; y: number; scale: number; flip?: boolean}> = ({x, y, scale, flip}) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})`} strokeLinejoin="round">
+    <path d="M-275 0V-564l95 13 24-46 93 32 71-17 41 58 114 18 23 65 105 9V0Z" fill="#9d826a" stroke="#594c43" strokeWidth="7" />
+    <path d="M-275-564l-92 47V-17l92 17Z" fill="#645549" stroke="#594c43" strokeWidth="6" />
+    <path d="M-275-564l95 13 24-46 93 32 71-17 41 58 114 18 23 65 105 9-32 19-87-8-33-52-99-19-48-53-51 18-92-21-26 39-112-14Z" fill="#d4b497" />
+    <path d="M-224-385l219-4 132 4 47 25 74-8v46l-92 9-44-29-336 13Z" fill="#7c4338" />
+    <path d="M-226-338l338-13 53 28 85-7" fill="none" stroke="#667b77" strokeWidth="9" />
+    <path d="M-275-263h561m-561 80h560m-560 85h560m-560-358h441m-331-66v61m113 73v49m-91 67v80m132 0v84m150-85v81" fill="none" stroke="#725f50" strokeWidth="4" opacity=".62" />
+    <Passage x={-61} y={-21} s={1.22} />
+    <WallCrack x={154} y={-438} progress={1} size={1.25} />
+    <path d="M-275-10l58-36 65 22 72 16 64-18 72 19 119-33 116 30v33h-566Z" fill="#746353" />
+  </g>
+);
+
+const BrokenCourt: React.FC<{horizon: number}> = ({horizon}) => {
+  const rows = [.09, .17, .28, .43, .63, .88, 1.17];
+  const y0 = horizon + 112;
+  const point = (row: number, col: number) => [960 + (col - 5) * (92 + row * 258), lerp(y0, 1150, row)];
+  return <g strokeLinejoin="round">
+    {rows.slice(0, -1).map((t, row) => Array.from({length: 10}, (_, col) => {
+      const u = rows[row + 1], [a, b, c, d] = [point(t,col), point(t,col+1), point(u,col+1), point(u,col)];
+      const key = row * 10 + col, worn = rnd(key + 432);
+      return <path key={key} d={`M${a}L${b} ${c[0]-5-worn*12},${c[1]-4} ${d[0]+worn*10},${d[1]-3}Z`}
+        fill={['#b6a089','#c5af94','#a6927e','#bca58c'][key % 4]} stroke="#706356" strokeWidth={1.6 + row * .55} />;
+    }))}
+    <path d="M-110 984l295-72 78 8 102-58 195 14 77-43 91 7 108-77 144 3 71-26 90-20-72 31-62 11-163 28-82 75-105-3-70 46-204-10-104 56-90-6-491 164Z" fill="#594b43" opacity=".94" />
+    <path d="M263 920l79 54 69-12 96 47m223-169 90 36 90-4 80 40m335-30 106-45 120 36 133-24 100 65 130-14" fill="none" stroke="#68584c" strokeWidth="5" />
+    <path d="M-42 960l225-48 79 8 103-58 195 14m274-110 144 3 71-26" fill="none" stroke="#d8b99a" strokeWidth="4" />
+  </g>;
 };
 
 const WashOverlay: React.FC<{x: number}> = ({x}) => <>
@@ -282,6 +320,23 @@ const Corridor: React.FC<{view: MazeView; drive: number; f: number; closing: boo
       <path d={`M${a.x-134} 43l48 64h${176-drive*26}l38-64Z`} fill={closing ? '#91aeb4' : '#bbd8da'} />
       <path d={`M${a.x-96} 108l-14 19h${230-drive*31}l-6-19Z`} fill="#544d47" />
       <path d={rays} fill={`url(#${id}shaft)`} opacity={closing ? 0.62 : 1} />
+      {([0, 1] as const).map(i => {
+        const sign = i ? 1 : -1, tip = far[i], edge = base[i] + sign * 664;
+        const beam = `M${edge} 248L${tip} ${a.roof + 45}v27L${edge} 309Z`;
+        return <g key={i}>
+          <path d={beam} fill="#baa07d" stroke="#4b3630" strokeWidth="5" />
+          <path d={`M${edge} 288L${tip} ${a.roof+62}v13L${edge} 315Z`} fill="#5a4036" />
+          <path d={`M${edge} 259L${tip} ${a.roof+49}`} stroke="#507a76" strokeWidth="6" />
+          {[.18,.34,.49,.63,.75,.86,.94].map(t => {
+            const x = lerp(edge, tip, t), y = lerp(248, a.roof+45, t), s = 1-t*.77;
+            return <g key={t} transform={`translate(${x} ${y}) scale(${s})`}>
+              <path d="M-42 1v-99l18-15h54v114Z" fill="#473a34" stroke="#89674d" strokeWidth="6" />
+              <path d="M-37-9v-86l15-12h35v22h-26v74Z" fill="#776052" />
+              <path d="M-52-113h91v13h-91Zm0 109h91v12h-91Z" fill="#b98d62" />
+            </g>;
+          })}
+        </g>;
+      })}
       {[.24,.51,.76].map((t, row) => {
         const y = lerp(floor + 12, 786, t), head = lerp(a.roof + 54, 79, t);
         const left = lerp(far[0], base[0], t), right = lerp(far[1], base[1], t);
@@ -289,6 +344,7 @@ const Corridor: React.FC<{view: MazeView; drive: number; f: number; closing: boo
         return <g key={t} opacity={.60 + t * .23}>
           <path d={`M${left-52*scale} ${head-19}H${right+52*scale}v19l-17 12H${left-34*scale}Z`} fill={row % 2 ? '#6b453c' : '#745145'} stroke="#443632" strokeWidth="4" />
           <path d={`M${left-31*scale} ${head+7}H${right+31*scale}`} stroke="#b08865" strokeWidth="3" opacity=".58" />
+          <g transform={`translate(${(left+right)/2} ${head-4}) scale(${scale*.38})`} style={{color: '#c29666'}}><Labrys /></g>
           <Column x={left} y={y} height={(y-head)/scale} scale={scale} />
           <Column x={right} y={y} height={(y-head)/scale} scale={scale} dark />
         </g>;

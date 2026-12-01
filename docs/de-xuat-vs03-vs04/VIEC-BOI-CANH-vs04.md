@@ -31,3 +31,9 @@ Người dùng giao Codex (2026-12-01). Kịch bản đã duyệt: `KICH-BAN-DE-
 - Mở rộng đại sảnh và khoảng trống quanh hai rối. Hành lang có các hàng cột lùi dần, dầm lộ mặt dưới, cửa rẽ có jamb và bậc đá, cùng đường lát tụ về cửa sâu. Vách tiền cảnh chỉ ép vào vùng diễn khi tăng `closing`.
 - Bản đổ nát thêm một lớp tường và chân cột ở trung cảnh để tách dốc đá gần khỏi núi xa. Máy trượt ngang, tiến vào hoặc nghiêng theo góc để các lớp trôi khác tốc độ.
 - `MazeDemo` có 12 đoạn. Trong mỗi trạng thái, góc xiên dọc hành lang, chính diện, thấp và cao lần lượt cho thấy cửa rẽ, trục đại sảnh, mặt dưới kiến trúc và đường lát. Ảnh kiểm 3840 × 2160 nằm ở `spike-remotion/out/maze-space/`. Đây là bối cảnh SVG 2.5D đi theo bốn bố cục máy đã chuẩn bị.
+
+## Vòng sửa quy mô kiến trúc
+
+- Đại sảnh nguyên vẹn có hành lang trên cao với cửa hốc, gờ đồng sắc, diềm xanh và phù hiệu rìu đôi trên dầm. Chi tiết tập trung ở hai bên và phía trên để chừa sàn diễn ở trung tâm. Trạng thái tường khép giữ cùng kiến trúc.
+- Cảnh đổ nát giữ hai cánh tường cao có cửa lõm, diềm sơn còn sót và vết gãy. Cột đỏ đổ, chân cột và dầm gãy nối cảnh với đại sảnh cũ. Dốc đá là một phần của sân lát nứt và gãy mép.
+- Đã xem 12 still 3840 × 2160 tại `spike-remotion/out/maze-palace/`. Khung 918 đọc được độ cao tường gãy từ góc thấp. Khung 1242 cho thấy đường nứt và khoảng diễn từ góc cao. `npx tsc -p .` đạt.
