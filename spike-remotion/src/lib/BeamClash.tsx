@@ -1,7 +1,6 @@
 // Two elemental torrents ram each other: a water column of rolling crests against a braid of flame and lava.
 import React from 'react';
 import {Scr} from './CamFx';
-import {ScreenCrack} from './ScreenBreak';
 import {INK, lerp, rnd, seg} from './common';
 
 type Point = readonly [number, number];
@@ -97,8 +96,6 @@ export const BeamClash: React.FC<{t: number; at: number; left: Beam; right: Beam
             <path d="M-30-10L-8-28 28-20 32 14 4 28-28 16Z" fill="#6b4a44" /><path d="M-30-10L-8-28 28-20 2-8Z" fill={x < 0 ? L.lit : R.lit} /></g>;
         })}
       </g>}
-      {/* the air itself starts to give */}
-      <ScreenCrack x={960} y={cy} seed={12} k={seg(age, .62, .72) * .4 + .6 * seg(age, 1.6, 3.9)} color="#fffbe6" opacity={.9} />
       {flash > 0 && age > .55 && <rect x={-60} y={-60} width={2040} height={1200} fill="#fffbe6" opacity={flash * .85} />}
     </g>
   </Scr>;

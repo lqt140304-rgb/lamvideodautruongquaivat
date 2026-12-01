@@ -137,6 +137,6 @@ Người dùng: tung chiêu KHÔNG nhìn ngang hai con đứng hai bên, trông 
 #### Nứt và vỡ màn hình; đổi góc Song Phủ, đấu sức (2026-12-01)
 
 - `lib/ScreenBreak.tsx`: `ScreenCrack` (mạng nứt lan từ điểm trúng, giữ lại được), `ScreenShatter` (cả màn vỡ thành mảnh lật, bay về máy, lộ cảnh sau; mảnh vẽ màu nền chiêu chứ không nhân bản cảnh, để nhẹ). Tính 1 hiệu ứng mạnh.
-- Gắn vào: tên chiêu khớp lại (nứt nhẹ), loạt đấm (3 lỗ nứt cộng dồn), vũ khí đâm ống kính (nứt toàn màn), cú chốt (vỡ), đấu sức (nứt lan dần), cảnh 39 lúc quật (nứt rồi mờ).
+- Gắn vào: tên chiêu khớp lại (nứt nhẹ), loạt đấm (3 lỗ nứt cộng dồn), vũ khí đâm ống kính (nứt toàn màn), cú chốt (vỡ). Người dùng bỏ nứt ở đấu sức và cảnh 39: hai cảnh này chỉ dùng đất đá.
 - `SpiritSummon summon={false}`: cùng dàn dựng cho chiêu vũ khí. Song Phủ Lốc Xoáy là đoạn 3 của `SpiritDemo`. Đấu sức mở bằng hai khung mặt chéo, vỡ màn ra cảnh rộng, máy nghiêng dần. Bản Song Phủ nhìn ngang cũ còn trong `PowerUpDemo` để so.
 - Still 2× ở `out/screen-break/`; `tsc` đạt, `pixguard` 10/10; chưa xem chuyển động.
