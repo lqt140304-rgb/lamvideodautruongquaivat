@@ -14,7 +14,7 @@ import {VShot, vcam} from '../../lib/VShot';
 import {BrokenColumn, Debris, DustBurst, HalfWall} from '../../epvs04/Breach';
 import {FLOOR, GOLD, MazeSet, Mino, MinoFront, Nguu, NguuFront, RED, Round, Shout, Tag} from '../../epvs04/kit';
 import {minoGallop, minoHitFront, nguuHitFromBehind, nguuSweep, nguuWalk} from '../../epvs04/moves';
-import {Arrow, Card, EndRound, Fly, MinoScar, Mouse, Poof, Ring, Scar, Scent, slow, Sparrow, s, type Shot} from '../bits';
+import {Arrow, Card, Colonnade, WallHole, EndRound, Fly, MinoScar, Mouse, Poof, Ring, Scar, Scent, slow, Sparrow, s, type Shot} from '../bits';
 
 const BG = '#060c13';
 const NS = .55; // small Nguu, side rig
@@ -30,8 +30,8 @@ const Taunt: Shot = ({f}) => {
   const t = s(f), D = 6, tap = Math.floor(seg(t, .4, 2.2) * 3);
   const cam = vcam(t, [[0, 960, 560, 80, 0, -3, 0], [D, 960, 540, 160, 0, -3, 0]]);
   return <VShot cam={cam} bg={BG} over={<Round n={2} />}>
-    <MazeSet gate="t" state="intact" layout="hall" view="side" round={2} f={f} cam={cam} front={false}>
-      <HalfWall x={1560} near={false} f={40} seed={21} />
+    <MazeSet gate="t" state="intact" layout="narrow" view="side" round={2} f={f} cam={cam} front={false}>
+      <WallHole x={1560} seed={21} />
       <Nguu x={1240} s={NS} flip pose={t < 2.4 ? nguuPose('staffTap3', f) : nguuPose('royalMock', f)} f={f} />
       <Mino x={620} s={MS} f={f} pose={t < 3 ? minoPose('mazeListen', f, {head: -14 + 10 * Math.sin(t * 3)}) : minoPose('scrapeSnort', f, {head: 6 * Math.sin(t * 9)})} />
       {[0, 1, 2].map(i => <DustBurst key={i} x={1180} y={FLOOR} f={(t - .4 - i * .6) * 30} seed={30 + i} spread={80} flat={.3} />)}
@@ -46,8 +46,8 @@ const Duck: Shot = ({f, subs}) => {
   const t = s(f), go = seg(t, beat(subs, 1) - .6, beat(subs, 1) + .8);
   const cam = vcam(t, [[0, 1200, 560, 120, 0, -3, 0], [6, 1380, 540, 220, 0, -3, 0]]);
   return <VShot cam={cam} bg={BG} over={<><Round n={2} /><Tag t={t} at={.3} text="LỖ TƯỜNG HIỆP 1" life={2.2} /></>}>
-    <MazeSet gate="duck" state="intact" layout="hall" view="side" round={2} f={f} cam={cam} front={false}>
-      <HalfWall x={1560} near={false} f={40} seed={21} />
+    <MazeSet gate="duck" state="intact" layout="narrow" view="side" round={2} f={f} cam={cam} front={false}>
+      <WallHole x={1560} seed={21} />
       <g opacity={1 - seg(go, .75, 1)}><Nguu x={lerp(1000, 1560, go)} y={FLOOR - 40 * Math.sin(go * 6)} s={NS} pose={nguuWalk(f * 1.6)} f={f} /></g>
     </MazeSet>
   </VShot>;
@@ -58,8 +58,8 @@ const Sniff: Shot = ({f, subs}) => {
   const t = s(f), k = seg(t, beat(subs, 1) - .2, beat(subs, 1) + 1.2);
   const cam = vcam(t, [[0, 900, 600, 160, 0, -4, 0], [5, 960, 620, 260, 0, -5, 0]]);
   return <VShot cam={cam} bg={BG} over={<Round n={2} />}>
-    <MazeSet gate="sniff" state="intact" layout="hall" view="side" round={2} f={f} cam={cam} front={false}>
-      <HalfWall x={1560} near={false} f={40} seed={21} />
+    <MazeSet gate="sniff" state="intact" layout="narrow" view="side" round={2} f={f} cam={cam} front={false}>
+      <WallHole x={1560} seed={21} />
       <Scent pts={[[860, FLOOR - 10], [1000, FLOOR - 30], [1150, FLOOR - 10], [1300, FLOOR - 40], [1460, FLOOR - 60], [1560, FLOOR - 120]]} k={k} f={f} />
       <Mino x={620} s={MS} f={f} pose={minoPose('crouch', f, {drop: 120, lean: 40, head: 26 + 4 * Math.sin(t * 8)})} />
     </MazeSet>
@@ -91,7 +91,7 @@ const Column = (part: 0 | 1 | 2): Shot => ({f}) => {
   const mx = lerp(200, 1700, seg(pt, 2.4, 6.4));
   return <VShot cam={cam} bg={BG} over={<><Round n={2} /><ImpactFx t={t} hits={H} />{part === 2 && <Shout t={t} at={5.7} text="XUYÊN QUA!" y={220} size={120} until={7} />}</>}>
     <MazeSet gate={part} state="intact" layout="hall" view="side" round={2} f={f} cam={cam} front={false}>
-      <BrokenColumn x={COL} f={(pt - hit) * 30} dir={-1} seed={47} />
+      <Colonnade xs={[340, COL, 1620]} hit={1} broke={(pt - hit) * 30} dir={-1} />
       {pt > thru && <Debris x={COL} near={false} f={(pt - thru) * 30} seed={48} />}
       <Nguu x={lerp(1240, 1900, seg(pt, 1.6, 3))} s={NS} flip={pt < 1.6} pose={pt < 1.6 ? nguuSweep(pt - hit, f) : nguuWalk(f * 2.4)} f={f} />
       {t > 2.2 && <Mino x={mx} s={MS} pose={minoGallop(f)} f={f} />}
@@ -127,7 +127,7 @@ const SelfHit: Shot = ({f, subs}) => {
   const shard = seg(t, scar - .3, scar);
   return <VShot cam={cam} bg={BG} over={<><Round n={2} /><ImpactFx t={t} hits={H} /></>}>
     <MazeSet gate="self" state="intact" layout="deadend" view="side" round={2} f={f} cam={cam} front={false}>
-      <HalfWall x={WALL} near={false} f={Math.max(-1, Math.min(40, (t - at) * 30))} seed={53} />
+      <WallHole x={WALL + 60} k={seg(t, at - .05, at + .25)} seed={53} />
       {t < at && <Fly x={WALL - 80 + 6 * Math.sin(t * 20)} y={480} f={f} s={1.2} />}
       {t > at && <Fly x={lerp(WALL - 80, 1700, seg(t, at, at + 1.2))} y={lerp(480, 120, seg(t, at, at + 1.2))} f={f} s={1.2} />}
       <Mino x={mx} s={MS} f={f} pose={pt < at - .7 ? minoPose('roar', f) : pt < at + .3 ? minoPose('hornCharge', f, {drop: 80}) : mixMino(minoPose('hornCharge', f, {drop: 80}), minoPose('stagger', f), seg(pt, scar, scar + .6))} />
@@ -144,7 +144,7 @@ const ScarLook: Shot = ({f}) => {
   const cam = close ? vcam(t, [[1.6, 1230, 330, 560, 0, -2, 0], [3.6, 1240, 320, 620, 0, -2, 0]]) : vcam(t, [[0, 1150, 520, 200, 0, -3, 0], [1.6, 1170, 500, 260, 0, -3, 0]], [[.5, 16], [1.1, 16]]);
   return <VShot cam={cam} bg={BG} over={<Round n={2} />}>
     <MazeSet gate={close} state="intact" layout="deadend" view="side" round={2} f={f} cam={cam} front={false}>
-      <HalfWall x={WALL} near={false} f={40} seed={53} />
+      <WallHole x={WALL + 60} seed={53} />
       <MinoScar x={1150} s={MS} f={f} glow={close ? .6 + .4 * Math.sin(t * 6) : 0} pose={t < 1.4 ? minoPose('stagger', f, {lean: -8 + 8 * Math.sin(t * 10)}) : minoPose('stand', f, {head: 22})} />
       {[.5, 1.1].map(a => <DustBurst key={a} x={1200} y={FLOOR} f={(t - a) * 30} seed={a * 10} spread={120} flat={.3} />)}
     </MazeSet>
