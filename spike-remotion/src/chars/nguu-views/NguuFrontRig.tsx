@@ -42,7 +42,7 @@ export type NguuViewPose = {
   armN: number; elbowN: number; wristN: number; reachN: number; fsN: number;
   armF: number; elbowF: number; wristF: number; reachF: number; fsF: number;
   staff: number; staffZ: number; staffS: number; staffL: number; staffG: number; farTop: number;
-  staffDepth?: number; gripSpan?: number; handDepthN?: number; handDepthF?: number;
+  staffDepth?: number; staffFace?: number; gripSpan?: number; handDepthN?: number; handDepthF?: number;
   hipL: number; kneeL: number; thL: number; ankL: number;
   hipR: number; kneeR: number; thR: number; ankR: number;
   cape: number; breath: number;
@@ -51,7 +51,7 @@ export const BASE: NguuViewPose = {
   x: 0, y: 0, zoom: 1, roll: 0, squat: 0, tr: 0, ts: 1, tx: 0, ty: 0, head: 0, dip: 0, headS: 1, mouth: 0,
   armN: 0, elbowN: 0, wristN: 0, reachN: 1, fsN: 1, armF: 0, elbowF: 0, wristF: 0, reachF: 1, fsF: 1,
   staff: 0, staffZ: 0, staffS: 1, staffL: 1, staffG: STAFF_G0, farTop: 0,
-  staffDepth: 0, gripSpan: 0, handDepthN: 0, handDepthF: 0,
+  staffDepth: 0, staffFace: 0, gripSpan: 0, handDepthN: 0, handDepthF: 0,
   hipL: 0, kneeL: 0, thL: 1, ankL: 0, hipR: 0, kneeR: 0, thR: 1, ankR: 0, cape: 0, breath: 1,
 };
 export const mixView = (a: NguuViewPose, b: NguuViewPose, t: number): NguuViewPose =>
@@ -64,8 +64,11 @@ const Part: React.FC<{id: string; back?: boolean}> = ({id, back = false}) => {
   const useBack = back && id in B_BACK;
   const b = useBack ? B_BACK[id] : B_FRONT[id];
   if (!b) return null;
-  return <image href={staticFile(`chars/nguu-views/${useBack ? 'back' : 'front'}_${id}.png`)}
-    x={b[0]} y={b[1]} width={b[2]} height={b[3]} />;
+  const sprite = id === 'head' && !useBack ? 'bovine'
+    : id.startsWith('arm') && id.endsWith('_lo') ? id.replace('_lo', '_fitted') : id;
+  const plate = id.startsWith('paul') || id === 'chest' || id === 'skirt' || id.endsWith('_lo');
+  return <image href={staticFile(`chars/nguu-views/${useBack ? 'back' : 'front'}_${sprite}.png`)}
+    x={b[0]} y={b[1]} width={b[2]} height={b[3]} style={plate ? {filter: 'brightness(.9) saturate(.77)'} : undefined} />;
 };
 const rot = (c: readonly number[], a: number) => `translate(${c[0]} ${c[1]}) rotate(${a}) translate(${-c[0]} ${-c[1]})`;
 
@@ -108,6 +111,11 @@ const staffProject = (p: NguuViewPose, y: number) => {
   const zoom = 1 / (1 + depth * y / STAFF_B[3]);
   return {y: y * p.staffL * zoom, zoom};
 };
+const staffCap = (p: NguuViewPose) => {
+  const z = staffProject(p, -p.staffG);
+  const facing = Math.max(0, Math.min(1, p.staffFace ?? 0));
+  return {y: z.y + 13 * z.zoom, rx: 48 * z.zoom, ry: 42 * z.zoom * facing};
+};
 const Staff: React.FC<{pose: NguuViewPose}> = ({pose: p}) => {
   const id = React.useId();
   const src = staticFile('chars/nguu-views/staff.png');
@@ -116,6 +124,7 @@ const Staff: React.FC<{pose: NguuViewPose}> = ({pose: p}) => {
       transform={`scale(1 ${p.staffL})`} />;
   }
   const slices = 12, sliceH = STAFF_B[3] / slices;
+  const cap = staffCap(p);
   return <>
     <defs><image id={id} href={src} x={STAFF_B[0]} y={-p.staffG} width={STAFF_B[2]} height={STAFF_B[3]} /></defs>
     {Array.from({length: slices}, (_, i) => {
@@ -126,6 +135,11 @@ const Staff: React.FC<{pose: NguuViewPose}> = ({pose: p}) => {
         height={b.y - a.y + 0.55} viewBox={`${STAFF_B[0]} ${y} ${STAFF_B[2]} ${sliceH + 0.55}`}
         preserveAspectRatio="none" overflow="hidden"><use href={`#${id}`} /></svg>;
     })}
+    {cap.ry > 1 && <g transform={`translate(0 ${cap.y}) scale(${cap.rx / 48} ${cap.ry / 42})`} opacity={Math.min(1, cap.ry / 8)}>
+      <ellipse rx={48} ry={42} fill="#a36f33" stroke="#51301e" strokeWidth={4} />
+      <ellipse rx={38} ry={32} fill="#c7904d" stroke="#edc386" strokeWidth={2} />
+      <path d="M-22 2 Q0-27 22 2 Q0 26-22 2Z M-14 5L0-11 14 5" fill="none" stroke="#82502d" strokeWidth={3} />
+    </g>}
   </>;
 };
 
@@ -143,6 +157,7 @@ const Arm: React.FC<{side: 'L' | 'R'; arm: number; elbow: number; wrist: number;
         <g transform={`translate(${sh[0]} ${sh[1]}) rotate(${s * p.arm}) scale(1 ${fs}) translate(${-sh[0]} ${-sh[1]})`}>
           {showPart && <Part id={`arm${S}_up`} />}
           <g transform={`translate(${el[0]} ${el[1]}) scale(1 ${1 / fs}) translate(${-el[0]} ${-el[1]})`}>
+            {showPart && <Part id={`elbow${S}`} />}
             <g transform={rot(el, s * p.elbow)}>
               {p.draw === 'staff' && <g transform={`${rot(wr, s * p.wrist)} translate(${grip[0]} ${grip[1]})
                 rotate(${p.staffLocal}) scale(${p.pose.staffS})`}><Staff pose={p.pose} /></g>}
@@ -181,7 +196,7 @@ const Leg: React.FC<{side: 'L' | 'R'; hip: number; knee: number; th: number; ank
 // ham mo: lop phu len mieng tinh (toa do ban ve), ve lai vong mui o tren cung
 const MouthOpen: React.FC<{o: number}> = ({o}) => {
   if (o < 0.03) return null;
-  const x0 = 700, x1 = 830, y0 = 334, cx = 765, h = 14 + 112 * o;
+  const x0 = 655, x1 = 875, y0 = 415, cx = 765, h = 14 + 88 * o;
   return (
     <g>
       <path d={`M${x0} ${y0} Q${cx} ${y0 + 14} ${x1} ${y0} Q${x1 - 10} ${y0 + h * 0.9} ${cx} ${y0 + h * 1.12} Q${x0 + 10} ${y0 + h * 0.9} ${x0} ${y0} Z`} fill="#240606" stroke="#0a0a0c" strokeWidth={6} strokeLinejoin="round" />
@@ -189,8 +204,6 @@ const MouthOpen: React.FC<{o: number}> = ({o}) => {
       <path d={`M${x0 + 8} ${y0 + 6} l-3 ${22 + 22 * o} l17 -16 Z M${x1 - 8} ${y0 + 6} l3 ${22 + 22 * o} l-17 -16 Z`} fill="#fff6dc" stroke="#0a0a0c" strokeWidth={3} strokeLinejoin="round" />
       <path d={`M${cx - 38} ${y0 + 8} l7 ${14 + 12 * o} l9 -12 Z M${cx + 38} ${y0 + 8} l-7 ${14 + 12 * o} l-9 -12 Z`} fill="#fff6dc" stroke="#0a0a0c" strokeWidth={2.4} strokeLinejoin="round" />
       <path d={`M${x0 + 26} ${y0 + h * 0.98} l10 -${10 + 14 * o} l12 ${10 + 14 * o} Z M${x1 - 26} ${y0 + h * 0.98} l-10 -${10 + 14 * o} l-12 ${10 + 14 * o} Z`} fill="#fff6dc" stroke="#0a0a0c" strokeWidth={2.4} strokeLinejoin="round" opacity={Math.min(1, o * 2)} />
-      <circle cx={cx} cy={340} r={27} fill="none" stroke="#5a3a0c" strokeWidth={15} />
-      <circle cx={cx} cy={340} r={27} fill="none" stroke="#e8c868" strokeWidth={9.5} />
     </g>
   );
 };
@@ -217,8 +230,13 @@ export const nguuFrontGeom = (pose: NguuViewPose) => {
   };
   const bottomInFrame = Math.max(...[STAFF_B[0], STAFF_B[0] + STAFF_B[2]].flatMap(x =>
     [tipY, buttY].map(y => project(onShaft(x, y))[1])));
+  const cap = staffCap(p);
+  const capPoint = (x: number, y: number) =>
+    project(add(near, scale(rotate([x, cap.y + y], -p.staff - p.tr), p.staffS * p.reachN)))[1];
+  const capY = capPoint(0, 0);
+  const capBottom = cap.ry > 1 ? capY + Math.hypot(capPoint(cap.rx + 4, 0) - capY, capPoint(0, cap.ry + 4) - capY) : -Infinity;
   return {near, far, staffTip, staffButt, axis, tipInFrame: project(staffTip), buttInFrame: project(staffButt),
-    bottomInFrame};
+    bottomInFrame: Math.max(bottomInFrame, capBottom)};
 };
 
 export const NguuViewRig: React.FC<{pose: NguuViewPose; view?: 'front' | 'back'}> = ({pose, view = 'front'}) => {
@@ -228,7 +246,8 @@ export const NguuViewRig: React.FC<{pose: NguuViewPose; view?: 'front' | 'back'}
   const breath = 1 + 0.006 * p.breath;
   const thEff = (th: number) => Math.max(0.25, Math.min(1, th) - p.squat / THIGH);
   const dipY = p.dip >= 0 ? 60 * p.dip : 26 * p.dip;
-  const headSy = p.headS * (p.dip >= 0 ? 1 - 0.1 * p.dip : 1 - 0.04 * p.dip);
+  const headS = 1.12 * p.headS;
+  const headSy = headS * (p.dip >= 0 ? 1 - 0.1 * p.dip : 1 - 0.04 * p.dip);
   const legOrder: ('L' | 'R')[] = p.thL <= p.thR ? ['R', 'L'] : ['L', 'R'];
   const legs = legOrder.map((sd) => (
     <Leg key={sd} side={sd} hip={sd === 'L' ? p.hipL : p.hipR} knee={sd === 'L' ? p.kneeL : p.kneeR} th={thEff(sd === 'L' ? p.thL : p.thR)} ank={sd === 'L' ? p.ankL : p.ankR} back={back} />
@@ -245,7 +264,7 @@ export const NguuViewRig: React.FC<{pose: NguuViewPose; view?: 'front' | 'back'}
   const nearHand = <Arm side="L" {...nearProps} {...sp} draw="hand" handDepth={p.handDepthN} />;
   const farHand = <Arm side={farSide} {...farProps} {...sp} draw="hand" handDepth={p.handDepthF} />;
   const capeSway = p.cape;
-  const capeFold = Math.max(0.75, 1 - p.squat / 1000);
+  const capeFold = Math.max(0.72, 1 - p.squat / 850 - Math.abs(p.tr) / 200);
   const fold = (y: number) => `translate(0 ${y}) scale(1 ${capeFold}) translate(0 ${-y})`;
   return (
     <g transform={`translate(${p.x} ${p.y}) rotate(${p.roll}) scale(${p.zoom}) translate(${-X0} ${-Y0})`}>
@@ -267,7 +286,7 @@ export const NguuViewRig: React.FC<{pose: NguuViewPose; view?: 'front' | 'back'}
           {farArm}
           {nearArm}
           {back && <g transform={`${rot([765, 442], capeSway * 0.5)} ${fold(442)}`}><Part id="cloak" back /></g>}
-          <g transform={`translate(0 ${dipY}) ${rot(NECK, p.head)} translate(${NECK[0]} ${NECK[1]}) scale(${p.headS} ${headSy}) translate(${-NECK[0]} ${-NECK[1]})`}>
+          <g transform={`translate(0 ${dipY}) ${rot(NECK, p.head)} translate(${NECK[0]} ${NECK[1]}) scale(${headS} ${headSy}) translate(${-NECK[0]} ${-NECK[1]})`}>
             <Part id="head" back={back} />
             {!back && <MouthOpen o={p.mouth} />}
           </g>
@@ -293,9 +312,10 @@ export const FRONT_KINDS = (f: number): Record<NguuViewKind, Partial<NguuViewPos
       armF: 24, elbowF: -48, reachF: 1.07, fsF: 0.82, handDepthF: -0.1, farTop: 1,
       hipL: 12, thL: 0.75, kneeL: -8, hipR: 14, thR: 1, ankL: 14},
     // gam: ngua dau, mieng mo, nguc uon, hai tay giang, gay gio thang len troi
-    roar: {zoom: 1.06, ts: 1.12, ty: -10, squat: 40, head: 0, dip: -1, headS: 1.06, mouth: 1, breath: 3, cape: 8 + 3 * w,
-      armN: 82, elbowN: 22, wristN: 6, staff: -6, staffS: 0.84, staffG: 1060,
-      armF: 78, elbowF: 24, hipL: 10, hipR: 10, kneeL: -4, kneeR: -4},
+    roar: {zoom: 1.04, ts: 1.14, ty: 28, tr: 7, squat: 93, head: -11, dip: 0.8,
+      headS: 1.1, mouth: 1, breath: 3, cape: 8 + 3 * w,
+      armN: 37, elbowN: -57, wristN: 6, staff: 23, staffS: 0.78, staffG: 1550,
+      armF: 33, elbowF: -75, wristF: 11, hipL: 10, hipR: 15, kneeL: -4, kneeR: -6},
     // gio gay cao (chuan bi): can nguoi ngua ra sau, hai tay vuot gay qua dau, gay nghieng ra sau
     chopUp: {zoom: 0.98, ts: 1.05, ty: -14, tr: -4, squat: 56, head: 0, dip: -0.3, headS: 1, mouth: 0.25,
       armN: 185, elbowN: -22, wristN: 10, staff: 78, staffG: 1150, staffS: 0.82,
@@ -303,8 +323,9 @@ export const FRONT_KINDS = (f: number): Record<NguuViewKind, Partial<NguuViewPos
       hipL: 12, hipR: 8, kneeL: -2},
     // dap gay xuong huong may quay: nguoi chom ve phia truoc, tay co ngan theo truc (huong may), gay co ngan, dap xuong chan
     chopDown: {zoom: 1.06, ts: 1.13, ty: 38, tr: 4, squat: 145, head: 2, dip: 0.9, headS: 1.1, mouth: 0.3, cape: -14,
-      armN: 12, elbowN: -58, reachN: 1.24, fsN: 0.52, handDepthN: 0.24, staff: -144, staffL: 0.21,
-      staffS: 0.87, staffDepth: 0.64, staffG: 1400, armF: 34, elbowF: -29, fsF: 0.77, reachF: 1.02, handDepthF: -0.1, farTop: 1,
+      armN: 12, elbowN: -58, reachN: 1.24, fsN: 0.52, handDepthN: 0.24, staff: -115, staffL: 0.24,
+      staffS: 0.87, staffDepth: 0.8, staffFace: 0.78, staffG: 1400,
+      armF: 34, elbowF: -29, fsF: 0.77, reachF: 1.02, handDepthF: -0.1, farTop: 1,
       hipL: 18, kneeL: -12, hipR: 18, kneeR: -12},
     // thu: gay ngang truoc nguc, hai tay co lai, nguoi thap, chan rong
     guard: {zoom: 1.02, ts: 1.05, ty: 14, squat: 100, tr: 0, head: 0, dip: 0.35,

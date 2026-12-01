@@ -5,6 +5,7 @@ export const B_FRONT: Record<string, [number, number, number, number]> = {
   footL: [247.5, 1752, 466, 122.5],
   armL_up: [234.5, 492.5, 233.5, 495.5],
   armL_lo: [159, 653.5, 258, 614],
+  elbowL: [202, 862, 230, 239],
   fistL: [176, 1211.5, 219, 224],
   paulL: [78.5, 215, 486.5, 401],
   legR_up: [856, 1190.5, 300.5, 432],
@@ -12,6 +13,7 @@ export const B_FRONT: Record<string, [number, number, number, number]> = {
   footR: [816.5, 1752, 466, 122.5],
   armR_up: [1062, 492.5, 233.5, 495.5],
   armR_lo: [1113, 653.5, 258, 614],
+  elbowR: [1098, 862, 230, 239],
   fistR: [1135, 1211.5, 219, 224],
   paulR: [965, 215, 486.5, 401],
   capeL: [38, 372, 494, 1442.5],
@@ -20,6 +22,6 @@ export const B_FRONT: Record<string, [number, number, number, number]> = {
   pelvis: [417.5, 907, 695, 412],
   skirt: [359, 879, 824, 634.5],
   chest: [468.5, 304, 593, 635.5],
-  head: [320.5, 35.5, 889, 561],
+  head: [295, 22, 940, 632],
   torso: [353, 407, 824, 578],
 };

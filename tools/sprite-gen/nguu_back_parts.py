@@ -1,4 +1,4 @@
-"""Paint the Ngưu rear-view overlays in the front rig's sheet coordinate system."""
+"""Paint the NgÆ°u rear-view overlays in the front rig's sheet coordinate system."""
 import math
 import random
 from pathlib import Path
@@ -82,15 +82,77 @@ class Art:
         BOXES[self.name] = self.box
 
 
-head = Art("head", (320.5, 35.5, 889, 651))
-horns = Image.open(ASSETS / "front_head.png").convert("RGBA")
-horn_mask = Image.new("L", horns.size)
-draw = ImageDraw.Draw(horn_mask)
-left = [(315,-2),(315,103),(384,161),(405,244),(351,262),(300,296),(160,300),(0,270),(0,-2)]
-draw.polygon([(round(x*S),round(y*S)) for x,y in left], fill=255)
-draw.polygon([(horns.width-1-round(x*S),round(y*S)) for x,y in left], fill=255)
-horns.putalpha(ImageChops.multiply(horns.getchannel("A"), horn_mask))
-head.image.alpha_composite(horns)
+def horns(head):
+    left = curve((626,220), ((557,195),(464,201),(402,178)),
+        ((335,154),(317,125),(330,95)), ((344,64),(412,35),(455,34)),
+        ((420,59),(402,85),(398,102)), ((390,130),(463,144),(503,142)),
+        ((553,142),(583,161),(643,161)), ((648,177),(637,213),(626,220)))
+    for mirrored in (False, True):
+        to_side = lambda pts: [(1530-x if mirrored else x, y) for x, y in pts]
+        edge = to_side(left)
+        m = head.fill(edge, ((249,224,167),(143,101,51)), ((.08,.12,.08),(.90,.12,.08)))
+        head.fur(m, 1900, [(186,134,80,91),(255,237,197,134),(116,72,37,61)], (2,9))
+        head.line(edge, "#4e3528", 4)
+        for x, y in [(419,171),(458,185),(499,191)]:
+            head.line(to_side(curve((x-10,y+9), ((x+13,y-4),(x+13,y-11),(x+15,y-24)))), "#ac815b", 3)
+        collar = to_side([(535,144),(604,153),(607,211),(539,202)])
+        head.fill(collar, ((188,139,63),(133,85,38)))
+        head.line(collar + collar[:1], "#554028", 3)
+        head.line(to_side([(545,157),(590,162)]), "#e2ba79", 3)
+
+
+face = Art("face", (295, 22, 940, 632))
+horns(face)
+ear = curve((609,185), ((536,157),(483,172),(473,210)), ((478,250),(557,275),(619,246)))
+for mirrored in (False, True):
+    form = [(1530-x if mirrored else x,y) for x,y in ear]
+    face.fill(form, ((89,74,68),(43,35,39)))
+    face.line(form, "#272124", 5)
+
+skull = curve((592,165), ((613,111),(667,98),(713,88)), ((757,70),(827,79),(865,99)),
+    ((924,112),(939,156),(950,207)), ((940,256),(966,286),(962,334)),
+    ((960,341),(951,349),(945,353)), ((930,387),(931,422),(908,444)),
+    ((877,488),(824,500),(765,507)), ((704,502),(658,487),(617,449)),
+    ((597,426),(588,385),(584,354)), ((572,349),(565,340),(567,329)),
+    ((561,301),(585,251),(581,203)), ((582,188),(585,176),(592,165)))
+m = face.fill(skull, ((101,95,98),(40,35,40)), ((.25,.10,-.24),(.47,.12,.2),(.76,.10,-.2)))
+face.fur(m, 14000, [(18,17,21,134),(139,105,76,85),(136,123,115,99),(47,42,48,130),(111,98,98,90)], (5,23))
+face.line(skull,"#352725",4)
+for sign in (-1,1):
+    side = lambda points: [(765 + sign*x,y) for x,y in points]
+    plane = side([(41,230),(55,204),(105,178),(151,178),(168,206),(147,220),(101,214),(62,247)])
+    face.fill(plane, ((120,93,83),(65,48,51)))
+    face.line(side([(54,225),(81,201),(122,186),(155,189)]), "#a18171", 4)
+    brow = side(curve((40,243),((65,211),(112,188),(154,195)),((171,199),(172,210),(164,223)),
+        ((135,235),(109,262),(68,267)),((57,265),(47,255),(40,243))))
+    face.fill(brow, ((50,38,40),(27,20,24)))
+    face.line(side(curve((52,234),((79,211),(116,197),(151,201)))), "#a18b78", 4)
+    iris = 765 + sign*105
+    face.oval((iris-15,232,iris+15,249),"#a53b27")
+    face.oval((iris-5,231,iris+6,249),"#271319")
+    face.oval((iris-4,234,iris,237),"#ffdcb4")
+
+muzzle = curve((687,265), ((712,246),(814,246),(843,265)), ((847,294),(864,307),(893,322)),
+    ((907,329),(923,347),(928,357)), ((932,374),(928,395),(923,403)),
+    ((908,421),(882,435),(869,441)), ((846,449),(829,456),(810,453)),
+    ((786,448),(738,448),(718,453)), ((693,453),(665,443),(650,434)),
+    ((623,420),(609,402),(603,393)), ((596,376),(604,355),(614,343)), ((627,336),(638,330),(649,324)), ((665,312),(684,292),(687,265)))
+m = face.fill(muzzle, ((151,133,117),(73,55,58)), ((.31,.12,-.14),(.48,.21,.2),(.71,.14,-.13)))
+face.fur(m, 7400, [(171,154,137,116),(59,48,58,112),(90,74,73,105),(197,166,129,92)], (2,7))
+face.line(muzzle, "#433238", 4)
+face.line(curve((629,358),((674,339),(695,337),(765,333)),((831,334),(866,343),(902,359))), "#b49a83", 4)
+for sign in (-1,1):
+    side = lambda points: [(765+sign*x,y) for x,y in points]
+    nostril = side(curve((29,369), ((51,344),(73,348),(95,359)), ((109,374),(91,395),(65,392)),
+       ((47,391),(34,379),(29,369))))
+    face.fill(nostril, ((59,40,42),(33,23,29)))
+face.line(curve((662,413),((704,436),(742,418),(765,420)),((800,416),(822,437),(868,414))), "#492e32", 5)
+face.oval((738,357,792,421),None,"#623410",12)
+face.oval((739,358,791,419),None,"#eaca79",7)
+face.image.save(ASSETS / "front_bovine.png", optimize=True)
+
+head = Art("head", face.box)
+horns(head)
 cranium = curve((602,138), ((643,72),(728,58),(765,65)), ((842,61),(906,106),(934,173)),
  ((975,247),(961,354),(920,439)), ((904,470),(916,518),(933,545)), ((914,535),(889,522),(872,509)),
  ((880,555),(868,602),(840,628)), ((827,589),(818,563),(816,553)), ((811,606),(774,638),(758,667)),
@@ -151,5 +213,27 @@ other = Art("footR", (856, 1747, 360, 127))
 other.image = ImageOps.mirror(heel.image)
 other.save()
 
+elbow = Art("elbow", (202, 862, 230, 239))
+joint = curve((211,979), ((211,918),(262,864),(311,869)), ((370,867),(422,914),(425,970)),
+    ((436,1016),(395,1086),(365,1093)), ((302,1111),(235,1071),(211,979)))
+m = elbow.fill(joint, ((56,49,52),(31,27,34)), ((.35,.19,.19),))
+elbow.fur(m, 7900, [(24,20,23,148),(111,91,73,99),(71,60,63,100),(51,46,56,133)], (3,17))
+elbow.image.save(ASSETS / "front_elbowL.png", optimize=True)
+ImageOps.mirror(elbow.image).save(ASSETS / "front_elbowR.png", optimize=True)
+
+# The old forearm sprites drew the decorative spur in a separate island.
+# Seat it into the tapered plate while preserving the existing paint and sleeve.
+for side in ("L", "R"):
+    source = Image.open(ASSETS / f"front_arm{side}_lo.png").convert("RGBA")
+    work = source if side == "L" else ImageOps.mirror(source)
+    spur = work.crop((0, 0, 145, 194))
+    work.paste((0, 0, 0, 0), (0, 0, 145, 194))
+    sleeve = Image.new("RGBA", source.size)
+    sleeve.alpha_composite(spur.resize((122, 162), Image.Resampling.LANCZOS), (48, 81))
+    sleeve.alpha_composite(work)
+    if side == "R":
+        sleeve = ImageOps.mirror(sleeve)
+    sleeve.save(ASSETS / f"front_arm{side}_fitted.png", optimize=True)
+
 META.write_text("export const B_BACK: Record<string, [number, number, number, number]> = {\n" +
-    "".join(f"  {name}: [{', '.join(map(str, box))}],\n" for name,box in BOXES.items()) + "};\n", encoding="utf8")
+    "".join(f"  {name}: [{', '.join(map(str, box))}],\n" for name,box in BOXES.items()) + "};\n", encoding="utf8", newline="\n")

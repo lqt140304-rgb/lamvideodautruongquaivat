@@ -176,6 +176,7 @@ async function main() {
       JSON.stringify({near, far, axis, span: pose.gripSpan, staff: pose.staff}));
   }
   for (const [view, pose] of [['front', nguuFrontPose], ['back', nguuBackPose]]) {
+    assert.ok(nguuFrontGeom(pose('roar', 14)).bottomInFrame < 0, `${view} roar staff crosses floor`);
     add('06-' + view, viewKinds.map(kind => ({title: kind, pose: pose(kind, 14), view})), 3, 420, 350, -1480);
   }
   add('07-chan-ngang', ['crouch', 'kneel'].map(kind => ({title: kind, pose: nguuPose(kind, 14)})), 2, 540, 420);
@@ -187,6 +188,11 @@ async function main() {
   add('08-bo-chinh-dien', [0, 0.25, 0.5, 0.75, 1].map(step => ({
     title: `${Math.round(step * 100)}%`, pose: mixNguuFront(start, finish, step), view: 'front',
   })), 5, 340, 315, -1480);
+  for (const [view, pose] of [['front', nguuFrontPose], ['back', nguuBackPose]]) {
+    for (const [kind, label] of [['stand', 'Dáng đứng'], ['roar', 'Gầm thị uy'], ['chopUp', 'Nâng gậy'], ['chopDown', 'Bổ về máy']]) {
+      add(`09-${view}-${kind}`, [{title: label, pose: pose(kind, 14), view}], 1, 950, 850, -1480);
+    }
+  }
   if (!process.argv.includes('--check-only')) await capture(sheets);
 }
 
