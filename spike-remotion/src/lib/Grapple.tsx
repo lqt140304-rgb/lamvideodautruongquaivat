@@ -26,11 +26,13 @@ export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: nu
   const floor = ground - rest * interpolate(t, [windup, slam], [0, 1], {...clamp, easing: ez});
   const struggle = Math.sin((t - grab) * 22);
   const effort = raised + .55 * down;
+  // Squeeze before the lift: Mino ducks under the chin, Nguu throws the head back, so the horns clear the face.
+  const clinch = reach * (1 - raised * raised) * (1 - sweep) * (1 - down);
 
   const approach = minoPose('crouch', f, {shift: 0, armN: -40, lean: 18});
   const hold = minoPose('crouch', f, {
     shift: 24 * down, drop: 76 - 59 * raised + 116 * sweep + 37 * down,
-    lean: 20 - 26 * raised + 7 * sweep, neck: -5, head: 5 + 12 * sweep,
+    lean: 20 - 26 * raised + 7 * sweep, neck: -5 - 13 * clinch, head: 5 + 12 * sweep - 24 * clinch,
     armN: -19 + 27 * raised - 27 * sweep - 9 * down, elbowN: 38 - 11 * raised - 14 * sweep - 10 * down,
     armB: 75 + 24 * raised - 21 * sweep, elbowB: 21,
     offGripShoulder: 85,
@@ -43,12 +45,13 @@ export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: nu
     footFY: Math.max(0, Math.cos(f * .61)) * 78 * moving,
   };
   const victim = nguuPose('crouch', f, {
-    shift: 0, lean: -5 - 12 * raised + 12 * down, head: -3 + 9 * struggle * effort,
+    shift: 0, lean: -5 - 12 * raised + 12 * down, head: -3 + 9 * struggle * effort + 30 * clinch, neck: 13 * clinch,
     armN: 31 + (16 + 19 * struggle) * effort, elbowN: 39 + 15 * struggle * effort,
     armB: 17 - 22 * struggle * effort, elbowB: 48,
-    footNX: 1025 + 128 * struggle * effort, footFX: 815 - 112 * struggle * effort,
-    liftN: 104 * (.5 + .5 * Math.sin((t - grab) * 22)) * effort,
-    liftF: 98 * (.5 + .5 * Math.cos((t - grab) * 22)) * effort,
+    // Legs scissor: one boot drives out and up while the other swings back.
+    footNX: 1025 - 250 * raised + 430 * struggle * effort, footFX: 815 - 200 * raised - 430 * struggle * effort,
+    liftN: 170 * (.5 + .5 * struggle) * effort,
+    liftF: 160 * (.5 - .5 * struggle) * effort,
     cape: -7 - 20 * carrying + 54 * sweep + 5 * struggle * effort, jaw: 5 + 15 * effort,
   });
 

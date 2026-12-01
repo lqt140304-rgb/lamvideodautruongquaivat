@@ -130,3 +130,9 @@ Chưa đạt, xếp theo mức nặng:
 - Máy bám ngang, giảm nghiêng để hai rối luôn trong khung. Bỏ `CeilingDust` (hạt tròn như bong bóng); mỗi va chạm chỉ còn đá và bụi.
 - Still 3840 × 2160 ở `spike-remotion/out/grapple39-v2/`: khung 42 (ôm), 83 (nhấc), 106 và 113 (tường 1: dừng hình, nổ), 127 và 135 (tường 2), 148 (quật), 172 (đè); bảng `bang-8-nhip.png`. `npx tsc -p .` đạt, `pixguard` 10/10. Chưa render video; nhịp và độ nặng cần xem trong Studio.
 - Chưa thêm `PaperTear`/`PaperPierce`: đá và bụi đã đủ hai hiệu ứng mạnh ở mỗi nhịp tường.
+
+#### Sửa tiếp sừng chạm mặt và biên độ đạp chân (2026-12-01)
+
+- Lúc siết trước khi nhấc: Minotaur cúi đầu xuống dưới cằm, Ngưu ngửa đầu ra sau (`clinch` trong `lib/Grapple.tsx`); hai mặt tách nhau ở khung 33, 42. Khung 52 mũi sừng còn sát dưới cằm.
+- Chân Ngưu khi bị nhấc: biên độ ngang tăng hơn 3 lần, hai chân đạp ngược pha, đá lùi ra phía có áo choàng đỏ để đọc được (khung 66, 74).
+- Still 3840 × 2160 ở `spike-remotion/out/grapple39-v3/`. `npx tsc -p .` đạt, `pixguard` 10/10. Chưa render video.
