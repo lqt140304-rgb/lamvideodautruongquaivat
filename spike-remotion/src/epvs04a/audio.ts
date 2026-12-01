@@ -1,0 +1,7 @@
+// vs04a (vs04 part 1) sound: cues sit next to each shot in scenes/*.tsx. Effects and music not generated yet (ElevenLabs quota).
+import type {Cue} from '../episode';
+import * as Open from './scenes/Open';
+import * as R1 from './scenes/Round1';
+
+export const PARTS = [Open, R1];
+export const SFX: Record<number, Cue[]> = Object.assign({}, ...PARTS.map(p => p.CUES));

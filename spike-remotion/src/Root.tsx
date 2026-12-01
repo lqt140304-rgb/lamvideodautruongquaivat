@@ -25,10 +25,11 @@ import {EP002} from './ep002';
 import {EPVS01} from './epvs01';
 import {EPVS02} from './epvs02';
 import {EPVS04} from './epvs04';
+import {EPVS04A} from './epvs04a';
 import {CastVS02} from './epvs02/Cast';
 import {SetsVS02} from './epvs02/Sets';
 
-const EPISODES: Episode[] = [EP001, EP002, EPVS01, EPVS02, EPVS04];
+const EPISODES: Episode[] = [EP001, EP002, EPVS01, EPVS02, EPVS04, EPVS04A];
 
 // built once at module load so component identities stay stable across Root re-renders
 const BUILT = EPISODES.map((ep) => ({ep, ...makeShort(ep)}));

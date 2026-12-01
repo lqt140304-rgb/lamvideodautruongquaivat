@@ -222,8 +222,9 @@ const LINES: [number, number, string][] = [
   [16.2, 18, 'Chủ sân: Minotaur!'], [18.2, 20.4, 'Khách: Ngưu Ma Vương, bảy mươi hai phép biến hoá!'],
   [20.8, 22.1, 'Sáu hiệp. Vào mê cung là khoá cửa.'], [22.5, 24, 'Hiệp một!'],
 ];
-export const ColdOpen: React.FC = () => {
-  const f = useCurrentFrame(), t = f / 30, back = t >= B.rewind && t < B.intro;
+// The whole cold open drawn at frame f. The episode (vs04a rows 1-15) plays windows of it under its own subtitles.
+export const ColdOpenAt: React.FC<{f: number; captions?: boolean}> = ({f, captions = true}) => {
+  const t = f / 30, back = t >= B.rewind && t < B.intro;
   const rt = back ? Math.max(0, B.rewind - .01 - (t - B.rewind) / (B.intro - B.rewind) * (B.rewind - .01)) : t, line = LINES.find(([a, b]) => t >= a && t < b);
   const left = back ? Math.round(lerp(3, 0, seg(t, B.rewind + .2, B.intro - .3))) : t < B.rewind ? 3 : 0, right = back ? left > 1 ? 1 : 0 : t < B.rewind ? 1 : 0;
   return <AbsoluteFill style={{background: '#000'}}>
@@ -231,7 +232,11 @@ export const ColdOpen: React.FC = () => {
     <Scr>
       {back && <g>{Array.from({length: 9}, (_, i) => <rect key={i} x={0} y={(1080 * rnd(i + Math.floor(f / 2)))} width={1920} height={4 + 22 * rnd(i + 4 + f)} fill="#fff" opacity={.25} />)}<g transform="translate(960 470)" fill="#fff3c9" stroke={INK} strokeWidth="14" strokeLinejoin="round"><path d="M-10-90V90L-150 0ZM140-90V90L0 0Z" /></g></g>}
       {t < B.intro && <g transform="translate(290 90) scale(1.1) translate(-1680 -65)"><Scoreboard eu={left} east={right} t={t} sides={VS04_SIDES} /></g>}
-      {line && <text x={960} y={1010} textAnchor="middle" fontFamily="Arial" fontWeight={800} fontSize={54} fill="#fff0cf" stroke={INK} strokeWidth={12} paintOrder="stroke" strokeLinejoin="round">{line[2]}</text>}
+      {captions && line && <text x={960} y={1010} textAnchor="middle" fontFamily="Arial" fontWeight={800} fontSize={54} fill="#fff0cf" stroke={INK} strokeWidth={12} paintOrder="stroke" strokeLinejoin="round">{line[2]}</text>}
     </Scr>
   </AbsoluteFill>;
 };
+export const ColdOpen: React.FC = () => <ColdOpenAt f={useCurrentFrame()} />;
+// cold-open time window [start, end] in seconds for each of vs04a rows 1-15
+export const COLD_OPEN_ROWS: [number, number][] = [[0, B.vault], [B.vault, 3.4], [3.4, B.sweep], [B.sweep, 5.3], [5.3, B.swing], [B.swing, B.thrown], [B.thrown, B.pinned],
+  [B.pinned, B.run], [B.run, B.stop], [B.stop, B.rewind], [B.rewind, B.intro], [B.intro, 18.1], [18.1, B.bell], [B.bell, 22.4], [22.4, B.end]];
