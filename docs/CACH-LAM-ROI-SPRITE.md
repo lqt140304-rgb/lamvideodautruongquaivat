@@ -35,6 +35,12 @@ Composition `SpriteRigDemo` trong Studio chạy cả hai rối ở góc ngang, c
 - Ngưu Ma Vương qua `nguuPose`: `staffTap3` gõ Hỗn Thiết Côn ba nhịp, `ceilingAim` ngắm giếng trời, `wallBrace` chống vách ép, `royalMock` cười khẩy khiêu chiến.
 - Hai bộ dáng dùng lại rối và được xuất thành bảng riêng cạnh bảng 10 dáng cơ bản.
 
+## Chuỗi ra đòn ở góc xiên
+
+- `minoHornChargePose(frame)` có 42 khung. Minotaur hạ sừng và dồn trọng tâm, lao từ khung 14, chạm ở khung 29, rồi ghì chân hãm đà. `minoHornTip` trả điểm chạm theo hệ tọa độ của rối để dựng va chạm.
+- `nguuHonThietConPose(frame)` có 48 khung. Ngưu ghìm hông và nâng gậy, quật xuống ở khung 24, để gậy bật ngược rồi kéo về thế thủ. Dáng giữ chân trụ và chuyển động áo choàng theo frame.
+- Hai chuỗi ở cuối `SpriteRigDemo`. Thứ tự vẽ là tay xa, thân, tay gần. Góc xiên dùng biến dạng và độ lệch của các mảnh sprite để tạo chiều sâu; dùng hình vẽ bổ sung nếu cần góc xoay rộng hơn.
+
 ## Việc còn mở
 - Húc và bổ ở góc thẳng dùng phối cảnh trên mảnh 2D. Khi dựng góc máy quay vòng quanh nhân vật, cần thêm ảnh ở các góc trung gian.
 - Hai rối góc ngang đã tách cổ chân, cổ tay, hàm, cổ/đầu và ngực/hông. Khi dựng cảnh, lấy `minoSmashPose` hoặc `nguuSmashPose` theo số frame để dùng lại nhịp dồn lực và chuyển động trễ. Khi đặt đích bàn chân riêng, kiểm tra đích nằm trong tầm với và trong biên độ gối/cổ chân.
