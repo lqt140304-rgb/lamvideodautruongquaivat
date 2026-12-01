@@ -89,6 +89,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - KHÔNG thanh máu (`SHOW_HP = false` trong `lib/Impact.tsx`). Giữ bảng tỉ số giữa các hiệp.
 - Hạn chế cắt cảnh liên tục, vì gây mệt mắt. Cận cảnh mắt chỉ thỉnh thoảng, không lạm dụng. Góc nhìn chủ quan (POV) dễ chán: dùng ít.
 - Hiệu ứng hợp bối cảnh, không rải lung tung. Trên trời: gió, mây rách. Mặt đất: bụi, đá vỡ, nứt đất. Dưới nước: vòng áp lực, bong bóng. Bão: mưa, sét, hơi nước.
+- Lời đọc kiểu BÌNH LUẬN TRẬN ĐẤU (người dùng 2026-12-01): bình luận viên dẫn cảm xúc người xem: lặng trước cú lớn rồi bùng, cảm thán đúng lúc ("Trúng rồi!", "Khoan đã…"), câu ngắn ở pha đánh, không hét mọi câu. Nhạc cũng dẫn cảm xúc: mỗi cue gắn một cảm xúc và bước ngoặt (rình rập, hả hê, tinh quái, hồi hộp, tuyệt vọng, lật kèo, cao trào), không chỉ theo bối cảnh.
 - Độ dài: tập đối đầu 8–9+ phút (vs01 khoảng 9:28 đã được duyệt). Muốn dài thêm thì thêm pha đánh hay, không kéo giãn cảnh có sẵn.
 - Studio giật không có nghĩa video render ra giật. Vẫn tối ưu để xem thử mượt: ít node, filter nhẹ, không vẽ vật ngoài khung.
 
