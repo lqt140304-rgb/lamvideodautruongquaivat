@@ -1,13 +1,14 @@
 import React from 'react';
-import {ChargeFrame, MoveName, type Seal} from './Anime';
+import {ChargeFrame} from './Anime';
+import {MoveTitle, type Motif} from './MoveTitle';
 import {Scr} from './CamFx';
 import {AuraColumn, MenaceLetters} from './BattleAura';
 import {hitstop} from './Impact';
-import {INK, lerp, rnd, seg} from './common';
+import {rnd, seg} from './common';
 import type {TransformParts} from '../chars/VS04Paint';
 
 type Point = readonly [number, number];
-type Move = {name: string; color: string; seal: Seal};
+type Move = {name: string; color: string; motif: Motif};
 type PowerUpState = {phase: 'charge' | 'detail' | 'title' | 'release' | 'impact' | 'aftermath'; progress: number; motionTime: number};
 const crack = 'M-221 26L-131 13 -108 -5 -48 11 0 0 40 21 81 13 107 35 231 40M-108 -5L-163 -32 -241 -34M0 0L33 -26 101 -37 149 -67M40 21L12 56 -58 70';
 export const POWER_UP_DURATION = 5.9;
@@ -48,7 +49,7 @@ export const PowerUp: React.FC<{
       <Scr><GroundPulse x={x} y={y} age={age} k={progress} color={move.color} />
         <MenaceLetters x={x - 300} y={y - 60} f={f} color={move.color} k={progress} dir={-1} /></Scr>
     </>}
-    {active && phase === 'title' && <Scr><MoveName t={t} at={at + 1.8} {...move} /></Scr>}
+    {active && phase === 'title' && <Scr><MoveTitle t={t} at={at + 1.8} {...move} /></Scr>}
     {active && phase === 'aftermath' && <Scr>
       <GroundPulse x={x} y={y} age={age} k={1 - progress} color="#c39685" falling />
       <ellipse cx={x} cy={y + 6} rx="225" ry="32" fill="#513b45" opacity={.32 * (1 - progress)} />
@@ -81,63 +82,7 @@ export const Transform: React.FC<{
       <path d={`M${x - 250} ${y - 30}Q${x} ${y - 115} ${x + 250} ${y - 29}M${x - 204} ${y - 79}Q${x} ${y + 28} ${x + 204} ${y - 84}`}
         fill="none" stroke={move.color} strokeWidth="4" opacity={.45 * column * (.75 + .25 * Math.sin(f / 8))} />
       <MenaceLetters x={x + 640} y={y - 40} f={f} color={move.color} word="RẦM" k={rim} />
-      <MoveName t={t} at={at + 5.8} y={800} {...move} />
+      <MoveTitle t={t} at={at + 5.8} y={800} {...move} />
     </Scr>}
   </>;
 };
-
-type Beam = {origin: Point; color: string; kind: 'tide' | 'fire'};
-export const BEAM_CLASH_DURATION = 4.6;
-export const BeamClash: React.FC<{t: number; at: number; left: Beam; right: Beam; ground: number}> =
-  ({t, at, left, right, ground}) => {
-    const age = t - at;
-    const id = React.useId();
-    if (age < 0 || age >= BEAM_CLASH_DURATION) return null;
-    const join = seg(age, .55, 1.05);
-    const [lx, ly] = left.origin, [rx, ry] = right.origin;
-    const center = (lx + rx) / 2 + join * (Math.sin((age - 1) * 4.8) * 132 + Math.sin(age * 8.1) * 32);
-    const cy = (ly + ry) / 2;
-    const fade = 1 - seg(age, 4.1, BEAM_CLASH_DURATION);
-    return <Scr>
-      <defs>
-        <radialGradient id={`${id}-contact`}><stop stopColor="#fff2b3" stopOpacity=".62" /><stop offset="1" stopColor="#ff805b" stopOpacity="0" /></radialGradient>
-        <linearGradient id={id}><stop stopColor="#060e20" /><stop offset=".5" stopColor="#78bdce" /><stop offset="1" stopColor="#2d0b11" /></linearGradient>
-      </defs>
-      <g opacity={fade}>
-        <path d="M0 0H1047L875 1080H0Z" fill="#116184" opacity={.2 * (1 - join)} />
-        <path d="M1047 0H1920V1080H875Z" fill="#67262d" opacity={.22 * (1 - join)} />
-        <path d="M1038 0H1057L884 1080H865Z" fill={`url(#${id})`} opacity={.9 * (1 - join)} />
-        {[left, right].map(({origin: [x, y], color, kind}, i) => {
-          const direction = i === 0 ? 1 : -1;
-          const target = lerp(x, center - 16 * direction * (1 - join), seg(age, .08, .9));
-          const width = (104 + 22 * Math.sin(age * 12 + i)) * seg(age, 0, .49);
-          const wave = kind === 'tide' ? 1 : -1;
-          return <g key={i}>
-            <path d={`M${x} ${y}Q${lerp(x, target, .52)} ${y - width * (1.2 + .28 * wave)} ${target} ${cy - width * .23}
-              L${target} ${cy + width * .23}Q${lerp(x, target, .38)} ${y + width} ${x} ${y}Z`}
-              fill={color} fillOpacity=".92" stroke={INK} strokeWidth="11" strokeLinejoin="round" />
-            <path d={`M${x} ${y}Q${lerp(x, target, .45)} ${y - width * .36} ${target} ${cy}`}
-              fill="none" stroke={kind === 'tide' ? '#eafffb' : '#fff0a8'} strokeWidth={width * .26} strokeLinecap="round" />
-            {Array.from({length: 8}, (_, j) => {
-              const u = (age * 1.4 + j / 8) % 1;
-              const sx = lerp(x, target, u);
-              const sy = lerp(y, cy, u) + (rnd(j + i * 9) - .5) * width * 1.7;
-              return <path key={j} d={kind === 'tide' ? 'M-22 5Q-3 -10 12 -2T28 -6' : 'M-28 7L-16 -7 -11 0 7 -13 24 0 8 7Z'}
-                transform={`translate(${sx} ${sy}) scale(${direction} 1)`}
-                fill={kind === 'fire' ? color : 'none'} stroke={kind === 'fire' ? '#ffe399' : '#c8ffff'} strokeWidth="2" opacity={Math.sin(Math.PI * u)} />;
-            })}
-          </g>;
-        })}
-        {join > 0 && <>
-          <GroundPulse x={center} y={ground} age={age} k={join * .8} color="#ffe8b6" />
-          <ellipse cx={center} cy={cy} rx={290 * join} ry={250 * join} fill={`url(#${id}-contact)`} />
-          <path d="M-100 -38L-43 -12M52 -19L110 -56M-66 32L-101 54M46 23L83 70"
-            transform={`translate(${center} ${cy}) rotate(${age * 19}) scale(${join})`}
-            fill="none" stroke="#fff1ba" strokeWidth="4" strokeLinecap="round" opacity=".72" />
-          <path d="M-46 0L-15 -12 -23 -52 0 -27 26 -61 20 -15 53 -3 18 14 13 54 -4 26 -33 46 -22 12Z"
-            transform={`translate(${center} ${cy}) scale(${2.3 * join * (1 + .16 * Math.sin(age * 27))})`}
-            fill="#fff7d2" stroke="#f9ba82" strokeWidth="7" />
-        </>}
-      </g>
-    </Scr>;
-  };

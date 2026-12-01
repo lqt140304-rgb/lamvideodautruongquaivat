@@ -6,7 +6,8 @@ import {WhiteBullRig, whiteBullMuzzle} from '../chars/WhiteBullRig';
 import {FormPaint} from '../chars/VS04Paint';
 import {FORMS, VS04FormRig} from '../chars/VS04FormRig';
 import {useRigImageGate} from '../chars/useRigImageGate';
-import {BEAM_CLASH_DURATION, BeamClash, POWER_UP_DURATION, PowerUp, TRANSFORM_DURATION, Transform} from './PowerUp';
+import {BEAM_CLASH_DURATION, BeamClash} from './BeamClash';
+import {POWER_UP_DURATION, PowerUp, TRANSFORM_DURATION, Transform} from './PowerUp';
 import {lerp, rnd, seg} from './common';
 import {SpeedLines} from './CamFx';
 import {DramaBackdrop} from './BattleAura';
@@ -39,13 +40,13 @@ export const PowerUpDemo: React.FC = () => {
   const reveal = seg(t, 5.2, 5.6) * (1 - seg(t, 7.5, 7.9));
   const clashDrama = seg(t, .9, 1.1) * (1 - seg(t, 4.1, 4.5));
   const guard = seg(t, .2, 1.2);
-  const tideX = 330 + 17 * Math.sin(t * 4) * guard;
-  const fireX = 1620 + 13 * Math.sin(t * 4 + .9) * guard;
+  const tideX = 250 + 17 * Math.sin(t * 4) * guard;
+  const fireX = 1655 + 13 * Math.sin(t * 4 + .9) * guard;
   const clashPose = minoPose('destinyHorn', f, {lean: 15, drop: 54, head: -8});
   const [hx, hy] = minoHornTip(clashPose);
   const bullHead = -12 * guard;
-  const bullSize = 1.25;
-  const tideSize = .58;
+  const bullSize = 1.05;
+  const tideSize = .5;
   const [bullMuzzleX, bullMuzzleY] = whiteBullMuzzle({head: bullHead});
 
   return <AbsoluteFill ref={root} style={{background: '#282332'}}>
@@ -60,7 +61,7 @@ export const PowerUpDemo: React.FC = () => {
       <defs><clipPath id="clashL"><path d="M-9 0H1047L875 1080H-9Z" /></clipPath><clipPath id="clashR"><path d="M1047 0H1940V1080H875Z" /></clipPath></defs>
     </Scene>}
     {shot === 'charge' && <PowerUp t={t} at={0} f={f} origin={[570, 842]}
-      move={{name: 'SONG PHỦ LỐC XOÁY', seal: 'sun', color: FORMS.maze.color}}>
+      move={{name: 'SONG PHỦ LỐC XOÁY', motif: 'maze', color: FORMS.maze.color}}>
       {({phase, progress, motionTime}) => {
         const detail = phase === 'detail';
         const release = phase === 'release' ? progress : phase === 'impact' || phase === 'aftermath' ? 1 : 0;
@@ -93,7 +94,7 @@ export const PowerUpDemo: React.FC = () => {
       }}
     </PowerUp>}
     {(shot === 'tide' || shot === 'fire') && <Transform t={t} at={0} f={f} origin={[960, 844]}
-      move={{name: FORMS[shot].name.toUpperCase(), color: FORMS[shot].color, seal: shot === 'tide' ? 'sun' : 'wingsun'}}
+      move={{name: FORMS[shot].name.toUpperCase(), color: FORMS[shot].color, motif: shot}}
       memory={shot === 'tide'
         ? <g transform="translate(1430 536) scale(1.15)"><WhiteBullRig f={f} fire={0} /><path d="M-282 19Q-125 -39 25 12T293 15" fill="none" stroke="#8eeaff" strokeWidth="12" /></g>
         : <path d="M1070 490L1213 357 1279 205 1377 224 1496 363 1720 501Z" fill="#6e3235" stroke="#ff9360" strokeWidth="7" />}>

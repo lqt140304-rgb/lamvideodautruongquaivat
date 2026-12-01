@@ -472,11 +472,14 @@ export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPre
             <Part id="chest" />
             <Part id="strap" />
           </g>
+        </J>
+        {/* Clothes sit on the trunk, under the head and both hands. */}
+        <J c={PV.kilt} a={-0.15 * a.chest + 0.32 * (p.footFTilt ?? 0)}><Part id="kilt" /><Part id="belt" /></J>
+        <J c={PV.chest} a={-a.chest}>
           {headGroup}
           {layer !== 'body' && nearArm}
           {second.blend >= .5 && offArm('fist')}
         </J>
-        <J c={PV.kilt} a={-0.15 * a.chest + 0.32 * (p.footFTilt ?? 0)}><Part id="kilt" /><Part id="belt" /></J>
       </J>
     </g>
   );

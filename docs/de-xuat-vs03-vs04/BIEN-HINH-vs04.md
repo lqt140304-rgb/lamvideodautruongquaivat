@@ -112,3 +112,10 @@ Lỗi thấy ở `PowerUpDemo`: hào quang chỉ là đốm mờ giữa thân, c
 - `WhiteBullRig` thay bằng bản mới, giữ API cũ: hông và gối từng chân, cổ, đầu, đuôi; lửa và mạch dung nham theo `fire`, mắt theo `parts.eye`. Tờ mẫu nay là khung 3 của `VS04FormSheets`, bỏ `WhiteBullSheet`.
 - `whiteBullMuzzle(pose)` trả điểm phun ở mõm, xoay theo cổ và đầu; `PowerUpDemo` dùng cho luồng lửa.
 - Still 2× ở `out/white-bull/`; `tsc` đạt, `pixguard` 10/10. Chưa có dáng bước, húc, gầm riêng; chân chưa khoá mặt đất bằng IK.
+
+### Chữ tên chiêu, đấu sức, lớp trang phục (2026-12-01)
+
+- `lib/MoveTitle.tsx` thay `MoveName` cho vs04 (vs02 giữ `MoveName`): vệt mực quét, chữ cắt giấy nổi khối nhảy từng chữ, cả tên bị chém chéo rồi đập khớp lại, hoạ tiết theo hình thái (`motif`: maze, tide, heaven, fire). Font Segoe UI Black: Impact thiếu dấu tiếng Việt.
+- `lib/BeamClash.tsx` tách khỏi `PowerUp`: cột nước cuộn sóng và bện lửa dung nham, hai dải xoắn, vòng áp lực, quầng chạm, vách lực răng cưa, nước và lửa bắn ngược, đất nứt, đá bay. Hai bên đẩy qua lại mạnh dần.
+- Minotaur: váy và đai vẽ dưới đầu và tay ở góc ngang; đai, đuôi vẽ dưới tay ở góc trước, sau.
+- Still 2× ở `out/title-clash/`; `tsc` đạt, `pixguard` 10/10. Nhịp cần xem trong Studio.

@@ -263,11 +263,14 @@ export const MinotaurViewRig: React.FC<{view: 'front' | 'back'; pose: ViewPose; 
               {V === 'front' && strap}
             </g>
             <g transform="translate(595 -24) scale(1.06 1) translate(-595 0)"><Part view={V} id="kilt" /></g>
+            {belt}
+            {V === 'back' && tail}
             {p.axeZ < .5 && weapon}
             {armOrder.map(side => mkArm(side, 'limb'))}
             {p.axeZ >= .5 && weapon}
             {armOrder.map(side => mkArm(side, 'fist'))}
-            {V === 'front' ? <>{belt}{head}</> : <>{tail}{head}{strap}{belt}</>}
+            {head}
+            {V === 'back' && strap}
           </g>
         </g>
       </g>

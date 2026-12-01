@@ -36,7 +36,7 @@ export const BattleAura: React.FC<{f: number; color: string; hot?: string; k?: n
 
 // Menace lettering that swells and drifts up beside a fighter.
 export const MenaceLetters: React.FC<{x: number; y: number; f: number; color: string; word?: string; k?: number; n?: number; dir?: -1 | 1; size?: number}> =
-  ({x, y, f, color, word = 'GỪ', k = 1, n = 4, dir = 1, size = 92}) => k <= 0 ? null : <g opacity={Math.min(1, k)} fontFamily="Impact, Arial Black, sans-serif" textAnchor="middle">
+  ({x, y, f, color, word = 'GỪ', k = 1, n = 4, dir = 1, size = 92}) => k <= 0 ? null : <g opacity={Math.min(1, k)} fontFamily="Segoe UI Black, Arial, sans-serif" fontWeight={900} textAnchor="middle">
     {Array.from({length: n}, (_, i) => {
       const u = ((f / 54 + i / n) % 1 + 1) % 1, jit = Math.floor(f / 2) + i * 5;
       return <g key={i} opacity={Math.min(1, u * 5, (1 - u) * 4)}
