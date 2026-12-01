@@ -1,3 +1,4 @@
+import {TikTokVS04, TIKTOK_VS04_FRAMES} from './epvs04/TikTok';
 import React from 'react';
 import {Composition} from 'remotion';
 import {Hoard} from './Hoard';
@@ -57,6 +58,7 @@ export const Root: React.FC = () => (
     <Composition id="PowerUpDemo" component={PowerUpDemo} durationInFrames={POWER_UP_DEMO_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VS04FormSheets" component={VS04FormSheets} durationInFrames={4} fps={30} width={1920} height={1080} />
     <Composition id="AnimeDemo" component={AnimeDemo} durationInFrames={120} fps={30} width={1920} height={1080} />
+    <Composition id="TikTokVS04" component={TikTokVS04} durationInFrames={TIKTOK_VS04_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MoDau04" component={ColdOpen} durationInFrames={COLD_OPEN_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Grapple39" component={Grapple39} durationInFrames={GRAPPLE39_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="FxDemo" component={FxDemo} durationInFrames={FX_DEMO_DURATION} fps={30} width={1920} height={1080} defaultProps={{enabled: true}} />

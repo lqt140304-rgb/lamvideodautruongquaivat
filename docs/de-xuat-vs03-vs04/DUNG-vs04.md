@@ -36,3 +36,5 @@
     3. Tạo phần còn lại, chạy `python src/timing_v2.py --ep vs04a`.
     4. Các cảnh trước không lời nay có lời (danh sách cuối kịch bản v2) đổi sang `beat(subs, i)`; xem lại still.
   - Kiểm: `tsc` sạch; bảng still `spike-remotion/out/vs04a/bang_*.png` (khung 60% mỗi cảnh). Chưa xem chuyển động trong Studio, chưa có tiếng động/nhạc. Không sửa file dùng chung ngoài `epvs04a/` nên không cần `pixguard`.
+
+- 2026-12-02: thêm composition `TikTokVS04` (`spike-remotion/src/epvs04/TikTok.tsx`, 1080×1920, ~27 s): câu 1–10 MoDau04 cắt dọc theo hành động, chữ móc "ĐANG THUA 3–1… VÀ NÓ CƯỜI?", dừng nụ cười 1 s, thẻ "XEM TRẬN ĐẦY ĐỦ" 2,5 s. Chưa render.
