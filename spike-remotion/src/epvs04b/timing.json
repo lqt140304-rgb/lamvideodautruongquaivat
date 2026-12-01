@@ -1,0 +1,1280 @@
+[
+ {
+  "id": 1,
+  "audio": "vo/01.mp3",
+  "voice": 3.84,
+  "dur": 4.34,
+  "design": 4.776,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.651,
+    "text": "Phần trước: trong mê cung của chính mình,"
+   },
+   {
+    "t0": 2.651,
+    "t1": 3.84,
+    "text": "Minotaur dẫn ba một."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "audio": "vo/02.mp3",
+  "voice": 3.68,
+  "dur": 4.18,
+  "design": 5.052,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.507,
+    "text": "Một vết xước trên vai,"
+   },
+   {
+    "t0": 1.507,
+    "t1": 3.68,
+    "text": "và một cái mũi thính hơn mọi phép biến hoá."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "audio": "vo/03.mp3",
+  "voice": 3.36,
+  "dur": 3.86,
+  "design": 4.707,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.308,
+    "text": "Ngưu Ma Vương bị kẹp giữa hai bức tường,"
+   },
+   {
+    "t0": 2.308,
+    "t1": 3.36,
+    "text": "sừng đã tới sát mặt…"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "audio": "vo/04.mp3",
+  "voice": 0.72,
+  "dur": 1.22,
+  "design": 1.328,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.72,
+    "text": "…và nó cười."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 6,
+  "audio": "vo/06.mp3",
+  "voice": 2.56,
+  "dur": 3.06,
+  "design": 3.328,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.702,
+    "text": "Nó không nhìn Minotaur."
+   },
+   {
+    "t0": 1.702,
+    "t1": 2.56,
+    "text": "Nó nhìn lên trần."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "audio": "vo/07.mp3",
+  "voice": 5.04,
+  "dur": 5.54,
+  "design": 5.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.013,
+    "text": "Nó buông một tay… cây côn đang bị ép"
+   },
+   {
+    "t0": 3.013,
+    "t1": 5.04,
+    "text": "cong bật thẳng lên… đâm thủng trần!"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 9,
+  "audio": "vo/09.mp3",
+  "voice": 4.4,
+  "dur": 4.9,
+  "design": 6.086,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.568,
+    "text": "Một khối đá rơi xuống chặn ngay trước mũi sừng."
+   },
+   {
+    "t0": 2.568,
+    "t1": 4.4,
+    "text": "Và một vệt nắng rọi qua lỗ thủng."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 11,
+  "audio": "vo/11.mp3",
+  "voice": 3.52,
+  "dur": 4.02,
+  "design": 4.362,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.587,
+    "text": "Minotaur leo theo."
+   },
+   {
+    "t0": 1.587,
+    "t1": 3.52,
+    "text": "Giờ thì cả hai đứng trên nóc mê cung."
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 13,
+  "audio": "vo/13.mp3",
+  "voice": 13.92,
+  "dur": 14.42,
+  "design": 14.017,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 4.508,
+    "text": "Ngưu Ma Vương đứng dậy… và lần này nó không cười nữa."
+   },
+   {
+    "t0": 4.508,
+    "t1": 5.349,
+    "text": "Nhớ không,"
+   },
+   {
+    "t0": 5.349,
+    "t1": 9.131,
+    "text": "trong Tây Du Ký nó từng tự xưng là Bình Thiên Đại Thánh,"
+   },
+   {
+    "t0": 9.131,
+    "t1": 10.649,
+    "text": "ngang hàng với trời."
+   },
+   {
+    "t0": 10.649,
+    "t1": 13.92,
+    "text": "Và giờ nó sẽ cho thấy cái danh ấy không phải để khoe!"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ },
+ {
+  "id": 15,
+  "audio": "vo/15.mp3",
+  "voice": 5.92,
+  "dur": 6.42,
+  "design": 6.5,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.199,
+    "text": "Minotaur không chờ."
+   },
+   {
+    "t0": 1.199,
+    "t1": 4.974,
+    "text": "Húc luôn! Nhưng… Ngưu Ma Vương đỡ bằng một tay."
+   },
+   {
+    "t0": 4.974,
+    "t1": 5.92,
+    "text": "Không lùi nửa bước."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 17,
+  "audio": "vo/17.mp3",
+  "voice": 5.28,
+  "dur": 5.78,
+  "design": 5.603,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.082,
+    "text": "Minotaur leo trở lại."
+   },
+   {
+    "t0": 2.082,
+    "t1": 5.28,
+    "text": "Trên nóc tường hẹp như sợi chỉ, một bước hụt là rơi!"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 19,
+  "audio": "vo/19.mp3",
+  "voice": 3.04,
+  "dur": 3.54,
+  "design": 4.431,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.04,
+    "text": "Ngưu Ma Vương treo lủng lẳng dưới cây côn của chính mình!"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 21,
+  "audio": "vo/21.mp3",
+  "voice": 5.44,
+  "dur": 5.94,
+  "design": 6.638,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.291,
+    "text": "Đánh trên những bức tường này thì Minotaur vẫn lợi thế."
+   },
+   {
+    "t0": 3.291,
+    "t1": 5.44,
+    "text": "Vậy thì… bỏ luôn những bức tường."
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "audio": "vo/22.mp3",
+  "voice": 10.08,
+  "dur": 10.58,
+  "design": 12.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.486,
+    "text": "Mê cung này xây để nhốt một con quái vật,"
+   },
+   {
+    "t0": 2.486,
+    "t1": 4.801,
+    "text": "chứ đâu phải để nhốt một vị thần."
+   },
+   {
+    "t0": 4.801,
+    "t1": 6.815,
+    "text": "Ngưu Ma Vương giơ cao Hỗn Thiết"
+   },
+   {
+    "t0": 6.815,
+    "t1": 8.827,
+    "text": "Côn… nhưng không nhắm vào Minotaur."
+   },
+   {
+    "t0": 8.827,
+    "t1": 10.08,
+    "text": "Nó nhắm vào chính mê cung!"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "audio": "vo/23.mp3",
+  "voice": 1.28,
+  "dur": 1.78,
+  "design": 1.741,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.28,
+    "text": "Bạch Ngưu Phá Sơn!"
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 25,
+  "audio": "vo/25.mp3",
+  "voice": 7.76,
+  "dur": 8.26,
+  "design": 8.638,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.188,
+    "text": "Bức tường đầu tiên vỡ toác! Rồi bức thứ hai!"
+   },
+   {
+    "t0": 3.188,
+    "t1": 6.424,
+    "text": "Cả một dãy hành lang đổ sập… và lần đầu tiên,"
+   },
+   {
+    "t0": 6.424,
+    "t1": 7.76,
+    "text": "mê cung nhìn thấy bầu trời!"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 27,
+  "audio": "vo/27.mp3",
+  "voice": 4.96,
+  "dur": 5.46,
+  "design": 5.741,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.679,
+    "text": "Không còn tường, không còn bóng tối."
+   },
+   {
+    "t0": 2.679,
+    "t1": 4.96,
+    "text": "Lần đầu tiên Minotaur không có chỗ nấp."
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "audio": "vo/28.mp3",
+  "voice": 5.04,
+  "dur": 5.54,
+  "design": 5.19,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.604,
+    "text": "Ngưu Ma Vương dồn tới."
+   },
+   {
+    "t0": 1.604,
+    "t1": 5.04,
+    "text": "Quật! Lại quật! Minotaur chỉ còn biết lăn né."
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ },
+ {
+  "id": 30,
+  "audio": "vo/30.mp3",
+  "voice": 2.56,
+  "dur": 3.06,
+  "design": 3.259,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.56,
+    "text": "Minotaur hất cả khối tường đổ bằng sừng!"
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 32,
+  "audio": "vo/32.mp3",
+  "voice": 5.36,
+  "dur": 5.86,
+  "design": 6.086,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.953,
+    "text": "Nhưng khoan."
+   },
+   {
+    "t0": 0.953,
+    "t1": 3.21,
+    "text": "Minotaur chạy lên đống tường đổ…"
+   },
+   {
+    "t0": 3.21,
+    "t1": 5.36,
+    "text": "lấy chính đống đổ nát làm bệ phóng!"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "audio": "vo/33.mp3",
+  "voice": 1.84,
+  "dur": 2.34,
+  "design": 2.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.84,
+    "text": "Húc từ trên cao xuống! Trúng ngực!"
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 35,
+  "audio": "vo/35.mp3",
+  "voice": 2.4,
+  "dur": 2.9,
+  "design": 3.19,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.4,
+    "text": "Lùi sát mép hố rồi! Cái hố từ hiệp một!"
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ },
+ {
+  "id": 37,
+  "audio": "vo/37.mp3",
+  "voice": 2.72,
+  "dur": 3.22,
+  "design": 3.741,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.72,
+    "text": "Một chân đã sụt xuống! Chỉ cần một cú nữa thôi!"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "audio": "vo/38.mp3",
+  "voice": 6.08,
+  "dur": 6.58,
+  "design": 5.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.956,
+    "text": "Ngưu Ma Vương… hạ côn xuống? Hở hết cả sườn."
+   },
+   {
+    "t0": 3.956,
+    "t1": 6.08,
+    "text": "Minotaur không bỏ qua cơ hội này."
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "audio": null,
+  "voice": 0,
+  "dur": 2.0,
+  "design": 2.0,
+  "subs": []
+ },
+ {
+  "id": 40,
+  "audio": "vo/40.mp3",
+  "voice": 3.76,
+  "dur": 4.26,
+  "design": 4.5,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.76,
+    "text": "Nó dụ đấy! Xoay người… quật! Trúng ngay vết xước trên vai!"
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 42,
+  "audio": "vo/42.mp3",
+  "voice": 4.32,
+  "dur": 4.82,
+  "design": 4.914,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.962,
+    "text": "Xem chậm."
+   },
+   {
+    "t0": 0.962,
+    "t1": 3.539,
+    "text": "Cái chân sụt xuống hố không phải sơ hở."
+   },
+   {
+    "t0": 3.539,
+    "t1": 4.32,
+    "text": "Nó là cái bẫy."
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "audio": "vo/43.mp3",
+  "voice": 6.24,
+  "dur": 6.74,
+  "design": 6.914,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.784,
+    "text": "Hiệp năm,"
+   },
+   {
+    "t0": 0.784,
+    "t1": 2.815,
+    "text": "Ngưu Ma Vương! Ba hai! Vệt xước cỏn con từ"
+   },
+   {
+    "t0": 2.815,
+    "t1": 6.24,
+    "text": "hiệp hai… giờ thành điểm yếu chết người."
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "audio": "vo/44.mp3",
+  "voice": 7.52,
+  "dur": 8.02,
+  "design": 8.293,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.364,
+    "text": "Trước hiệp cuối, nhìn lại hai bên."
+   },
+   {
+    "t0": 2.364,
+    "t1": 5.202,
+    "text": "Minotaur mang vết xước và một cái sừng sứt."
+   },
+   {
+    "t0": 5.202,
+    "t1": 7.52,
+    "text": "Ngưu Ma Vương thì tay vẫn còn run."
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 46,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 47,
+  "audio": null,
+  "voice": 0,
+  "dur": 8.4,
+  "design": 8.4,
+  "subs": []
+ },
+ {
+  "id": 48,
+  "audio": "vo/48.mp3",
+  "voice": 8.08,
+  "dur": 8.58,
+  "design": 10.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.02,
+    "text": "Hiệp cuối! Không còn tường, không còn lối rẽ."
+   },
+   {
+    "t0": 3.02,
+    "t1": 6.185,
+    "text": "Ngưu Ma Vương hiện nguyên hình, con bò trắng khổng lồ,"
+   },
+   {
+    "t0": 6.185,
+    "t1": 8.08,
+    "text": "cao hơn cả những bức tường từng nhốt nó!"
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "audio": "vo/49.mp3",
+  "voice": 8.72,
+  "dur": 9.22,
+  "design": 10.362,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.871,
+    "text": "Mỗi bước giẫm xuống là mặt đất"
+   },
+   {
+    "t0": 2.871,
+    "t1": 4.056,
+    "text": "rung chuyển! Minotaur lăn tránh,"
+   },
+   {
+    "t0": 4.056,
+    "t1": 7.783,
+    "text": "bật nhảy, trượt qua sát gót chân khổng lồ… nhỏ hơn thật,"
+   },
+   {
+    "t0": 7.783,
+    "t1": 8.72,
+    "text": "nhưng nhanh hơn nhiều!"
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "audio": null,
+  "voice": 0,
+  "dur": 7.2,
+  "design": 7.2,
+  "subs": []
+ },
+ {
+  "id": 51,
+  "audio": "vo/51.mp3",
+  "voice": 4.88,
+  "dur": 5.38,
+  "design": 6.293,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.636,
+    "text": "Mê cung mất rồi… nhưng mỗi vết chân của con"
+   },
+   {
+    "t0": 3.636,
+    "t1": 4.88,
+    "text": "bò khổng lồ lại thành một cái hố để nấp!"
+   }
+  ]
+ },
+ {
+  "id": 52,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ },
+ {
+  "id": 53,
+  "audio": "vo/53.mp3",
+  "voice": 10.8,
+  "dur": 11.3,
+  "design": 11.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.564,
+    "text": "Và… Minotaur chạy ngược lên đống tường đổ! Lấy đà,"
+   },
+   {
+    "t0": 3.564,
+    "t1": 6.461,
+    "text": "bật lên… húc trúng mõm con bò"
+   },
+   {
+    "t0": 6.461,
+    "t1": 7.85,
+    "text": "khổng lồ! Ngưu Ma Vương ngửa đầu,"
+   },
+   {
+    "t0": 7.85,
+    "t1": 10.8,
+    "text": "lảo đảo… suýt ngã! Con bò khổng lồ phải lùi!"
+   }
+  ]
+ },
+ {
+  "id": 54,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 55,
+  "audio": "vo/55.mp3",
+  "voice": 2.4,
+  "dur": 2.9,
+  "design": 2.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.4,
+    "text": "Con bò khổng lồ cúi xuống… vồ lấy!"
+   }
+  ]
+ },
+ {
+  "id": 56,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ },
+ {
+  "id": 57,
+  "audio": "vo/57.mp3",
+  "voice": 9.52,
+  "dur": 10.02,
+  "design": 11.19,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.419,
+    "text": "Tưởng như hết cách rồi."
+   },
+   {
+    "t0": 1.419,
+    "t1": 4.335,
+    "text": "Nhưng đừng quên Minotaur là con của ai! Cha"
+   },
+   {
+    "t0": 4.335,
+    "t1": 7.262,
+    "text": "nó là con bò trắng của thần biển Poseidon,"
+   },
+   {
+    "t0": 7.262,
+    "t1": 9.52,
+    "text": "và dòng máu ấy vẫn đang chảy trong người nó!"
+   }
+  ]
+ },
+ {
+  "id": 58,
+  "audio": null,
+  "voice": 0,
+  "dur": 9.6,
+  "design": 9.6,
+  "subs": []
+ },
+ {
+  "id": 59,
+  "audio": "vo/59.mp3",
+  "voice": 1.28,
+  "dur": 1.78,
+  "design": 1.741,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.28,
+    "text": "Địa Chấn Poseidon!"
+   }
+  ]
+ },
+ {
+  "id": 60,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ },
+ {
+  "id": 61,
+  "audio": "vo/61.mp3",
+  "voice": 3.28,
+  "dur": 3.78,
+  "design": 4.224,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.28,
+    "text": "Ngưu Ma Vương… quỳ xuống rồi! Lần đầu tiên trong trận!"
+   }
+  ]
+ },
+ {
+  "id": 62,
+  "audio": "vo/62.mp3",
+  "voice": 3.2,
+  "dur": 3.7,
+  "design": 4.362,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.2,
+    "text": "Chỉ cần thêm một cú nữa thôi… Minotaur sẽ thắng cả trận!"
+   }
+  ]
+ },
+ {
+  "id": 63,
+  "audio": "vo/63.mp3",
+  "voice": 1.36,
+  "dur": 1.86,
+  "design": 1.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.36,
+    "text": "Một! Hai!"
+   }
+  ]
+ },
+ {
+  "id": 64,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 65,
+  "audio": "vo/65.mp3",
+  "voice": 3.2,
+  "dur": 3.7,
+  "design": 3.259,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.2,
+    "text": "Ba… không có cú thứ ba! Bị tóm sừng rồi!"
+   }
+  ]
+ },
+ {
+  "id": 66,
+  "audio": "vo/66.mp3",
+  "voice": 7.84,
+  "dur": 8.34,
+  "design": 8.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.253,
+    "text": "Không thể tin nổi,"
+   },
+   {
+    "t0": 1.253,
+    "t1": 3.241,
+    "text": "nó vẫn còn một hình thái nữa! Con"
+   },
+   {
+    "t0": 3.241,
+    "t1": 5.677,
+    "text": "bò trắng khoác lửa Hoả Diệm Sơn,"
+   },
+   {
+    "t0": 5.677,
+    "t1": 7.84,
+    "text": "ngọn núi lửa mà cả nhà nó canh giữ!"
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 68,
+  "audio": "vo/68.mp3",
+  "voice": 7.12,
+  "dur": 7.62,
+  "design": 7.328,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.543,
+    "text": "Minotaur không lùi."
+   },
+   {
+    "t0": 1.543,
+    "t1": 5.13,
+    "text": "Nó cúi đầu… dồn hết sức vào cú húc cuối cùng,"
+   },
+   {
+    "t0": 5.13,
+    "t1": 7.12,
+    "text": "cú húc từng hạ gục mọi kẻ đi lạc."
+   }
+  ]
+ },
+ {
+  "id": 69,
+  "audio": null,
+  "voice": 0,
+  "dur": 7.2,
+  "design": 7.2,
+  "subs": []
+ },
+ {
+  "id": 70,
+  "audio": "vo/70.mp3",
+  "voice": 7.28,
+  "dur": 7.78,
+  "design": 7.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 4.385,
+    "text": "Hai luồng sức mạnh đâm sầm vào nhau! Nước biển đối đầu"
+   },
+   {
+    "t0": 4.385,
+    "t1": 7.28,
+    "text": "núi lửa! Một giây… hai giây… không con nào chịu lùi!"
+   }
+  ]
+ },
+ {
+  "id": 71,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 72,
+  "audio": null,
+  "voice": 0,
+  "dur": 6.0,
+  "design": 6.0,
+  "subs": []
+ },
+ {
+  "id": 73,
+  "audio": "vo/73.mp3",
+  "voice": 9.76,
+  "dur": 10.26,
+  "design": 10.569,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.881,
+    "text": "Sừng chạm sừng! Cả bãi đá rung lên… rồi một tiếng rắc."
+   },
+   {
+    "t0": 3.881,
+    "t1": 7.039,
+    "text": "Không phải sừng Ngưu… là sừng của Minotaur! Và"
+   },
+   {
+    "t0": 7.039,
+    "t1": 9.76,
+    "text": "Ngưu Ma Vương giáng gậy xuống… kết thúc rồi!"
+   }
+  ]
+ },
+ {
+  "id": 74,
+  "audio": "vo/74.mp3",
+  "voice": 5.6,
+  "dur": 6.1,
+  "design": 7.052,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.171,
+    "text": "Xem chậm lại."
+   },
+   {
+    "t0": 1.171,
+    "t1": 3.625,
+    "text": "Vết nứt chạy ra từ đúng chỗ cái sừng sứt"
+   },
+   {
+    "t0": 3.625,
+    "t1": 5.6,
+    "text": "khi húc vào khối đá trần ở đầu phần này."
+   }
+  ]
+ },
+ {
+  "id": 75,
+  "audio": null,
+  "voice": 0,
+  "dur": 3.6,
+  "design": 3.6,
+  "subs": []
+ },
+ {
+  "id": 76,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ },
+ {
+  "id": 77,
+  "audio": "vo/77.mp3",
+  "voice": 6.32,
+  "dur": 6.82,
+  "design": 7.948,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.871,
+    "text": "Ngưu Ma Vương chiến thắng! Nhưng nhớ nhé,"
+   },
+   {
+    "t0": 2.871,
+    "t1": 4.444,
+    "text": "nó không thắng trong mê cung… nó"
+   },
+   {
+    "t0": 4.444,
+    "t1": 6.32,
+    "text": "thắng sau khi đập nát cả mê cung."
+   }
+  ]
+ },
+ {
+  "id": 78,
+  "audio": "vo/78.mp3",
+  "voice": 9.68,
+  "dur": 10.18,
+  "design": 10.914,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.754,
+    "text": "Trong mê cung, Minotaur gần như bất khả chiến bại."
+   },
+   {
+    "t0": 3.754,
+    "t1": 6.845,
+    "text": "Ngưu Ma Vương thắng được vì dám đổi luật"
+   },
+   {
+    "t0": 6.845,
+    "t1": 8.361,
+    "text": "chơi: không đánh trong mê cung nữa,"
+   },
+   {
+    "t0": 8.361,
+    "t1": 9.68,
+    "text": "mà đập luôn cả mê cung."
+   }
+  ]
+ },
+ {
+  "id": 79,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ },
+ {
+  "id": 80,
+  "audio": "vo/80.mp3",
+  "voice": 6.56,
+  "dur": 7.06,
+  "design": 7.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.059,
+    "text": "Bạn đứng về phe nào từ đầu? Nếu"
+   },
+   {
+    "t0": 2.059,
+    "t1": 4.287,
+    "text": "thấy Minotaur đáng lẽ phải thắng,"
+   },
+   {
+    "t0": 4.287,
+    "t1": 6.56,
+    "text": "để lại lý do ở phần bình luận."
+   }
+  ]
+ },
+ {
+  "id": 81,
+  "audio": "vo/81.mp3",
+  "voice": 6.4,
+  "dur": 6.9,
+  "design": 8.017,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.613,
+    "text": "Còn trận tiếp theo, bạn muốn xem ai? Griffin đấu Đại Bằng,"
+   },
+   {
+    "t0": 3.613,
+    "t1": 6.4,
+    "text": "hay Kraken đấu Thuồng luồng? Chọn ở bình luận nha!"
+   }
+  ]
+ },
+ {
+  "id": 82,
+  "audio": "vo/82.mp3",
+  "voice": 5.92,
+  "dur": 6.42,
+  "design": 7.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.714,
+    "text": "Trận này đáng xem lại đấy."
+   },
+   {
+    "t0": 1.714,
+    "t1": 3.05,
+    "text": "Bấm lưu video,"
+   },
+   {
+    "t0": 3.05,
+    "t1": 5.92,
+    "text": "lần sau muốn coi lại cú lật kèo ở hiệp năm là có ngay."
+   }
+  ]
+ },
+ {
+  "id": 83,
+  "audio": null,
+  "voice": 0,
+  "dur": 4.8,
+  "design": 4.8,
+  "subs": []
+ }
+]
