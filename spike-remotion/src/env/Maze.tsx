@@ -101,6 +101,7 @@ const BrokenWing: React.FC<{x: number; y: number; scale: number; flip?: boolean}
     <path d="M-224-385l219-4 132 4 47 25 74-8v46l-92 9-44-29-336 13Z" fill="#7c4338" />
     <path d="M-226-338l338-13 53 28 85-7" fill="none" stroke="#667b77" strokeWidth="9" />
     <path d="M-275-263h561m-561 80h560m-560 85h560m-560-358h441m-331-66v61m113 73v49m-91 67v80m132 0v84m150-85v81" fill="none" stroke="#725f50" strokeWidth="4" opacity=".62" />
+    <g transform={flip ? 'translate(61 -460) scale(-.83 .83)' : 'translate(-239 -460) scale(.83)'}><MythFrieze broken /></g>
     <Passage x={-61} y={-21} s={1.22} />
     <WallCrack x={154} y={-438} progress={1} size={1.25} />
     <path d="M-275-10l58-36 65 22 72 16 64-18 72 19 119-33 116 30v33h-566Z" fill="#746353" />
@@ -178,6 +179,35 @@ const Column: React.FC<{x: number; y: number; height: number; scale?: number; da
 const Labrys: React.FC = () => <path d="M-3 49V-36h6v85ZM-2-14c-13-1-22-9-28-19-5 13-6 29 0 42 7-10 16-18 28-19zm4 0c13-1 22-9 28-19 5 13 6 29 0 42-7-10-16-18-28-19z" fill="currentColor" />;
 const Horns: React.FC = () => <path d="M-63 12v-13c27-1 42-16 45-44 10 17 8 36-1 46h38c-9-10-11-29-1-46 3 28 18 43 45 44v13z" fill="#cfb081" stroke="#584234" strokeWidth={3} />;
 
+// A fictional narrative panel for the set: Ariadne's thread, Theseus and the Minotaur.
+const MythFrieze: React.FC<{broken?: boolean}> = ({broken}) => (
+  <g strokeLinejoin="round">
+    <path d={broken ? 'M0 0H342l-12 14 27 11-13 22 19 18-10 30-41 19H0Z' : 'M0 0H430v114H0Z'} fill="#b89773" stroke="#6e503c" strokeWidth="4" />
+    <path d={`M7 12H${broken ? 327 : 422}M8 104H${broken ? 310 : 422}`} stroke="#4e746f" strokeWidth="7" />
+    <g fill="#794538" stroke="#794538" strokeWidth="5" strokeLinecap="round">
+      <circle cx="57" cy="35" r="8"/><path d="M54 47l-15 43h34L62 47Z M62 50l24 11 14-9"/>
+      <circle cx="203" cy="34" r="8"/><path d="M204 43l-15 27 21 3 10-24ZM194 67l-26 24m36-20 22 22m-11-45 31 14 21-15"/>
+    </g>
+    <path d="M99 51c-20 30 30 40 39 15 11-32-30-31-26-5 4 21 34 22 56 15" fill="none" stroke="#8e302c" strokeWidth="4" />
+    <path d="M263 51l18-28" stroke="#e1c59c" strokeWidth="4" />
+    <g fill="#514640" stroke="#514640" strokeWidth="6" strokeLinecap="round">
+      <path d="M323 42q-15-4-17-16 10 10 18 6h15q9 1 19-10-2 15-16 19l-2 11h-16Z M322 55l-6 22h27l-4-22Z M320 74l-13 17m31-16 9 16m-24-34-27 12m44-12 14 12" />
+    </g>
+    {!broken && <path d="M376 79V32h32v56h-22V44h12v31" fill="none" stroke="#557470" strokeWidth="5" />}
+  </g>
+);
+
+// Storage jars repeat the painted bands of the palace without crowding the fight floor.
+const Pithos: React.FC<{x: number; y: number; scale: number}> = ({x, y, scale}) => (
+  <g transform={`translate(${x} ${y}) scale(${scale})`} stroke="#654637" strokeWidth="4">
+    <ellipse rx="48" ry="9" fill="#332824" opacity=".5" stroke="none" />
+    <path d="M-24-110c-40 16-37 72 5 109h38c42-37 45-93 5-109Z" fill="#a86947" />
+    <path d="M-24-109c-34 24-29 67-2 88-17-37-11-65 13-86Z" fill="#cd9365" stroke="none" />
+    <ellipse cy="-110" rx="29" ry="8" fill="#51382f" />
+    <path d="M-40-82q-21-17-16 5l13 19m83-24q21-17 16 5L43-58M-44-57q43 13 88 0m-80 20q38 10 71 0" fill="none" />
+  </g>
+);
+
 // Receding jambs and lit steps give the dark doorway a walkable volume.
 const Passage: React.FC<{x: number; y: number; s: number; turn?: boolean}> = ({x, y, s, turn}) => (
   <g transform={`translate(${x} ${y}) scale(${turn ? -s : s} ${s})`}>
@@ -202,6 +232,10 @@ const BullFresco: React.FC = () => (
     <path d="M165 57q20-25 64-20l35 9 21-13q11-2 20 6l16 9-12 9-23-3-21 18-15 1 20 11-10 5-24-13-10-7-29 3-14 13-18 1 4-8 15-15-19-5-22 17-16 4 5-6 14-7-7-13-17-5-5-17 6-6 2 13 17 2z" fill="#683e35" />
     <path d="M287 36q7-22 25-12-14-1-16 9m-18 5q-1-16-14-18 20-5 20 16" fill="#eac9a4" stroke="#744737" strokeWidth={2} />
     <circle cx={298} cy={43} r={2.8} fill="#eac9a4" />
+    <g fill="none" stroke="#e6c3a0" strokeWidth="5" strokeLinecap="round">
+      <path d="M255 24q-14-10-25-6l-27 16m28-16-12-8-15 2m48 12 20 13" />
+    </g>
+    <circle cx="256" cy="23" r="4" fill="#e6c3a0" />
     <g fill="none" stroke="#557171" strokeWidth={4}>
       {[46, 96, 356, 407].map(x => <path key={x} transform={`translate(${x} 58) scale(.76)`} d={spiral} />)}
     </g>
@@ -306,8 +340,10 @@ const Corridor: React.FC<{view: MazeView; drive: number; f: number; closing: boo
               return <path key={j} d={`M${x} ${y}l${38 + rnd(j+70) * 86} 11-5 18-51-2-49 5Z`} fill={j % 2 ? '#6f5c4b' : '#ddbd9b'} opacity=".2" />;
             })}
             <g transform={`translate(${i ? base[i] + 55 : base[i] - 487} ${view === 'low' ? 367 : 301}) skewY(${i ? 6 : -6}) scale(${closing ? .82 : 1})`}>
-              <BullFresco />
+              {i ? <MythFrieze /> : <BullFresco />}
             </g>
+            <Pithos x={base[i] + sign * 142} y={737} scale={.83} />
+            <Pithos x={base[i] + sign * 222} y={760} scale={1.12} />
             <g transform={`translate(${base[i] + sign * 65} 498) scale(.75)`} style={{color: '#644541'}}><Labrys /></g>
           </g>
         );
@@ -352,6 +388,7 @@ const Corridor: React.FC<{view: MazeView; drive: number; f: number; closing: boo
       {far.map((x, i) => <Column key={x} x={x} y={floor + 12} height={435 + a.drift} scale={0.52} dark={i > 0} />)}
       <path d={`M${far[0] - 34} ${floor - 149}H${far[1] + 34}v22H${far[0]-34}z`} fill="#584139" stroke="#7a6150" strokeWidth={3} />
       <g transform={`translate(${a.x} ${floor - 157}) scale(.75)`}><Horns /></g>
+      <g transform={`translate(${a.x - 89} ${floor - 246}) scale(.41)`}><MythFrieze /></g>
       {base.map((x, i) => <Column key={i} x={x} y={787} height={view === 'low' ? 698 : 610} scale={0.94} dark={i > 0} />)}
       {closing && (
         <g opacity={Math.min(1, 0.18 + drive * 1.36)}>

@@ -37,3 +37,8 @@ Người dùng giao Codex (2026-12-01). Kịch bản đã duyệt: `KICH-BAN-DE-
 - Đại sảnh nguyên vẹn có hành lang trên cao với cửa hốc, gờ đồng sắc, diềm xanh và phù hiệu rìu đôi trên dầm. Chi tiết tập trung ở hai bên và phía trên để chừa sàn diễn ở trung tâm. Trạng thái tường khép giữ cùng kiến trúc.
 - Cảnh đổ nát giữ hai cánh tường cao có cửa lõm, diềm sơn còn sót và vết gãy. Cột đỏ đổ, chân cột và dầm gãy nối cảnh với đại sảnh cũ. Dốc đá là một phần của sân lát nứt và gãy mép.
 - Đã xem 12 still 3840 × 2160 tại `spike-remotion/out/maze-palace/`. Khung 918 đọc được độ cao tường gãy từ góc thấp. Khung 1242 cho thấy đường nứt và khoảng diễn từ góc cao. `npx tsc -p .` đạt.
+
+## Dấu ấn Minoa và tích mê cung
+
+- Mốc tham chiếu thị giác là Knossos thời Minoa muộn, khoảng 1450–1400 TCN theo bích họa nhảy bò ở cánh Đông. Bối cảnh dùng hình người nhào qua lưng bò, chum gốm có quai, diềm sơn, rìu đôi và sừng thánh để gợi thời kỳ. [Bích họa nhảy bò, Bảo tàng Khảo cổ Heraklion](https://www.heraklionmuseum.gr/en/exhibit/the-bull-leaping-fresco/)
+- Tranh Ariadne trao sợi chỉ, Theseus tiến vào mê cung và Minotaur là tranh hư cấu dựng cho vs04 theo thần thoại Hy Lạp. Ở sân đổ nát, mảng tranh còn sót nằm trên tường có diềm sơn cũ. [Theseus, The Metropolitan Museum of Art](https://www.metmuseum.org/essays/theseus-hero-of-athens)
