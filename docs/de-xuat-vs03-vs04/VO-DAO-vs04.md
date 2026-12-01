@@ -1,4 +1,4 @@
-# Võ đạo vs04: đa dạng cách đánh và góc máy theo từng nhịp (đề xuất, CHƯA DUYỆT)
+# Võ đạo vs04: đa dạng cách đánh và góc máy theo từng nhịp (ĐÃ DUYỆT 2026-12-01; làm thử cảnh 39 trước)
 
 Người dùng (2026-12-01): hai con đánh nhau quá đơn giản, chỉ vung rìu và gậy vào nhau. Muốn đa dạng: đánh lén từ sau lưng, vật ngã, đè, xô xát, góc máy lúc trúng đòn và lúc gọi chiêu.
 Chỉ sửa cột HÌNH của các cảnh đánh; lời đọc và giọng giữ nguyên, nên hình phải khớp lời (ví dụ cảnh 13 lời nói "húc trúng sườn" thì đòn chính vẫn là húc sườn).
@@ -71,3 +71,12 @@ Luật giữ nguyên: mỗi đòn chuẩn bị → ra đòn → trúng → phả
   - Ngưu: xoay côn đỡ, chặn ngang cán, kẹp cổ bằng côn, chống côn nhảy đá, chưởng, bị nhấc bổng, bị đè, vùng vẫy, tách 3 bóng, đè bằng móng (dạng khổng lồ).
   - Hai rối chạm nhau: điểm nắm (tay, sừng, cán) phải dính theo nhau, không xuyên qua; lớp trước/sau đổi đúng lúc ôm và đè.
 - Thư viện: `lib/Grapple.tsx` (ghép hai rối theo điểm nắm, giằng co có trượt chân), dùng lại `Impact`, `StoneFx`, `Shots`.
+
+## 6. Việc cho Codex: LÀM THỬ cảnh 39 trước (người dùng duyệt 2026-12-01)
+Mục tiêu: kiểm tra hai rối vật nhau có tự nhiên không trước khi làm cả loạt dáng. Chưa làm các cảnh khác.
+- Cảnh 39 (lời: "Đúng lúc ấy Minotaur lao tới, húc nó văng xuyên qua liền hai bức tường.", dài theo `epvs04/timing.json`): Minotaur lao tới → ôm siết Ngưu → nhấc bổng → chạy xuyên bức tường thứ nhất (dừng hình, đá vỡ) → bức thứ hai (dừng hình) → quật Ngưu xuống đống đá → đè lên. Ngưu vùng vẫy, đạp chân suốt lúc bị nhấc; khi bị quật thì giãy, quẫy thân.
+- Dáng cần: Minotaur ôm siết, nhấc bổng, chạy khi đang nhấc, quật, đè; Ngưu bị ôm, bị nhấc (vùng vẫy), bị quật, bị đè. Góc ngang là chính.
+- `lib/Grapple.tsx`: ghép hai rối theo điểm nắm (tay Minotaur dính hông/ngực Ngưu), đổi lớp trước/sau đúng lúc ôm và đè, không xuyên qua nhau.
+- Máy: chạy theo hai con xuyên tường (cú máy dài, `chaseBehind`/`leadFront`), dừng hình ở mỗi bức tường, máy sát đất lúc đè. Bối cảnh `Maze` trạng thái `closing`; hiệu ứng `StoneFx` (tường vỡ), `Impact` (dừng hình, rung).
+- Composition xem thử `Grapple39` (1920×1080, đúng độ dài cảnh 39). Chụp still `--scale=2` ở các nhịp: ôm, nhấc, tường 1, tường 2, quật, đè. `npx tsc -p .`; `pixguard` nếu sửa file dùng chung; KHÔNG render video.
+- Ghi kết quả vào cuối file này, commit + push. Người dùng xem rồi mới làm tiếp các cảnh khác.
