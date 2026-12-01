@@ -1,5 +1,6 @@
-import React, {useLayoutEffect, useRef} from 'react';
-import {Easing, interpolate, useCurrentFrame, useDelayRender} from 'remotion';
+import React, {useRef} from 'react';
+import {Easing, interpolate, useCurrentFrame} from 'remotion';
+import {useRigImageGate} from '../chars/useRigImageGate';
 import {MinotaurRig, minoPose, minoSmashPose, minoHornChargePose, minoFootGeom, MINO_HORN_CHARGE_DURATION, MINO_HORN_CHARGE_IMPACT, MINO_HORN_CHARGE_RELEASE, type MinoKind} from '../chars/MinotaurRig';
 import {MinotaurBackRig, minoBackPose, type MinoBackKind} from '../chars/minotaur-views/MinotaurBackRig';
 import {MinotaurFrontRig, minoFrontPose, mixMinoFront, type MinoFrontKind} from '../chars/minotaur-views/MinotaurFrontRig';
@@ -55,18 +56,6 @@ const ActionShot: React.FC<{action: 'horn' | 'staff'; frame: number}> = ({action
   );
 };
 
-const decoded = new Map<string, Promise<HTMLImageElement>>();
-
-const decodeSprite = (src: string) => {
-  const cached = decoded.get(src);
-  if (cached) return cached;
-  const image = new Image();
-  image.src = src;
-  const ready = image.decode().then(() => image);
-  decoded.set(src, ready);
-  return ready;
-};
-
 export const SpriteRigDemo: React.FC = () => {
   const frame = useCurrentFrame();
   const shot = sequence[Math.floor(frame / SHOT)];
@@ -77,29 +66,7 @@ export const SpriteRigDemo: React.FC = () => {
   const windupFrames = action === 'horn' ? MINO_HORN_CHARGE_RELEASE : 18;
   const phase = f < windupFrames ? 'Vận sức' : f <= hitFrame ? 'Tung chiêu' : 'Theo đà · Về trụ';
   const svg = useRef<SVGSVGElement>(null);
-  const {delayRender, continueRender, cancelRender} = useDelayRender();
-
-  useLayoutEffect(() => {
-    // Native SVG <image> has no Remotion loading gate. Wait for its PNGs before capture.
-    const sources = new Set(Array.from(svg.current?.querySelectorAll('image') ?? [], image => image.href.baseVal));
-    if (sources.size === 0) return;
-    const handle = delayRender('Decode sprite rig PNGs');
-    let active = true;
-    Promise.all(Array.from(sources, decodeSprite)).then(() => {
-      if (!active) return;
-      active = false;
-      continueRender(handle);
-    }, error => {
-      if (!active) return;
-      active = false;
-      cancelRender(error);
-    });
-    return () => {
-      if (!active) return;
-      active = false;
-      continueRender(handle);
-    };
-  }, [shot, delayRender, continueRender, cancelRender]);
+  useRigImageGate(svg, shot);
 
   return (
     <svg ref={svg} width="1920" height="1080" viewBox="0 0 1920 1080" style={{display: 'block', background: '#565259'}}>

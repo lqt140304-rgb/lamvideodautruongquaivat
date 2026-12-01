@@ -18,3 +18,10 @@ Người dùng giao Codex (2026-12-01). Kịch bản đã duyệt: `KICH-BAN-DE-
 - Ít node, filter nhẹ (tối đa 1 lớp blur mỗi cảnh).
 - Làm composition xem thử `MazeDemo` (3 trạng thái × các góc, có đặt rối Minotaur + Ngưu để so cỡ). Chụp still `--scale=2`, `npx tsc -p .`, `bash pixguard.sh check` nếu sửa file dùng chung. KHÔNG render video.
 - Xong thì ghi kết quả vào cuối file này, commit + push.
+
+## Kết quả dựng demo
+
+- `env/Maze.tsx` xuất `MazeBack`, `MazeFront`, `mazeLight` và `WallCrack`. `closing` điều khiển độ khép vách từ 0 đến 1. `scrape` nhận điểm chạm, tuổi theo frame và hướng để dựng tia lửa khi ghép cảnh.
+- `MazeDemo` trong Studio có 9 đoạn, mỗi đoạn 108 khung. Mỗi trạng thái có góc ngang, chính diện và góc thấp, có hai rối và bóng chân để xem tỷ lệ. Dùng demo để duyệt bối cảnh trước khi ghép các cảnh đánh vào timeline vs04.
+- Đã chụp và xem still 3840 × 2160 ở các khung 54, 162, 270, 378, 486, 594, 702, 810 và 918. Bảng tổng hợp ở `spike-remotion/out/maze-demo/bang-9-goc.png`.
+- `npx tsc -p .` đạt và `pixguard` khớp 10/10 ảnh. Lần kiểm này dùng ảnh tĩnh.
