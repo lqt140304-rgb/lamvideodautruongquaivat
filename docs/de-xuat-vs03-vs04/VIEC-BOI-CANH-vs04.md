@@ -42,3 +42,14 @@ Người dùng giao Codex (2026-12-01). Kịch bản đã duyệt: `KICH-BAN-DE-
 
 - Mốc tham chiếu thị giác là Knossos thời Minoa muộn, khoảng 1450–1400 TCN theo bích họa nhảy bò ở cánh Đông. Bối cảnh dùng hình người nhào qua lưng bò, chum gốm có quai, diềm sơn, rìu đôi và sừng thánh để gợi thời kỳ. [Bích họa nhảy bò, Bảo tàng Khảo cổ Heraklion](https://www.heraklionmuseum.gr/en/exhibit/the-bull-leaping-fresco/)
 - Tranh Ariadne trao sợi chỉ, Theseus tiến vào mê cung và Minotaur là tranh hư cấu dựng cho vs04 theo thần thoại Hy Lạp. Ở sân đổ nát, mảng tranh còn sót nằm trên tường có diềm sơn cũ. [Theseus, The Metropolitan Museum of Art](https://www.metmuseum.org/essays/theseus-hero-of-athens)
+
+## Claude soát tổng thể bối cảnh (2026-12-01): CHƯA ĐẠT về không khí
+Xem `MazeDemo` (3 trạng thái × 4 góc, khung giữa mỗi đoạn) và `Grapple39`. Đạt: ba trạng thái tách bạch; bản sắc Minoa rõ (cột đỏ thon xuống, tranh tường, giếng trời, sừng thánh); trạng thái đổ nát có trời, núi, vết nứt; bốn góc nhất quán; sàn có phối cảnh.
+Chưa đạt, xếp theo mức nặng:
+1. **Ánh sáng phẳng, không có không khí mê cung.** Cả khung một tông nâu trung bình, sáng đều như sảnh/văn phòng. Minotaur nâu chìm vào tường nâu, sàn nâu. Cần: tối hơn hẳn, sáng theo nguồn (đuốc cam, cột sáng giếng trời), góc xa chìm tối, viền sáng sau lưng nhân vật (`Rim`), bóng đổ dài. Nhân vật phải là chỗ sáng/tương phản nhất khung.
+2. **Là một đại sảnh rộng, không phải mê cung.** Không có hành lang hẹp, ngã rẽ, ngõ cụt. Cảnh 10–12 (Ngưu khổng lồ đầu gần chạm trần, gậy kẹt giữa HAI VÁCH) và 19–21 (đuổi qua ngã rẽ, dồn vào ngõ cụt) không dựng được trong khung này. Cần thêm biến thể hành lang hẹp (vách hai bên sát nhân vật, trần thấp) và ngã rẽ / ngõ cụt.
+3. **`closing` gần như giống `intact`**: chỉ thêm bảng bánh răng. Không thấy tường đang ép lại, không ngột ngạt. Cần: vách hai bên trượt vào theo thời gian (tham số độ khép), trần hạ, bụi rơi, ánh sáng đỏ/cam căng thẳng, khung hẹp dần.
+4. **Lệch chất liệu với rối.** Rối có vân giấy, lông; nền là vector phẳng sạch, nên rối trông như dán lên. Thêm vân giấy / hạt nhiễu nhẹ, nét mực liền theo luật vs02, đổ bóng tiếp xúc đậm hơn dưới chân.
+5. **Kịch bản màu theo hiệp chưa có**: hiệp 1–3 cùng một bảng màu. Gợi ý: H1 lạnh, rình rập (xanh xám + đuốc cam); H2 tinh quái (ấm hơn, vệt mùi vàng); H3 bí ẩn (mờ khói); H4 ngột ngạt (đỏ sậm); H5–H6 trời mở, sáng gắt rồi hoàng hôn cho cao trào.
+6. Góc `low` chưa thấp thật (đường chân trời gần như không đổi so với `side`); góc `high` để trống nhiều sàn.
+7. `ruined`: đá vụn và sàn phẳng một màu, trời một mảng; cần khối đá có mặt sáng/tối, vài tầng mây, bụi lơ lửng.
