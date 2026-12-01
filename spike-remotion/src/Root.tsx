@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {Hoard} from './Hoard';
 import {ImpactDemo} from './lib/ImpactDemo';
 import {AnimeDemo} from './lib/AnimeDemo';
+import {ColdOpen, COLD_OPEN_FRAMES} from './epvs04/ColdOpen';
 import {Grapple39, GRAPPLE39_FRAMES} from './epvs04/Grapple39';
 import {PowerUpDemo, POWER_UP_DEMO_DURATION} from './lib/PowerUpDemo';
 import {VS04FormSheets} from './lib/VS04FormSheets';
@@ -55,6 +56,7 @@ export const Root: React.FC = () => (
     <Composition id="PowerUpDemo" component={PowerUpDemo} durationInFrames={POWER_UP_DEMO_DURATION} fps={30} width={1920} height={1080} />
     <Composition id="VS04FormSheets" component={VS04FormSheets} durationInFrames={4} fps={30} width={1920} height={1080} />
     <Composition id="AnimeDemo" component={AnimeDemo} durationInFrames={120} fps={30} width={1920} height={1080} />
+    <Composition id="MoDau04" component={ColdOpen} durationInFrames={COLD_OPEN_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Grapple39" component={Grapple39} durationInFrames={GRAPPLE39_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="FxDemo" component={FxDemo} durationInFrames={FX_DEMO_DURATION} fps={30} width={1920} height={1080} defaultProps={{enabled: true}} />
     <Composition id="SignatureDemo" component={SignatureDemo} durationInFrames={SIGNATURE_DURATION} fps={30} width={1920} height={1080} defaultProps={{enabled: true}} />

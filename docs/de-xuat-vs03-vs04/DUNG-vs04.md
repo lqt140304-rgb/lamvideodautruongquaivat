@@ -8,3 +8,4 @@
 - 2026-12-01 (góp ý hiệp 1): hook mới "Ai đang mặc da ai?" (Minotaur lao vỡ màn, con thứ hai bị rách mặt lộ mắt vàng); `epvs04/moves.ts`: côn cầm hai tay (`twoHands`), `nguuSweep`, `nguuWalk`, `minoGallop`, `nguuHitFromBehind`, `minoHitFront`.
 - Kính vỡ: `ScreenRefract` (mỗi mảnh lệch hình, tách màu, đổi sáng; lớp DOM dùng `backdrop-filter`, đặt dưới `ScreenCrack` cùng x, y, k, seed). Aura: `AirWarp` (không khí méo như hơi nóng, giữa người để sạch), đặt ở `fx` của VShot.
 - Hạn mức hiệu ứng (người dùng: đừng lạm dụng): mỗi hiệp kính nứt/vỡ chỉ ở chiêu chính (cộng hook), `AirWarp` chỉ ở thị uy và gồng chiêu, chữ tượng thanh 1 lần, nền đổi màu chỉ ở chiêu; đòn thường chỉ dừng hình và bụi đá.
+- 2026-12-01: người dùng chê mở đầu khó hiểu, đánh tróng vánh, lời "thảo mai". Bản thử `MoDau04` (`epvs04/ColdOpen.tsx`, 24 s, chưa có giọng): mở ở 3–1, chuỗi đánh nhân quả, nụ cười, tua ngược về 0–0. Cảnh 1–16 cũ giữ trong `ShortVS04` tới khi duyệt. Giọng mới chưa tạo.
