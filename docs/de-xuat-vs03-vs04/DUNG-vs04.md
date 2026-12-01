@@ -20,5 +20,5 @@
   - Lộn qua côn: khi Ngưu còn bám, côn vẽ từ chân cắm đất (880) tới đúng nắm tay (`nguuRigGeom(...).staffGrip` đổi sang toạ độ cảnh theo xoay của `spinAt`); buông tay ở 42% đường bay rồi côn mới đổ.
   - Đá vụn (`Stones`, mảnh văng lúc bị ném): đổi từ mảnh ngũ giác phẳng sang `Block` có mặt sáng và mặt tối (export từ `Breach.tsx`).
   - Bị kẹp: côn nằm ở tầm nắm tay thật (`nguuFrontGeom` thêm `nearInFrame`, `farInFrame`), chạy từ nắm tay này sang nắm tay kia, võng xuống ngực; trước đó côn nằm ngang bụng, tách khỏi tay.
-  - Còn: khung 280–300 côn vẫn lướt qua mõm khi đầu cúi; Ngưu đáp đất rồi có côn lại trong tay ngay (chưa có nhịp nhặt côn).
+  - Đã sửa nốt: côn buông ra đổ nằm sàn, đáp đất xong bay về nắm tay trong 0,3 s (Hỗn Thiết Côn nghe lệnh chủ), rối chỉ cầm côn lại khi côn đã tới tay; bị kẹp thì đầu ngẩng hơn, tay hạ chút, côn chạy dưới mõm.
   - Kiểm: still 29 khung toàn đoạn + khung sửa; `tsc` đạt; `pixguard` 10/10.

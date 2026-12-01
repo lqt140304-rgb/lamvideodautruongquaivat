@@ -50,24 +50,32 @@ const Chase: React.FC<{t: number; f: number}> = ({t, f}) => {
 const VAULT: Hit = {t: B.vault + 1.12, power: 3, kind: 'horn', x: 1240, y: 520, victim: 'mino', dmg: 0, dir: 1};
 const Vault: React.FC<{t: number; f: number}> = ({t, f}) => {
   const H = [VAULT], u = hitstop(t, H) - B.vault, plant = .5, land = 1.45, air = seg(u, plant, land), arc = Math.sin(air * 3.1416);
-  const nx = u < plant ? lerp(600, 860, u / plant) : lerp(860, 420, air), mx = u < 1.12 ? lerp(60, 830, seg(u, 0, 1.12) ** 1.3) : 830 + 150 * seg(u, 1.16, 1.4);
+  const mx = u < 1.12 ? lerp(60, 830, seg(u, 0, 1.12) ** 1.3) : 830 + 150 * seg(u, 1.16, 1.4);
   const cam = withShake(vcam(u, [[0, 620, 560, 180, 4, -3, 3], [plant, 820, 480, 120, 0, -5, -4], [.95, 720, 400, 20, -2, -6, 5], [land, 700, 520, 120, 0, -3, 0], [2.2, 720, 520, 170, 2, -3, -2]], [[land, 34], [1.28, 40]]), t, H);
   const stunned = u > 1.2;
-  const vp = u < plant ? nguuPose('smash', f, {lean: 18, drop: 70, armN: 70, elbowN: 20, T: 160, footNX: 1120 + 220 * Math.sin(f * .8), footFX: 760 - 220 * Math.sin(f * .8), liftN: 120 * Math.max(0, Math.cos(f * .8))})
-          : u < land ? (air < .5
-            ? mixNguu(nguuPose('overhead', f, {lean: -18, drop: 24, armN: 157, elbowN: 4, armB: 150, elbowB: 6, footNX: 1010, footFX: 880, cape: -24, cape2: -12}), TUCK(f), seg(air, .22, .45))
-            : mixNguu(TUCK(f), nguuPose('stand', f, {lean: -12, drop: 64, armN: 70, elbowN: 30, armB: 55, elbowB: 40, footNX: 1100, footFX: 790, liftN: 70, liftF: 40, cape: 16, cape2: 10}), seg(air, .66, .9))) : mixNguu(nguuPose('crouch', f, {drop: 120, lean: 20}), nguuReady(f), seg(u, land, land + .5));
-  const sp = spinAt(nx, FLOOR - 190 - 540 * arc, 190, air <= 0 || air >= 1 ? 0 : -360 * air), hold = u > plant - .05 && air < .42;
-  const [gx, gy] = nguuRigGeom(vp).staffGrip, R = sp.rot * Math.PI / 180, grip = [sp.x + .66 * (gx * Math.cos(R) - gy * Math.sin(R)), sp.y + .66 * (gx * Math.sin(R) + gy * Math.cos(R))];
+  // pose and place as functions of the vault clock, so the release moment can be looked up from any frame
+  const poseAt = (u: number, f: number) => { const air = seg(u, plant, land); return u < plant ? nguuPose('smash', f, {lean: 18, drop: 70, armN: 70, elbowN: 20, T: 160, footNX: 1120 + 220 * Math.sin(f * .8), footFX: 760 - 220 * Math.sin(f * .8), liftN: 120 * Math.max(0, Math.cos(f * .8))})
+              : u < land ? (air < .5
+                ? mixNguu(nguuPose('overhead', f, {lean: -18, drop: 24, armN: 157, elbowN: 4, armB: 150, elbowB: 6, footNX: 1010, footFX: 880, cape: -24, cape2: -12}), TUCK(f), seg(air, .22, .45))
+                : mixNguu(TUCK(f), nguuPose('stand', f, {lean: -12, drop: 64, armN: 70, elbowN: 30, armB: 55, elbowB: 40, footNX: 1100, footFX: 790, liftN: 70, liftF: 40, cape: 16, cape2: 10}), seg(air, .66, .9))) : mixNguu(nguuPose('crouch', f, {drop: 120, lean: 20}), nguuReady(f), seg(u, land, land + .5)); };
+  const placeAt = (u: number) => { const air = seg(u, plant, land), arc = Math.sin(air * 3.1416), nx = u < plant ? lerp(600, 860, u / plant) : lerp(860, 420, air);
+    return spinAt(nx, FLOOR - 190 - 540 * arc, 190, air <= 0 || air >= 1 ? 0 : -360 * air); };
+  const world = (sp: ReturnType<typeof spinAt>, [qx, qy]: readonly [number, number]): [number, number] => { const R = sp.rot * Math.PI / 180; return [sp.x + .66 * (qx * Math.cos(R) - qy * Math.sin(R)), sp.y + .66 * (qx * Math.sin(R) + qy * Math.cos(R))]; };
+  const vp = poseAt(u, f), sp = placeAt(u), geo = nguuRigGeom(vp), grip = world(sp, geo.staffGrip);
+  // staff: hangs from his hands, is let go, topples flat, then flies back into his fist (his own iron staff answers him)
+  const rel = plant + .42 * (land - plant), back0 = land + .1, back1 = land + .4, base: [number, number] = [880, FLOOR];
+  const gRel = world(placeAt(rel), nguuRigGeom(poseAt(rel, (B.vault + rel) * 30)).staffGrip), thRel = Math.atan2(gRel[0] - 880, FLOOR - gRel[1]);
+  const th = lerp(thRel, -1.5, seg(u, rel, land) ** 1.6), lying: [number, number] = [880 + 520 * Math.sin(th), FLOOR - 520 * Math.cos(th) - 10 * seg(u, rel, land)];
+  const k = seg(u, back0, back1) ** 1.4, foot = world(sp, geo.staffFoot), tip = world(sp, geo.staffTip);
+  const staffAB: [[number, number], [number, number]] | null = u < plant - .05 ? null : u < rel ? [base, [grip[0] + (grip[0] - 880) * .08, grip[1] + (grip[1] - FLOOR) * .08]]
+    : u < back0 ? [base, lying] : u < back1 ? [[lerp(base[0], foot[0], k), lerp(base[1], foot[1], k)], [lerp(lying[0], tip[0], k), lerp(lying[1], tip[1], k)]] : null;
   return <VShot cam={cam} bg="#130403" over={<ImpactFx t={t} hits={H} />}>
     <MazeSet gate="vault" state="closing" layout="narrow" view="side" round={4} f={f} cam={cam} closing={.6} front={false}>
       <HalfWall x={1230} near={false} f={(t - VAULT.t) * 30} seed={71} /><Debris x={1230} near={false} f={(t - VAULT.t) * 30} seed={71} />
       <Crater x={430} r={230} k={seg(u, land, land + .08)} />
       <Mino x={mx} s={.66} f={f} aura={stunned ? 0 : .5} pose={stunned ? mixMino(minoPose('hornCharge', f, {shift: 40}), minoPose('stagger', f, {head: 18 + 8 * Math.sin(f * .6)}), seg(u, 1.25, 1.5)) : minoGallop(f)} />
-      {/* staff stays planted; while he hangs on it the top is in his hands, after he lets go it topples */}
-      {hold && <g strokeLinecap="round"><path d={`M880 ${FLOOR}L${grip[0] + (grip[0] - 880) * .08} ${grip[1] + (grip[1] - FLOOR) * .08}`} stroke={INK} strokeWidth="28" /><path d={`M880 ${FLOOR}L${grip[0] + (grip[0] - 880) * .08} ${grip[1] + (grip[1] - FLOOR) * .08}`} stroke="#1c1a22" strokeWidth="16" />{[.15, .4, .65, .88].map(k => <circle key={k} cx={lerp(880, grip[0], k)} cy={lerp(FLOOR, grip[1], k)} r={11} fill="#d79a2b" stroke={INK} strokeWidth="4" />)}</g>}
-      {!hold && u > plant - .05 && u < 1.05 && <g transform={`translate(880 ${FLOOR}) rotate(${lerp(18, -64, seg(u, plant, 1.05))})`}><path d="M-9 0V-520H9V0Z" fill="#1c1a22" stroke={INK} strokeWidth="5" />{[-60, -200, -340, -480].map(y => <path key={y} d={`M-12 ${y}h24v-26h-24z`} fill="#d79a2b" stroke={INK} strokeWidth="4" />)}</g>}
-      <Nguu {...sp} s={.66} f={f} shadow={arc < .15} armed={u < plant || u > 1.05} pose={vp} />
+      {staffAB && (([[ax, ay], [bx, by]]) => <g strokeLinecap="round"><path d={`M${ax} ${ay}L${bx} ${by}`} stroke={INK} strokeWidth="28" /><path d={`M${ax} ${ay}L${bx} ${by}`} stroke="#1c1a22" strokeWidth="16" />{[.15, .4, .65, .88].map(q => <circle key={q} cx={lerp(ax, bx, q)} cy={lerp(ay, by, q)} r={11} fill="#d79a2b" stroke={INK} strokeWidth="4" />)}</g>)(staffAB)}
+      <Nguu {...sp} s={.66} f={f} shadow={arc < .15} armed={u < plant - .05 || u >= back1} pose={vp} />
       <Dust t={t} at={B.vault + plant} x={870} /><Dust t={t} at={B.vault + land + .16} x={430} seed={8} /><Debris x={1230} near f={(t - VAULT.t) * 30} seed={72} />{(t - VAULT.t) * 30 < BURST && <HalfWall x={1230} near f={(t - VAULT.t) * 30} seed={71} />}<DustBurst x={1230} y={450} f={(t - VAULT.t) * 30 - BURST} seed={21} spread={420} /><Stones t={t} at={VAULT.t + .16} x={1230} y={380} dir={.5} n={26} />
     </MazeSet>
   </VShot>;
@@ -148,7 +156,7 @@ const Pinned: React.FC<{t: number; f: number}> = ({t, f}) => {
       : vcam(t - B.stop, [[0, 960, 500, 180, 0, -2, 0], [.55, 960, 420, 430, 0, 0, 0], [1.85, 960, 400, 540, 0, 0, -2]]);
   const low = t >= B.run && t < B.stop, g = lerp(0, 1, run);
   const hands = 400 - 70 * squeeze;
-  const np = nguuFrontPose('roar', t < B.stop ? 24 : 0, {armN: 92, elbowN: 4 + eff * .4, armF: 92, elbowF: 4 - eff * .4, staffS: .01, squat: 120 + 30 * squeeze, head: t < B.stop ? eff : 0, dip: lerp(.7, -.75, look), mouth: t < B.stop ? .8 : lerp(.1, .25, smile), grin: smile});
+  const np = nguuFrontPose('roar', t < B.stop ? 24 : 0, {armN: 80, elbowN: 4 + eff * .4, armF: 80, elbowF: 4 - eff * .4, staffS: .01, squat: 120 + 30 * squeeze, head: t < B.stop ? eff : 0, dip: lerp(.1, -.75, look), mouth: t < B.stop ? .8 : lerp(.1, .25, smile), grin: smile});
   // the staff is jammed wall to wall at the height of his fists (rig drawn at .4 about the feet)
   const ng = nguuFrontGeom(np), sy = FLOOR + 50 + .4 * (ng.nearInFrame[1] + ng.farInFrame[1]) / 2;
   const [l, r] = [ng.nearInFrame[0], ng.farInFrame[0]].map(X => 960 + eff * .5 + .4 * X).sort((m, n) => m - n), over = 70;
