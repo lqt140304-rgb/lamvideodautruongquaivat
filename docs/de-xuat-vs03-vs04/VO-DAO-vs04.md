@@ -109,3 +109,9 @@ Chưa đạt, xếp theo mức nặng:
 4. **Hai bức tường là cột gạch sáng màu, phẳng**, lệch phong cách mê cung `Maze` (tường thạch cao, tranh tường, cột đỏ). Dùng tường của `Maze` trạng thái `closing`.
 5. Đầu Minotaur đè lên mặt Ngưu ở lúc ôm; cần đổi lớp hoặc dịch điểm nắm để thấy rõ cả hai mặt.
 6. Chưa kiểm được trong ảnh tĩnh: Ngưu có vùng vẫy, đạp chân suốt lúc bị nhấc không (xem trong Studio).
+
+### Cập nhật sau soát hình
+
+- Vách có mảng trang trí cùng tông Maze. Lúc va, tường nứt rồi bung thành các khối đá dày rơi theo hướng lao, trong khi hai rối và máy giữ nhịp dừng từ `Impact`. Chụp lại khung 108 và 128 để thấy đá đang văng.
+- Ở cú quật, hạ điểm nắm, xoay Ngưu gần ngang, gập áo choàng và dời bụi sát điểm đáp. Đá từ hai vách đọng lại trên sàn sau khi rối đi qua.
+- Đã xem lại sáu still ở các mốc trên. Ảnh xác nhận hai lần vách vỡ và dáng đè thấp hơn. Độ nặng, nhịp giãy và độ tự nhiên giữa các khung vẫn chờ xem chuyển động trong Studio.

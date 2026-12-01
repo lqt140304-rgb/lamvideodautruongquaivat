@@ -27,7 +27,7 @@ export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: nu
 
   const approach = minoPose('crouch', f, {shift: 0, armN: -40, lean: 18});
   const hold = minoPose('crouch', f, {
-    shift: 24 * down, drop: 76 - 59 * raised + 90 * sweep + 37 * down,
+    shift: 24 * down, drop: 76 - 59 * raised + 116 * sweep + 37 * down,
     lean: 13 - 19 * raised + 7 * sweep, neck: -5, head: 5 + 12 * sweep,
     armN: -12 + 20 * raised - 27 * sweep - 9 * down, elbowN: 38 - 11 * raised - 14 * sweep - 10 * down,
     armB: 75 + 24 * raised - 21 * sweep, elbowB: 21,
@@ -47,12 +47,12 @@ export const Grapple: React.FC<{t: number; x: number; floor: number; victimX: nu
     footNX: 1025 + 128 * struggle * effort, footFX: 815 - 112 * struggle * effort,
     liftN: 104 * (.5 + .5 * Math.sin((t - grab) * 22)) * effort,
     liftF: 98 * (.5 + .5 * Math.cos((t - grab) * 22)) * effort,
-    cape: -7 - 20 * carrying + 5 * struggle * effort, jaw: 5 + 15 * effort,
+    cape: -7 - 20 * carrying + 54 * sweep + 5 * struggle * effort, jaw: 5 + 15 * effort,
   });
 
   // The near hand and the chest anchor share a point even as the victim rotates around the grip.
   const [handX, handY] = place(minoGripPoint(mino), x, floor, SCALE);
-  const roll = -14 * raised - 77 * sweep + down * struggle * 2;
+  const roll = -14 * raised - 88 * sweep + down * struggle * 2;
   const [offsetX, offsetY] = place(nguuRigGeom(victim).grapplePoint, 0, 0, SCALE, true, roll);
   const victimLeft = interpolate(reach, [0, 1], [victimX, handX - offsetX]);
   const victimFloor = interpolate(reach, [0, 1], [floor, handY - offsetY]);

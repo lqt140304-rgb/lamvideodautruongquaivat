@@ -7,7 +7,7 @@ import {Grapple} from '../lib/Grapple';
 import {type Hit, hitstop, withShake} from '../lib/Impact';
 import {chain, chaseBehind, wormsEye} from '../lib/Shots';
 import {Plane, Stage} from '../lib/Stage';
-import {CeilingDust, WallCollapse, WallCrack} from '../lib/StoneFx';
+import {CeilingDust, WallCrack} from '../lib/StoneFx';
 import {vcam} from '../lib/VShot';
 import timing from './timing.json';
 
@@ -33,29 +33,36 @@ const camera = chain(
   wormsEye(beats.slam, GRAPPLE39_FRAMES / FPS, [1515, 606]),
 );
 
-const BreachWall: React.FC<{x: number; f: number; seed: number; vis: ReturnType<typeof visBox>}> = ({x, f, seed, vis}) => {
-  const height = 680;
-  const top = floor - height;
-  if (f < 2) return <g transform={`translate(${x} ${top})`} stroke="#544538" strokeWidth="5" strokeLinejoin="round">
-    <path d="M-91 19 49 35 107 8 101 636 46 680-91 661Z" fill="#967c64" />
-    <path d="M-91 19-40-10 107 8 49 35Z" fill="#bba080" />
-    <path d="M49 35 107 8 101 636 46 680Z" fill="#665648" />
-    <path d="M-90 122 48 140 106 117M-90 233 48 248 105 225M-90 346 47 360 104 337M-90 462 47 476 103 449M-90 564 46 584 102 550M-28 27v104m44 5v108m-62-6v111m72 9v116m-63-6v103m42 8v98" fill="none" />
+const BreachWall: React.FC<{x: number; f: number}> = ({x, f}) => (
+  <g transform={`translate(${x} ${floor - 700})`} stroke="#503e33" strokeWidth="5" strokeLinejoin="round">
+    <path d="M-105 20 67 39 115 12 107 663 62 697-105 674Z" fill="#8d7564" />
+    <path d="M-105 20-53-10 115 12 67 39Z" fill="#b29a7d" />
+    <path d="M67 39 115 12 107 663 62 697Z" fill="#635347" />
+    <path d="M-102 129 66 151 114 122M-102 249 65 267 112 238M-102 355 64 370 112 343M-102 469 63 489 110 456M-102 575 62 592 108 565M-28 28v111m44 7v115m-62-6v110m72 3v114m-63-6v105m42 5v99" fill="none" />
+    <path d="M-98 207 65 226v53L-98 260Z" fill="#724e3f" stroke="#ad8968" />
+    <path d="m-89 220 19 2v16l22 3v-14l27 3v17l24 3v-15l26 3v17l26 3" fill="none" stroke="#c39b74" strokeWidth="3" />
     <WallCrack x={-15} y={286} size={.85} progress={Math.max(0, f)} />
-  </g>;
-  return <g>
-    <WallCollapse x={x} y={floor} f={f * 2.45 + 7} width={220} height={height} seed={seed} vis={vis} />
-    {f < 23 && Array.from({length: 15}, (_, i) => {
-      const dx = 4 + 16 * rnd(seed + i * 3);
-      const dy = -13 + 16 * rnd(seed + i * 3 + 1);
-      const size = 6 + 19 * rnd(seed + i * 3 + 2);
-      return <path key={i} d={`M${-size} 1 ${-size / 3} ${-size} ${size} ${-size / 3} ${size / 2} ${size}Z`}
-        fill={i % 2 ? '#b1997d' : '#76614f'} stroke="#47392d" strokeWidth="3"
-        transform={`translate(${x - 25 + f * dx} ${450 + i * 14 + dy * f + .36 * f * f}) rotate(${f * (i - 7)})`}
-        opacity={Math.min(1, (23 - f) / 7)} />;
+  </g>
+);
+
+const BreachDebris: React.FC<{x: number; f: number; seed: number}> = ({x, f, seed}) => (
+  <g stroke="#47392d" strokeWidth="4" strokeLinejoin="round">
+    {Array.from({length: 19}, (_, i) => {
+      const big = i < 10;
+      const startY = big ? 258 + i * 56 : 440 + (i % 5) * 25;
+      const dx = (big ? 4 : 10) + 13 * rnd(seed + i * 3);
+      const dy = -15 + 19 * rnd(seed + i * 3 + 1);
+      const size = (big ? 29 : 8) + 21 * rnd(seed + i * 3 + 2);
+      const fall = startY + dy * f + .56 * f * f;
+      const settled = Math.min(f, 30);
+      return <g key={i} transform={`translate(${x - 70 + i % 3 * 56 + settled * dx} ${Math.min(floor - size * .5, fall)}) rotate(${settled * (i % 3 - 1) * 8})`}>
+        <path d={`M${-size} 1 ${-size / 3} ${-size} ${size} ${-size / 3} ${size / 2} ${size} ${-size / 2} ${size * .7}Z`}
+          fill={i % 2 ? '#aa8c71' : '#82705d'} />
+        <path d={`M${-size} 1 ${-size / 3} ${-size} ${size} ${-size / 3} 1 4Z`} fill="#bba083" strokeWidth="2" />
+      </g>;
     })}
-  </g>;
-};
+  </g>
+);
 
 export const Grapple39: React.FC = () => {
   const t = useCurrentFrame() / FPS;
@@ -72,13 +79,19 @@ export const Grapple39: React.FC = () => {
     <Stage cam={cam} bg="#30251f">
       <MazeBack {...maze} />
       <Plane>
-        {walls.map(({t: at, x: wallX}, i) => <BreachWall key={at} x={wallX} f={(t - at) * FPS} seed={87 + 52 * i} vis={vis} />)}
-        <g transform="translate(1720 870)" stroke="#493a31" strokeWidth="4" strokeLinejoin="round">
-          <path d="M-220 6-179-18-121-15-78-57 17-45 54-18 127-39 184-14 212 7Z" fill="#726052" />
-          <path d="M-121-15-78-57-44-39-61-11ZM-44-39 17-45 54-18-20-6ZM73-23 127-39 184-14 122-9Z" fill="#a1876c" />
-        </g>
+        {walls.map(({t: at, x: wallX}, i) => {
+          const f = (t - at) * FPS;
+          if (f < 1) return <BreachWall key={at} x={wallX} f={f} />;
+          const seed = 87 + 52 * i;
+          return <React.Fragment key={at}>
+            <CeilingDust x={wallX + 55} y={595} f={f + 3} width={260} seed={seed} vis={vis} />
+            {action >= beats.windup && <BreachDebris x={wallX} f={f} seed={seed} />}
+          </React.Fragment>;
+        })}
         <Grapple t={action} x={x} floor={floor} victimX={1010} beats={beats} />
-        <CeilingDust x={1580} y={floor - 65} f={(t - beats.slam) * FPS + 2} width={390} seed={61} vis={vis} />
+        {action < beats.windup && walls.map(({t: at, x: wallX}, i) => (t - at) * FPS >= 1 &&
+          <BreachDebris key={at} x={wallX} f={(t - at) * FPS} seed={87 + 52 * i} />)}
+        <CeilingDust x={1750} y={floor - 55} f={(t - beats.slam) * FPS + 2} width={390} seed={61} vis={vis} />
       </Plane>
     </Stage>
   </AbsoluteFill>;
