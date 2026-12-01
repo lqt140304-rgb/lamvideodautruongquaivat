@@ -21,8 +21,13 @@ async function bundleRig() {
       import React from 'react';
       import {renderToStaticMarkup} from 'react-dom/server';
       import {NguuRig} from '${entry}';
+      import {NguuFrontRig} from './src/chars/nguu-views/NguuFrontRig.tsx';
+      import {NguuBackRig} from './src/chars/nguu-views/NguuBackRig.tsx';
       export * from '${entry}';
-      export const svg = props => renderToStaticMarkup(React.createElement(NguuRig, props));
+      export {nguuFrontPose, nguuFrontGeom, mixNguuFront} from './src/chars/nguu-views/NguuFrontRig.tsx';
+      export {nguuBackPose} from './src/chars/nguu-views/NguuBackRig.tsx';
+      const rigs = {front: NguuFrontRig, back: NguuBackRig};
+      export const svg = (props, view) => renderToStaticMarkup(React.createElement(rigs[view] || NguuRig, props));
     `, resolveDir: root},
     outfile: bundle, bundle: true, platform: 'node',
     plugins: [{name: 'preview-files', setup(build) {
@@ -88,11 +93,11 @@ const html = (svg, cells, cols, width, height, top = -1100) => `<!doctype html><
   h2 {font-size:14px;margin:0;height:23px;padding:5px 8px 0;box-sizing:border-box;}
   svg {display:block;}
 </style>
-<main>${cells.map(({title, pose, jointPreview, silhouette}) => `
+<main>${cells.map(({title, pose, jointPreview, silhouette, view}) => `
   <article><h2>${title}</h2>
-    <svg width="${width - 2}" height="${height}" viewBox="-670 ${top} 1790 ${110 - top}" xmlns="http://www.w3.org/2000/svg">
-      <line x1="-670" x2="1120" y1="0" y2="0" stroke="#76756f" stroke-width="3"/>
-      <g ${silhouette ? 'style="filter:brightness(0)"' : ''}>${svg({pose, jointPreview})}</g>
+    <svg width="${width - 2}" height="${height}" viewBox="${view ? -890 : -670} ${top} ${view ? 1780 : 1790} ${110 - top}" xmlns="http://www.w3.org/2000/svg">
+      <line x1="${view ? -890 : -670}" x2="${view ? 890 : 1120}" y1="0" y2="0" stroke="#76756f" stroke-width="3"/>
+      <g ${silhouette ? 'style="filter:brightness(0)"' : ''} ${view ? 'transform="scale(.5)"' : ''}>${svg({pose, jointPreview}, view)}</g>
     </svg>
   </article>`).join('')}</main>`;
 
@@ -136,7 +141,8 @@ async function capture(sheets) {
 async function main() {
   const rig = await bundleRig();
   verify(rig);
-  const {svg, NGUU_LIMITS, NGUU_SMASH_FRAMES, NGUU_SIGNATURE_KINDS, nguuPose, nguuSmashPose} = rig;
+  const {svg, NGUU_LIMITS, NGUU_SMASH_FRAMES, NGUU_SIGNATURE_KINDS, nguuPose, nguuSmashPose,
+    nguuFrontPose, nguuFrontGeom, nguuBackPose, mixNguuFront} = rig;
   const sheets = [];
   const add = (name, ...args) => sheets.push([name, html(svg, ...args)]);
   add('01-10-dang', kinds.map(kind => ({title: kind, pose: nguuPose(kind, 14)})), 5, 360, 275);
@@ -161,6 +167,26 @@ async function main() {
   add('05-dang-dac-trung', NGUU_SIGNATURE_KINDS.map((kind, i) => ({
     title: signatureTitles[i], pose: nguuPose(kind, i === 0 ? 15 : 14),
   })), 4, 380, 340, -1640);
+  const viewKinds = ['stand', 'guard', 'chopUp', 'charge', 'chopDown', 'roar', 'stagger', 'stompUp', 'stompDown'];
+  const guards = ['guard', 'chopUp'].map(k => nguuFrontPose(k, 14));
+  for (const pose of Array.from({length: 101}, (_, i) => mixNguuFront(...guards, i / 100))) {
+    const {near, far, axis} = nguuFrontGeom(pose);
+    assert.ok(Math.hypot(far[0] - near[0] - axis[0] * pose.gripSpan,
+      far[1] - near[1] - axis[1] * pose.gripSpan) < 0.01,
+      JSON.stringify({near, far, axis, span: pose.gripSpan, staff: pose.staff}));
+  }
+  for (const [view, pose] of [['front', nguuFrontPose], ['back', nguuBackPose]]) {
+    add('06-' + view, viewKinds.map(kind => ({title: kind, pose: pose(kind, 14), view})), 3, 420, 350, -1480);
+  }
+  add('07-chan-ngang', ['crouch', 'kneel'].map(kind => ({title: kind, pose: nguuPose(kind, 14)})), 2, 540, 420);
+  const start = nguuFrontPose('chopUp', 14), finish = nguuFrontPose('chopDown', 14);
+  for (const step of Array.from({length: 101}, (_, i) => i / 100)) {
+    const attack = nguuFrontGeom(mixNguuFront(start, finish, step));
+    assert.ok(attack.bottomInFrame < 0, `front chop at ${step} staff crosses floor by ${attack.bottomInFrame}`);
+  }
+  add('08-bo-chinh-dien', [0, 0.25, 0.5, 0.75, 1].map(step => ({
+    title: `${Math.round(step * 100)}%`, pose: mixNguuFront(start, finish, step), view: 'front',
+  })), 5, 340, 315, -1480);
   if (!process.argv.includes('--check-only')) await capture(sheets);
 }
 

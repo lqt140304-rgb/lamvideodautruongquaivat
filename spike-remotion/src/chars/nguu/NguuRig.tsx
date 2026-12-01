@@ -89,8 +89,8 @@ export const nguuPose = (kind: NguuKind, f: number, extras: Partial<NguuPose> & 
       armB: 57, elbowB: 84, T: 89, cape: -12},
     roar: {lean: -11, drop: 44, shift: -10, neck: 8, head: 22, jaw: 39 + 2 * s, breath: 1,
       armN: 53, elbowN: 19, armB: 90, elbowB: 19, T: 46, cape: -9},
-    kneel: {lean: 13, pelvis: 5, drop: 128, shift: -10, neck: -8, head: -18, armN: 33, elbowN: 33,
-      armB: -27, elbowB: 18, T: 26, cape: -15, footNX: 1204, footFX: 558, footPitchF: -64},
+    kneel: {lean: 13, pelvis: 5, drop: 114, shift: -10, neck: -8, head: -18, armN: 33, elbowN: 33,
+      armB: -27, elbowB: 18, T: 55, cape: -15, footNX: 1204, footFX: 558, footPitchF: -64},
     stagger: {lean: -19, pelvis: -7, drop: 47, shift: -16, neck: 9, head: 21, jaw: 21,
       armN: 75, elbowN: 2, armB: -33, elbowB: 10, wristN: 11, T: 92, cape: -24, cape2: -13, cape3: -9},
     spin: {lean: 5, drop: 44, armN: 53, elbowN: 51, armB: 68, elbowB: 53,
@@ -252,6 +252,8 @@ const resolve = (input: NguuPose, debug?: JointOverrides) => {
 type LegSolution = ReturnType<typeof solveLeg>;
 const Leg: React.FC<{side: 'N' | 'F'; pose: LegSolution}> = ({side, pose}) => {
   const h = PV[`hip${side}`], k = PV[`knee${side}`], a = PV[`ankle${side}`];
+  // At deep flexion the strapped plate hinges toward the thigh, lifting its spur.
+  const padFollow = Math.max(0.2, Math.min(1, (113 - pose.knee) / 43));
   return (
     <g transform={`translate(${pose.hip[0] - h[0]} ${pose.hip[1] - h[1]})`}>
       <J c={h} a={pose.thigh}>
@@ -259,8 +261,9 @@ const Leg: React.FC<{side: 'N' | 'F'; pose: LegSolution}> = ({side, pose}) => {
         <J c={k} a={pose.kneeRotation}>
           <J c={a} a={pose.ankle}><Part id={`ankle${side}`} /></J>
           <Part id={`shin${side}`} />
+        </J>
+        <J c={k} a={pose.kneeRotation * padFollow}>
           <Part id={side === 'N' ? 'knee_near' : 'knee_far'} dark={side === 'F'} />
-          <J c={a} a={pose.ankle}><Part id={`ankle${side}`} /></J>
         </J>
       </J>
     </g>
