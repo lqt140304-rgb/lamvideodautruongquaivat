@@ -71,6 +71,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
   - thư viện `lib/Anime.tsx` (`ChargeFrame`, `MoveName`, `moveNameCues`, `printFrame`, `EyeFlash`), xem mẫu ở composition `AnimeDemo` và kế hoạch vs02.
 - Rồng phương Đông (vs01: `chars/EastDragonVS.ts`) luôn uốn chữ S hoặc vòng xoắn, đầu nhìn thẳng về đối thủ. Không bao giờ thẳng đơ, ngửa mặt lên trời.
 - Hoa văn trên khung và kiến trúc (`lib/Ornament.tsx`): phương Tây là knotwork, rune; phương Đông là vân mây, sóng, hồi văn, trống đồng. Không dùng cổng torii Nhật (hai cột đỏ + xà ngang + khoảng trống giữa cột là ra torii; tam quan cần gian bên xây kín, mái đặt trên tường).
+- Dấu ấn "Giấy và Mực" của kênh (`lib/PaperInk.tsx`, từ vs04, người dùng rất thích): đòn chém, quật, bổ để lại VẾT RÁCH GIẤY chạy đúng quỹ đạo đầu vũ khí (`PaperTear` from/via/to, `sweep` = số khung của nhát vung); đòn húc, đâm thủng giấy tại đầu sừng (`PaperPierce`, đặt tâm lỗ trước đầu sừng để không che mặt); thắng hiệp đóng `ArenaSeal`. Dùng cho cả động tác thường (vết mảnh) lẫn chiêu (vết to). Đo toạ độ đầu vũ khí trên still, không đoán. Vẫn tính vào hạn mức 2 hiệu ứng mạnh. Xem `PaperInkDemo`.
 - Không vẽ vật ngoài khung (`lib/Cull.tsx`).
 
 ## Tiêu chí người dùng đặt ra (chuỗi đối đầu)

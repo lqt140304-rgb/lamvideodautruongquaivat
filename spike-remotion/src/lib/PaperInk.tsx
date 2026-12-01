@@ -14,7 +14,8 @@ const pts = (ps: P[]) => ps.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).j
 
 /** Vết rách theo NHÁT CHÉM: t, at tính bằng giây; `at` = lúc lưỡi vũ khí đi qua `from`.
  * Vết rách chạy from → via → to trong `sweep` khung (bằng thời gian lưỡi vũ khí đi hết quỹ đạo), há ra, rồi khép lại để lại vết sẹo mờ.
- * from / via / to lấy theo quỹ đạo đầu vũ khí của rối (toạ độ màn hình). Tối đa 1 lần mỗi hiệp (thay khung tranh in). */
+ * from / via / to lấy theo quỹ đạo đầu vũ khí của rối (toạ độ màn hình).
+ * Đòn thường: vết mảnh (width 28–40, sweep theo nhát vung). Chiêu đặc biệt và đòn quyết định: vết to (width 70–140). */
 export const PaperTear: React.FC<{t: number; at: number; from: P; to: P; via?: P; width?: number; sweep?: number; seed?: number; children: React.ReactNode}> =
   ({t, at, from, to, via, width = 78, sweep = 3, seed = 1, children}) => {
   const {width: W, height: H} = useVideoConfig();
@@ -99,6 +100,68 @@ export const PaperTear: React.FC<{t: number; at: number; from: P; to: P; via?: P
           return <polygon key={i} points={`${-r},${-r * 0.6} ${r * 0.8},${-r * 0.4} ${r},${r * 0.7} ${-r * 0.5},${r * 0.5}`}
             transform={`translate(${px} ${py}) rotate(${rot})`} fill={i % 4 ? CREAM : '#d9c7a4'} stroke="#2a2220" strokeWidth={1.2}
             opacity={interpolate(g, [0, 2, 16, 24], [0, 1, 1, 0], clamp)} />;
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/** Lỗ thủng xuyên giấy cho đòn HÚC / ĐÂM: t, at tính bằng giây; (x, y) = điểm đầu sừng chạm; angle = hướng lao (độ, 0 = sang phải).
+ * Mép giấy bung ra như cánh hoa theo hướng lao, vết nứt chạy tiếp về phía trước, rồi khép lại để lại sẹo. */
+export const PaperPierce: React.FC<{t: number; at: number; x: number; y: number; angle?: number; size?: number; seed?: number; children: React.ReactNode}> =
+  ({t, at, x, y, angle = 0, size = 110, seed = 2, children}) => {
+  const {width: W, height: H} = useVideoConfig();
+  const f = (t - at) * FPS;
+  if (f < 0 || f > 40) return <>{children}</>;
+  const open = interpolate(f, [0, 1.5, 8, 13], [0, 1, 1, 0], clamp);
+  const scar = interpolate(f, [11, 14, 40], [0, 0.55, 0], clamp);
+  const a = (angle * Math.PI) / 180, dx = Math.cos(a), dy = Math.sin(a);
+  const M = 14;
+  // lỗ méo, kéo dài theo hướng lao
+  const hole = Array.from({length: M}, (_, i) => {
+    const q = (i / M) * Math.PI * 2, r = size * 0.42 * open * (0.7 + 0.55 * rnd(seed * 19 + i));
+    const ux = Math.cos(q), uy = Math.sin(q), along = ux * dx + uy * dy, stretch = 1 + 0.35 * Math.max(0, along);
+    return [x + ux * r * stretch, y + uy * r * stretch] as P;
+  });
+  const grow = (ps: P[], k: number, ox = 0, oy = 0) => ps.map(([px, py]) => [x + (px - x) * k + ox, y + (py - y) * k + oy] as P);
+  // vết nứt chạy tiếp về phía trước
+  const cracks = [-32, 4, 38].map((deg, j) => {
+    const b = a + (deg * Math.PI) / 180 + (rnd(seed + j) - 0.5) * 0.3, len = size * (0.8 + 0.6 * rnd(seed * 3 + j)) * open;
+    const ox = Math.cos(b), oy = Math.sin(b), nx = -oy, ny = ox, w = 3.5 * open;
+    const s0: P = [x + ox * size * 0.3 * open, y + oy * size * 0.3 * open], s1: P = [x + ox * len, y + oy * len];
+    const m: P = [(s0[0] + s1[0]) / 2 + nx * (rnd(j + 4) - 0.5) * 14, (s0[1] + s1[1]) / 2 + ny * (rnd(j + 4) - 0.5) * 14];
+    return [[s0[0] + nx * w, s0[1] + ny * w], [m[0] + nx * w * 0.6, m[1] + ny * w * 0.6], s1, [m[0] - nx * w * 0.6, m[1] - ny * w * 0.6], [s0[0] - nx * w, s0[1] - ny * w]] as P[];
+  });
+  // cánh giấy bung ra theo hướng lao
+  const petals = Array.from({length: 5}, (_, j) => {
+    const i = Math.floor((j / 5) * M), b0 = hole[i], b1 = hole[(i + 2) % M];
+    const mx = (b0[0] + b1[0]) / 2, my = (b0[1] + b1[1]) / 2, ox = mx - x, oy = my - y;
+    const tip: P = [mx + ox * 0.55 + dx * size * 0.25 * open, my + oy * 0.55 + dy * size * 0.25 * open];
+    return [b0, tip, b1] as P[];
+  });
+  return (
+    <AbsoluteFill>
+      {children}
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+        <defs>
+          <radialGradient id={`pierce-ink-${seed}`} cx={x} cy={y} r={size * 0.6} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor={SEAL} /><stop offset=".5" stopColor="#4a080c" /><stop offset="1" stopColor={INK} />
+          </radialGradient>
+        </defs>
+        {open > 0.02 && <>
+          <polygon points={pts(grow(hole, 1.45, 5, 7))} fill="#000" opacity={0.3 * open} />
+          {cracks.map((c, j) => <polygon key={`c${j}`} points={pts(c)} fill={INK} stroke={CREAM} strokeWidth={2} strokeLinejoin="round" />)}
+          <polygon points={pts(grow(hole, 1.18))} fill={CREAM} stroke="#3a2c24" strokeWidth={1.2} strokeLinejoin="round" />
+          <polygon points={pts(hole)} fill={`url(#pierce-ink-${seed})`} />
+          {petals.map((p, j) => <polygon key={`p${j}`} points={pts(p)} fill="#d9c7a4" stroke="#3a2c24" strokeWidth={1.2} strokeLinejoin="round" opacity={Math.min(1, open * 1.6)} />)}
+        </>}
+        {scar > 0 && <circle cx={x} cy={y} r={size * 0.18} fill="none" stroke="#2a201c" strokeWidth={2.5} strokeDasharray="10 5" opacity={scar} />}
+        {f < 22 && Array.from({length: 14}, (_, i) => {
+          const b = a + (rnd(seed * 23 + i) - 0.5) * 1.6, v = 10 + rnd(i + 6) * 14;
+          const px = x + Math.cos(b) * v * f, py = y + Math.sin(b) * v * f + 0.8 * f * f, r = 6 + rnd(i + 8) * 9;
+          return <polygon key={`s${i}`} points={`${-r},${-r * 0.6} ${r * 0.8},${-r * 0.4} ${r},${r * 0.7} ${-r * 0.5},${r * 0.5}`}
+            transform={`translate(${px} ${py}) rotate(${(rnd(i) - 0.5) * 40 * f})`} fill={i % 4 ? CREAM : '#d9c7a4'} stroke="#2a2220" strokeWidth={1.2}
+            opacity={interpolate(f, [0, 2, 14, 22], [0, 1, 1, 0], clamp)} />;
         })}
       </svg>
     </AbsoluteFill>
