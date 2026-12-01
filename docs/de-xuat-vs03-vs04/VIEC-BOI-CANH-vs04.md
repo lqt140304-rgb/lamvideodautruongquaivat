@@ -53,3 +53,21 @@ Chưa đạt, xếp theo mức nặng:
 5. **Kịch bản màu theo hiệp chưa có**: hiệp 1–3 cùng một bảng màu. Gợi ý: H1 lạnh, rình rập (xanh xám + đuốc cam); H2 tinh quái (ấm hơn, vệt mùi vàng); H3 bí ẩn (mờ khói); H4 ngột ngạt (đỏ sậm); H5–H6 trời mở, sáng gắt rồi hoàng hôn cho cao trào.
 6. Góc `low` chưa thấp thật (đường chân trời gần như không đổi so với `side`); góc `high` để trống nhiều sàn.
 7. `ruined`: đá vụn và sàn phẳng một màu, trời một mảng; cần khối đá có mặt sáng/tối, vài tầng mây, bụi lơ lửng.
+
+## Sửa theo 7 lỗi soát (2026-12-01)
+
+Lỗi gốc tìm thấy: `EXTENT` ghi `w`/`h` thay cho `width`/`height`, nên mọi `<rect {...EXTENT}>` (trần, vách, trời) không hề được vẽ, chỉ lộ màu `bg` của `Stage`. Đây là một phần lý do nền phẳng, trời một mảng.
+
+| Lỗi | Đã làm |
+|---|---|
+| 1. Ánh sáng | `MazeDark` (`env/MazeParts.tsx`): một lớp nhân màu tối cả cảnh, rồi trả sáng theo nguồn: đuốc (cả dãy cột xa), cột sáng giếng trời, vũng sáng sau lưng nhân vật. Góc xa và hai mép chìm tối. Viền sáng dùng `Rim` một lần cho cả hai rối, màu theo hiệp. Không thêm filter ở nền kín. |
+| 2. Mê cung | Prop `layout`: `hall` (mặc định), `narrow`, `fork`, `deadend`. `narrow` + `front`: vách hai bên sát Ngưu khổng lồ, trần ngay trên sừng, côn chạm vách. `narrow` + `side`: hành lang dài nhìn ngang cho cảnh đuổi và cảnh 39. `fork`: cửa trái tối, cửa phải hắt lửa. `deadend`: tường bịt, vết cào, đá vụn. |
+| 3. `closing` | Dựng lại từ đầu (`PerspectiveHall`): nửa bề rộng 900 → 390, trần hạ, khe cửa cuối khép, bánh răng quay, rãnh ray trên sàn. `MazeFront` có hai khối vách thật trượt vào (mép −150 → 385) và dầm trần hạ. Tham số `closing` 0–1; không truyền thì khép một lượt trong 9 s rồi giữ. |
+| 4. Chất liệu | Nét mực liền (`INK`), thớ giấy `PaperGrain` (một pattern 2 path), `MazeShadow` = bóng tiếp xúc đậm + bóng mềm + bóng đổ dài. |
+| 5. Màu theo hiệp | Prop `round` 1–6, bảng `MAZE_MOOD`: H1 xanh lạnh, H2 vàng ấm, H3 khói tím, H4 đỏ sậm, H5 sáng gắt, H6 hoàng hôn. Mặc định theo trạng thái: 1 / 4 / 5. |
+| 6. Góc máy | `low`: chân trời ngay móng guốc, sàn mỏng, kiến trúc dựng cao. `high`: sàn có hoạ tiết mê cung khảm đỏ, xanh. |
+| 7. `ruined` | Trời chuyển sắc, mặt trời, ba tầng mây, không khí xa; đá có mặt sáng, mặt tối; bóng tường đổ trên sân. Vết nứt không còn chìa ra ngoài tường. |
+
+- `MazeDemo` có 16 đoạn × 108 khung (4 góc đại sảnh, 4 đoạn hẹp/ngã rẽ/ngõ cụt, 4 đoạn khép, 4 đoạn đổ nát). Still 3840 × 2160 ở `spike-remotion/out/maze-light/` (khung `i*108+80`; khung 978 và 1078 để so tường khép), bảng `bang-16-goc.png`.
+- `npx tsc -p .` đạt, `pixguard` 10/10. Một still 1920 × 1080 mất khoảng 0,4–0,6 s, ngang bản trước. `StoneFxDemo` vẫn chạy trên nền mới.
+- Chưa làm: vệt mùi vàng H2 (`ScentTrail`) và khói cuộn H3 chỉ có sương nền, phần chuyển động thuộc cảnh. `WallCollapse` của `StoneFx` vẫn là tấm sáng, lệch nền tối mới: cần nhuộm khi dựng cảnh 46. `fork` và `deadend` mới xem ở góc `front`. Chuyển động (mép vách khi khép, cột sáng lúc lia máy) cần xem trong Studio.

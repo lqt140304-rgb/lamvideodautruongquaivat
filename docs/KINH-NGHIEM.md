@@ -150,3 +150,10 @@ TikTok 9:16, 2:44, đồ hoạ Roblox đơn giản, kể ngôi thứ nhất "tô
 
 - Khi một rối nhấc hoặc quật rối kia, đặt tâm xoay ở điểm nắm và giải vị trí thân bị nhấc từ điểm đó. Tách tay gần của bên vật ra một lớp để cánh tay nằm trước đối thủ còn thân và tay xa nằm sau.
 - Kiểm lại góc sát đất bằng still cuối cú quật. Lớp vách sát máy có thể che đầu bên bị đè dù hình còn nằm trong khung chiếu.
+
+## vs04 — Ánh sáng mê cung và tường vỡ (2026-12-01)
+
+- Muốn có không khí thì tối cả cảnh bằng MỘT nhóm `mix-blend-mode: multiply`, rồi vẽ vũng sáng trong chính nhóm đó. Rẻ hơn filter. `multiply` chỉ ăn trong cùng `Plane`, và một `<g clipPath>` bọc ngoài sẽ cô lập nó: đặt `clipPath` ngay trên nhóm multiply.
+- `<rect {...{x, y, w, h}}>` không báo lỗi TypeScript nhưng không vẽ gì. Thấy nền bỗng phẳng thì kiểm thuộc tính trước.
+- Vật phải xuyên qua thì tách hai nửa trước/sau nhân vật. Chỉ vẽ sau lưng thì luôn thành lướt ngang. Sau cú vỡ bỏ hẳn nửa trước: mảng sót lại che mất trận đánh.
+- Nằm trên đống đá: nâng cả hai rối theo cao độ đống, kẹp giữa hai lớp đá; đặt đá chỉ ở sau thì vẫn lơ lửng.

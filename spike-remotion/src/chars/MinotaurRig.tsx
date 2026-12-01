@@ -381,7 +381,8 @@ type RigProps = {
   pose: MinoPose;
   flip?: boolean;
   armed?: boolean;
-  layer?: 'body' | 'nearArm';
+  // headArm draws only what passes in front of a grappled opponent.
+  layer?: 'body' | 'headArm';
   // Calibration: exercise one joint independently of IK so both stops can be photographed.
   limitPreview?: {joint: Joint; end: 0 | 1};
 };
@@ -433,9 +434,18 @@ export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPre
       </J>
     </J></g>
   );
+  const headGroup = (
+    <J c={PV.neck} a={a.neck}>
+      <J c={PV.head} a={a.head}>
+        <J c={PV.jaw} a={-a.jaw}><Part id="jaw" /></J>
+        <FarCheek yaw={turn} />
+        <Part id="headUpper" />
+      </J>
+    </J>
+  );
   const transform = `${flip ? 'scale(-1 1) ' : ''}scale(${projectedWidth(p)} 1) translate(${-X0 + (p.shift ?? 0)} ${-Y0 + p.drop})`;
-  if (layer === 'nearArm') {
-    return <g transform={transform}><J c={PV.pelvis} a={a.pelvis}><J c={PV.chest} a={-a.chest}>{nearArm}</J></J></g>;
+  if (layer === 'headArm') {
+    return <g transform={transform}><J c={PV.pelvis} a={a.pelvis}><J c={PV.chest} a={-a.chest}>{headGroup}{nearArm}</J></J></g>;
   }
   return (
     <g transform={transform}>
@@ -461,13 +471,7 @@ export const MinotaurRig: React.FC<RigProps> = ({pose: p, flip = false, limitPre
             <Part id="chest" />
             <Part id="strap" />
           </g>
-          <J c={PV.neck} a={a.neck}>
-            <J c={PV.head} a={a.head}>
-              <J c={PV.jaw} a={-a.jaw}><Part id="jaw" /></J>
-              <FarCheek yaw={turn} />
-              <Part id="headUpper" />
-            </J>
-          </J>
+          {headGroup}
           {layer !== 'body' && nearArm}
           {second.blend >= .5 && offArm('fist')}
         </J>

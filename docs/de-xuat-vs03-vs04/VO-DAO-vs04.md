@@ -115,3 +115,18 @@ Chưa đạt, xếp theo mức nặng:
 - Vách có mảng trang trí cùng tông Maze. Lúc va, tường nứt rồi bung thành các khối đá dày rơi theo hướng lao, trong khi hai rối và máy giữ nhịp dừng từ `Impact`. Chụp lại khung 108 và 128 để thấy đá đang văng.
 - Ở cú quật, hạ điểm nắm, xoay Ngưu gần ngang, gập áo choàng và dời bụi sát điểm đáp. Đá từ hai vách đọng lại trên sàn sau khi rối đi qua.
 - Đã xem lại sáu still ở các mốc trên. Ảnh xác nhận hai lần vách vỡ và dáng đè thấp hơn. Độ nặng, nhịp giãy và độ tự nhiên giữa các khung vẫn chờ xem chuyển động trong Studio.
+
+### Sửa theo 6 lỗi soát cảnh 39 (2026-12-01, sau khi làm lại bối cảnh)
+
+| Lỗi | Đã làm |
+|---|---|
+| 1. Không xuyên tường | Tường chắn ngang hành lang, chia nửa xa (sau rối) và nửa gần (trước rối). Vai Ngưu chạm tường: nứt toả trong 5 khung dừng hình, rồi nửa gần bung thành 24 khối đá văng theo hướng chạy, nửa xa còn mép vỡ răng cưa có bề dày (`epvs04/Breach.tsx`). Cả hai lần. |
+| 2. Quật và đè lơ lửng | Đống đá vẽ sẵn ở điểm rơi; hai rối leo lên đúng cao độ đống (`rest` trong `lib/Grapple.tsx`), Ngưu nằm lọt giữa lớp đá sau và lớp đá trước, có bóng, bụi lan sát đất, đá lún khi trúng. Minotaur tì tay đè ngực. |
+| 3. Mảnh như ván | Khối đá vôi có mặt trên sáng, mặt bên tối, vài khối còn dải sơn đỏ; rơi, nảy, nằm lại trên sàn. |
+| 4. Tường lệch kiểu | Dùng bảng màu, hàng gạch, dải đỏ, xanh và diềm của `Maze` `closing` + `layout="narrow"`, cùng điểm tụ với nền. |
+| 5. Mặt che nhau | Thêm lớp `headArm` cho `MinotaurRig`: đầu và tay gần vẽ trước Ngưu, thân vẽ sau; Ngưu đứng đúng mặt sàn lúc ôm. Thấy đủ hai mặt; sừng Minotaur còn chạm cổ, hàm Ngưu ở khung 42. |
+| 6. Vùng vẫy | Dải still 66–90 cho thấy tay, đầu, chân Ngưu đổi dáng liên tục, nhưng biên độ chân đọc còn nhỏ: cần người xem trong Studio. |
+
+- Máy bám ngang, giảm nghiêng để hai rối luôn trong khung. Bỏ `CeilingDust` (hạt tròn như bong bóng); mỗi va chạm chỉ còn đá và bụi.
+- Still 3840 × 2160 ở `spike-remotion/out/grapple39-v2/`: khung 42 (ôm), 83 (nhấc), 106 và 113 (tường 1: dừng hình, nổ), 127 và 135 (tường 2), 148 (quật), 172 (đè); bảng `bang-8-nhip.png`. `npx tsc -p .` đạt, `pixguard` 10/10. Chưa render video; nhịp và độ nặng cần xem trong Studio.
+- Chưa thêm `PaperTear`/`PaperPierce`: đá và bụi đã đủ hai hiệu ứng mạnh ở mỗi nhịp tường.
