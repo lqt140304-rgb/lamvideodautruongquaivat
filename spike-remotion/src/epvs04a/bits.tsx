@@ -8,6 +8,8 @@ import {ArenaSeal} from '../lib/PaperInk';
 import {RoundTitle, Scoreboard, type RoundIcon} from '../lib/VersusHud';
 import {Plane} from '../lib/Stage';
 import {VShot, vcam} from '../lib/VShot';
+import {minoPose, mixMino} from '../chars/MinotaurRig';
+import {nguuWalk} from '../epvs04/moves';
 import {Block, BrokenColumn} from '../epvs04/Breach';
 import {Column} from '../env/MazeParts';
 import {FLOOR, MazeSet, Mino, MinoFront, NguuFront, RED, Round, VS04_SIDES} from '../epvs04/kit';
@@ -128,6 +130,14 @@ export const Scar: React.FC<{x: number; y?: number; s: number; flip?: boolean; g
     <path d="M-70 1L-30-2 0-5 30-3 66 0 30 3 0 4-32 3Z" fill="#e2412c" />
     <path d="M-50-1L20-3" stroke="#ffb39a" strokeWidth="3" strokeLinecap="round" />
   </g>;
+// nguuWalk carries the rig's own travel (it walks off frame in long rows); this keeps the stride and drops the travel, move x yourself
+export const nguuWalkHere = (f: number) => {
+  const p = nguuWalk(f), tr = (184 / .61) * (f / 36) * 1.9;
+  return {...p, shift: (p.shift ?? 0) - tr * .5, footNX: (p.footNX ?? 0) - tr, footFX: (p.footFX ?? 0) - tr};
+};
+// one axe chop, u = 0..1: guard -> axe raised high with the back straight -> down into the smash, held there
+export const minoChop = (u: number, f: number) => u < .45 ? mixMino(minoPose('guard', f), minoPose('overhead', f), seg(u, 0, .45))
+  : mixMino(minoPose('overhead', f), minoPose('smash', f), seg(u, .45, .6));
 export const MinoScar: React.FC<React.ComponentProps<typeof Mino> & {glow?: number}> = ({glow, ...p}) => <><Mino {...p} /><Scar x={p.x} y={p.y} s={p.s ?? .6} flip={p.flip} glow={glow} /></>;
 
 // play another shot slowly on paper (sepia, paper frame, XEM CHẬM label); marks draw over it in screen space

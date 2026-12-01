@@ -14,7 +14,7 @@ import {VShot, vcam} from '../../lib/VShot';
 import {BrokenColumn, Debris, DustBurst, HalfWall} from '../../epvs04/Breach';
 import {FLOOR, GOLD, MazeSet, Mino, MinoFront, Nguu, NguuFront, RED, Round, Shout, Tag} from '../../epvs04/kit';
 import {minoGallop, minoHitFront, nguuHitFromBehind, nguuSweep, nguuWalk} from '../../epvs04/moves';
-import {Arrow, Card, Colonnade, WallHole, EndRound, Fly, MinoScar, Mouse, Poof, Ring, Scar, Scent, slow, Sparrow, s, type Shot} from '../bits';
+import {Arrow, Card, Colonnade, WallHole, EndRound, Fly, MinoScar, Mouse, Poof, Ring, Scar, Scent, slow, Sparrow, s, type Shot, nguuWalkHere} from '../bits';
 
 const BG = '#060c13';
 const NS = .55; // small Nguu, side rig
@@ -48,7 +48,7 @@ const Duck: Shot = ({f, subs}) => {
   return <VShot cam={cam} bg={BG} over={<><Round n={2} /><Tag t={t} at={.3} text="LỖ TƯỜNG HIỆP 1" life={2.2} /></>}>
     <MazeSet gate="duck" state="intact" layout="narrow" view="side" round={2} f={f} cam={cam} front={false}>
       <WallHole x={1560} seed={21} />
-      <g opacity={1 - seg(go, .75, 1)}><Nguu x={lerp(1000, 1560, go)} y={FLOOR - 40 * Math.sin(go * 6)} s={NS} pose={nguuWalk(f * 1.6)} f={f} /></g>
+      <g opacity={1 - seg(go, .75, 1)}><Nguu x={lerp(1000, 1560, go)} y={FLOOR - 40 * Math.sin(go * 6)} s={NS} pose={nguuWalkHere(f * 1.6)} f={f} /></g>
     </MazeSet>
   </VShot>;
 };
@@ -74,7 +74,7 @@ const Chase: Shot = ({f, dur}) => {
   return <VShot cam={cam} bg={BG} over={<Round n={2} />}>
     <MazeSet gate={leg} state="intact" layout={leg === 1 ? 'fork' : 'hall'} view="side" round={2} f={f} cam={cam} front={false}>
       <Scent pts={[[mx, FLOOR - 20], [(nx + mx) / 2, FLOOR - 40], [nx, FLOOR - 20]]} k={1} f={f} o={.55} />
-      <Nguu x={nx} s={NS} flip={dir < 0} pose={nguuWalk(f * 2.4)} f={f} />
+      <Nguu x={nx} s={NS} flip={dir < 0} pose={nguuWalkHere(f * 2.4)} f={f} />
       <Mino x={mx} s={MS} flip={dir < 0} pose={minoGallop(f)} f={f} />
       <DustBurst x={mx - dir * 120} y={FLOOR} f={(f % 12)} seed={leg} spread={140} flat={.25} />
     </MazeSet>
@@ -93,7 +93,7 @@ const Column = (part: 0 | 1 | 2): Shot => ({f}) => {
     <MazeSet gate={part} state="intact" layout="hall" view="side" round={2} f={f} cam={cam} front={false}>
       <Colonnade xs={[340, COL, 1620]} hit={1} broke={(pt - hit) * 30} dir={-1} />
       {pt > thru && <Debris x={COL} near={false} f={(pt - thru) * 30} seed={48} />}
-      <Nguu x={lerp(1240, 1900, seg(pt, 1.6, 3))} s={NS} flip={pt < 1.6} pose={pt < 1.6 ? nguuSweep(pt - hit, f) : nguuWalk(f * 2.4)} f={f} />
+      <Nguu x={lerp(1240, 1900, seg(pt, 1.6, 3))} s={NS} flip={pt < 1.6} pose={pt < 1.6 ? nguuSweep(pt - hit, f) : nguuWalkHere(f * 2.4)} f={f} />
       {t > 2.2 && <Mino x={mx} s={MS} pose={minoGallop(f)} f={f} />}
       <DustBurst x={COL} y={FLOOR} f={(t - hit - .3) * 30} seed={49} spread={300} flat={.3} />
       <DustBurst x={COL} y={FLOOR} f={(t - thru) * 30} seed={50} spread={260} flat={.3} />
