@@ -40,7 +40,7 @@ export type NguuViewPose = {
   x: number; y: number; zoom: number; roll: number;
   squat: number;
   tr: number; ts: number; tx: number; ty: number;
-  head: number; dip: number; headS: number; mouth: number;
+  head: number; dip: number; headS: number; mouth: number; grin?: number;
   armN: number; elbowN: number; wristN: number; reachN: number; fsN: number;
   armF: number; elbowF: number; wristF: number; reachF: number; fsF: number;
   staff: number; staffZ: number; staffS: number; staffL: number; staffG: number; farTop: number;
@@ -196,14 +196,15 @@ const Leg: React.FC<{side: 'L' | 'R'; hip: number; knee: number; th: number; ank
 };
 
 // ham mo: lop phu len mieng tinh (toa do ban ve), ve lai vong mui o tren cung
-const MouthOpen: React.FC<{o: number}> = ({o}) => {
-  if (o < 0.03) return null;
-  const x0 = 655, x1 = 875, y0 = 415, cx = 765, h = 14 + 88 * o;
+// grin lifts the mouth corners (and the fangs with them) into a sneer; 0 = the old mouth.
+const MouthOpen: React.FC<{o: number; grin?: number}> = ({o, grin = 0}) => {
+  if (o < 0.03 && grin < 0.03) return null;
+  const x0 = 655, x1 = 875, y0 = 415, cx = 765, h = 14 + 88 * o, yc = y0 - 38 * grin, ym = y0 + 14 + 10 * grin;
   return (
     <g>
-      <path d={`M${x0} ${y0} Q${cx} ${y0 + 14} ${x1} ${y0} Q${x1 - 10} ${y0 + h * 0.9} ${cx} ${y0 + h * 1.12} Q${x0 + 10} ${y0 + h * 0.9} ${x0} ${y0} Z`} fill="#240606" stroke="#0a0a0c" strokeWidth={6} strokeLinejoin="round" />
+      <path d={`M${x0} ${yc} Q${cx} ${ym} ${x1} ${yc} Q${x1 - 10} ${y0 + h * 0.9} ${cx} ${y0 + h * 1.12} Q${x0 + 10} ${y0 + h * 0.9} ${x0} ${yc} Z`} fill="#240606" stroke="#0a0a0c" strokeWidth={6} strokeLinejoin="round" />
       <ellipse cx={cx} cy={y0 + h * 0.82} rx={34 + 22 * o} ry={8 + 20 * o} fill="#9a2a22" />
-      <path d={`M${x0 + 8} ${y0 + 6} l-3 ${22 + 22 * o} l17 -16 Z M${x1 - 8} ${y0 + 6} l3 ${22 + 22 * o} l-17 -16 Z`} fill="#fff6dc" stroke="#0a0a0c" strokeWidth={3} strokeLinejoin="round" />
+      <path d={`M${x0 + 8} ${yc + 6} l-3 ${22 + 22 * o} l17 -16 Z M${x1 - 8} ${yc + 6} l3 ${22 + 22 * o} l-17 -16 Z`} fill="#fff6dc" stroke="#0a0a0c" strokeWidth={3} strokeLinejoin="round" />
       <path d={`M${cx - 38} ${y0 + 8} l7 ${14 + 12 * o} l9 -12 Z M${cx + 38} ${y0 + 8} l-7 ${14 + 12 * o} l-9 -12 Z`} fill="#fff6dc" stroke="#0a0a0c" strokeWidth={2.4} strokeLinejoin="round" />
       <path d={`M${x0 + 26} ${y0 + h * 0.98} l10 -${10 + 14 * o} l12 ${10 + 14 * o} Z M${x1 - 26} ${y0 + h * 0.98} l-10 -${10 + 14 * o} l-12 ${10 + 14 * o} Z`} fill="#fff6dc" stroke="#0a0a0c" strokeWidth={2.4} strokeLinejoin="round" opacity={Math.min(1, o * 2)} />
     </g>
@@ -290,7 +291,7 @@ export const NguuViewRig: React.FC<{pose: NguuViewPose; view?: 'front' | 'back'}
           {back && <g transform={`${rot([765, 442], capeSway * 0.5)} ${fold(442)}`}><Part id="cloak" back /></g>}
           <g transform={`translate(0 ${dipY}) ${rot(NECK, p.head)} translate(${NECK[0]} ${NECK[1]}) scale(${headS} ${headSy}) translate(${-NECK[0]} ${-NECK[1]})`}>
             <Part id="head" back={back} />
-            {!back && <MouthOpen o={p.mouth} />}
+            {!back && <MouthOpen o={p.mouth} grin={p.grin} />}
           </g>
           {!back && <>{staff}{farHand}{nearHand}</>}
         </g>

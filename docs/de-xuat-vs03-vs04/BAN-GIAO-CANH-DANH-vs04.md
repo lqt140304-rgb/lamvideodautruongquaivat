@@ -13,7 +13,7 @@ Người dùng DUYỆT hook `MoDau04` (`epvs04/ColdOpen.tsx`, 24 s). Đọc kèm
 ## Việc
 1. Đưa `ColdOpen` vào `ShortVS04` làm mở đầu: cần sửa kịch bản (các hàng 1–7), tạo giọng mới và chạy lại `timing_v2`. Hỏi người dùng trước khi tạo giọng. Mốc `B` trong `ColdOpen` đang đặt cứng: khi có giọng phải đổi sang `beat(subs, i)`.
 2. Viết lại lời và biên đạo hiệp 1 (bản đề xuất dưới đây), người dùng duyệt rồi dựng; sau đó hiệp 2–6. `scenes/Round1.tsx` cũ dùng lại từng phần được.
-3. Sửa còn cứng: trong đoạn vung, côn đứng thẳng chưa nằm theo tay; lúc lộn chỉ là dáng thu người xoay; nụ cười là nét vẽ thêm; cột trong đoạn vung chỉ văng đá, chưa gãy; mép tường còn lại sau khi vỡ phẳng, cần răng cưa.
+3. ~~Sửa còn cứng~~ XONG 2026-12-01 (xem `DUNG-vs04.md`): côn nằm theo tay khi vung, lộn người duỗi → co → mở, nụ cười từ miệng rối (`grin`), cột gãy đổ (`BrokenColumn`), mép tường vỡ răng cưa.
 
 ## Hiệp 1 đề xuất (chờ duyệt)
 | Hình | Bình luận |

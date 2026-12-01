@@ -21,9 +21,16 @@ export const HalfWall: React.FC<Wall> = ({x, near, f, seed}) => {
   const [a, b] = near ? [FRONT, 0] : [broken ? .25 : 0, BACK];
   const q = (d0: number, d1: number, y0: number, y1: number) => poly(P(x, y0, d0), P(x, y0, d1), P(x, y1, d1), P(x, y1, d0));
   const id = `bw${seed}${near ? 'n' : 'f'}`, n = broken ? 2 : 4, top = CEIL + 105;
-  // Ragged jamb left standing after the burst.
-  const ragged = ROWS.map((_, r) => broken ? rnd(seed + r * 7) * .07 : 0);
-  const edge = [P(x, floor, a), ...ROWS.slice(0, 7).map((y, r) => P(x, y, a + ragged[r]))].map(p => p.join(' ')).join('L');
+  // Ragged jamb left standing after the burst: whole blocks missing, so the edge steps in and out row by row.
+  const ragged = ROWS.map((_, r) => broken ? (r % 2 ? .09 : .015) + rnd(seed + r * 7) * .06 : 0);
+  const stepped = (dx: number, dd: number) => ROWS.slice(0, 7).flatMap((y, r) => {
+    const y0 = r ? ROWS[r - 1] : floor;
+    return [P(x + dx, y0, a + dd + ragged[r]), P(x + dx, y, a + dd + ragged[r])];
+  });
+  const edgePts = [P(x, floor, a), ...stepped(0, 0)];
+  const edge = edgePts.map(p => p.join(' ')).join('L');
+  // the broken cross-section's far side: its own teeth, set back by a block depth
+  const back = stepped(190, .02).map(([px, py], i) => [px - 50 * rnd(seed + i * 3), py]).reverse();
   const [cx] = P(x, 0, 0), cy = 430, grow = unit((f + 1.4) / 3);
   return <g stroke={INK} strokeLinejoin="round">
     <defs><radialGradient id={id} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} r={520}>
@@ -46,7 +53,7 @@ export const HalfWall: React.FC<Wall> = ({x, near, f, seed}) => {
       <path d={poly(P(x, floor, 0), P(x + 18, floor, 0), P(x + 18, CEIL, 0), P(x, CEIL, 0))} fill="#c98a5a" stroke="none" opacity=".55" />
     </>}
     {broken && <path fill="#4a2c20" strokeWidth="5"
-      d={`M${edge}L${P(x + 190, top, a).join(' ')}L${P(x + 190, floor, a).join(' ')}Z`} />}
+      d={`M${edge}L${back.map(p => p.join(' ')).join('L')}L${P(x + 190, floor, a).join(' ')}Z`} />}
     {f >= 0 && !broken && <g fill="none" stroke="#120906" strokeLinecap="round">
       {Array.from({length: 7}, (_, i) => {
         const ang = (near ? -1.2 : 1.9) + i * .4, reach = (150 + 190 * rnd(seed + i)) * grow;
@@ -115,3 +122,23 @@ export const Pile: React.FC<{x: number; front: boolean; sink: number}> = ({x, fr
   </>}
   {PILE.filter(b => b.front === front).map(b => <g key={b.tone} transform={`translate(${x + b.u * 400} ${floor + b.y + sink * 8 * rnd(b.tone)}) rotate(${b.rot + sink * 14 * (rnd(b.tone + 3) - .5)})`}><Block w={b.w} h={b.w * .62} tone={b.tone} band={b.tone % 6 === 0} /></g>)}
 </g>;
+
+// Free-standing column that snaps when a body is slammed into it: jagged stump stays, the shaft topples and lies on the floor.
+// f = frames since the hit (< 0 intact). dir = side it falls to.
+export const BrokenColumn: React.FC<{x: number; y?: number; h?: number; w?: number; f: number; dir?: number; seed?: number; s?: number}> = ({x, y = floor, h = 640, w = 46, f, dir = 1, seed = 1, s = 1}) => {
+  const cut = h * .42, jag = Array.from({length: 7}, (_, i) => [-w + i * w / 3, -cut + (i % 2 ? -26 : 14) * (.6 + .8 * rnd(seed + i))]);
+  const top = jag.map(([px, py]) => `${px} ${py}`).join('L');
+  const base = <path d="M-64 0v-30h128v30Z" fill="#63564b" />;
+  const shaft = (y0: number, y1: number) => <><path d={`M${-w} ${y0}L${-w * .9} ${y1}H${w * .9}L${w} ${y0}Z`} fill="#9e4031" />
+    <path d={`M${-w * .78} ${y0}L${-w * .7} ${y1}h${w * .5}L${-w * .3} ${y0}Z`} fill="#cd6a4c" stroke="none" /><path d={`M${w * .45} ${y0}L${w * .4} ${y1}h${w * .5}L${w} ${y0}Z`} fill="#5e231d" stroke="none" /></>;
+  const cap = (y1: number) => <path d={`M-70 ${y1}l-10-22H80l-10 22ZM-84 ${y1 - 22}v-26H84v26Z`} fill="#3d2b29" />;
+  if (f < 0) return <g transform={`translate(${x} ${y}) scale(${s})`} stroke={INK} strokeWidth="5" strokeLinejoin="round">{base}{shaft(-30, -h)}{cap(-h)}</g>;
+  // the falling part pivots on its foot, then lies along the floor
+  const k = Math.min(1, (f / 11) ** 2), len = h - cut;
+  const px = dir * w * k, py = -cut + (cut - w) * k, rot = dir * 88 * k;
+  return <g transform={`translate(${x} ${y}) scale(${s})`} stroke={INK} strokeWidth="5" strokeLinejoin="round">
+    {base}{shaft(-30, -cut + 20)}
+    <path d={`M${-w} ${-cut + 20}L${top}L${w} ${-cut + 20}Z`} fill="#5e231d" />
+    <g transform={`translate(${px} ${py}) rotate(${rot})`}>{shaft(0, -len)}{cap(-len)}<path d={`M${-w} 0L${jag.map(([qx, qy]) => `${qx} ${-(qy + cut) * .6}`).join('L')}L${w} 0Z`} fill="#4a2c20" /></g>
+  </g>;
+};
