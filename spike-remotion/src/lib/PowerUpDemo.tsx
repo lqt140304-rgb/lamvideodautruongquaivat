@@ -131,7 +131,7 @@ export const PowerUpDemo: React.FC = () => {
       {t < FACE && <Scene>
         <defs><clipPath id="faceL"><path d="M-20-20H1180L760 1100H-20Z" /></clipPath><clipPath id="faceR"><path d="M1200-20H1940V1100H780Z" /></clipPath></defs>
         <g clipPath="url(#faceL)"><DramaBackdrop cx={430} cy={560} f={f} colors={FORMS.tide.drama} />
-          <g transform={`translate(${lerp(200, 330, t / FACE)} 2330) scale(2.4)`}><Paint.Provider value={{form: 'tide', parts: FULL_FORM, f}}><BattleAura f={f} color={FORMS.tide.color} k={1} size={22}><MinotaurFrontRig pose={minoFrontPose('roar', 24, {head: -6})} /></BattleAura></Paint.Provider></g></g>
+          <g transform={`translate(${lerp(400, 480, t / FACE)} 1900) scale(1.95)`}><Paint.Provider value={{form: 'tide', parts: FULL_FORM, f}}><BattleAura f={f} color={FORMS.tide.color} k={1} size={22}><MinotaurFrontRig pose={minoFrontPose('roar', 24, {head: -6})} /></BattleAura></Paint.Provider></g></g>
         <g clipPath="url(#faceR)"><DramaBackdrop cx={1460} cy={560} f={f + 3} colors={FORMS.fire.drama} />
           <g transform={`translate(${lerp(1600, 1440, t / FACE)} 1260) scale(3)`}><VS04FormRig form="fire" f={f} view="front" aura={.8} bull={{head: 5}} /></g></g>
         <path d="M1190-20L770 1100" stroke="#0b0807" strokeWidth="34" /><path d="M1190-20L770 1100" stroke="#fffbe6" strokeWidth="12" />
