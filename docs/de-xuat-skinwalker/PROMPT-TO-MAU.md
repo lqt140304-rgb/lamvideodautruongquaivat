@@ -1,5 +1,8 @@
 # Prompt tranh Skinwalker, nét manga (dán vào ChatGPT tạo ảnh)
 
+> **Cập nhật 2026-12-01:** bỏ cách dùng tranh ChatGPT làm lớp cảnh. Ảnh ở đây chỉ còn là tham khảo hình dáng và cách vẽ (`monster.png` là chuẩn tạo hình con quái).
+
+
 Short mới dùng kiểu "motion manga" (ngoại lệ trong CLAUDE.md, chỉ cho short mới): tranh manga đen trắng tách lớp, Remotion ghép lớp, đẩy máy cho lệch lớp, thêm lớp chấm, đường tập trung, chữ tượng thanh.
 
 Thứ tự: ảnh 1 (tờ mẫu) đạt → ảnh 2–4 (thử khung cảnh 08), luôn gửi kèm ảnh 1 để giữ đúng nhân vật. Ảnh đạt thì lưu vào `docs/ref/skinwalker-*.png` (tờ mẫu) và `spike-remotion/public/skinwalker/` (lớp dùng trong video).

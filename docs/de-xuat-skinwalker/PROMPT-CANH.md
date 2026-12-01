@@ -1,5 +1,8 @@
 # Prompt ảnh lớp cho từng cảnh Skinwalker (motion manga)
 
+> **BỎ (2026-12-01):** người dùng thấy ảnh ChatGPT không đồng bộ và khó coi. Không tạo ảnh lớp theo file này nữa; chỉ mượn cách vẽ manga, vẽ bằng code. Giữ file để tham khảo bố cục cảnh.
+
+
 Giọng đọc đã tạo (`spike-remotion/public/epsw01/vo/`), tổng 70,7 s. Thời lượng từng cảnh ghi trong ngoặc.
 Cảnh 08 đã xong (`bg.png`, `monster.png`, `frame.png`). Cảnh 07 dùng lại lớp cảnh 08 (bỏ con quái).
 
