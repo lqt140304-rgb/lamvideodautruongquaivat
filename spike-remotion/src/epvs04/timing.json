@@ -449,6 +449,50 @@
   ]
  },
  {
+  "id": 63,
+  "audio": "vo/63.mp3",
+  "voice": 15.44,
+  "dur": 15.94,
+  "design": 17.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.232,
+    "text": "Vậy mà Minotaur vẫn có cách."
+   },
+   {
+    "t0": 2.232,
+    "t1": 3.339,
+    "text": "Nó nhắm mắt lại,"
+   },
+   {
+    "t0": 3.339,
+    "t1": 4.961,
+    "text": "hít một hơi thật sâu… rồi húc thẳng"
+   },
+   {
+    "t0": 4.961,
+    "t1": 8.116,
+    "text": "vào đúng một con chuột giữa cả bầy."
+   },
+   {
+    "t0": 8.116,
+    "t1": 11.295,
+    "text": "Ngưu Ma Vương bật ra khỏi lốt chuột, lăn mấy vòng."
+   },
+   {
+    "t0": 11.295,
+    "t1": 14.396,
+    "text": "Nhưng chỉ một tích tắc sau, nó lại hoá thành ruồi,"
+   },
+   {
+    "t0": 14.396,
+    "t1": 15.44,
+    "text": "vụt mất qua khe trần."
+   }
+  ]
+ },
+ {
   "id": 24,
   "audio": "vo/24.mp3",
   "voice": 10.8,
@@ -1011,6 +1055,45 @@
     "t0": 8.127,
     "t1": 10.4,
     "text": "Nó nhỏ hơn thật, nhưng cũng nhanh hơn nhiều."
+   }
+  ]
+ },
+ {
+  "id": 64,
+  "audio": "vo/64.mp3",
+  "voice": 14.8,
+  "dur": 15.3,
+  "design": 16.5,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.87,
+    "text": "Rồi Minotaur làm một chuyện chẳng ai ngờ."
+   },
+   {
+    "t0": 2.87,
+    "t1": 6.142,
+    "text": "Nó chạy ngược lên đống tường đổ, lấy đà bật thẳng lên,"
+   },
+   {
+    "t0": 6.142,
+    "t1": 8.382,
+    "text": "húc trúng ngay mõm con bò khổng lồ."
+   },
+   {
+    "t0": 8.382,
+    "t1": 11.265,
+    "text": "Ngưu Ma Vương ngửa cả đầu, lảo đảo lùi lại,"
+   },
+   {
+    "t0": 11.265,
+    "t1": 12.752,
+    "text": "suýt nữa thì ngã."
+   },
+   {
+    "t0": 12.752,
+    "t1": 14.8,
+    "text": "Lần đầu tiên trong trận, nó phải lùi."
    }
   ]
  },
