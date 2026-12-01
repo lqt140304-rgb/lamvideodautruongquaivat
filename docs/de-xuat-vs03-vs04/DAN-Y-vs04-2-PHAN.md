@@ -1,4 +1,4 @@
-# Dàn ý vs04 chia 2 phần (đề xuất 2026-12-02, chờ duyệt)
+# Dàn ý vs04 chia 2 phần (DUYỆT 2026-12-02; kịch bản: `KICH-BAN-vs04a-...md`, `KICH-BAN-vs04b-...md`)
 
 Người dùng muốn: kịch bản chi tiết hơn, dài hơn, chia 2 phần, mỗi phần 8–9 phút. Phần thêm dồn vào **pha đánh và hậu quả trên sân** và **lật kèo, tâm lý**. Giữ: kết quả Ngưu Ma Vương thắng 4–2, mở đầu `MoDau04` đã duyệt, các cảnh biến hình 66–73 đã duyệt, lời kiểu bình luận viên (câu ngắn, đúng lúc hành động, có từ nối, không "nhé/nè").
 
