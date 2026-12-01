@@ -65,7 +65,7 @@ export const HalfWall: React.FC<Wall> = ({x, near, f, seed}) => {
 };
 
 // Squared limestone with a lit top and a dark side. Some keep the painted band.
-const Block: React.FC<{w: number; h: number; tone: number; band?: boolean}> = ({w, h, tone, band}) => <g stroke={INK} strokeWidth="4.5" strokeLinejoin="round">
+export const Block: React.FC<{w: number; h: number; tone: number; band?: boolean}> = ({w, h, tone, band}) => <g stroke={INK} strokeWidth="4.5" strokeLinejoin="round">
   <path d={`M${-w} ${-h * .7}L${-w * .5} ${-h}H${w * .8}L${w} ${-h * .55}V${h * .8}L${w * .6} ${h}H${-w * .8}L${-w} ${h * .6}Z`} fill={['#8c5f42', '#754d37', '#9b6d47'][tone % 3]} />
   <path d={`M${-w} ${-h * .7}L${-w * .5} ${-h}H${w * .8}L${w * .45} ${-h * .5}Z`} fill="#e2a56c" strokeWidth="2.5" />
   <path d={`M${w * .45} ${-h * .5}L${w * .8} ${-h}L${w} ${-h * .55}V${h * .8}L${w * .6} ${h}Z`} fill="#3d1f16" strokeWidth="2.5" />

@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {minoGripPoint, minoPose, mixMino} from '../chars/MinotaurRig';
-import {NguuFrontRig, nguuFrontPose} from '../chars/nguu-views/NguuFrontRig';
+import {NguuFrontRig, nguuFrontGeom, nguuFrontPose} from '../chars/nguu-views/NguuFrontRig';
 import {mixNguu, nguuPose, nguuRigGeom} from '../chars/nguu/NguuRig';
 import {INK, lerp, rnd, seg} from '../lib/common';
 import {Scr} from '../lib/CamFx';
@@ -12,7 +12,7 @@ import {StoneSparks, WallCrack} from '../lib/StoneFx';
 import {GoldText, HudDefs, Scoreboard} from '../lib/VersusHud';
 import {VShot, vcam} from '../lib/VShot';
 import {WeaponCloseup} from '../lib/WeaponCloseup';
-import {BrokenColumn, BURST, Crater, Debris, DustBurst, HalfWall} from './Breach';
+import {Block, BrokenColumn, BURST, Crater, Debris, DustBurst, HalfWall} from './Breach';
 import {FLOOR, GOLD, MazeSet, Mino, MinoFront, Nguu, NguuFront, RED, VS04_SIDES} from './kit';
 import {minoGallop, nguuReady, nguuSweep} from './moves';
 
@@ -25,7 +25,8 @@ const Stones: React.FC<{t: number; at: number; x: number; y: number; n?: number;
   const a = t - at;
   return a < 0 || a > 1.3 ? null : <g>{Array.from({length: n}, (_, i) => {
     const vx = (rnd(seed + i) - .5 + dir * .6) * 1100, vy = -300 - 700 * rnd(seed + i + 40), py = Math.min(FLOOR + 10, y + vy * a + 1900 * a * a);
-    return <path key={i} d="M-24-10L-4-26 26-14 22 16-6 24Z" fill={i % 3 ? '#8d6a50' : '#c99c70'} stroke={INK} strokeWidth="4" transform={`translate(${x + vx * a} ${py}) rotate(${py < FLOOR ? a * 500 * (rnd(i) - .5) : i * 40}) scale(${.5 + 1.1 * rnd(seed + i + 9)})`} opacity={1 - seg(a, 1, 1.3)} />;
+    const w = 22 * (.5 + 1.1 * rnd(seed + i + 9));
+    return <g key={i} transform={`translate(${x + vx * a} ${py}) rotate(${py < FLOOR ? a * 500 * (rnd(i) - .5) : i * 40})`} opacity={1 - seg(a, 1, 1.3)}><Block w={w} h={w * .7} tone={i} /></g>;
   })}</g>;
 };
 
@@ -52,18 +53,21 @@ const Vault: React.FC<{t: number; f: number}> = ({t, f}) => {
   const nx = u < plant ? lerp(600, 860, u / plant) : lerp(860, 420, air), mx = u < 1.12 ? lerp(60, 830, seg(u, 0, 1.12) ** 1.3) : 830 + 150 * seg(u, 1.16, 1.4);
   const cam = withShake(vcam(u, [[0, 620, 560, 180, 4, -3, 3], [plant, 820, 480, 120, 0, -5, -4], [.95, 720, 400, 20, -2, -6, 5], [land, 700, 520, 120, 0, -3, 0], [2.2, 720, 520, 170, 2, -3, -2]], [[land, 34], [1.28, 40]]), t, H);
   const stunned = u > 1.2;
+  const vp = u < plant ? nguuPose('smash', f, {lean: 18, drop: 70, armN: 70, elbowN: 20, T: 160, footNX: 1120 + 220 * Math.sin(f * .8), footFX: 760 - 220 * Math.sin(f * .8), liftN: 120 * Math.max(0, Math.cos(f * .8))})
+          : u < land ? (air < .5
+            ? mixNguu(nguuPose('overhead', f, {lean: -18, drop: 24, armN: 157, elbowN: 4, armB: 150, elbowB: 6, footNX: 1010, footFX: 880, cape: -24, cape2: -12}), TUCK(f), seg(air, .22, .45))
+            : mixNguu(TUCK(f), nguuPose('stand', f, {lean: -12, drop: 64, armN: 70, elbowN: 30, armB: 55, elbowB: 40, footNX: 1100, footFX: 790, liftN: 70, liftF: 40, cape: 16, cape2: 10}), seg(air, .66, .9))) : mixNguu(nguuPose('crouch', f, {drop: 120, lean: 20}), nguuReady(f), seg(u, land, land + .5));
+  const sp = spinAt(nx, FLOOR - 190 - 540 * arc, 190, air <= 0 || air >= 1 ? 0 : -360 * air), hold = u > plant - .05 && air < .42;
+  const [gx, gy] = nguuRigGeom(vp).staffGrip, R = sp.rot * Math.PI / 180, grip = [sp.x + .66 * (gx * Math.cos(R) - gy * Math.sin(R)), sp.y + .66 * (gx * Math.sin(R) + gy * Math.cos(R))];
   return <VShot cam={cam} bg="#130403" over={<ImpactFx t={t} hits={H} />}>
     <MazeSet gate="vault" state="closing" layout="narrow" view="side" round={4} f={f} cam={cam} closing={.6} front={false}>
       <HalfWall x={1230} near={false} f={(t - VAULT.t) * 30} seed={71} /><Debris x={1230} near={false} f={(t - VAULT.t) * 30} seed={71} />
       <Crater x={430} r={230} k={seg(u, land, land + .08)} />
       <Mino x={mx} s={.66} f={f} aura={stunned ? 0 : .5} pose={stunned ? mixMino(minoPose('hornCharge', f, {shift: 40}), minoPose('stagger', f, {head: 18 + 8 * Math.sin(f * .6)}), seg(u, 1.25, 1.5)) : minoGallop(f)} />
-      {/* staff stays planted while he pivots over it */}
-      {u > plant - .05 && u < 1.05 && <g transform={`translate(880 ${FLOOR}) rotate(${lerp(18, -64, seg(u, plant, 1.05))})`}><path d="M-9 0V-520H9V0Z" fill="#1c1a22" stroke={INK} strokeWidth="5" />{[-60, -200, -340, -480].map(y => <path key={y} d={`M-12 ${y}h24v-26h-24z`} fill="#d79a2b" stroke={INK} strokeWidth="4" />)}</g>}
-      <Nguu {...spinAt(nx, FLOOR - 190 - 540 * arc, 190, air <= 0 || air >= 1 ? 0 : -360 * air)} s={.66} f={f} shadow={arc < .15} armed={u < plant || u > 1.05}
-        pose={u < plant ? nguuPose('smash', f, {lean: 18, drop: 70, armN: 70, elbowN: 20, T: 160, footNX: 1120 + 220 * Math.sin(f * .8), footFX: 760 - 220 * Math.sin(f * .8), liftN: 120 * Math.max(0, Math.cos(f * .8))})
-          : u < land ? (air < .5
-            ? mixNguu(nguuPose('overhead', f, {lean: -18, drop: 24, armN: 157, elbowN: 4, armB: 150, elbowB: 6, footNX: 1010, footFX: 880, cape: -24, cape2: -12}), TUCK(f), seg(air, .22, .45))
-            : mixNguu(TUCK(f), nguuPose('stand', f, {lean: -12, drop: 64, armN: 70, elbowN: 30, armB: 55, elbowB: 40, footNX: 1100, footFX: 790, liftN: 70, liftF: 40, cape: 16, cape2: 10}), seg(air, .66, .9))) : mixNguu(nguuPose('crouch', f, {drop: 120, lean: 20}), nguuReady(f), seg(u, land, land + .5))} />
+      {/* staff stays planted; while he hangs on it the top is in his hands, after he lets go it topples */}
+      {hold && <g strokeLinecap="round"><path d={`M880 ${FLOOR}L${grip[0] + (grip[0] - 880) * .08} ${grip[1] + (grip[1] - FLOOR) * .08}`} stroke={INK} strokeWidth="28" /><path d={`M880 ${FLOOR}L${grip[0] + (grip[0] - 880) * .08} ${grip[1] + (grip[1] - FLOOR) * .08}`} stroke="#1c1a22" strokeWidth="16" />{[.15, .4, .65, .88].map(k => <circle key={k} cx={lerp(880, grip[0], k)} cy={lerp(FLOOR, grip[1], k)} r={11} fill="#d79a2b" stroke={INK} strokeWidth="4" />)}</g>}
+      {!hold && u > plant - .05 && u < 1.05 && <g transform={`translate(880 ${FLOOR}) rotate(${lerp(18, -64, seg(u, plant, 1.05))})`}><path d="M-9 0V-520H9V0Z" fill="#1c1a22" stroke={INK} strokeWidth="5" />{[-60, -200, -340, -480].map(y => <path key={y} d={`M-12 ${y}h24v-26h-24z`} fill="#d79a2b" stroke={INK} strokeWidth="4" />)}</g>}
+      <Nguu {...sp} s={.66} f={f} shadow={arc < .15} armed={u < plant || u > 1.05} pose={vp} />
       <Dust t={t} at={B.vault + plant} x={870} /><Dust t={t} at={B.vault + land + .16} x={430} seed={8} /><Debris x={1230} near f={(t - VAULT.t) * 30} seed={72} />{(t - VAULT.t) * 30 < BURST && <HalfWall x={1230} near f={(t - VAULT.t) * 30} seed={71} />}<DustBurst x={1230} y={450} f={(t - VAULT.t) * 30 - BURST} seed={21} spread={420} /><Stones t={t} at={VAULT.t + .16} x={1230} y={380} dir={.5} n={26} />
     </MazeSet>
   </VShot>;
@@ -129,7 +133,7 @@ const Thrown: React.FC<{t: number; f: number}> = ({t, f}) => {
     <MazeSet gate="thrown" state="closing" layout="narrow" view="front" round={4} f={f} cam={cam} closing={.3}>
       <MinoFront x={960} y={720} s={.34} kind="stompDown" f={f} aura={.6} />
       <NguuFront {...spinAt(lerp(960, 1000, k), lerp(560, 640, k), lerp(140, 800, k), lerp(-200, 14, k))} s={lerp(.3, 1.75, k)} kind="stagger" f={f} shadow={false} />
-      {u > .5 && Array.from({length: 22}, (_, i) => { const a = rnd(i) * 6.283, d = (u - .5) * (900 + 1300 * rnd(i + 4)); return <path key={i} d="M-24-10L-4-26 26-14 22 16-6 24Z" fill={i % 3 ? '#8d6a50' : '#c99c70'} stroke={INK} strokeWidth="5" transform={`translate(${1020 + Math.cos(a) * (200 + d)} ${560 + Math.sin(a) * (200 + d)}) rotate(${d}) scale(${1 + 1.8 * rnd(i + 2)})`} />; })}
+      {u > .5 && Array.from({length: 22}, (_, i) => { const a = rnd(i) * 6.283, d = (u - .5) * (900 + 1300 * rnd(i + 4)); const w = 24 * (1 + 1.8 * rnd(i + 2)); return <g key={i} transform={`translate(${1020 + Math.cos(a) * (200 + d)} ${560 + Math.sin(a) * (200 + d)}) rotate(${d})`}><Block w={w} h={w * .7} tone={i} /></g>; })}
     </MazeSet>
   </VShot>;
 };
@@ -144,6 +148,10 @@ const Pinned: React.FC<{t: number; f: number}> = ({t, f}) => {
       : vcam(t - B.stop, [[0, 960, 500, 180, 0, -2, 0], [.55, 960, 420, 430, 0, 0, 0], [1.85, 960, 400, 540, 0, 0, -2]]);
   const low = t >= B.run && t < B.stop, g = lerp(0, 1, run);
   const hands = 400 - 70 * squeeze;
+  const np = nguuFrontPose('roar', t < B.stop ? 24 : 0, {armN: 92, elbowN: 4 + eff * .4, armF: 92, elbowF: 4 - eff * .4, staffS: .01, squat: 120 + 30 * squeeze, head: t < B.stop ? eff : 0, dip: lerp(.7, -.75, look), mouth: t < B.stop ? .8 : lerp(.1, .25, smile), grin: smile});
+  // the staff is jammed wall to wall at the height of his fists (rig drawn at .4 about the feet)
+  const ng = nguuFrontGeom(np), sy = FLOOR + 50 + .4 * (ng.nearInFrame[1] + ng.farInFrame[1]) / 2;
+  const [l, r] = [ng.nearInFrame[0], ng.farInFrame[0]].map(X => 960 + eff * .5 + .4 * X).sort((m, n) => m - n), over = 70;
   return <VShot cam={cam} bg="#130403" vig={.85} post={frozen ? {gray: .55 * (1 - smile)} : undefined}>
     <MazeSet gate={`pin${low}`} state="closing" layout="narrow" view="front" round={4} f={ff} cam={cam} closing={squeeze} front={!low}>
       {low
@@ -154,10 +162,10 @@ const Pinned: React.FC<{t: number; f: number}> = ({t, f}) => {
         : <>
           {t < B.run && <MinoFront x={700} y={640} s={.2} kind={u > 1.1 ? 'stompDown' : 'stand'} f={ff} aura={seg(u, .8, 1.3)} />}
           <g transform={`translate(${960 + eff * .5} ${FLOOR + 50}) scale(.8)`}><g transform="scale(.5)">
-            <NguuFrontRig pose={nguuFrontPose('roar', t < B.stop ? 24 : 0, {armN: 92, elbowN: 4 + eff * .4, armF: 92, elbowF: 4 - eff * .4, staffS: .01, squat: 120 + 30 * squeeze, head: t < B.stop ? eff : 0, dip: lerp(.7, -.75, look), mouth: t < B.stop ? .8 : lerp(.1, .25, smile), grin: smile})} />
+            <NguuFrontRig pose={np} />
           </g></g>
           {/* staff jammed across the chest, bowing as the walls come */}
-          <g fill="none" strokeLinecap="round"><path d={`M${960 - hands} 520Q960 ${520 + 190 * squeeze + eff} ${960 + hands} 520`} stroke={INK} strokeWidth="46" /><path d={`M${960 - hands} 520Q960 ${520 + 190 * squeeze + eff} ${960 + hands} 520`} stroke="#25222c" strokeWidth="32" /><path d={`M${960 - hands} 520Q960 ${520 + 190 * squeeze + eff} ${960 + hands} 520`} stroke="#d79a2b" strokeWidth="32" strokeDasharray="34 118" /></g>
+          <g fill="none" strokeLinecap="round"><path d={`M${l - over} ${sy}Q${(l + r) / 2} ${sy + 210 * squeeze + eff} ${r + over} ${sy}`} stroke={INK} strokeWidth="46" /><path d={`M${l - over} ${sy}Q${(l + r) / 2} ${sy + 210 * squeeze + eff} ${r + over} ${sy}`} stroke="#25222c" strokeWidth="32" /><path d={`M${l - over} ${sy}Q${(l + r) / 2} ${sy + 210 * squeeze + eff} ${r + over} ${sy}`} stroke="#d79a2b" strokeWidth="32" strokeDasharray="34 118" /></g>
           {[-1, 1].map(s => <g key={s}><WallCrack x={960 + s * (hands + 30)} y={420} size={1.5} progress={seg(u, .2, 1.6)} /><Stones t={t} at={B.pinned + .75} x={960 + s * hands} y={380} n={9} seed={s * 4 + 9} /></g>)}
           {/* horn tips enter frame and stop */}
           {t >= B.stop && <g transform={`translate(960 ${lerp(1200, 640, seg(t, B.stop, B.stop + .5) ** .6)})`} stroke={INK} strokeWidth="9" strokeLinejoin="round">{[-1, 1].map(s => <path key={s} transform={`scale(${s} 1)`} d="M60 420Q300 260 190-70Q330 120 300 420Z" fill="#ecdcb4" />)}</g>}

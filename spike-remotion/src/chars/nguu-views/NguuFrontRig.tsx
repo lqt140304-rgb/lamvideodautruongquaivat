@@ -238,7 +238,7 @@ export const nguuFrontGeom = (pose: NguuViewPose) => {
     project(add(near, scale(rotate([x, cap.y + y], -p.staff - p.tr), p.staffS * p.reachN)))[1];
   const capY = capPoint(0, 0);
   const capBottom = cap.ry > 1 ? capY + Math.hypot(capPoint(cap.rx + 4, 0) - capY, capPoint(0, cap.ry + 4) - capY) : -Infinity;
-  return {near, far, staffTip, staffButt, axis, tipInFrame: project(staffTip), buttInFrame: project(staffButt),
+  return {near, far, staffTip, staffButt, axis, tipInFrame: project(staffTip), buttInFrame: project(staffButt), nearInFrame: project(near), farInFrame: project(far),
     bottomInFrame: Math.max(bottomInFrame, capBottom)};
 };
 

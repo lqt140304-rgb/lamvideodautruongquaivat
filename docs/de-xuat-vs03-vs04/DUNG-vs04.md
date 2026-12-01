@@ -16,3 +16,9 @@
   - Cột: `BrokenColumn` trong `Breach.tsx`: gốc còn lại có răng cưa, thân đổ xoay quanh chân rồi nằm trên sàn (11 khung). Đoạn vung có hai cột gãy (x 520 lúc +0,7 s, x 1400 lúc +0,95 s).
   - Tường vỡ: mép còn lại thụt ra thụt vào từng hàng gạch, mặt cắt sau cũng răng cưa.
   - Kiểm: still khung 92, 100, 150, 205–236, 410; `tsc` đạt; `pixguard` 10/10. Chưa xem chuyển động trong Studio.
+- 2026-12-01 (vòng sửa 2 `MoDau04`):
+  - Lộn qua côn: khi Ngưu còn bám, côn vẽ từ chân cắm đất (880) tới đúng nắm tay (`nguuRigGeom(...).staffGrip` đổi sang toạ độ cảnh theo xoay của `spinAt`); buông tay ở 42% đường bay rồi côn mới đổ.
+  - Đá vụn (`Stones`, mảnh văng lúc bị ném): đổi từ mảnh ngũ giác phẳng sang `Block` có mặt sáng và mặt tối (export từ `Breach.tsx`).
+  - Bị kẹp: côn nằm ở tầm nắm tay thật (`nguuFrontGeom` thêm `nearInFrame`, `farInFrame`), chạy từ nắm tay này sang nắm tay kia, võng xuống ngực; trước đó côn nằm ngang bụng, tách khỏi tay.
+  - Còn: khung 280–300 côn vẫn lướt qua mõm khi đầu cúi; Ngưu đáp đất rồi có côn lại trong tay ngay (chưa có nhịp nhặt côn).
+  - Kiểm: still 29 khung toàn đoạn + khung sửa; `tsc` đạt; `pixguard` 10/10.
