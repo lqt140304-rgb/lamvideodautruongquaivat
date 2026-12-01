@@ -50,3 +50,10 @@ Người dùng giao Codex sửa. Xem bằng composition `SpriteRigDemo` (khung 1
 5. **Dáng gầm chính diện và sau lưng** dang thẳng hai tay ngang như chữ T, cứng, không đáng sợ. Gầm nên khom, đầu chồm tới, vai nhô, tay co.
 6. **Ngưu chính diện "bổ về phía máy"** không đọc ra là bổ: gậy chĩa xuống như đang chống. Cần đầu gậy hướng về máy, có phối cảnh (đầu gậy to dần).
 Sau khi sửa: chụp lại đúng các khung trên ở `--scale=2`, so trước/sau, ghi kết quả vào đây.
+
+### Kết quả vòng sửa
+
+- Minotaur chính diện và sau lưng có khối gù lông cao, vai rộng, đầu lớn hạ thấp và thân trên ngắn hơn. Demo dùng cùng tỷ lệ cơ sở ở ba góc. Tay xa thu vào sau thân khi thăm dò, gồng và bổ.
+- Ngưu chính diện có mõm bò rộng và sừng ngà, dùng cùng cặp sừng ở góc sau. Giáp hạ màu vàng xuống tông đồng và bổ sung lớp lông bo che khuỷu, cùng phần đế nối gai vào giáp. Hình chính của giáp ngực và váy vẫn theo mẫu cũ.
+- Hai dáng gầm đổi sang hạ trụ, chồm đầu và co khuỷu bất đối xứng. Cú bổ của Ngưu cho thấy mặt đầu gậy khi đầu gậy hướng về máy.
+- Đã so các khung 120, 165, 186, 330, 360, 504 và khung gầm chính diện 408. Ảnh `SpriteRigDemo` 3840 × 2160 và bản so trước/sau nằm trong `spike-remotion/out/sprite-rig-review/`. `npx tsc -p .` đạt, `pixguard` khớp cả 10 khung đã duyệt.

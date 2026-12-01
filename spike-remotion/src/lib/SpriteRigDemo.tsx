@@ -82,7 +82,7 @@ export const SpriteRigDemo: React.FC = () => {
         <text x="1445" y="930" fontSize="26">Ngưu Ma Vương</text>
       </g>
       {'minoFront' in shot ? <>
-        <g transform="translate(485 842) scale(.48)">
+        <g transform="translate(485 842) scale(.54)">
           <MinotaurFrontRig pose={shot.minoFront === 'chopDown'
             ? mixMinoFront(minoFrontPose('chopUp', f), minoFrontPose('chopDown', f), chop)
             : minoFrontPose(shot.minoFront, f)} />
@@ -93,7 +93,7 @@ export const SpriteRigDemo: React.FC = () => {
             : nguuFrontPose(shot.nguuFront, f)} />
         </g>
       </> : 'minoBack' in shot ? <>
-        <g transform="translate(485 842) scale(.48)">
+        <g transform="translate(485 842) scale(.54)">
           <MinotaurBackRig pose={minoBackPose(shot.minoBack, f)} />
         </g>
         <g transform={`translate(1445 842) scale(${shot.nguuBack === 'roar' ? .19 : .23})`}>
