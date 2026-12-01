@@ -12,6 +12,7 @@ import {StoneSparks, WallCrack} from '../lib/StoneFx';
 import {GoldText, HudDefs, Scoreboard} from '../lib/VersusHud';
 import {VShot, vcam} from '../lib/VShot';
 import {WeaponCloseup} from '../lib/WeaponCloseup';
+import {MazeAerial} from './MazeAerial';
 import {Block, BrokenColumn, BURST, Crater, Debris, DustBurst, HalfWall} from './Breach';
 import {FLOOR, GOLD, MazeSet, Mino, MinoFront, Nguu, NguuFront, RED, VS04_SIDES} from './kit';
 import {minoGallop, nguuReady, nguuSweep} from './moves';
@@ -198,6 +199,8 @@ const Intro: React.FC<{t: number; f: number}> = ({t, f}) => {
 };
 const Bell: React.FC<{t: number; f: number}> = ({t, f}) => {
   const u = t - B.bell, shut = seg(u, 1.35, 1.6) ** 2, title = seg(u, 2, 2.15);
+  // first the whole labyrinth from high above, so it reads as a maze without any narration
+  if (u < 1.2) return <Scr><MazeAerial u={u} f={f} dur={1.2} /></Scr>;
   const cam = vcam(u, [[0, 900, 520, 0, 0, 5, -4], [1.2, 960, 600, 160, 0, 3, 0], [3.4, 960, 540, 60, 0, 0, 0]], [[1.6, 34]]);
   return <VShot cam={cam} bg="#060c13" over={<><HudDefs /><g opacity={title} transform={`translate(960 520) scale(${1.7 - .7 * title})`}><GoldText x={0} y={0} size={190} spacing={20}>HIỆP 1</GoldText></g></>}>
     <MazeSet gate="bell" state="intact" view={u < 1.2 ? 'high' : 'front'} layout={u < 1.2 ? 'hall' : 'narrow'} round={1} f={f} cam={cam}>
