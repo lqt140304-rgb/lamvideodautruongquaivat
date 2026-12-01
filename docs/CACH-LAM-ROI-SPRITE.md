@@ -63,3 +63,9 @@ Sau khi sửa: chụp lại đúng các khung trên ở `--scale=2`, so trước
 - Ngưu chính diện có mõm bò rộng và sừng ngà, dùng cùng cặp sừng ở góc sau. Giáp hạ màu vàng xuống tông đồng và bổ sung lớp lông bo che khuỷu, cùng phần đế nối gai vào giáp. Hình chính của giáp ngực và váy vẫn theo mẫu cũ.
 - Hai dáng gầm đổi sang hạ trụ, chồm đầu và co khuỷu bất đối xứng. Cú bổ của Ngưu cho thấy mặt đầu gậy khi đầu gậy hướng về máy.
 - Đã so các khung 120, 165, 186, 330, 360, 504 và khung gầm chính diện 408. Ảnh `SpriteRigDemo` 3840 × 2160 và bản so trước/sau nằm trong `spike-remotion/out/sprite-rig-review/`. `npx tsc -p .` đạt, `pixguard` khớp cả 10 khung đã duyệt.
+
+### Claude soát vòng 2 (2026-12-01) — VIỆC CHO CODEX
+Đạt: lỗi 1, 4, 5; lỗi 2 ở góc chính diện. Còn:
+1. **Ngưu góc ngang (`NguuRig`) vẫn là bản cũ**: mặt đen nhỏ, sừng nhỏ, giáp vàng tươi; góc chính diện đã là mặt bò xám, sừng ngà, giáp đồng. Đồng bộ góc ngang theo chính diện (mặt, sừng, màu giáp). Nặng nhất vì góc ngang dùng nhiều nhất.
+2. Minotaur chính diện dáng nâng rìu (`chopUp`, khung ~300) nhỏ hơn hẳn các dáng khác, tay che kín mặt.
+3. (nhẹ) Giáp tay Ngưu còn chia khúc tròn như rô-bốt.
