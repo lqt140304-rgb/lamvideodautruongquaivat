@@ -1,0 +1,73 @@
+# Võ đạo vs04: đa dạng cách đánh và góc máy theo từng nhịp (đề xuất, CHƯA DUYỆT)
+
+Người dùng (2026-12-01): hai con đánh nhau quá đơn giản, chỉ vung rìu và gậy vào nhau. Muốn đa dạng: đánh lén từ sau lưng, vật ngã, đè, xô xát, góc máy lúc trúng đòn và lúc gọi chiêu.
+Chỉ sửa cột HÌNH của các cảnh đánh; lời đọc và giọng giữ nguyên, nên hình phải khớp lời (ví dụ cảnh 13 lời nói "húc trúng sườn" thì đòn chính vẫn là húc sườn).
+
+## 1. Kho đòn theo tính cách và thần thoại
+
+**Minotaur: đấu sĩ bò, đánh bằng sức và sân nhà**
+- Húc: húc sườn, húc hất tung (sừng móc dưới bụng rồi hất lên), húc ép vào tường.
+- Vật kiểu bò: khoá sừng với đối thủ rồi đẩy lùi (giằng co), ôm siết, nhấc bổng quật xuống đất, đè lên bằng cả thân.
+- Rìu đôi: bổ dọc, chém ngang, **móc lưỡi rìu vào chân kéo ngã**, dùng cán rìu chặn gậy rồi xoay tước vũ khí, **ném rìu xoay vòng** rồi bắt lại.
+- Thân: giẫm, đá hậu như bò (đá ngược bằng hai chân sau), quật cánh tay.
+- Mê cung: biến vào bóng tối, **đánh lén từ sau lưng**, phá tường lao ra từ bên hông, đá cột đổ chặn đường.
+
+**Ngưu Ma Vương: côn pháp và biến hoá, đánh bằng mẹo**
+- Côn pháp: quét chân, chọc thẳng, xoay côn đỡ đòn như khiên, **chống côn nhảy lên đá hai chân**, **kẹp cổ bằng côn từ sau lưng**, gạt rìu rồi đập ngược.
+- Biến hoá: **biến mất rồi hiện ra sau lưng đánh lén**, tách bóng thành 2–3 bản giả đánh từ nhiều phía, thu nhỏ luồn qua háng.
+- Tay không: chưởng đẩy, vật kiểu đấu vật Trung Hoa (khoá tay, hất qua hông), húc sừng đáp trả.
+
+## 2. Mẫu trao đổi đòn (thay cho "vung vào nhau")
+| Mẫu | Nhịp | Ví dụ |
+|---|---|---|
+| Đỡ – phản | A đánh, B đỡ, B phản ngay | rìu bổ, côn xoay đỡ, côn đập vào hông |
+| Liên hoàn 3 đòn | nhẹ – nhẹ – nặng, đòn cuối có dừng hình | côn chọc, quét chân, đập xuống |
+| Giằng co | khoá vũ khí hoặc khoá sừng, đẩy qua lại, chân trượt, đất nứt, rồi một bên bung | cán rìu chặn côn, hai bên đẩy |
+| Vật – đè – thoát | vật ngã, đè, bên dưới vùng vẫy, thoát bằng mẹo | Minotaur đè, Ngưu thu nhỏ luồn ra |
+| Đánh lén | biến mất, máy giữ khoảng trống, đòn tới từ sau lưng | Ngưu hiện sau lưng kẹp cổ |
+| Tước vũ khí | đòn trúng tay (nguyên nhân thấy được), vũ khí văng, giành lại | rìu móc côn, côn văng cắm vào tường |
+| Dùng môi trường | tường, cột, trần, đống đá | đá cột đổ, đạp tường bật lại |
+
+Luật giữ nguyên: mỗi đòn chuẩn bị → ra đòn → trúng → phản ứng; tối đa 2 hiệu ứng mạnh; liên hoàn quay bằng một cú máy di chuyển, không cắt liên tục.
+
+## 3. Góc máy theo nhịp đòn
+| Nhịp | Góc máy |
+|---|---|
+| Chuẩn bị | qua vai kẻ tấn công nhìn tới nạn nhân; hoặc cận tay siết vũ khí |
+| Ra đòn | máy chạy theo vũ khí (vệt chuyển động), hoặc đặt máy ở đích, vũ khí lao vào ống kính |
+| Trúng | từ phía sau nạn nhân (thấy mặt kẻ đánh qua vai nạn nhân), dừng hình 2–5 khung, crash zoom nhẹ |
+| Phản ứng | máy lùi rộng ra để thấy cả quãng văng; hoặc máy rơi theo nạn nhân xuống đất |
+| Vật, đè | máy sát đất ngang tầm mặt bên bị đè; hoặc nhìn thẳng từ trên xuống thấy cả hai thân |
+| Giằng co | khung chia đôi hai mặt, rồi lùi rộng thấy chân trượt và đất nứt |
+| Đánh lén | máy giữ khoảng trống sau lưng nạn nhân 1 giây (người xem kịp lo), rồi kẻ đánh hiện ra trong khoảng trống ấy |
+| Gọi chiêu | máy thấp ngược sáng lúc tụ lực; cận tay hoặc móng; quay vòng nửa vòng lúc hiện tên chiêu; máy giật lùi theo lực lúc tung |
+
+## 4. Biên đạo lại từng cảnh đánh (chỉ cột hình)
+| cảnh | lời đọc (giữ) | biên đạo mới |
+|---|---|---|
+| 11 Kẹt gậy | (không lời) | Ngưu chen qua, côn cọ tường toé lửa rồi kẹt. Máy giữ khoảng tối sau lưng Ngưu, một cặp sừng lướt qua trong bóng tối (Minotaur biến mất). |
+| 13 Đòn | húc trúng sườn | **Đánh lén**: Minotaur lao ra từ bức tường bên hông (tường vỡ), húc sườn. Máy đặt sau lưng Ngưu, Minotaur lao thẳng vào ống kính. Phản ứng: Ngưu đập vào vách đối diện, tường nứt. |
+| 14 Phản đòn | quật ngang, Minotaur đứng dậy ngay | **Giằng co → phản**: Minotaur lao tiếp, Ngưu giật côn khỏi tường chặn ngang cán, hai bên đẩy (khung chia đôi), Ngưu xoay người quật ngang hông. Minotaur lăn một vòng rồi đứng dậy phủi vai (aura). |
+| 15 Chiêu Sừng Định Mệnh | | Như cũ + Ngưu xoay côn thành khiên đỡ, bị đẩy trượt dài, hai vệt rãnh đất dưới chân. |
+| 20 Đuổi | (không lời) | Rượt đuổi một cú máy dài: Ngưu nhỏ chạy, Minotaur ném rìu xoay vòng chém đứt cột trước mặt Ngưu, Ngưu trượt qua khe, Minotaur bắt lại rìu. |
+| 22 Đòn tự hại | húc vỡ tường, mảnh đá cào vai | Như cũ; máy chính diện để thấy mảnh đá cào vai rõ. |
+| 63 Đánh hơi | húc trúng con chuột | Như cũ + khi Ngưu bật ra khỏi lốt chuột, Minotaur kịp **túm cổ chân** quật xuống đất một lần trước khi Ngưu hoá ruồi thoát. Máy sát đất. |
+| 26 Thị uy H3 | (không lời) | Thêm xô xát: hai con áp sát trán vào trán, đẩy nhau một nhịp, khung chia đôi. |
+| 31 Bản sao ra tay | (không lời) | **Hai đánh một**: bản sao húc trước, Minotaur thật né, sừng sượt vách toé lửa; bản sao móc rìu vào chân Minotaur kéo ngã; Minotaur lăn, đá hậu hất bản sao ra. |
+| 32 Đòn | húc vào con không có vết xước | Húc hất tung: sừng móc dưới bụng bản sao, hất lên, bản sao rơi xuống thành Ngưu. Máy từ dưới thấy bản sao bay qua đầu. |
+| 38 Thử đập vách | gậy nảy ngược | Như cũ; máy cận tay Ngưu tê, côn rung. |
+| 67 Song Phủ Lốc Xoáy | lốc đá | Liên hoàn trong lốc: rìu chém hai lần, nhát ba móc côn tước khỏi tay Ngưu, côn văng cắm vào tường. |
+| 39 Đòn | húc xuyên hai bức tường | **Vật – đè**: Minotaur ôm siết, nhấc bổng, lao xuyên hai bức tường, quật xuống đống đá rồi đè lên. Máy chạy theo xuyên tường, dừng ở mỗi bức. |
+| 49 Đòn | gậy giáng trúng vết xước | **Đánh lén**: Ngưu tách 3 bóng (Bình Thiên), Minotaur chém tan 2 bóng giả, bóng thật hiện sau lưng. Máy giữ khoảng trống sau lưng Minotaur 1 giây rồi côn giáng vào vai. |
+| 54 Giẫm đạp | lăn tránh, trượt qua gót | Như cũ + Minotaur móc rìu vào gót chân khổng lồ, kéo làm Ngưu trượt một bước. |
+| 64 Bật nhảy | húc trúng mõm | Như cũ; máy từ dưới đất nhìn lên Minotaur bay ngang trăng/trời. |
+| 69 Bị dồn | (giữ) | Ngưu khổng lồ **đè** Minotaur bằng một móng, ép xuống đá; Minotaur vùng vẫy, đạp chân. Máy sát đất ngang mặt Minotaur. |
+| 71 Địa Chấn Poseidon | Ngưu quỳ | Như cũ; máy thấp sau lưng Minotaur, sóng đá chạy xa dần. |
+| 73 Đấu sức | hai luồng đâm nhau | Như cũ; xen 1 lần cận hai sừng chạm, đá vụn bay ngược. |
+
+## 5. Việc cho Codex nếu duyệt
+- Dáng rối cần thêm (góc ngang trước, chính diện sau):
+  - Minotaur: ôm siết, nhấc bổng, quật, đè, khoá sừng đẩy, đá hậu, ném rìu, bắt rìu, móc rìu kéo, lăn, bị kéo ngã, phủi vai.
+  - Ngưu: xoay côn đỡ, chặn ngang cán, kẹp cổ bằng côn, chống côn nhảy đá, chưởng, bị nhấc bổng, bị đè, vùng vẫy, tách 3 bóng, đè bằng móng (dạng khổng lồ).
+  - Hai rối chạm nhau: điểm nắm (tay, sừng, cán) phải dính theo nhau, không xuyên qua; lớp trước/sau đổi đúng lúc ôm và đè.
+- Thư viện: `lib/Grapple.tsx` (ghép hai rối theo điểm nắm, giằng co có trượt chân), dùng lại `Impact`, `StoneFx`, `Shots`.
