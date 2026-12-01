@@ -14,7 +14,7 @@ Chưa duyệt, chưa đánh số tập. Khuôn mới (2026-12-01): phân tích q
 ## Tạo hình (làm tờ mẫu nền xám trước)
 - Người cao gầy, tay chân dài quá cỡ, khom lưng. Trùm một tấm da sói đồng cỏ (coyote): đầu thú che nửa trên mặt người.
 - Mắt phản quang trắng xanh như mắt thú bắt đèn pha. Đây là điểm nhấn duy nhất có màu sáng.
-- Tờ mẫu: cạnh đứng, cạnh chạy bốn chân, dạng sói đứng hai chân, trước, sau, cận đầu. Nét mực liền từng mảnh (luật vs02).
+- Nét manga kinh dị đen trắng, kiểu "motion manga" tách lớp (ngoại lệ cho short mới, xem CLAUDE.md). Prompt tờ mẫu và khung thử: `PROMPT-TO-MAU.md`.
 - Không máu, không xác. Sợ bằng bóng tối, ánh đèn pha, tiếng.
 
 ## Khung "quy tắc sống sót"

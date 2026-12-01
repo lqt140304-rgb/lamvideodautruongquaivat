@@ -57,6 +57,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - Đòn đánh dùng `lib/Impact.tsx`:
   - dừng hình, rung màn hình, hiệu ứng riêng theo loại đòn, tiếng đòn có tiếng trầm (không thanh máu, xem Tiêu chí);
   - có lực cả tiếng lẫn hình nhưng KHÔNG rối: mỗi lúc một hành động chính, tối đa 2 hiệu ứng mạnh, hiệu ứng hợp bối cảnh.
+- Ngoại lệ, chỉ cho SHORT MỚI (từ short Skinwalker, duyệt 2026-12-01): nét manga đen trắng kiểu "motion manga" (tranh tách lớp tiền / giữa / hậu cảnh, máy đẩy cho lệch lớp, lớp chấm screentone, mảng đen, đường tập trung, chữ tượng thanh, khung tranh). Tranh lớp do ChatGPT vẽ, Remotion ghép và tạo chuyển động. Tập đã duyệt và chuỗi đối đầu vẫn giữ rối cắt giấy. Xem `docs/de-xuat-skinwalker/`.
 - Dàn dựng mượn từ anime (từ vs02). Giữ nét rối cắt giấy, KHÔNG đổi sang nét vẽ anime:
   - chiêu đặc biệt: gồng (tối màn, đường tốc độ toả ra từ nhân vật, hào quang màu nhân vật) → chữ tên chiêu lớn đập ngang màn kèm dấu triện và tiếng hô → tung chiêu;
   - khung va chạm kiểu tranh in: 2–3 khung giản màu thành nét mực, cho đòn quyết định, tối đa 1 lần mỗi hiệp;
