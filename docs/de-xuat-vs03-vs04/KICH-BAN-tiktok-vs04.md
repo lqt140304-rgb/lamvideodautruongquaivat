@@ -32,3 +32,15 @@ Id `vstt04` (đã đăng ký). Giọng cũ của v1 (12 hàng Nhật Phong) sẽ
 ## Chờ người dùng
 1. Duyệt lời trên.
 2. Giọng Vietnamese_Serene_Man: tên này không có trong kho giọng Vibi tôi tìm được (chỉ thấy các giọng tiếng Việt khác như Trần Tùng, Trung Le, Cuong). Cần mã giọng hoặc tên model bên Vibi/MiniMax mà bạn đang dùng.
+
+## Âm thanh (thêm 2026-12-02, dùng lại file có sẵn của vs04a, KHÔNG tạo mới)
+Đặt theo mốc câu sau khi có giọng. Tiếng động ở mức 0,3–0,5 và nhạc ~0,2 để không lấn giọng.
+- Nhạc: hàng 1–3 `m2_round1` (trống trận dồn dập, gay cấn); từ hàng 4 tới hết `m5_cliff` (rượt đuổi căng, dừng treo ở cuối). Chuyển bằng fade 0,3 s.
+- Hàng 1: `power_charge` (gồng) → `hit_horn` + `hit_body` (húc trúng) → `rubble_shift`.
+- Hàng 2: `rubble_shift` (lết trong gạch), thở dốc nhịp bước nặng `giant_step` nhỏ.
+- Hàng 3: `staff_whoosh` (quật) → `hit_staff` → `wall_crack_spread` (Minotaur xuyên tường).
+- Hàng 4: bước chân dồn `gallop_stone` suốt cảnh chạy, `wall_crack_spread` khi Minotaur đâm tường.
+- Hàng 5: `staff_whoosh` khi quật, `hit_staff` khi côn bị tóm, `staff_whoosh` khi vung, `column_break` khi gãy cột.
+- Hàng 6: `giant_step` (sừng hạ xuống, lao tới), `stone_scrape_horn`.
+- Hàng 7–8: lặng nhạc một nhịp ở "lại cười", rồi `tape_rewind` nhẹ ở móc treo.
+- Hàng 9: `title_slam` + `seal_stamp` khi thẻ kết hiện.
