@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {COLD_OPEN_ROWS, ColdOpenAt} from './ColdOpen';
-import timing from '../epvs04a/timing.json';
+import timing from './tiktok-timing.json'; // frozen copy of vs04a rows 1-10 (voice v1): vs04a voice is regenerated for the v2 script
 
 const INK = '#1a0d08', HOT = '#ffcf3a', RED = '#c22a1e', CREAM = '#fff3c9';
 const ROWS = (timing as {dur: number; audio: string; subs: {text: string}[]}[]).slice(0, 10);
@@ -94,7 +94,7 @@ export const TikTokVS04: React.FC = () => {
   const push = f >= VO_END ? interpolate(f - VO_END, [0, FREEZE + CARD], [0, .5], clamp) : 0, z = cam.z + push, half = 540 / z, x = Math.min(1920 - half, Math.max(half, cam.x));
   const card = f >= CARD_AT, frz = f - VO_END;
   return <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>
-    {ROWS.map((r, i) => <Sequence key={i} from={STARTS[i]} durationInFrames={STARTS[i + 1] - STARTS[i]}><Audio src={staticFile(`epvs04a/${r.audio}`)} /></Sequence>)}
+    {ROWS.map((r, i) => <Sequence key={i} from={STARTS[i]} durationInFrames={STARTS[i + 1] - STARTS[i]}><Audio src={staticFile(`epvs04/tiktok-${r.audio}`)} /></Sequence>)}
     {SFX.map(([i, n, v]) => <Sequence key={n} from={STARTS[i]}><Audio src={staticFile(`epvs04/sfx/${n}.mp3`)} volume={v} /></Sequence>)}
     <Sequence from={VO_END}><Audio src={staticFile('epvs04/sfx/paper_rip.mp3')} volume={.5} /></Sequence>
     <Sequence from={CARD_AT}><Audio src={staticFile('epvs04/sfx/arena_logo.mp3')} volume={.6} /></Sequence>

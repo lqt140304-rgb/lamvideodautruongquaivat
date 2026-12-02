@@ -1,0 +1,142 @@
+[
+ {
+  "id": 1,
+  "audio": "vo/01.mp3",
+  "voice": 2.88,
+  "dur": 3.38,
+  "design": 3.81,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.88,
+    "text": "Ba một! Ngưu Ma Vương chạy! Tường đang khép lại!"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "audio": "vo/02.mp3",
+  "voice": 2.32,
+  "dur": 2.82,
+  "design": 2.638,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.32,
+    "text": "Minotaur lao tới… nhảy qua đầu!"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "audio": "vo/03.mp3",
+  "voice": 1.28,
+  "dur": 1.78,
+  "design": 1.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.28,
+    "text": "Húc thẳng vào tường!"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "audio": "vo/04.mp3",
+  "voice": 0.96,
+  "dur": 1.46,
+  "design": 1.121,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.96,
+    "text": "Quật trả…"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "audio": "vo/05.mp3",
+  "voice": 2.4,
+  "dur": 2.9,
+  "design": 2.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.4,
+    "text": "bị bắt lấy! Minotaur bắt được côn!"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "audio": "vo/06.mp3",
+  "voice": 1.04,
+  "dur": 1.54,
+  "design": 1.81,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.04,
+    "text": "Vung luôn cả người!"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "audio": "vo/07.mp3",
+  "voice": 0.96,
+  "dur": 1.46,
+  "design": 0.914,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.96,
+    "text": "Ném!!!"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "audio": "vo/08.mp3",
+  "voice": 2.48,
+  "dur": 2.98,
+  "design": 3.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.48,
+    "text": "Kẹt giữa hai bức tường! Hết đường chạy rồi!"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "audio": "vo/09.mp3",
+  "voice": 2.48,
+  "dur": 2.98,
+  "design": 3.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.48,
+    "text": "Minotaur lao tới! Trúng cú này là hết trận!"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "audio": "vo/10.mp3",
+  "voice": 1.68,
+  "dur": 2.18,
+  "design": 2.086,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.68,
+    "text": "Khoan… sao nó lại cười?"
+   }
+  ]
+ }
+]
