@@ -49,3 +49,4 @@
   - 15 hàng mở đầu và 106–116 (`MoDau04`): giới hạn chậm tối đa 2,5 lần rồi giữ khung cuối của đoạn (trước là chậm 4 lần). Muốn hết giữ khung thì rút lời hàng 1–10 hoặc thêm hình.
   - Chưa kiểm bằng tai; chưa xem chuyển động. Đã chụp đúng khung trúng đòn: 18, 21, 29, 32, 63, 100 khớp câu. Các cảnh còn dùng đồng hồ tự nhiên (không mốc) vẫn có đoạn hình đứng yên khi lời dài.
 
+- 2026-12-02 (giọng vs04b): lời Phần 2 thêm thẻ cảm xúc và ngắt nghỉ (51 hàng, tối đa 3 thẻ mỗi hàng; đổi "nhé", "nha" sang cách nói khác); tạo lại toàn bộ bằng `eleven_v4_turbo` qua Vibi cho đồng bộ với vs04a; giọng cũ ở `epvs04b/vo_v3`. `timing_v2` vs04b: 476,9 s (7:57), 51 hàng có giọng. Nhạc 12 đoạn tạo theo timing cũ (477,9 s) nên lệch dưới 1 s. Chưa nghe thử.
