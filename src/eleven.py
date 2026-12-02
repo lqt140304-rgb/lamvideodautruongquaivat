@@ -23,6 +23,11 @@ SCRIPTS = {"001": "KICH-BAN-001-v2-ke-chuyen.md", "002": "KICH-BAN-002-rong-phuo
 VIBI_ON = "--vibi" in sys.argv
 if VIBI_ON:
     sys.argv.remove("--vibi")
+MODEL = None  # --model eleven_v4 | eleven_v4_turbo (Vibi lists them; default stays eleven_v3)
+if "--model" in sys.argv:
+    i = sys.argv.index("--model")
+    MODEL = sys.argv[i + 1]
+    del sys.argv[i:i + 2]
 if "--ep" in sys.argv:
     i = sys.argv.index("--ep")
     EP = sys.argv[i + 1]
@@ -90,7 +95,7 @@ def vibi_req(path, body=None):
 
 def vibi_tts(vid, text):
     import time
-    task = vibi_req(f"/text-to-speech/{vid}", {"text": text, "model_id": TTS["model_id"], "language_code": TTS["language_code"],
+    task = vibi_req(f"/text-to-speech/{vid}", {"text": text, "model_id": MODEL or TTS["model_id"], "language_code": TTS["language_code"],
                                                "voice_settings": {"stability": TTS["voice_settings"]["stability"]}})["id"]
     for _ in range(150):  # 5 min
         time.sleep(2)
@@ -302,6 +307,33 @@ MUSIC = {"001": {
     "m9_dawn": ("epic final duel score at sunrise, huge drums and soaring strings, climactic hero theme, no vocals", [50, 51, 52, 76, 53, 54, 55, 56, 77, 57, 58]),
     "m10_verdict": ("triumphant resolving cinematic score turning reflective, warm strings and brass, open questioning end, no vocals", [59, 60, 61, 62, 63, 64]),
 }}
+
+
+# vs04 split in two parts (2026-12-02): the ten effects of vs04 are copied into each part's sfx/ (existing files are skipped), plus these new ones.
+SFX["vs04a"] = SFX["vs04b"] = {**SFX["vs04"],
+    "power_charge": ("rising deep energy swell, low rumble building with a metallic shimmer, two seconds of buildup, no voice or music", 2.5),
+    "title_slam": ("huge cinematic title hit, taiko drum slam with a deep gong decay and a paper stamp thump, no voice", 2),
+    "gear_grind": ("heavy stone gears grinding inside a maze wall, deep grinding rumble with slow clunks, dust falling", 3),
+    "gate_slam": ("massive wooden gate slamming shut with a long echo, deep boom and falling dust, no voice or music", 2.5),
+    "flies_swarm": ("swarm of flies buzzing around with a few mouse squeaks and small bird chirps, chaotic and close, no voice", 3),
+    "smoke_poof": ("soft magical smoke puff, quick airy whoosh with a faint sparkle, transformation, no voice or music", 1.5),
+    "hit_body": ("heavy body thrown against a stone wall, dull thud and crumbling plaster, no voice or music", 1.3),
+    "staff_whoosh": ("heavy iron staff swinging through the air, one deep fast whoosh, no voice or music", 1.2),
+    "column_break": ("stone column snapping and toppling, sharp crack then heavy crash and rolling rubble, no voice or music", 3),
+    "giant_step": ("giant heavy footstep shaking the ground, deep boom and low rumble with falling grit, no voice or music", 1.5),
+    "gallop_stone": ("hooved animal galloping fast on a stone floor, heavy rhythmic clatter, echoing corridor, no voice or music", 3),
+    "rubble_shift": ("loose bricks and gravel shifting and rolling in a pile, small rumble, dry and close, no voice or music", 2),
+    "whirlwind_stone": ("rapid spinning whirlwind full of stone chips, roaring wind with debris hitting walls, no voice or music", 3),
+    "tape_rewind": ("fast reverse tape rewind sweep, rising whirring whoosh, short, no voice or music", 1.5),
+}
+# music: one cue per mood, scenes = row ids covered (timing.json), length = their total + 2 s. Eleven Music on Starter+ must be credited as "Eleven Music" in the video description.
+MUSIC["vs04a"] = {
+    "m1_open": ("dark tense cinematic underscore for a stone labyrinth, low strings pulse, distant drums, a pursuit building, ancient Greek and Minoan mood, restrained under narration, no vocals", list(range(1, 16))),
+    "m2_round1": ("heavy driving battle score, pounding war drums and low brass, brutal giants in a narrow stone corridor, tense but restrained under narration, no vocals", list(range(16, 43))),
+    "m3_round2": ("sly mischievous suspense score, plucked strings and light percussion, cat and mouse chase, shapeshifting, quiet under narration, no vocals", list(range(43, 65))),
+    "m4_round3_4": ("mounting dread then fierce battle score, deep drums and brass, a labyrinth closing in, cinematic, no vocals", list(range(65, 105))),
+    "m5_cliff": ("tense chase building to a suspended unresolved ending, taiko drums and strings cut short, mysterious, no vocals", list(range(105, 120))),
+}
 
 
 def main():
