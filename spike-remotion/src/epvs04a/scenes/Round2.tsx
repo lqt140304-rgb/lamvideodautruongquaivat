@@ -14,6 +14,7 @@ import {VShot, vcam} from '../../lib/VShot';
 import {BrokenColumn, Debris, DustBurst, HalfWall} from '../../epvs04/Breach';
 import {FLOOR, GOLD, MazeSet, Mino, MinoFront, Nguu, NguuFront, RED, Round, Shout, Tag} from '../../epvs04/kit';
 import {minoGallop, minoHitFront, nguuHitFromBehind, nguuSweep, nguuWalk} from '../../epvs04/moves';
+import {beatAt, build, grp, type Plan} from '../timed';
 import {Arrow, Card, Colonnade, WallHole, EndRound, Fly, MinoScar, Mouse, Poof, Ring, Scar, Scent, slow, Sparrow, s, type Shot, nguuWalkHere} from '../bits';
 
 const BG = '#060c13';
@@ -153,14 +154,14 @@ const ScarLook: Shot = ({f}) => {
 
 // 55: special. Dark; the fly in the middle turns back into Nguu in smoke, shadow copies; title.
 const Charge72: Shot = ({f, subs}) => {
-  const t = s(f), b1 = Math.max(.5, beat(subs, 1)), turn = seg(t, .6, 1.6);
+  const t = s(f), b1 = Math.max(.5, beat(subs, 2)), tb = beat(subs, 1), turn = seg(t, tb - .1, tb + .9);
   const cam = vcam(t, [[0, 960, 520, 160, 0, 0, 0], [6, 960, 520, 260, 0, 0, 0]]);
   return <VShot cam={cam} bg="#0a0806" vig={.9} fx={<ChargeFrame t={t} t0={.2} t1={b1 + 1.6} color={GOLD} cx={960} cy={520} f={f} />}
     over={<><Round n={2} /><MoveTitle t={t} at={b1} name="BẢY MƯƠI HAI BIẾN" motif="heaven" color={GOLD} y={660} /></>}>
     <MazeSet gate="72" state="intact" layout="hall" view="front" round={2} f={f} cam={cam} front={false}>
-      <g style={{filter: 'brightness(.35)'}}>{[-1, 1].map(i => <g key={i} opacity={.5 * seg(t, 1.6, 2.4)}><NguuFront x={960 + i * 300 * seg(t, 1.6, 2.4)} y={FLOOR} s={.5} kind="stand" f={f} shadow={false} /></g>)}</g>
+      <g style={{filter: 'brightness(.35)'}}>{[-1, 1].map(i => <g key={i} opacity={.5 * seg(t, tb + 1, tb + 1.8)}><NguuFront x={960 + i * 300 * seg(t, tb + 1, tb + 1.8)} y={FLOOR} s={.5} kind="stand" f={f} shadow={false} /></g>)}</g>
       {turn < .5 ? <Fly x={960} y={560} s={2.4} f={f} /> : <NguuFront x={960} y={FLOOR} s={.5} kind="roar" f={f} aura={turn} />}
-      <Poof x={960} y={600} age={t - .9} size={1.6} />
+      <Poof x={960} y={600} age={t - tb - .3} size={1.6} />
     </MazeSet>
   </VShot>;
 };
@@ -202,7 +203,7 @@ const EyesShut: Shot = ({f, subs}) => {
 // 59-60: the ram lands on the mouse, smoke, the mouse is Nguu; he rolls, puffs into a fly and goes up the skylight
 const SKY = 1500;
 const MouseHit = (part: 0 | 1): Shot => ({f, subs}) => {
-  const t = s(f) + (part ? 3.2 : 0), at = part ? .6 : Math.max(.4, beat(subs, 1) - .1);
+  const t = s(f) + (part ? 3.2 : 0), at = part ? .6 : .4;
   const H: Hit[] = [{t: at, power: 3, kind: 'horn', x: MOUSE[0], y: FLOOR - 80, victim: 'nguu', dmg: 0, dir: 1}];
   const pt = hitstop(t, H), u = pt - at, roll = seg(u, 0, 1.6), fly = 4.4;
   const cam = withShake(vcam(t, [[0, 1040, 560, 140, 0, -3, 0], [at, 1160, 560, 200, 0, -3, 2], [6.5, 1300, 480, 160, 0, -3, 0]]), t, H);
@@ -251,7 +252,7 @@ const Drop: Shot = ({f, subs}) => {
   </VShot></PaperTear>;
 };
 
-export const SCENES: Record<number, Shot> = {
+const RAW: Record<number, Shot> = {
   43: Taunt, 44: Duck, 45: Sniff, 46: Chase, 47: Column(0), 48: Column(1), 49: Column(2),
   50: DeadEnd(0), 51: DeadEnd(1), 52: DeadEnd(2), 53: SelfHit, 54: ScarLook, 55: Charge72, 56: Swarm(0), 57: Swarm(1),
   58: EyesShut, 59: MouseHit(0), 60: MouseHit(1), 61: LookUp(0), 62: LookUp(1), 63: Drop,
@@ -260,4 +261,33 @@ export const SCENES: Record<number, Shot> = {
   66: EndRound(2, 1, 1, 'east', 'HIỆP 2: NGƯU MA VƯƠNG'),
   67: Card(3, 'HOÁN DIỆN', 'ground', 1, 1),
 };
-export const CUES: Record<number, Cue[]> = {};
+
+// Timing against the v2 voice (see timed.tsx): A = [authored s, group-real s]; sfx = [name, authored s, vol].
+const g47 = grp([47, 48, 49]), g50 = grp([50, 51, 52]), g56 = grp([56, 57]), g59 = grp([59, 60]);
+const PLANS: Plan[] = [
+  {rows: [43], A: [[.4, beatAt(43, 1) + .3]], sfx: [['hit_staff', .4, .5], ['hit_staff', 1.0, .5], ['hit_staff', 1.6, .5], ['hit_horn', 3.4, .4], ['hit_horn', 4.0, .4], ['hit_horn', 4.6, .4]]},
+  {rows: [46], sfx: [['gallop_stone', .2, .5], ['gallop_stone', 3.2, .5], ['gallop_stone', 6.2, .5]]},
+  // 47-49: the column snaps on "quật gãy", Minotaur goes through it on "húc xuyên qua cây cột đổ" and runs on
+  {rows: [47, 48, 49], offs: [0, 2.6, 5.6], A: [[.9, g47.B(47, 1, .5)], [3.6, g47.B(48, 1)], [5.6, g47.S(49)]],
+    sfx: [['staff_whoosh', .75, .8], ['hit_staff', .9, .9], ['column_break', 1.0, 1], ['rubble_shift', 1.3, .5], ['gallop_stone', 2.4, .7], ['hit_body', 3.6, .9], ['rubble_shift', 3.75, .6], ['gallop_stone', 5.0, .6]]},
+  // 50-52: dead end, the charge, the smoke, the fly
+  {rows: [50, 51, 52], offs: [0, 2.4, 4.4], A: [[.4, g50.B(50, 0, 1.2)], [2.4, g50.S(51)], [3.0, g50.B(51, 1, .3)], [4.4, g50.S(52)]],
+    sfx: [['gallop_stone', 2.5, .8], ['smoke_poof', 3.0, .9], ['flies_swarm', 3.3, .5]]},
+  {rows: [54], sfx: [['hit_body', .5, .4]]},
+  // 56-57: the lunges into the swarm land on "húc bừa hai lần"
+  {rows: [56, 57], offs: [0, 9.6], A: [[2.2, g56.B(56, 2, .5)], [5.4, g56.E(56, -.5)], [9.6, g56.S(57)]],
+    sfx: [['flies_swarm', 0, .5], ['gallop_stone', 1.6, .6], ['hit_horn', 2.2, .8], ['wall_crack_spread', 2.3, .6], ['gallop_stone', 4.8, .6], ['hit_horn', 5.4, .8], ['wall_crack_spread', 5.5, .6]]},
+  // 59-60: horn into the mouse ("húc trúng"), smoke, Nguu rolls, becomes a fly again
+  {rows: [59, 60], offs: [0, 3.2], A: [[.4, g59.B(59, 0, .9)], [3.2, g59.S(60)], [4.4, g59.B(60, 0, .9)]],
+    sfx: [['hit_horn', .4, 1], ['smoke_poof', .5, .9], ['hit_body', .7, .6], ['smoke_poof', 4.4, .8], ['flies_swarm', 4.5, .4]]},
+  {rows: [67], sfx: [['arena_logo', .1, .6]]},
+];
+const at63 = beatAt(63, 1) + .2, tb55 = beatAt(55, 1);
+const {SCENES, CUES} = build(RAW, PLANS, {
+  44: [{name: 'rubble_shift', t: beatAt(44, 1), vol: .4}],
+  53: [{name: 'hit_horn', t: beatAt(53, 1) + .25, vol: 1}, {name: 'wall_collapse_chain', t: beatAt(53, 1) + .3, vol: .9}, {name: 'hit_body', t: beatAt(53, 2) - .1, vol: .6}],
+  55: [{name: 'power_charge', t: .2, vol: .8}, {name: 'smoke_poof', t: tb55 + .3, vol: .8}, {name: 'title_slam', t: Math.max(.5, beatAt(55, 2)), vol: 1}],
+  63: [{name: 'smoke_poof', t: beatAt(63, 0) + .5, vol: .7}, {name: 'staff_whoosh', t: at63 - .3, vol: .8}, {name: 'hit_staff', t: at63, vol: 1}, {name: 'paper_rip', t: at63 - .05, vol: .8}, {name: 'hit_body', t: at63 + .1, vol: .6}, {name: 'ceiling_grit_fall', t: at63 + .15, vol: .5}],
+  66: [{name: 'seal_stamp', t: beatAt(66, 1) * .62 + .5, vol: 1}],
+});
+export {SCENES, CUES};

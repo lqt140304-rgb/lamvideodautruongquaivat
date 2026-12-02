@@ -15,6 +15,7 @@ import {RoundTitle, Scoreboard} from '../../lib/VersusHud';
 import {Plane} from '../../lib/Stage';
 import {VShot, vcam} from '../../lib/VShot';
 import {Arrow, bt, slow, WallHole} from '../bits';
+import {beatAt, build, designOf, grp, type Plan} from '../timed';
 import {MinotaurBackRig, minoBackPose} from '../../chars/minotaur-views/MinotaurBackRig';
 import {NguuBackRig, nguuBackPose} from '../../chars/nguu-views/NguuBackRig';
 import {SCENES as OLD} from '../../epvs04/scenes/Round1';
@@ -143,12 +144,12 @@ const Ram: Shot = ({f}) => {
 
 // 31: he shrinks, the staff shrinks with him and drops free; the ram meets an empty space and the horns bite the wall.
 const Shrink: Shot = ({f, subs}) => {
-  const t = s(f), b1 = beat(subs, 1), k = seg(t, .3, 1.1), miss = b1 + .3;
-  const cam = vcam(t, [[0, 960, 520, 160, 0, -3, 0], [b1, 960, 560, 220, 0, -4, 2], [6, 940, 580, 260, 0, -4, -2]], [[miss, 22]]);
+  const t = s(f), b1 = beat(subs, 1), b2 = beat(subs, 2), k = seg(t, b1, b1 + .9), miss = b2 + .3;
+  const cam = vcam(t, [[0, 960, 520, 160, 0, -3, 0], [b1, 960, 560, 220, 0, -4, 2], [miss + 3, 940, 580, 260, 0, -4, -2]], [[miss, 22]]);
   return <VShot cam={cam} bg="#060c13" over={<Round n={1} />}>
     <MazeSet gate="shrink" state="intact" layout="narrow" view="front" round={1} f={f} cam={cam}>
-      <NguuFront x={lerp(820, 600, seg(t, b1 - .2, miss))} y={FLOOR + 20} s={lerp(.9, .48, k)} kind="guard" f={f} aura={.6 * (1 - k)} />
-      <MinoFront x={lerp(1380, 1330, seg(t, b1 - .3, miss))} y={lerp(FLOOR + 60, FLOOR + 20, seg(t, b1 - .3, miss))} s={lerp(.4, .62, seg(t, b1 - .4, miss))} kind={t < miss ? 'charge' : 'stagger'} f={f} />
+      <NguuFront x={lerp(820, 600, seg(t, b2 - .6, miss))} y={FLOOR + 20} s={lerp(.9, .48, k)} kind="guard" f={f} aura={.6 * (1 - k)} />
+      <MinoFront x={lerp(1380, 1330, seg(t, b2 - .8, miss))} y={lerp(FLOOR + 60, FLOOR + 20, seg(t, b2 - .8, miss))} s={lerp(.4, .62, seg(t, b2 - .9, miss))} kind={t < miss ? 'charge' : 'stagger'} f={f} />
       <WallCrack x={1520} y={460} size={1.6} progress={seg(t, miss, miss + .4)} />
       <DustBurst x={1500} y={520} f={(t - miss) * 30} seed={8} spread={200} />
     </MazeSet>
@@ -201,13 +202,49 @@ const Replay = (at: number): Shot => ({f, subs, dur}) => <AbsoluteFill>
   </svg>
 </AbsoluteFill>;
 
-export const SCENES: Record<number, Shot> = {
+const RAW: Record<number, Shot> = {
   16: OLD[10], 17: from(OLD[9], 0), 18: Smash(false), 19: Smash(true),
   20: RimLook, 21: Rim(1), 22: Rim(2), 23: Lure(false), 24: Lure(true),
-  25: from(OLD[11], 3.5), 26: from(OLD[11], 6.1), 27: from(OLD[12], 0, [0, 1.39, 2.3]), 28: from(OLD[12], 0, [0, .05, .1]),
+  25: from(OLD[11], 0), 26: from(OLD[11], 0), 27: from(OLD[12], 0, [0, 1.39, 3.5]), 28: from(OLD[12], 0, [0, .05, .6]),
   29: RamBack, 30: Ram, 31: Shrink, 32: Through,
   33: Rubble(0), 34: Rubble(1), 35: Rubble(2), 36: Rubble(3),
-  37: from(OLD[15], 0, [0, 1.6], 13.5 * 30), 38: from(OLD[15], 2.7, [0, 1.6], 13.5 * 30),
+  37: from(OLD[15], 0, [0, 1.6], 7.3 * 30), 38: from(OLD[15], 0, [0, 1.6], 7.3 * 30),
   39: slow(Lure(true), 0, .5, t => <><Arrow d="M700 760Q560 600 380 520" k={seg(t, .8, 2.2)} /><Arrow d="M700 760Q840 600 1040 520" k={seg(t, 1.6, 3)} /></>), 40: Replay(6.1), 41: OLD[16], 42: Card2,
 };
-export const CUES: Record<number, Cue[]> = {};
+
+// Timing against the v2 voice: A = [authored s (the clock the scene was built on), group-real s (narration)]; sfx = [name, authored s, vol].
+// Group clocks: rows that share one authored timeline (18-19, 21-22, 25-26, 37-38).
+const g18 = grp([18, 19]), g21 = grp([21, 22]), g25 = grp([25, 26]), g37 = grp([37, 38]);
+const PLANS: Plan[] = [
+  {rows: [17], A: [[1.3, beatAt(17, 2), 's'], [3.5, designOf(17) - .1]], sfx: [['stone_scrape_horn', .5, .6], ['stone_scrape_horn', .95, .6], ['ceiling_grit_fall', 1.6, .6]]},
+  // 18: the blow lands on "đập trúng sàn"; Minotaur has begun to roll at the start of that sentence
+  {rows: [18, 19], offs: [0, 1.6], A: [[.45, g18.B(18, 1)], [.9, g18.B(18, 1, 1.5)]],
+    sfx: [['staff_whoosh', .55, .8], ['hit_staff', .9, 1], ['paper_rip', .85, .8], ['wall_crack_spread', .95, .8], ['ceiling_grit_fall', 1.1, .7], ['rubble_shift', 1.3, .5]]},
+  {rows: [20], A: [[1.6, beatAt(20, 1) + .6], [2.4, beatAt(20, 2) + .9]], sfx: [['giant_step', 1.5, .8], ['rubble_shift', 1.9, .7], ['ceiling_grit_fall', 2.0, .6]]},
+  // 21-22: horn into the knee ("húc thẳng"), then the staff butt shoves him off ("gạt mạnh một cái")
+  {rows: [21, 22], offs: [0, 3.6], A: [[1.4, g21.B(21, 1, 1.4)], [3.9, g21.B(22, 2, .3)]],
+    sfx: [['gallop_stone', .8, .6], ['hit_horn', 1.4, 1], ['wall_crack_spread', 1.5, .6], ['staff_whoosh', 3.7, .7], ['hit_staff', 3.9, .9], ['rubble_shift', 4.2, .6]]},
+  {rows: [23], A: [[.7, beatAt(23, 0) + 1.9]], sfx: [['staff_whoosh', .5, .8], ['hit_staff', .7, 1], ['ceiling_grit_fall', .85, .5], ['rubble_shift', .95, .5]]},
+  {rows: [24], offs: [3.6], A: [[3.6, 0]]},
+  // 25-26: the staff scrapes along the wall, bites both walls on "cây côn cắm phập", jams; the shape crosses in the dust
+  {rows: [25, 26], A: [[3.85, g25.B(25, 1, .05)], [6.1, g25.B(26, 1, .6)]],
+    sfx: [['stone_scrape_staff', 1.3, .6], ['stone_scrape_staff', 2.1, .6], ['hit_staff', 3.85, 1], ['wall_crack_spread', 4, .8], ['ceiling_grit_fall', 4.4, .7], ['rubble_shift', 4.8, .5]]},
+  {rows: [27], sfx: [['ceiling_grit_fall', .5, .5]]},
+  {rows: [29], A: [[.7, beatAt(29, 0) + 1.8], [1.0, beatAt(29, 2) - .2]],
+    sfx: [['gallop_stone', .2, .7], ['hit_horn', .7, 1], ['paper_rip', .7, .8], ['hit_body', 1.0, .8], ['wall_crack_spread', 1.0, .8], ['wall_collapse_chain', 1.15, .8]]},
+  {rows: [30], A: [[.9, beatAt(30, 0) + .9]], sfx: [['gallop_stone', .3, .6], ['hit_horn', .9, 1], ['hit_body', 1.2, .6], ['stone_scrape_horn', 1.3, .5]]},
+  {rows: [32], A: [[.35, beatAt(32, 0) + 2.3], [.6, beatAt(32, 1) + .3]],
+    sfx: [['staff_whoosh', .2, .8], ['hit_staff', .35, 1], ['paper_rip', .55, .8], ['wall_collapse_chain', .6, 1], ['hit_body', .75, .7], ['ceiling_grit_fall', .9, .6]]},
+  {rows: [35], sfx: [['rubble_shift', .5, .7]]},
+  {rows: [36], sfx: [['rubble_shift', .3, .8], ['ceiling_grit_fall', 1, .6]]},
+  // 37-38: Sừng Định Mệnh. The title slams on "Sừng Định Mệnh", the horn lands on "Rầm!".
+  {rows: [37, 38], A: [[3.8, g37.B(37, 1, .4)], [6.25, g37.B(38, 2)]],
+    sfx: [['stone_scrape_horn', .9, .7], ['stone_scrape_horn', 1.4, .7], ['power_charge', .9, .8], ['title_slam', 3.8, 1], ['gallop_stone', 5, .7], ['hit_horn', 6.25, 1], ['wall_collapse_chain', 6.3, .9], ['ceiling_grit_fall', 6.6, .6]]},
+  {rows: [42], sfx: [['arena_logo', .1, .6]]},
+];
+const {SCENES, CUES} = build(RAW, PLANS, {
+  16: [{name: 'giant_step', t: 1.52, vol: .8}, {name: 'giant_step', t: 3.55, vol: .8}, {name: 'giant_step', t: 5.57, vol: .8}, {name: 'wall_crack_spread', t: beatAt(16, 1) - .2, vol: .6}, {name: 'ceiling_grit_fall', t: beatAt(16, 1), vol: .6}, {name: 'ceiling_grit_fall', t: 5.57, vol: .5}],
+  31: [{name: 'smoke_poof', t: beatAt(31, 1) + .1, vol: .7}, {name: 'gallop_stone', t: beatAt(31, 2) - .4, vol: .6}, {name: 'hit_horn', t: beatAt(31, 2) + .3, vol: .9}, {name: 'wall_crack_spread', t: beatAt(31, 2) + .4, vol: .8}, {name: 'ceiling_grit_fall', t: beatAt(31, 2) + .6, vol: .6}],
+  41: [{name: 'seal_stamp', t: beatAt(41, 1) * .62 + .5, vol: 1}],
+});
+export {SCENES, CUES};

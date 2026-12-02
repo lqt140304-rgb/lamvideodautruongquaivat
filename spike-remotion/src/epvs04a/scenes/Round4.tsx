@@ -13,6 +13,7 @@ import {VShot, vcam} from '../../lib/VShot';
 import {Block, BrokenColumn, DustBurst} from '../../epvs04/Breach';
 import {FLOOR, MazeSet, MinoFront, Nguu, NguuFront, RED, Round, Shout, Tag} from '../../epvs04/kit';
 import {minoGallop, nguuHitFromBehind, nguuWalk} from '../../epvs04/moves';
+import {beatAt, build, grp, type Plan} from '../timed';
 import {Arrow, Card, minoChop, EndRound, MinoScar, slow, s, WallHole, type Shot, nguuWalkHere} from '../bits';
 
 const BG = '#0d0605', MS = .62, NS = .55;
@@ -51,8 +52,8 @@ const Taunt: Shot = ({f}) => {
 
 // 90: the Lord of the Maze. Low, backlit red: a hand on the wall, red spirals run over every stone, eyes red, the walls breathe, dust falls in time.
 const Lord: Shot = ({f, subs}) => {
-  const t = s(f), on = seg(t, beat(subs, 1) - .6, beat(subs, 1) + 2.5), br = Math.sin(t * 2.4);
-  const cam = vcam(t, [[0, 960, 700, 120, 0, -8, 0], [8.4, 960, 600, 260, 0, -9, 0]], [[beat(subs, 1), 12]]);
+  const t = s(f), on = seg(t, beat(subs, 2) - .6, beat(subs, 2) + 2.5), br = Math.sin(t * 2.4);
+  const cam = vcam(t, [[0, 960, 700, 120, 0, -8, 0], [8.4, 960, 600, 260, 0, -9, 0]], [[beat(subs, 2), 12]]);
   return <VShot cam={cam} bg={BG} vig={.8} over={<><Round n={4} /><Tag t={t} at={.5} text="SÂN NHÀ: CHÚA TỂ MÊ CUNG" color={RED} life={3} /></>}>
     <Set f={f} cam={cam} gate="lord" view="low">
       <g transform={`translate(960 520) scale(${1 + .012 * br * on}) translate(-960 -520)`}><Spirals cx={960} cy={460} k={on} t={t} /></g>
@@ -132,11 +133,11 @@ const Climb = (part: 0 | 1 | 2): Shot => ({f}) => {
 };
 
 // 97: gathering: stones lift round its hooves, red aura, the grip tightens on the axe haft; title
-const AxeCharge: Shot = ({f}) => {
-  const t = s(f);
+const AxeCharge: Shot = ({f, subs}) => {
+  const t = s(f), tt = beat(subs, 2) + 2.2; // the name is spoken at the end of the line
   const cam = vcam(t, [[0, 960, 600, 140, 0, -6, 0], [2.9, 960, 560, 240, 0, -6, 0]]);
-  return <VShot cam={cam} bg="#140302" vig={.9} fx={<ChargeFrame t={t} t0={0} t1={2.6} color={RED} cx={960} cy={560} f={f} />}
-    over={<><Round n={4} /><MoveTitle t={t} at={.5} name="SONG PHỦ LỐC XOÁY" motif="maze" color={RED} y={660} /></>}>
+  return <VShot cam={cam} bg="#140302" vig={.9} fx={<ChargeFrame t={t} t0={0} t1={tt + 1.6} color={RED} cx={960} cy={560} f={f} />}
+    over={<><Round n={4} /><MoveTitle t={t} at={tt} name="SONG PHỦ LỐC XOÁY" motif="maze" color={RED} y={660} /></>}>
     <Set f={f} cam={cam} gate="axe" view="low">
       <MinoFront x={960} y={FLOOR + 100} s={.9} kind="chopUp" f={f} aura={1} />
       {Array.from({length: 14}, (_, i) => <g key={i} transform={`translate(${700 + 520 * rnd(i)} ${FLOOR + 40 - 300 * seg(t, rnd(i + 3) * .8, 2.6) * (.5 + rnd(i + 5))}) rotate(${t * 120 * (rnd(i) - .5)})`}><Block w={24 + 20 * rnd(i)} h={18} tone={i} /></g>)}
@@ -147,10 +148,10 @@ const AxeCharge: Shot = ({f}) => {
 // 98-99: the whirlwind of stone runs down the hall; Nguu is caught and slammed into the wall, the staff jolts loose from one hand;
 // he plants the staff and still gets dragged, the butt ploughing a groove
 const Whirl = (part: 0 | 1): Shot => ({f}) => {
-  const t = s(f) + (part ? 9.6 : 0), slam = 4.2;
+  const t = s(f) + (part ? 5.4 : 0), slam = 4.2;
   const H: Hit[] = [{t: slam, power: 3, kind: 'slam', x: 1500, y: 520, victim: 'nguu', dmg: 0}];
   const pt = hitstop(t, H), wx = lerp(300, 1000, seg(pt, 0, 4)) + (pt > 4 ? 120 * Math.sin(pt) : 0);
-  const caught = pt > 2.6 && pt < slam, drag = seg(t, 9.6, 12.1);
+  const caught = pt > 2.6 && pt < slam, drag = seg(t, 5.4, 7.9);
   const nx = pt < 2.6 ? 1300 : caught ? wx + 330 * Math.cos(pt * 6) : part ? lerp(1450, 1750, drag) : 1500;
   const ny = caught ? FLOOR - 260 - 80 * Math.sin(pt * 9) : FLOOR;
   const cam = withShake(vcam(t, [[0, 800, 520, 60, 0, -3, 0], [slam, 1200, 520, 120, 0, -3, 0], [12.1, 1380, 540, 180, 0, -3, 0]]), t, H);
@@ -161,7 +162,7 @@ const Whirl = (part: 0 | 1): Shot => ({f}) => {
       <MinoScar x={wx} s={MS} f={f} pose={minoChop((t * 1.4) % 1, f)} />
       <Nguu x={nx} y={ny} rot={caught ? pt * 400 : 0} s={NS} pose={part ? nguuPose('kneel', f, {lean: -20}) : caught ? nguuHitFromBehind(.2, f) : nguuPose('guard', f)} f={f} />
       {/* the stone whirlwind: blocks on a spinning ring round the axe */}
-      <g opacity={part ? 1 - seg(t, 11, 12) : 1}>{Array.from({length: 34}, (_, i) => { const a = i / 34 * 6.283 + t * 7, r = 200 + 160 * rnd(i), h = 700 * rnd(i + 4);
+      <g opacity={part ? 1 - seg(t, 6.8, 7.8) : 1}>{Array.from({length: 34}, (_, i) => { const a = i / 34 * 6.283 + t * 7, r = 200 + 160 * rnd(i), h = 700 * rnd(i + 4);
         return <g key={i} transform={`translate(${wx + Math.cos(a) * r} ${FLOOR - 60 - h + Math.sin(a) * 40}) rotate(${t * 300 + i * 20})`} opacity={Math.sin(a) > -.2 ? 1 : .5}><Block w={22 + 20 * rnd(i + 1)} h={16 + 10 * rnd(i + 2)} tone={i} /></g>; })}
         <path d={`M${wx - 240} ${FLOOR}Q${wx} ${FLOOR - 400} ${wx - 80} ${FLOOR - 760}M${wx + 240} ${FLOOR}Q${wx} ${FLOOR - 400} ${wx + 80} ${FLOOR - 760}`} fill="none" stroke="#d8c6a8" strokeWidth="6" opacity=".35" /></g>
       <DustBurst x={1500} y={FLOOR - 200} f={(t - slam) * 30} seed={98} spread={280} />
@@ -219,10 +220,37 @@ const Settle: Shot = ({f}) => {
   </VShot>;
 };
 
-export const SCENES: Record<number, Shot> = {
+const RAW: Record<number, Shot> = {
   89: Taunt, 90: Lord, 91: Shift, 92: Blind, 93: Bash, 94: Climb(0), 95: Climb(1), 96: Climb(2), 97: AxeCharge,
   98: Whirl(0), 99: Whirl(1), 100: Through, 101: slow(Count, 0, 1, countMarks), 102: slow(Settle, 0, .5),
   103: EndRound(4, 3, 1, 'eu', 'HIỆP 4: MINOTAUR', t => <text x={960} y={360} textAnchor="middle" fontFamily="Segoe UI Black, Arial" fontWeight={900} fontSize={70} fill={RED} stroke={INK} strokeWidth={10} paintOrder="stroke" opacity={seg(t, 1.6, 2)}>CHỈ CẦN 1 ĐIỂM</text>),
   104: Card(5, 'TƯỜNG KHÉP', 'ground', 3, 1),
 };
-export const CUES: Record<number, Cue[]> = {};
+
+// Timing against the v2 voice (see timed.tsx): A = [authored s, group-real s]; sfx = [name, authored s, vol].
+const g94 = grp([94, 95, 96]), g98 = grp([98, 99]);
+const PLANS: Plan[] = [
+  {rows: [89], A: [[1.6, beatAt(89, 0) + 1.6]], sfx: [['hit_horn', 1.6, .7], ['hit_horn', 2.4, .7], ['hit_horn', 3.2, .7], ['ceiling_grit_fall', 1.65, .6]]},
+  // 91: the cogs turn from the start; the slabs slide on "Tường dịch đi"
+  {rows: [91], A: [[.8, beatAt(91, 1) + .2], [2.6, beatAt(91, 1) + 2.2]], sfx: [['gear_grind', .2, .7], ['stone_scrape_staff', .9, .8], ['stone_scrape_staff', 2.2, .6], ['rubble_shift', 2.6, .6]]},
+  {rows: [93], A: [[1.3, beatAt(93, 0) + 1.5]], sfx: [['staff_whoosh', 1.1, .8], ['hit_staff', 1.3, 1], ['wall_crack_spread', 1.4, .5]]},
+  // 94-96: the glance up, the ankle grabbed ("tóm được cổ chân"), the slam ("quật lưng xuống nền")
+  {rows: [94, 95, 96], offs: [0, 3.38, 6.98], A: [[1.6, g94.B(94, 1, .8)], [3.9, g94.B(95, 0, .6)], [4.6, g94.B(95, 1, .2)]],
+    sfx: [['stone_scrape_staff', .5, .4], ['hit_body', 3.9, .6], ['hit_body', 4.6, 1], ['ceiling_grit_fall', 4.7, .6], ['rubble_shift', 4.9, .5]]},
+  // 98-99: Nguu is swept into the whirl and slammed on "đập mạnh vào vách", then drags the staff
+  {rows: [98, 99], offs: [0, 5.4], A: [[2.6, g98.B(98, 1)], [4.2, g98.B(98, 1, 1.8)], [5.4, g98.S(99)]],
+    sfx: [['whirlwind_stone', .2, .8], ['whirlwind_stone', 3.0, .6], ['hit_body', 4.2, 1], ['wall_crack_spread', 4.3, .8], ['ceiling_grit_fall', 4.4, .7], ['stone_scrape_staff', 5.5, .9], ['stone_scrape_staff', 6.6, .7]]},
+  // 100: horn, wall 3, wall 4, column
+  {rows: [100], A: [[1.6, beatAt(100, 0) + 2.3], [2.4, beatAt(100, 1) + .3], [3.7, beatAt(100, 2)], [4.6, beatAt(100, 2) + 1.6]],
+    sfx: [['gallop_stone', .8, .7], ['hit_horn', 1.6, 1], ['wall_collapse_chain', 2.4, 1], ['hit_body', 2.45, .6], ['wall_collapse_chain', 3.7, 1], ['column_break', 4.6, 1], ['hit_body', 4.7, .7], ['ceiling_grit_fall', 4.8, .7], ['rubble_shift', 5.2, .6]]},
+  {rows: [104], sfx: [['arena_logo', .1, .6]]},
+];
+const tt97 = beatAt(97, 2) + 2.2;
+const {SCENES, CUES} = build(RAW, PLANS, {
+  89: [{name: 'gear_grind', t: beatAt(89, 1) + .3, vol: .7}],
+  90: [{name: 'gear_grind', t: beatAt(90, 2) + .5, vol: .6}, {name: 'ceiling_grit_fall', t: beatAt(90, 2) + 1.5, vol: .5}],
+  92: [{name: 'hit_body', t: 1.2, vol: .6}, {name: 'hit_body', t: beatAt(92, 2) + 1.2, vol: .6}],
+  97: [{name: 'power_charge', t: beatAt(97, 1), vol: .8}, {name: 'rubble_shift', t: beatAt(97, 2), vol: .6}, {name: 'title_slam', t: tt97, vol: 1}],
+  103: [{name: 'seal_stamp', t: beatAt(103, 1) * .62 + .5, vol: 1}],
+});
+export {SCENES, CUES};

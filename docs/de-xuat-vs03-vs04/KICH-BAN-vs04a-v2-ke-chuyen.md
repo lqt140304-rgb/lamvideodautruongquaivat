@@ -80,7 +80,7 @@ Quy tắc: mỗi câu tối đa một thẻ, cùng lắm 3 thẻ mỗi hàng; `[
 | 39 | H1 xem chậm | Xem chậm lối hẹp | [thoughtful] Thật ra Minotaur thắng hiệp này từ trước khi tung chiêu, ngay từ lúc nó dụ được con bò khổng lồ vào lối hẹp. |
 | 40 | H1 xem chậm 2 | Mũi tên vòng ra sau lưng | [calm] Ở đó côn bị kẹt, người không xoay được, còn nó chỉ việc vòng ra sau lưng mà húc. |
 | 41 | H1 kết | ArenaSeal, 1 – 0 | [excited] Hiệp một về tay Minotaur. [amused] Nó không khoẻ hơn đâu, chỉ là nó thuộc đường hơn. |
-| 42 | Thẻ hiệp 2 | Thẻ HIỆP 2 | (không lời, 2 s) |
+| 42 | Thẻ hiệp 2 | (không lời, 2 s) Thẻ HIỆP 2 |  |
 | 43 | H2 thị uy | Ngưu gõ côn, nháy mắt | [playful] Sang hiệp hai, Ngưu Ma Vương không phóng to nữa. Nó gõ côn xuống đất ba cái, còn nháy mắt trêu Minotaur. |
 | 44 | H2 luồn | Lách qua lỗ tường cũ | [mischievously] Rồi nó lách qua đúng cái lỗ tường lúc nãy, biến sang hành lang bên cạnh. [amused] Người nhỏ thì luồn lách dễ hơn mà. |
 | 45 | H2 đánh hơi | Minotaur cúi mũi, vệt mùi | [conspiratorial] Có điều, Minotaur đâu cần nhìn thấy. [short pause] [impressed] Nó cúi mũi sát đất, và mùi của Ngưu Ma Vương hiện ra thành một vệt dài. |
@@ -103,14 +103,14 @@ Quy tắc: mỗi câu tối đa một thẻ, cùng lắm 3 thẻ mỗi hàng; `[
 | 62 | H2 ngửa đầu | Minotaur ngửa đầu, bóng côn | [tense] Minotaur ngửa cổ lên tìm. [conspiratorial] Mà ngửa cổ lên tức là để lộ cả cái gáy. |
 | 63 | H2 giáng | Giáng côn vào gáy | [building tension] Ngưu Ma Vương hiện lại ngay miệng khe, nhảy xuống, [shouting] giáng một côn đúng vào gáy. [excited] Minotaur khuỵu xuống. |
 | 64 | H2 xem chậm | Xem chậm, khoanh cổ | [thoughtful] Hừm, mấu chốt nằm ở đúng một nhịp Minotaur ngửa đầu tìm con ruồi. Chỉ một nhịp ấy là đủ. |
-| 65 | H2 xem chậm 2 | Côn giáng, vết rách | (không lời, 2 s) |
+| 65 | H2 xem chậm 2 | (không lời, 2 s) Côn giáng, vết rách |  |
 | 66 | H2 kết | ArenaSeal, 1 – 1 | [excited] Hiệp hai, Ngưu Ma Vương gỡ hoà một đều. [ominous] Còn vết xước trên vai Minotaur thì vẫn còn đó. |
-| 67 | Thẻ hiệp 3 | Thẻ HIỆP 3 | (không lời, 2 s) |
+| 67 | Thẻ hiệp 3 | (không lời, 2 s) Thẻ HIỆP 3 |  |
 | 68 | H3 thị uy | Ngưu cười khẩy, Minotaur đá sỏi | [amused] Hiệp ba mở màn bằng một màn khiêu khích: Ngưu chống côn cười khẩy, Minotaur đá luôn một hòn sỏi vào chân nó. |
 | 69 | H3 gồng | Gồng, tên chiêu HOÁN DIỆN | [mysterious] Rồi Ngưu Ma Vương gồng chiêu mới, Hoán Diện, nghĩa là đổi mặt. |
 | 70 | H3 hai con | Ngưu chảy thành Minotaur | [amazed] Thân hình nó chảy ra, biến thành… [whispers] một con Minotaur thứ hai, giống hệt từ sừng tới móng. |
 | 71 | H3 câu đố | Khoanh hai con | [curious] Giờ có tới hai con Minotaur. Một thật, một giả. [long pause] [playful] Bạn thử đoán xem, con nào là thật? |
-| 72 | H3 đồng hồ | Chữ ?, đếm ngược | (không lời, 2.5 s) |
+| 72 | H3 đồng hồ | (không lời, 2.5 s) Chữ ?, đếm ngược |  |
 | 73 | H3 bản sao ra tay | Con phải húc, con trái né | [excited] Con bên phải ra tay trước. Con bên trái né được, sừng sượt qua vách toé cả lửa. |
 | 74 | H3 vờn | Vờn, móng cào vòng tròn | [suspenseful] Hai con vờn quanh nhau, móng cào thành hai vòng tròn trên nền đá. |
 | 75 | H3 sừng chạm sừng | Sừng chạm sừng, đẩy nhau | [excited] Rồi húc thẳng vào nhau. [shouting] Sừng chạm sừng, đẩy nhau dọc cả hành lang, tường hai bên nứt toác. |
@@ -126,7 +126,7 @@ Quy tắc: mỗi câu tối đa một thẻ, cùng lắm 3 thẻ mỗi hàng; `[
 | 85 | H3 xem chậm | Xem chậm cọ vai, đồng hồ | [laughs softly] Ha, nghĩ lại mới thấy Ngưu Ma Vương ranh thật: [impressed] chưa tới hai giây mà đã kịp tự cào cho mình một vết xước giả. |
 | 86 | H3 xem chậm 2 | Mũi tên từ mũi tới khói | [amused] Chỉ tiếc là cái mũi của Minotaur còn nhanh hơn. |
 | 87 | H3 kết | ArenaSeal, 2 – 1 | [excited] Hiệp ba về tay Minotaur, hai một. [amused] Bậc thầy biến hoá chép được cả vết thương, vậy mà vẫn thua một cái mũi bò. |
-| 88 | Thẻ hiệp 4 | Thẻ HIỆP 4 | (không lời, 2 s) |
+| 88 | Thẻ hiệp 4 | (không lời, 2 s) Thẻ HIỆP 4 |  |
 | 89 | H4 thị uy | Minotaur đập sừng, mê cung kêu | [ominous] Sang hiệp bốn, Minotaur gầm lên, đập sừng vào vách. [low voice] Và lần đầu tiên, cả mê cung kêu ken két đáp lại nó. |
 | 90 | H4 Chúa Tể | Tay trên vách, xoắn đỏ lan | [awe] Tới lúc này Minotaur mới cho thấy vì sao nó là chúa tể nơi đây. [whispers] Nó đặt tay lên vách… và cả mê cung bắt đầu thở theo nó. |
 | 91 | H4 tường dịch | Bánh răng, tường trượt | [ominous] Bánh răng đá sau tường quay ken két. Tường dịch đi: lối này đóng lại, lối kia mở ra ở chỗ khác. |
@@ -142,7 +142,7 @@ Quy tắc: mỗi câu tối đa một thẻ, cùng lắm 3 thẻ mỗi hàng; `[
 | 101 | H4 xem chậm | Góc cao, đếm tường | [awe] Hai bức tường, một cây cột… [short pause] mà Minotaur không chậm lại chút nào. |
 | 102 | H4 xem chậm 2 | Ngưu trong đống đá, tường khép | [sad] [sighs] Ngưu nằm im trong đống đá, còn tường mê cung thì từ từ khép lại xung quanh. |
 | 103 | H4 kết | ArenaSeal, 3 – 1 | [serious] Ba một. [long pause] [dramatic tone] Minotaur chỉ cần thắng thêm một hiệp nữa thôi. |
-| 104 | Thẻ hiệp 5 | Thẻ HIỆP 5 | (không lời, 2 s) |
+| 104 | Thẻ hiệp 5 | (không lời, 2 s) Thẻ HIỆP 5 |  |
 | 105 | H5 bỏ chạy | Bò dậy, chạy, tường khép | [urgent] Hiệp năm. Ngưu Ma Vương bò dậy từ đống đá và bỏ chạy, vì hai bên tường lại bắt đầu khép. |
 | 106 | H5 đuổi | MoDau04 Chase | [conspiratorial] À, tới đây chắc bạn đã nhận ra cảnh này rồi. |
 | 107 | H5 lộn | MoDau04 Vault | [fast-paced] Minotaur đuổi sát, và Ngưu lại chống côn lộn qua đầu nó. |
@@ -150,14 +150,14 @@ Quy tắc: mỗi câu tối đa một thẻ, cùng lắm 3 thẻ mỗi hàng; `[
 | 109 | H5 bắt côn | Sweep + Caught | [quick] Ngưu quật trả một côn… [shocked] và lại bị tóm gọn. |
 | 110 | H5 vung | Swing | [excited] Minotaur vung nó vòng quanh, quét gãy hai cây cột… |
 | 111 | H5 ném | Ném | [shouting] …rồi ném đi. |
-| 112 | H5 rơi | Rơi vào lối hẹp | (không lời, 2 s) |
+| 112 | H5 rơi | (không lời, 2 s) Rơi vào lối hẹp |  |
 | 113 | H5 kẹt | Pinned | [tense] Ngưu kẹt giữa hai bức tường đang khép, cây côn chống ngang người cong dần. |
 | 114 | H5 lao | Minotaur lao tới | [dramatic tone] Minotaur hạ sừng, lao tới từ cuối hành lang. |
-| 115 | H5 khựng | Sừng khựng | (không lời, 2 s) |
+| 115 | H5 khựng | (không lời, 2 s) Sừng khựng |  |
 | 116 | H5 cười | Ngưu cười | [whispers] Và Ngưu Ma Vương… [long pause] lại cười. |
 | 117 | Còn tiếp | CÒN TIẾP · PHẦN 2 | [curious] Nó vừa nhìn thấy gì mà còn cười được trong tình thế này? [short pause] [friendly] Bạn đoán thử ở phần bình luận, phần hai sẽ có câu trả lời. |
 | 118 | CTA đăng ký | Nút ĐĂNG KÝ, chuông | [friendly] Phần hai sẽ lên sóng sớm thôi. Bấm đăng ký và bật chuông [excited] để không lỡ lúc cả mê cung bị đập nát. |
-| 119 | Màn hình kết thúc | Màn hình kết thúc | (không lời, 10 s) |
+| 119 | Màn hình kết thúc | (không lời, 10 s) Màn hình kết thúc |  |
 
 ## Còn phải làm sau khi duyệt
 - Tạo lại giọng cho các hàng có lời (gần như tất cả) khi tài khoản ElevenLabs có hạn mức, rồi `timing_v2.py --ep vs04a`. Hàng 118 giữ nguyên chữ nên giữ giọng cũ.

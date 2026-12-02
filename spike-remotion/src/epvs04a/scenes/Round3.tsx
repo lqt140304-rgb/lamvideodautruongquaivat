@@ -14,6 +14,7 @@ import {VShot, vcam} from '../../lib/VShot';
 import {Block, DustBurst} from '../../epvs04/Breach';
 import {FLOOR, GOLD, MazeSet, Mino, NguuFront, Nguu, RED, Round, Shout} from '../../epvs04/kit';
 import {minoGallop, minoHitFront, nguuHitFromBehind, nguuSweep} from '../../epvs04/moves';
+import {beatAt, build, grp, type Plan} from '../timed';
 import {Arrow, bt, Card, EndRound, MinoScar, Poof, Ring, Scar, Scent, slow, s, type Shot} from '../bits';
 
 const BG = '#060c13', MS = .5, REAL = 560, FAKE = 1360, NS = .55;
@@ -48,7 +49,7 @@ const Charge: Shot = ({f, subs}) => {
   const t = s(f), b1 = beat(subs, 1);
   const cam = vcam(t, [[0, 960, 520, 160, 0, -2, 0], [4, 960, 520, 260, 0, -2, 0]]);
   return <VShot cam={cam} bg="#0a0806" vig={.9} fx={<ChargeFrame t={t} t0={.1} t1={3.4} color={GOLD} cx={960} cy={520} f={f} />}
-    over={<><Round n={3} /><MoveTitle t={t} at={b1} name="HOÁN DIỆN" motif="heaven" color={GOLD} y={660} /></>}>
+    over={<><Round n={3} /><MoveTitle t={t} at={Math.max(.6, b1 - .9)} name="HOÁN DIỆN" motif="heaven" color={GOLD} y={660} /></>}>
     <MazeSet gate="c" state="intact" layout="hall" view="front" round={3} f={f} cam={cam} front={false}>
       <NguuFront x={960} y={FLOOR} s={.5} kind="roar" f={f} aura={seg(t, .2, 1.2)} />
       {[0, .9, 1.8].map(a => <Poof key={a} x={960 + (a - .9) * 200} y={620} age={((t - a) % 1.8 + 1.8) % 1.8 - .2} color="#c8b896" />)}
@@ -83,7 +84,7 @@ const Puzzle = (clock: boolean): Shot => ({f, subs, dur}) => {
 
 // 73: the right one charges first; the left sidesteps; the horn scrapes the wall, sparks and grit
 const First: Shot = ({f, subs}) => {
-  const t = s(f), at = beat(subs, 1) + .3, sp = beat(subs, 2);
+  const t = s(f), at = beat(subs, 0) + 1.0, sp = beat(subs, 1) + .8;
   const cam = withShake(vcam(t, [[0, 960, 540, 120, 0, -3, 0], [at, 880, 540, 180, 0, -3, 2], [5.3, 700, 520, 200, 0, -3, 0]]), t, [{t: sp, power: 1, kind: 'horn', x: 300, y: 500, victim: 'mino', dmg: 0}]);
   const run = seg(t, at - .6, sp), dodge = seg(t, at - .2, at + .3);
   return <VShot cam={cam} bg={BG} over={<Round n={3} />}>
@@ -196,7 +197,7 @@ const Sweep: Shot = ({f, subs}) => {
 const Watch: React.FC<{t: number}> = ({t}) => <g transform="translate(1720 200)"><circle r={70} fill="#f3e2bc" stroke={INK} strokeWidth="6" /><path d="M0 0V-58" stroke={RED} strokeWidth="8" transform={`rotate(${Math.min(1.9, t * .5) / 2 * 360})`} />
   <text y={110} textAnchor="middle" fontFamily="Arial" fontWeight={900} fontSize={40} fill={INK}>{`${Math.min(1.9, t * .5).toFixed(1)} s`}</text></g>;
 
-export const SCENES: Record<number, Shot> = {
+const RAW: Record<number, Shot> = {
   68: Taunt, 69: Charge, 70: Copy, 71: Puzzle(false), 72: Puzzle(true), 73: First, 74: Circle, 75: Lock(0), 76: Lock(1),
   77: Scars(0), 78: Scars(1), 79: Scars(2), 80: Smell(0), 81: Smell(1), 82: Unmask(0), 83: Unmask(1), 84: Sweep,
   85: slow(Scars(1), 1.6, .5, t => <Watch t={t} />),
@@ -204,4 +205,27 @@ export const SCENES: Record<number, Shot> = {
   87: EndRound(3, 2, 1, 'eu', 'HIỆP 3: MINOTAUR'),
   88: Card(4, 'CHÚA TỂ MÊ CUNG', 'ground', 2, 1, '#6a0e0a'),
 };
-export const CUES: Record<number, Cue[]> = {};
+
+// Timing against the v2 voice (see timed.tsx): A = [authored s, group-real s]; sfx = [name, authored s, vol].
+const g75 = grp([75, 76]), g82 = grp([82, 83]);
+const PLANS: Plan[] = [
+  {rows: [68], A: [[2.6, beatAt(68, 2) + .5]], sfx: [['stone_scrape_horn', 2.6, .5], ['hit_staff', 3.4, .3]]},
+  {rows: [70], A: [[.7, beatAt(70, 0) + 1.8]], sfx: [['smoke_poof', .7, .9]]},
+  {rows: [74], sfx: [['stone_scrape_horn', .3, .4], ['stone_scrape_horn', 1.8, .4]]},
+  // 75-76: horn meets horn on "Sừng chạm sừng", the walls crack on "tường hai bên nứt toác", then they part
+  {rows: [75, 76], offs: [0, 6], A: [[1.0, g75.B(75, 1, .1)], [3.4, g75.B(75, 2, .1)], [6.1, g75.S(76, .5)]],
+    sfx: [['gallop_stone', .3, .7], ['hit_horn', 1.0, 1], ['stone_scrape_horn', 1.2, .7], ['wall_crack_spread', 2.0, .7], ['wall_crack_spread', 3.4, .8], ['ceiling_grit_fall', 3.5, .6], ['rubble_shift', 6.1, .4]]},
+  // 82-83: the ram on the copy lands on "Trúng rồi!", the false hide comes off as smoke
+  {rows: [82, 83], offs: [0, 2.18], A: [[.7, g82.B(82, 1)], [2.18, g82.S(83)]],
+    sfx: [['gallop_stone', .1, .7], ['hit_horn', .7, 1], ['paper_rip', .7, .8], ['smoke_poof', .75, .9], ['hit_body', 1.2, .6], ['smoke_poof', 2.6, .6]]},
+  {rows: [84], A: [[.6, beatAt(84, 0) + 1.6]], sfx: [['staff_whoosh', .45, .8], ['hit_staff', .6, 1], ['hit_body', .8, .6]]},
+  {rows: [88], sfx: [['arena_logo', .1, .6]]},
+];
+const at73 = beatAt(73, 0) + 1.0, sp73 = beatAt(73, 1) + .8;
+const {SCENES, CUES} = build(RAW, PLANS, {
+  69: [{name: 'power_charge', t: .1, vol: .8}, {name: 'title_slam', t: Math.max(.6, beatAt(69, 1) - .9), vol: 1}],
+  73: [{name: 'gallop_stone', t: at73 - .8, vol: .7}, {name: 'stone_scrape_horn', t: sp73, vol: .6}, {name: 'hit_horn', t: sp73, vol: .6}],
+  78: [{name: 'stone_scrape_horn', t: beatAt(78, 2) - .2, vol: .6}],
+  87: [{name: 'seal_stamp', t: beatAt(87, 1) * .62 + .5, vol: 1}],
+});
+export {SCENES, CUES};

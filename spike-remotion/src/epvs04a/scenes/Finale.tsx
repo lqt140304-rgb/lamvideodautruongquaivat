@@ -11,9 +11,15 @@ import {Block, BrokenColumn, DustBurst} from '../../epvs04/Breach';
 import {FLOOR, GOLD, MazeSet, MinoFront, Nguu, NguuFront, RED, Round} from '../../epvs04/kit';
 import {nguuWalk} from '../../epvs04/moves';
 import {bt, s, type Shot, nguuWalkHere} from '../bits';
+import {beatAt, designOf} from '../timed';
 
 // a stretch [a, b] s of the cold open, spread over the row (or held on its last frame when hold is set)
-const co = (a: number, b: number, hold = 0): Shot => ({f, dur}) => <ColdOpenAt f={(a + (b - a) * Math.min(1, f / (dur * (1 - hold)))) * 30} captions={false} />;
+// Same as Open.tsx: the narration is longer than the fight, so a window plays at most SLOW times slower and then holds its last frame.
+const SLOW = 2.5;
+const WIN: Record<number, [number, number]> = {106: [0, 2.3], 107: [2.3, 3.4], 108: [3.4, 4.5], 109: [4.5, 6.6], 110: [6.6, 7.85], 111: [7.85, 8.4], 112: [8.4, 8.75], 113: [8.75, 10.9], 114: [10.9, 12.35], 115: [12.35, 13.2], 116: [13.2, 14.15]};
+const played = (n: number) => Math.min(designOf(n), (WIN[n][1] - WIN[n][0]) * SLOW);
+const co = (n: number): Shot => ({f}) => <ColdOpenAt f={(WIN[n][0] + (WIN[n][1] - WIN[n][0]) * Math.min(1, f / 30 / played(n))) * 30} captions={false} />;
+const cold = (n: number, c: number, name: string, vol: number): Cue => ({name, t: Math.round(((c - WIN[n][0]) / (WIN[n][1] - WIN[n][0])) * played(n) * 1000) / 1000, vol});
 
 // 105: Nguu crawls out of the rubble by the broken column and runs; the walls start to close, bricks fall
 const Crawl: Shot = ({f, subs}) => {
@@ -86,8 +92,21 @@ const EndScreen: Shot = ({f, dur}) => {
 
 export const SCENES: Record<number, Shot> = {
   105: Crawl,
-  106: co(0, 2.3), 107: co(2.3, 3.4), 108: co(3.4, 4.5), 109: co(4.5, 6.6), 110: co(6.6, 7.85), 111: co(7.85, 8.4), 112: co(8.4, 8.75),
-  113: co(8.75, 10.9), 114: co(10.9, 12.35), 115: co(12.35, 13.2), 116: co(13.2, 14.15, .3),
+  106: co(106), 107: co(107), 108: co(108), 109: co(109), 110: co(110), 111: co(111), 112: co(112),
+  113: co(113), 114: co(114), 115: co(115), 116: co(116),
   117: More, 118: Subscribe, 119: EndScreen,
 };
-export const CUES: Record<number, Cue[]> = {};
+export const CUES: Record<number, Cue[]> = {
+  105: [{name: 'rubble_shift', t: .1, vol: .7}, {name: 'wall_crack_spread', t: beatAt(105, 2), vol: .6}, {name: 'ceiling_grit_fall', t: beatAt(105, 2) + .3, vol: .5}],
+  106: [cold(106, .2, 'gallop_stone', .6)],
+  107: [cold(107, 2.8, 'staff_whoosh', .7)],
+  108: [cold(108, 3.42, 'hit_horn', 1), cold(108, 3.5, 'wall_collapse_chain', .8), cold(108, 3.7, 'ceiling_grit_fall', .5)],
+  109: [cold(109, 4.95, 'staff_whoosh', .8), cold(109, 5.28, 'hit_staff', .9), cold(109, 5.75, 'hit_staff', .6)],
+  110: [cold(110, 6.7, 'staff_whoosh', .9), cold(110, 7.3, 'column_break', .9), cold(110, 7.55, 'column_break', .8), cold(110, 7.4, 'ceiling_grit_fall', .5)],
+  111: [cold(111, 7.9, 'staff_whoosh', .8)],
+  113: [cold(113, 8.78, 'hit_body', 1), cold(113, 8.9, 'wall_crack_spread', .8), cold(113, 9.5, 'ceiling_grit_fall', .7)],
+  114: [cold(114, 10.95, 'gallop_stone', .8)],
+  115: [cold(115, 12.4, 'hit_horn', .6), cold(115, 12.5, 'stone_scrape_horn', .5)],
+  117: [{name: 'title_slam', t: .2, vol: .6}],
+  118: [{name: 'arena_logo', t: .2, vol: .7}],
+};
