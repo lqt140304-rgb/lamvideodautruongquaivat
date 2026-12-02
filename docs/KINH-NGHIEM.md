@@ -185,3 +185,4 @@ TikTok 9:16, 2:44, đồ hoạ Roblox đơn giản, kể ngôi thứ nhất "tô
 
 **TikTok**
 - Quảng cáo vs01 bản ngang 9:28 (khoảng 2k lượt xem): xem 2 s 45,1%, xem 6 s 20,1%, xem hết 0,1%, thích 17,7%. Nội dung được thích nhưng bản ngang dài và khung đầu là thẻ chữ thì bị lướt. TikTok cần bản dọc ngắn, khung đầu có hành động, chữ hỏi to, kết bằng móc treo (`TikTokVS04` dựng từ `MoDau04`).
+- Bài học dựng bản dọc (2026-12-02): v1 dùng nguyên lời Phần 1 bị chê đơ vì nhịp kể chậm và nhiều điểm nghỉ; v2 mở bằng cảnh đánh nhau lấy từ cảnh vs04a (dùng `PARTS` của `epvs04a/audio`, chạy cảnh theo cửa sổ giây của chính nó), lời bình luận một hơi, bỏ thẻ `[short pause]`/`[long pause]`, kết bằng kêu gọi THEO DÕI KÊNH thay vì link. Tiếng động và nhạc dùng lại của vs04a, không tạo mới. Tên giọng kiểu MiniMax không gọi được trên Vibi: dùng mã giọng.
