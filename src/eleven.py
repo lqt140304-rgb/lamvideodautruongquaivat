@@ -19,7 +19,8 @@ SCRIPTS = {"001": "KICH-BAN-001-v2-ke-chuyen.md", "002": "KICH-BAN-002-rong-phuo
            "vs04": "docs/de-xuat-vs03-vs04/KICH-BAN-DE-XUAT-minotaur-vs-nguu-ma-vuong.md",
            # vs04 split in two parts (2026-12-02)
            "vs04a": "docs/de-xuat-vs03-vs04/KICH-BAN-vs04a-v2-ke-chuyen.md",
-           "vs04b": "docs/de-xuat-vs03-vs04/KICH-BAN-vs04b-phan2-dap-nat-me-cung.md"}
+           "vs04b": "docs/de-xuat-vs03-vs04/KICH-BAN-vs04b-phan2-dap-nat-me-cung.md",
+           "vstt04": "docs/de-xuat-vs03-vs04/KICH-BAN-tiktok-vs04.md"}
 VIBI_ON = "--vibi" in sys.argv
 if VIBI_ON:
     sys.argv.remove("--vibi")
