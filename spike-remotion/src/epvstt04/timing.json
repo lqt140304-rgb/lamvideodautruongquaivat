@@ -2,23 +2,23 @@
  {
   "id": 1,
   "audio": "vo/01.mp3",
-  "voice": 6.191,
-  "dur": 6.691,
+  "voice": 6.269,
+  "dur": 6.769,
   "design": 8.845,
   "subs": [
    {
     "t0": 0.0,
-    "t1": 2.26,
+    "t1": 2.357,
     "text": "Và đó là Sừng Định Mệnh của Minotaur,"
    },
    {
-    "t0": 2.26,
-    "t1": 4.285,
+    "t0": 2.357,
+    "t1": 4.519,
     "text": "cú húc đâm thẳng vào người Ngưu Ma Vương,"
    },
    {
-    "t0": 4.285,
-    "t1": 6.191,
+    "t0": 4.519,
+    "t1": 6.269,
     "text": "liệu Ngưu có trụ nổi phát đánh này không?"
    }
   ]
@@ -26,23 +26,23 @@
  {
   "id": 2,
   "audio": "vo/02.mp3",
-  "voice": 6.191,
-  "dur": 6.691,
+  "voice": 6.609,
+  "dur": 7.109,
   "design": 8.569,
   "subs": [
    {
     "t0": 0.0,
-    "t1": 2.195,
+    "t1": 2.398,
     "text": "Nó bị hất văng, lết trong đống gạch,"
    },
    {
-    "t0": 2.195,
-    "t1": 4.907,
+    "t0": 2.398,
+    "t1": 5.302,
     "text": "đòn vừa rồi đủ khiến vị đại tướng năm nào khốn đốn,"
    },
    {
-    "t0": 4.907,
-    "t1": 6.191,
+    "t0": 5.302,
+    "t1": 6.609,
     "text": "chuyện này thật hoang đường,"
    }
   ]
@@ -56,11 +56,11 @@
   "subs": [
    {
     "t0": 0.0,
-    "t1": 2.369,
+    "t1": 2.347,
     "text": "vậy mà ngay lúc đó Ngưu Ma Vương đứng dậy,"
    },
    {
-    "t0": 2.369,
+    "t0": 2.347,
     "t1": 4.362,
     "text": "tung một đòn trả với hết sức bình sinh!"
    }
@@ -75,16 +75,16 @@
   "subs": [
    {
     "t0": 0.0,
-    "t1": 3.521,
+    "t1": 3.438,
     "text": "Hiệp cuối, Ngưu bị dồn chạy giữa hai bức tường đang khép,"
    },
    {
-    "t0": 3.521,
-    "t1": 5.523,
+    "t0": 3.438,
+    "t1": 5.548,
     "text": "nó chống côn lộn qua đầu Minotaur,"
    },
    {
-    "t0": 5.523,
+    "t0": 5.548,
     "t1": 7.236,
     "text": "Minotaur đâm sầm vào tường,"
    }
@@ -93,18 +93,18 @@
  {
   "id": 5,
   "audio": "vo/05.mp3",
-  "voice": 5.721,
-  "dur": 6.221,
+  "voice": 5.407,
+  "dur": 5.907,
   "design": 7.466,
   "subs": [
    {
     "t0": 0.0,
-    "t1": 2.637,
+    "t1": 2.463,
     "text": "nhưng Ngưu vừa quật trả thì côn đã bị tóm gọn,"
    },
    {
-    "t0": 2.637,
-    "t1": 5.721,
+    "t0": 2.463,
+    "t1": 5.407,
     "text": "Minotaur vung cả Ngưu quét gãy hai cây cột rồi ném đi!"
    }
   ]
@@ -118,11 +118,11 @@
   "subs": [
    {
     "t0": 0.0,
-    "t1": 3.542,
+    "t1": 3.553,
     "text": "Ngưu kẹt giữa hai bức tường, Minotaur hạ sừng lao tới,"
    },
    {
-    "t0": 3.542,
+    "t0": 3.553,
     "t1": 4.833,
     "text": "trúng cú này là hết trận,"
    }
@@ -131,13 +131,13 @@
  {
   "id": 7,
   "audio": "vo/07.mp3",
-  "voice": 1.959,
-  "dur": 2.459,
+  "voice": 1.881,
+  "dur": 2.381,
   "design": 2.569,
   "subs": [
    {
     "t0": 0.0,
-    "t1": 1.959,
+    "t1": 1.881,
     "text": "vậy mà Ngưu Ma Vương lại cười."
    }
   ]
@@ -145,13 +145,13 @@
  {
   "id": 8,
   "audio": "vo/08.mp3",
-  "voice": 1.959,
-  "dur": 2.459,
+  "voice": 2.038,
+  "dur": 2.538,
   "design": 2.845,
   "subs": [
    {
     "t0": 0.0,
-    "t1": 1.959,
+    "t1": 2.038,
     "text": "Nó biết gì mà Minotaur không biết?"
    }
   ]
@@ -159,13 +159,13 @@
  {
   "id": 9,
   "audio": "vo/09.mp3",
-  "voice": 3.004,
-  "dur": 3.504,
+  "voice": 3.239,
+  "dur": 3.739,
   "design": 4.017,
   "subs": [
    {
     "t0": 0.0,
-    "t1": 3.004,
+    "t1": 3.239,
     "text": "Bấm theo dõi kênh để khi video ra là xem được ngay."
    }
   ]
