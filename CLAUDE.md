@@ -104,6 +104,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
 - Studio giật không có nghĩa video render ra giật. Vẫn tối ưu để xem thử mượt: ít node, filter nhẹ, không vẽ vật ngoài khung.
 
 ## Tài liệu chi tiết
+- `docs/BAN-GIAO-2026-12-02.md`: bàn giao hiện trạng vs04a/vs04b, việc còn lại theo thứ tự, cách chạy, bẫy đã gặp. ĐỌC ĐẦU TIÊN khi nhận việc vs04.
 - `docs/KINH-NGHIEM.md`: bài học từng tập. Đọc trước khi làm, và ghi thêm bài học khi xong.
 - `docs/CAM-NANG-HINH-ANH-SVG.md`: cẩm nang hình ảnh. Đọc mục "Checklist nhanh" trước khi dựng cảnh (sàn phối cảnh, bóng chân, cỡ chủ thể, hạn mức cắt, kịch bản màu). Ngưỡng trong đó đang thử ở tập mới (từ 2026-12-01), chưa phải luật cứng: so kết quả rồi ghi vào KINH-NGHIEM.
 - `docs/de-xuat-vs03-vs04/`: đề xuất cặp 2 và cặp 3 (kịch bản, kiểu hook, đặc tả thư viện, bản đồ cảnh); chỉ là đặc tả, đánh số lại khi duyệt.
