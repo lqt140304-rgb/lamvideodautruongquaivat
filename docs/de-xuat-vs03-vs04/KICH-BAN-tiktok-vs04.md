@@ -1,29 +1,34 @@
-# KỊCH BẢN TikTok vs04 · bản dọc 9:16 quảng cáo "Minotaur vs Ngưu Ma Vương" (chờ duyệt)
+# KỊCH BẢN TikTok vs04 · v2 (chờ duyệt) · bản dọc 9:16 quảng cáo "Minotaur vs Ngưu Ma Vương"
 
-Lý do: quảng cáo vs01 bản ngang 9:28 bị lướt (xem 2 s 45%, 6 s 20%, xem hết 0,1%, thích 17,7%). Bản này ngắn (~35–40 s), khung đầu có hành động, câu đầu là câu hỏi hút, kết bằng móc treo mời xem Phần 1 đầy đủ trên YouTube. Chưa tạo giọng. Id đề xuất: `vstt04` (đăng ký vào `SCRIPTS` của `eleven.py` và `timing_v2.py` sau khi duyệt).
+Sửa theo góp ý 2026-12-02: (1) hook là cảnh đánh nhau rực lửa, lời kiểu bình luận trận; (2) lời liền mạch, KHÔNG ngắt nghỉ nhiều (bỏ hết thẻ `[short pause]` / `[long pause]`, mỗi hàng là một hơi dài, nối bằng "và", "vậy mà", "nhưng"); (3) kết bằng kêu gọi THEO DÕI KÊNH để video ra là xem ngay (không còn "xem ở link bên dưới"); (4) đổi giọng sang Vietnamese_Serene_Man.
 
-Hình: dùng lại `ColdOpenAt` của `MoDau04` (cảnh 1–10, đã duyệt) cắt dọc theo hành động như `TikTokVS04` hiện có; hàng 11–12 là dừng hình nụ cười và thẻ kết. Chỉ lời đọc là mới, ngắn hơn bản kể Phần 1. Thẻ cảm xúc `[ ]` theo `KICH-BAN-vs04a-v2-ke-chuyen.md`, tối đa 3 thẻ mỗi hàng.
+Id `vstt04` (đã đăng ký). Giọng cũ của v1 (12 hàng Nhật Phong) sẽ xoá khi tạo lại. Thẻ `[ ]` tối đa 2 mỗi hàng, không thẻ ngắt nghỉ.
+
+## Hình (lấy từ cảnh đã dựng, không vẽ mới)
+- Hàng 1: vs04a cảnh 37–38 (Sừng Định Mệnh: tối màn, sừng đỏ rực, lao húc, Ngưu văng vùi vào gạch). Khung 0 đã là cảnh gồng/húc.
+- Hàng 2: vs04a cảnh 96 hoặc 102 (Ngưu lồm cồm bò dậy / nằm lết trong đống đá).
+- Hàng 3: vs04a cảnh 31–32 (Ngưu đứng dậy quật một côn, Minotaur văng xuyên tường).
+- Hàng 4–7: `MoDau04` như bản v1 (chạy, lộn, húc tường, bị tóm, vung, ném, kẹp, sừng lao tới, nụ cười), cắt dọc theo hành động.
+- Hàng 8: dừng hình nụ cười. Hàng 9: thẻ kết.
+
+## Bảng
 
 | số | tên | hình | lời đọc |
 |---|---|---|---|
-| 1 | Hook · đuổi | MoDau04 Chase, chữ "ĐANG THUA 3–1… VÀ NÓ CƯỜI?" từ khung 0 | [urgent] Đang thua ba một, vậy mà nó lại cười? [short pause] Để tôi kể cho nghe. |
-| 2 | Lộn | Ngưu chống côn lộn qua đầu | [fast-paced] Ngưu chống côn, lộn qua đầu Minotaur! |
-| 3 | Húc tường | Minotaur húc vỡ tường | [excited] Minotaur lao theo, đâm sầm vào tường! |
-| 4 | Quật | Ngưu quật ngang | [quick] Ngưu quật trả… |
-| 5 | Bắt côn | Minotaur tóm thân côn | [shocked] nhưng côn bị tóm gọn! |
-| 6 | Vung | Vung Ngưu, hai cột gãy | [amazed] Minotaur vung luôn cả Ngưu, quét gãy hai cây cột. |
-| 7 | Ném | Ngưu bị ném về phía máy | [shouting] Ném! |
-| 8 | Kẹp | Kẹp giữa hai tường, côn cong | [tense] Giờ Ngưu bị kẹp giữa hai bức tường, côn cong dần. |
-| 9 | Lao | Minotaur hạ sừng lao tới | [serious] Cuối hành lang, Minotaur hạ sừng. [dramatic tone] Trúng cú này là hết trận. |
-| 10 | Cười | Sừng khựng, Ngưu cười | [whispers] Vậy mà… [long pause] nó lại cười. |
-| 11 | Móc treo | Dừng hình nụ cười, đẩy chậm vào mặt | [curious] Nó biết gì mà Minotaur không biết? |
-| 12 | Kêu gọi | Thẻ kết "XEM TRẬN ĐẦY ĐỦ · ĐẤU TRƯỜNG QUÁI VẬT · PHẦN 1" | [excited] Xem trận đầy đủ, Phần một, trên YouTube. Link ở dưới. |
+| 1 | Hook · húc | vs04a 37–38, sừng đỏ lao húc, Ngưu văng vào gạch | [dramatic tone] Và đó là Sừng Định Mệnh của Minotaur, cú húc đâm thẳng vào người Ngưu Ma Vương, liệu Ngưu có trụ nổi phát đánh này không? |
+| 2 | Hook · lết | vs04a 96/102, Ngưu lết, bò dậy | [worried] Nó bị hất văng, lết trong đống gạch, đòn vừa rồi đủ khiến vị đại tướng năm nào khốn đốn, chuyện này thật hoang đường, |
+| 3 | Hook · trả đòn | vs04a 31–32, Ngưu quật, Minotaur xuyên tường | [excited] vậy mà ngay lúc đó Ngưu Ma Vương đứng dậy, tung một đòn trả với hết sức bình sinh! |
+| 4 | Chạy · lộn · húc tường | MoDau04 Chase, Vault, húc tường | [fast-paced] Hiệp cuối, Ngưu bị dồn chạy giữa hai bức tường đang khép, nó chống côn lộn qua đầu Minotaur, Minotaur đâm sầm vào tường, |
+| 5 | Bắt · vung · ném | MoDau04 Sweep, Caught, Swing, Thrown | [amazed] nhưng Ngưu vừa quật trả thì côn đã bị tóm gọn, Minotaur vung cả Ngưu quét gãy hai cây cột rồi ném đi! |
+| 6 | Kẹp · lao | MoDau04 Pinned, Run | [tense] Ngưu kẹt giữa hai bức tường, Minotaur hạ sừng lao tới, trúng cú này là hết trận, |
+| 7 | Cười | MoDau04 Stop (sừng khựng, Ngưu cười) | [whispers] vậy mà Ngưu Ma Vương lại cười. |
+| 8 | Móc treo | Dừng hình nụ cười, đẩy chậm | [curious] Nó biết gì mà Minotaur không biết? |
+| 9 | Kêu gọi | Thẻ kết "THEO DÕI KÊNH · ĐẤU TRƯỜNG QUÁI VẬT · PHẦN 1" | [excited] Bấm theo dõi kênh để khi video ra là xem được ngay. |
 
 ## Ước lượng
-- Tổng khoảng 500 ký tự ÷ 15,5 ký tự/giây ≈ 32 s, cộng ngắt nghỉ và dừng hình ≈ 36–40 s (tính 4% dài hơn thô).
-- Giọng cần tạo: 12 hàng, khoảng 500 ký tự, rất nhỏ so với hạn mức Vibi.
-- Hàng 1–10 gần chữ với MoDau04 cũ nhưng ngắn và bỏ giải thích; hàng 1 và 11–12 là câu mới hoàn toàn.
+- Khoảng 690 ký tự ÷ 15,5 ≈ 45 s (Serene_Man có thể đọc nhanh/chậm khác Nhật Phong; đo lại khi có giọng). Hơi dài so với mục tiêu 30–45 s: nếu vượt thì cắt hàng 4 thành một vế.
+- Giọng: 9 hàng (~690 ký tự), tốn rất ít credit.
 
-## Chờ người dùng quyết
-- Câu "Link ở dưới" đúng chỗ không (link nằm ở mô tả TikTok hay bình luận ghim)?
-- Muốn hỏi người xem thêm ("Bạn đoán nó biết gì?") ở hàng 11 để kéo bình luận không?
+## Chờ người dùng
+1. Duyệt lời trên.
+2. Giọng Vietnamese_Serene_Man: tên này không có trong kho giọng Vibi tôi tìm được (chỉ thấy các giọng tiếng Việt khác như Trần Tùng, Trung Le, Cuong). Cần mã giọng hoặc tên model bên Vibi/MiniMax mà bạn đang dùng.
