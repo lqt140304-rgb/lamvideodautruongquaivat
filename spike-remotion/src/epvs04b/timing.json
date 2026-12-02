@@ -1271,38 +1271,38 @@
  },
  {
   "id": 83,
-  "audio": null,
-  "voice": 7.034,
-  "dur": 7.534,
+  "audio": "vo/83.mp3",
+  "voice": 5.407,
+  "dur": 5.907,
   "design": 7.534,
   "subs": [
    {
     "t0": 0.0,
-    "t1": 2.532,
+    "t1": 2.433,
     "text": "Chưa xem phần một? Video ở ngay đây."
    },
    {
-    "t0": 2.532,
-    "t1": 4.643,
+    "t0": 2.433,
+    "t1": 5.357,
     "text": "Còn trận rồng châu Âu đấu rồng"
    },
    {
-    "t0": 4.643,
-    "t1": 7.034,
+    "t0": 5.357,
+    "t1": 5.407,
     "text": "phương Đông thì nằm ngay bên cạnh."
    }
   ]
  },
  {
   "id": 84,
-  "audio": null,
-  "voice": 4.069,
-  "dur": 4.569,
+  "audio": "vo/84.mp3",
+  "voice": 3.161,
+  "dur": 3.661,
   "design": 4.569,
   "subs": [
    {
     "t0": 0.0,
-    "t1": 4.069,
+    "t1": 3.161,
     "text": "Đăng ký kênh để xem trận tiếp theo của Đấu Trường Quái Vật."
    }
   ]

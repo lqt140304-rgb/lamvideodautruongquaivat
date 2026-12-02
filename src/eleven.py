@@ -71,6 +71,7 @@ def call(path, body=None, accept="audio/mpeg"):
 # ---- Vibi (https://api.vibi.pro): same eleven_v3 voices on a separate credit pool. Use `--vibi vo ...` when ElevenLabs is out of quota.
 # Key: VIBI_API_KEY=... in .env (shown on vibi.pro/docs). Async: POST -> task id -> poll /v1/history/{id} -> download result.audio_url.
 VIBI = "https://api.vibi.pro/v1"
+UA = "Mozilla/5.0 (compatible; tts-client/1.0)"  # Cloudflare in front of Vibi answers 403 code 1010 to Python's default User-Agent
 
 
 def vibi_req(path, body=None):
@@ -79,7 +80,7 @@ def vibi_req(path, body=None):
     if not k:
         sys.exit("VIBI_API_KEY not found in .env")
     req = urllib.request.Request(VIBI + path, method="POST" if body is not None else "GET", data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"xi-api-key": k, "Content-Type": "application/json"})
+                                 headers={"xi-api-key": k, "Content-Type": "application/json", "User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
             return json.loads(r.read())
@@ -95,7 +96,7 @@ def vibi_tts(vid, text):
         time.sleep(2)
         t = vibi_req(f"/history/{task}")
         if t["status"] == "completed":
-            with urllib.request.urlopen(t["result"]["audio_url"], timeout=300) as r:
+            with urllib.request.urlopen(urllib.request.Request(t["result"]["audio_url"], headers={"User-Agent": UA}), timeout=300) as r:
                 return r.read()
         if t["status"] == "failed":
             sys.exit(f"Vibi task {task} failed: {t.get('error')}")
