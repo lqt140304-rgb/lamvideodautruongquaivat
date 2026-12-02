@@ -49,7 +49,7 @@ Quy tắc: mỗi câu tối đa một thẻ, cùng lắm 3 thẻ mỗi hàng; `[
 | 8 | Mở · kẹp | Kẹp giữa hai tường, côn cong | [tense] Ngưu rơi vào khe giữa hai bức tường đang khép, chống côn ngang người, côn cong dần. |
 | 9 | Mở · lao | Minotaur lao từ cuối hành lang | [serious] Cuối hành lang, Minotaur hạ sừng. [dramatic tone] Trúng cú này là hết trận. |
 | 10 | Mở · cười | Sừng khựng, Ngưu cười | [whispers] Vậy mà… [long pause] Ngưu Ma Vương lại cười. |
-| 11 | Mở · tua | Tua ngược, tỉ số về 0 – 0 | [curious] Hừm… nó biết điều gì mà Minotaur không biết? [short pause] [calm] Muốn hiểu thì phải tua lại, về lúc hai con vừa bước vào mê cung. |
+| 11 | Mở · tua | Tua ngược, tỉ số về 0 – 0 | [curious] Nó biết gì mà Minotaur không biết? Phải tua lại mới rõ. |
 | 12 | Mở · chủ sân | Minotaur giậm chân, chữ MINOTAUR | [storytelling] Một bên là Minotaur, kẻ sinh ra và lớn lên ngay trong mê cung này. [impressed] Nó thuộc từng ngã rẽ, từng viên gạch. |
 | 13 | Mở · khách | Ngưu giơ côn, chữ NGƯU MA VƯƠNG | [storytelling] Bên kia là Ngưu Ma Vương, yêu vương có bảy mươi hai phép biến hoá, [playful] muốn to thì to, muốn nhỏ thì nhỏ. |
 | 14 | Mở · mê cung | MazeAerial, cổng sập | [calm] Luật đơn giản thôi: sáu hiệp, ai thắng bốn hiệp trước thì thắng. [ominous] Và một khi cổng đã sập xuống, không ai được ra ngoài. |
