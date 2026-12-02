@@ -39,16 +39,16 @@ Quy tắc: mỗi câu tối đa một thẻ, cùng lắm 3 thẻ mỗi hàng; `[
 
 | số | tên | hình | lời đọc |
 |---|---|---|---|
-| 1 | Mở · đuổi | MoDau04 Chase | [tense] Tỉ số đang là ba một. [urgent] Ngưu Ma Vương bỏ chạy thục mạng, vì hai bên tường đang khép lại, còn Minotaur thì lao ra ngay sau lưng nó. |
-| 2 | Mở · lộn | MoDau04 Vault | [fast-paced] Minotaur đuổi kịp, định húc, [excited] thì Ngưu cắm côn xuống đất, lộn một vòng qua đầu nó. |
-| 3 | Mở · húc tường | Minotaur húc vỡ tường chắn | [excited] Minotaur không kịp dừng, thế là đâm sầm vào bức tường chắn đường. |
-| 4 | Mở · quật | Ngưu quật ngang | [quick] Ngưu Ma Vương chớp ngay cơ hội, quật ngang một côn… |
-| 5 | Mở · bắt côn | Minotaur tóm thân côn | [shocked] …nhưng Minotaur xoay người lại, tóm gọn thân côn bằng một tay. |
-| 6 | Mở · vung | Vung Ngưu bằng côn, hai cột gãy | [amazed] Và nó không buông. [excited] Nó vung luôn cây côn, kéo theo cả Ngưu Ma Vương đang bám ở đầu kia, quét gãy hai cây cột. |
-| 7 | Mở · ném | Ngưu bị ném về phía máy | [shouting] Rồi ném thẳng đi. |
-| 8 | Mở · kẹp | Kẹp giữa hai tường, côn cong | [tense] Ngưu rơi đúng vào khe giữa hai bức tường đang khép. Nó chỉ kịp chống côn ngang người, [worried] mà cây côn thì đang cong dần. |
-| 9 | Mở · lao | Minotaur lao từ cuối hành lang | [serious] Ở cuối hành lang, Minotaur hạ sừng xuống. [dramatic tone] Chỉ cần cú này trúng là hết trận. |
-| 10 | Mở · cười | Sừng khựng, Ngưu cười | [whispers] Vậy mà đúng lúc ấy… [long pause] Ngưu Ma Vương lại cười. |
+| 1 | Mở · đuổi | MoDau04 Chase | [tense] Ba một! [urgent] Ngưu chạy thục mạng, tường đang khép lại, mà Minotaur thì ngay sau lưng. |
+| 2 | Mở · lộn | MoDau04 Vault | [fast-paced] Ngưu chống côn, lộn qua đầu nó! |
+| 3 | Mở · húc tường | Minotaur húc vỡ tường chắn | [excited] Minotaur đâm sầm vào tường! |
+| 4 | Mở · quật | Ngưu quật ngang | [quick] Ngưu quật ngang một côn… |
+| 5 | Mở · bắt côn | Minotaur tóm thân côn | [shocked] nhưng Minotaur tóm gọn thân côn! |
+| 6 | Mở · vung | Vung Ngưu bằng côn, hai cột gãy | [amazed] Rồi vung luôn cả Ngưu, quét gãy hai cây cột. |
+| 7 | Mở · ném | Ngưu bị ném về phía máy | [shouting] Ném! |
+| 8 | Mở · kẹp | Kẹp giữa hai tường, côn cong | [tense] Ngưu rơi vào khe giữa hai bức tường đang khép, chống côn ngang người, côn cong dần. |
+| 9 | Mở · lao | Minotaur lao từ cuối hành lang | [serious] Cuối hành lang, Minotaur hạ sừng. [dramatic tone] Trúng cú này là hết trận. |
+| 10 | Mở · cười | Sừng khựng, Ngưu cười | [whispers] Vậy mà… [long pause] Ngưu Ma Vương lại cười. |
 | 11 | Mở · tua | Tua ngược, tỉ số về 0 – 0 | [curious] Hừm… nó biết điều gì mà Minotaur không biết? [short pause] [calm] Muốn hiểu thì phải tua lại, về lúc hai con vừa bước vào mê cung. |
 | 12 | Mở · chủ sân | Minotaur giậm chân, chữ MINOTAUR | [storytelling] Một bên là Minotaur, kẻ sinh ra và lớn lên ngay trong mê cung này. [impressed] Nó thuộc từng ngã rẽ, từng viên gạch. |
 | 13 | Mở · khách | Ngưu giơ côn, chữ NGƯU MA VƯƠNG | [storytelling] Bên kia là Ngưu Ma Vương, yêu vương có bảy mươi hai phép biến hoá, [playful] muốn to thì to, muốn nhỏ thì nhỏ. |
