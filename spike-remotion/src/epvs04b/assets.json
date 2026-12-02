@@ -1,4 +1,42 @@
 {
- "sfx": [],
- "music": []
+ "sfx": [
+  "arena_logo",
+  "ceiling_grit_fall",
+  "column_break",
+  "flies_swarm",
+  "gallop_stone",
+  "gate_slam",
+  "gear_grind",
+  "giant_step",
+  "hit_body",
+  "hit_horn",
+  "hit_staff",
+  "paper_rip",
+  "power_charge",
+  "rubble_shift",
+  "seal_stamp",
+  "smoke_poof",
+  "staff_whoosh",
+  "stone_scrape_horn",
+  "stone_scrape_staff",
+  "tape_rewind",
+  "title_slam",
+  "wall_collapse_chain",
+  "wall_crack_spread",
+  "whirlwind_stone"
+ ],
+ "music": [
+  "m10_clash",
+  "m11_verdict",
+  "m12_outro",
+  "m1_recap",
+  "m2_reveal",
+  "m3_transform",
+  "m4_rooftop",
+  "m5_collapse",
+  "m6_rubble",
+  "m7_breath",
+  "m8_giant",
+  "m9_bloodline"
+ ]
 }

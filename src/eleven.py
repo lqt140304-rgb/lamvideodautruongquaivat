@@ -336,6 +336,23 @@ MUSIC["vs04a"] = {
 }
 
 
+# vs04b (part 2): scene ids = rows of KICH-BAN-vs04b-phan2-dap-nat-me-cung.md; Minotaur = Greek/Minoan mood, Ngưu Ma Vương = East Asian (Journey to the West).
+MUSIC["vs04b"] = {
+    "m1_recap": ("tense dark recap sting, quick pulsing low strings and a heartbeat drum building to one hard hit, stone labyrinth, no vocals", list(range(1, 6))),
+    "m2_reveal": ("quiet suspense turning to release, hushed low strings then a single sunbeam of warm strings as a ceiling cracks open, mysterious hope, restrained under narration, no vocals", list(range(6, 13))),
+    "m3_transform": ("heroic East Asian transformation theme, erhu and taiko drums rising into a golden brass and gong swell, a monkey-king era demon lord ascending, majestic, no vocals", list(range(13, 17))),
+    "m4_rooftop": ("precarious tense score, thin plucked strings and ticking wood percussion, fighting on narrow wall tops high above a maze, one wrong step falls, no vocals", list(range(17, 22))),
+    "m5_collapse": ("epic destructive climax, huge taiko and low brass hits as a labyrinth collapses wall after wall, rolling thunder drums, then light breaking through, no vocals", list(range(22, 28))),
+    "m6_rubble": ("fast driving battle score, urgent percussion and strings, a fight over broken stone rubble, cunning reversals, East Asian and Greek blend, no vocals", list(range(28, 44))),
+    "m7_breath": ("sparse quiet anticipation between rounds, soft piano and low sustained strings, two exhausted fighters breathing, restrained, no vocals", list(range(44, 47))),
+    "m8_giant": ("massive heavy score for a giant white bull stomping, deep slow drums and low brass, ground shaking, then scrappy agile strings for a small fighter dodging, no vocals", list(range(47, 58))),
+    "m9_bloodline": ("ocean-blue mythic transformation, rushing water textures in strings, deep sea drums and rising brass, a sea god's bloodline awakening, building to an earthquake hit, no vocals", list(range(58, 63))),
+    "m10_clash": ("fierce final clash score, volcanic fire brass against rolling ocean strings, pounding taiko, two forces pushing against each other, climax, no vocals", list(range(63, 73))),
+    "m11_verdict": ("resolving cinematic score turning warm and reflective, a hush of quiet then gentle strings and soft brass, the victor kneels by the fallen, respectful, no vocals", list(range(73, 83))),
+    "m12_outro": ("light friendly cinematic outro, warm strings and a small bright brass sting, inviting and hopeful, soft ending loop for an end screen, no vocals", list(range(83, 87))),
+}
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "voices":
