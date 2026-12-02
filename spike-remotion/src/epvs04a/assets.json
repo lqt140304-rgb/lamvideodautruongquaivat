@@ -25,5 +25,11 @@
   "wall_crack_spread",
   "whirlwind_stone"
  ],
- "music": []
+ "music": [
+  "m1_open",
+  "m2_round1",
+  "m3_round2",
+  "m4_round3_4",
+  "m5_cliff"
+ ]
 }

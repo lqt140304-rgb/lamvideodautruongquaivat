@@ -3,7 +3,7 @@ import type {Episode, Timing} from '../episode';
 import type {SceneProps} from '../scenes/types';
 import timing from './timing.json';
 import assets from './assets.json';
-import {PARTS, SFX} from './audio';
+import {MUSIC, PARTS, SFX} from './audio';
 
 const ALL: Record<number, React.FC<SceneProps>> = Object.assign({}, ...PARTS.map(p => p.SCENES));
 // Scenes not built yet show a card with their number.
@@ -11,7 +11,7 @@ const todo = (n: number): React.FC<SceneProps> => ({f}) => createElement('div', 
 
 export const EPVS04A: Episode = {
   id: 'vs04a', header: 'ĐẤU TRƯỜNG QUÁI VẬT · TRẬN #02 · PHẦN 1',
-  timing: timing as Timing[], assets, sfx: SFX, music: [],
+  timing: timing as Timing[], assets, sfx: SFX, music: MUSIC,
   scenes: Array.from({length: Math.max(...timing.map(s => s.id))}, (_, i) => ALL[i + 1] ?? todo(i + 1)),
   hook: true, duck: 0.35, sfxGain: 0.4, width: 1920, height: 1080,
 };
