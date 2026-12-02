@@ -20,6 +20,9 @@ SCRIPTS = {"001": "KICH-BAN-001-v2-ke-chuyen.md", "002": "KICH-BAN-002-rong-phuo
            # vs04 split in two parts (2026-12-02)
            "vs04a": "docs/de-xuat-vs03-vs04/KICH-BAN-vs04a-v2-ke-chuyen.md",
            "vs04b": "docs/de-xuat-vs03-vs04/KICH-BAN-vs04b-phan2-dap-nat-me-cung.md"}
+VIBI_ON = "--vibi" in sys.argv
+if VIBI_ON:
+    sys.argv.remove("--vibi")
 if "--ep" in sys.argv:
     i = sys.argv.index("--ep")
     EP = sys.argv[i + 1]
@@ -63,6 +66,40 @@ def call(path, body=None, accept="audio/mpeg"):
             return r.read()
     except urllib.error.HTTPError as e:
         sys.exit(f"ElevenLabs {path} -> HTTP {e.code}: {e.read()[:400].decode(errors='replace')}")
+
+
+# ---- Vibi (https://api.vibi.pro): same eleven_v3 voices on a separate credit pool. Use `--vibi vo ...` when ElevenLabs is out of quota.
+# Key: VIBI_API_KEY=... in .env (shown on vibi.pro/docs). Async: POST -> task id -> poll /v1/history/{id} -> download result.audio_url.
+VIBI = "https://api.vibi.pro/v1"
+
+
+def vibi_req(path, body=None):
+    env = ROOT / ".env"
+    k = next((l.split("=", 1)[1].strip().strip('"') for l in env.read_text(encoding="utf-8").splitlines() if l.strip().lstrip("﻿").startswith("VIBI_API_KEY=")), None) if env.exists() else None
+    if not k:
+        sys.exit("VIBI_API_KEY not found in .env")
+    req = urllib.request.Request(VIBI + path, method="POST" if body is not None else "GET", data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"xi-api-key": k, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Vibi {path} -> HTTP {e.code}: {e.read()[:400].decode(errors='replace')}")
+
+
+def vibi_tts(vid, text):
+    import time
+    task = vibi_req(f"/text-to-speech/{vid}", {"text": text, "model_id": TTS["model_id"], "language_code": TTS["language_code"],
+                                               "voice_settings": {"stability": TTS["voice_settings"]["stability"]}})["id"]
+    for _ in range(150):  # 5 min
+        time.sleep(2)
+        t = vibi_req(f"/history/{task}")
+        if t["status"] == "completed":
+            with urllib.request.urlopen(t["result"]["audio_url"], timeout=300) as r:
+                return r.read()
+        if t["status"] == "failed":
+            sys.exit(f"Vibi task {task} failed: {t.get('error')}")
+    sys.exit(f"Vibi task {task} timed out")
 
 
 def save(p: Path, data: bytes):
@@ -279,8 +316,13 @@ def main():
         for i, text in enumerate(lines(), 1):
             p = PUB / "vo" / f"{i:02d}.mp3"
             if i in only and text and not p.exists():  # silent rows have no narration
-                save(p, call(f"/text-to-speech/{vid}?output_format=mp3_44100_128", {
+                save(p, vibi_tts(vid, text) if VIBI_ON else call(f"/text-to-speech/{vid}?output_format=mp3_44100_128", {
                     **TTS, "text": text}))
+    elif cmd == "vibi":  # python eleven.py vibi [SEARCH]: credit balance + shared-voice search (to find the voice id Vibi knows)
+        print("credits:", vibi_req("/auth/me")["credit_balance"])
+        if len(sys.argv) > 2:
+            for v in vibi_req("/shared-voices?page_size=10&search=" + urllib.request.quote(" ".join(sys.argv[2:])))["voices"]:
+                print(v["voice_id"], "|", v["name"], "|", v.get("language"), "|", v.get("accent"))
     elif cmd == "sfx":
         for name, (prompt, sec) in SFX[EP].items():
             raw, p = PUB / "sfx_raw" / f"{name}.mp3", PUB / "sfx" / f"{name}.mp3"

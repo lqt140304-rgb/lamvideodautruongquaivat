@@ -40,6 +40,7 @@ Người dùng viết tiếng Việt: trả lời bằng tiếng Việt.
    - Tập mới: thêm id vào `SCRIPTS` của cả `eleven.py` lẫn `timing_v2.py`, và vào `SILENT_STRETCH` nếu là tập đối đầu. Câu giữ nguyên chữ của tập cũ thì chép file giọng cũ sang đúng số hàng mới, không tạo lại.
 2. `python src/eleven.py --ep <id> vo|sfx|music`: tạo giọng đọc ElevenLabs (Nhật Phong, mã `6adFm46eyy74snVn6YrT`), tiếng động, nhạc.
    - Hạn mức tài khoản có hạn (131.000 credit; khoảng 110 câu của vs04a và vs04b dùng gần hết). Trước lô lớn, ước số ký tự cần tạo. Hết hạn mức thì lệnh dừng với lỗi `quota_exceeded`: ghi lại các hàng còn thiếu và lệnh chạy lại vào `DUNG-<id>.md`.
+   - Hết hạn mức ElevenLabs thì dùng Vibi (cùng `eleven_v3`, kho credit riêng): thêm `VIBI_API_KEY=...` vào `.env` (khoá hiện ở vibi.pro/docs; người dùng tự thêm, không in ra). `python src/eleven.py vibi "Nhật Phong"` in số credit và mã giọng Vibi biết; `python src/eleven.py --vibi --ep <id> vo <VOICE_ID> [hàng…]` tạo giọng qua Vibi (bất đồng bộ, tự chờ). Chưa thử với khoá thật: thử 3–5 hàng, nghe so với giọng đã có trước khi tạo cả tập.
    - File giọng từ hàng 100 trở đi tên 3 chữ số (`116.mp3`); `timing_v2` đọc đúng.
    - Tiếng động thường được làm dịu (SOFTEN). Tiếng đòn đánh vs01 dùng chuỗi PUNCH (bảng `FILTERS`).
   - Tiếng động và nhạc KHÔNG được lấn giọng đọc (người dùng: vs01 bị chê tiếng động to, lấn giọng). Từ vs04 bật `duck` trong `ep<id>/index.ts` (gợi ý `duck: 0.35`): tiếng động và nhạc tự hạ khi có lời (`voiceK` trong `Short.tsx`). Tập cũ không bật, giữ nguyên.
