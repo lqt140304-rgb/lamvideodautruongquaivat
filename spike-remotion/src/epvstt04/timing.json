@@ -1,0 +1,180 @@
+[
+ {
+  "id": 1,
+  "audio": "vo/01.mp3",
+  "voice": 4.389,
+  "dur": 4.889,
+  "design": 4.431,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 4.389,
+    "text": "Đang thua ba một, vậy mà nó lại cười? Để tôi kể cho nghe."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "audio": "vo/02.mp3",
+  "voice": 2.508,
+  "dur": 3.008,
+  "design": 3.052,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.508,
+    "text": "Ngưu chống côn, lộn qua đầu Minotaur!"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "audio": "vo/03.mp3",
+  "voice": 2.508,
+  "dur": 3.008,
+  "design": 3.052,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.508,
+    "text": "Minotaur lao theo, đâm sầm vào tường!"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "audio": "vo/04.mp3",
+  "voice": 1.149,
+  "dur": 1.649,
+  "design": 1.466,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.149,
+    "text": "Ngưu quật trả…"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "audio": "vo/05.mp3",
+  "voice": 1.567,
+  "dur": 2.067,
+  "design": 1.948,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 1.567,
+    "text": "nhưng côn bị tóm gọn!"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "audio": "vo/06.mp3",
+  "voice": 3.161,
+  "dur": 3.661,
+  "design": 3.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.161,
+    "text": "Minotaur vung luôn cả Ngưu, quét gãy hai cây cột."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "audio": "vo/07.mp3",
+  "voice": 0.757,
+  "dur": 1.257,
+  "design": 0.776,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 0.757,
+    "text": "Ném!"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "audio": "vo/08.mp3",
+  "voice": 3.082,
+  "dur": 3.582,
+  "design": 3.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.082,
+    "text": "Giờ Ngưu bị kẹp giữa hai bức tường, côn cong dần."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "audio": "vo/09.mp3",
+  "voice": 3.971,
+  "dur": 4.471,
+  "design": 4.569,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.632,
+    "text": "Cuối hành lang, Minotaur hạ sừng."
+   },
+   {
+    "t0": 2.632,
+    "t1": 3.971,
+    "text": "Trúng cú này là hết trận."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "audio": "vo/10.mp3",
+  "voice": 4.049,
+  "dur": 4.549,
+  "design": 1.879,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 4.049,
+    "text": "Vậy mà… nó lại cười."
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "audio": "vo/11.mp3",
+  "voice": 2.273,
+  "dur": 2.773,
+  "design": 2.845,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 2.273,
+    "text": "Nó biết gì mà Minotaur không biết?"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "audio": "vo/12.mp3",
+  "voice": 4.049,
+  "dur": 4.549,
+  "design": 4.155,
+  "subs": [
+   {
+    "t0": 0.0,
+    "t1": 3.164,
+    "text": "Xem trận đầy đủ, Phần một, trên YouTube."
+   },
+   {
+    "t0": 3.164,
+    "t1": 4.049,
+    "text": "Link ở dưới."
+   }
+  ]
+ }
+]

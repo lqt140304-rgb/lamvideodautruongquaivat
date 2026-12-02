@@ -2,12 +2,12 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {COLD_OPEN_ROWS, ColdOpenAt} from './ColdOpen';
-import timing from './tiktok-timing.json'; // frozen copy of vs04a rows 1-10 (voice v1): vs04a voice is regenerated for the v2 script
+import timing from '../epvstt04/timing.json'; // TikTok script vstt04: rows 1-10 fight, 11 freeze (hook), 12 end card
 
 const INK = '#1a0d08', HOT = '#ffcf3a', RED = '#c22a1e', CREAM = '#fff3c9';
-const ROWS = (timing as {dur: number; audio: string; subs: {text: string}[]}[]).slice(0, 10);
+const ROWS = (timing as {dur: number; audio: string; subs: {t0: number; t1: number; text: string}[]}[]);
 const STARTS = ROWS.reduce<number[]>((a, r) => [...a, a[a.length - 1] + Math.round(r.dur * 30)], [0]);
-const VO_END = STARTS[10], FREEZE = 36, CARD = 90, CARD_AT = VO_END + FREEZE;
+const VO_END = STARTS[10], FREEZE = STARTS[11] - STARTS[10], CARD = STARTS[12] - STARTS[11] + 24, CARD_AT = STARTS[11];
 export const TIKTOK_VS04_FRAMES = CARD_AT + CARD;
 // action centre x (in 1920 frame) and zoom per row; zoom >= 1.78 so the 1080-tall scene fills 1920 tall
 const CAM: [number, number][] = [[960, 1.9], [900, 1.9], [820, 1.85], [620, 1.85], [960, 1.9], [960, 1.9], [960, 1.8], [960, 1.8], [960, 1.9], [960, 2.2]];
@@ -94,7 +94,7 @@ export const TikTokVS04: React.FC = () => {
   const push = f >= VO_END ? interpolate(f - VO_END, [0, FREEZE + CARD], [0, .5], clamp) : 0, z = cam.z + push, half = 540 / z, x = Math.min(1920 - half, Math.max(half, cam.x));
   const card = f >= CARD_AT, frz = f - VO_END;
   return <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>
-    {ROWS.map((r, i) => <Sequence key={i} from={STARTS[i]} durationInFrames={STARTS[i + 1] - STARTS[i]}><Audio src={staticFile(`epvs04/tiktok-${r.audio}`)} /></Sequence>)}
+    {ROWS.map((r, i) => <Sequence key={i} from={STARTS[i]} durationInFrames={STARTS[i + 1] - STARTS[i]}><Audio src={staticFile(`epvstt04/${r.audio}`)} /></Sequence>)}
     {SFX.map(([i, n, v]) => <Sequence key={n} from={STARTS[i]}><Audio src={staticFile(`epvs04/sfx/${n}.mp3`)} volume={v} /></Sequence>)}
     <Sequence from={VO_END}><Audio src={staticFile('epvs04/sfx/paper_rip.mp3')} volume={.5} /></Sequence>
     <Sequence from={CARD_AT}><Audio src={staticFile('epvs04/sfx/arena_logo.mp3')} volume={.6} /></Sequence>
@@ -109,7 +109,8 @@ export const TikTokVS04: React.FC = () => {
       <svg width={1080} height={1920} style={{position: 'absolute'}}><g transform={`translate(540 520) scale(${interpolate(frz, [0, 5], [1.8, 1], clamp)})`}><Words lines={['NÓ CƯỜI?!']} size={150} hot={0} /></g></svg>
     </>}
     {!card && <Hook f={f} />}
-    {f < VO_END && <Caption text={ROWS[row].subs[0].text} age={age} />}
+    {f < VO_END && <Caption text={(ROWS[row].subs.filter(s => age / 30 >= s.t0).pop() ?? ROWS[row].subs[0]).text} age={age - Math.round((ROWS[row].subs.filter(s => age / 30 >= s.t0).pop() ?? ROWS[row].subs[0]).t0 * 30)} />}
+    {f >= VO_END && !card && <Caption text={ROWS[10].subs[0].text} age={frz} />}
     {card && <Card f={f - CARD_AT} />}
   </AbsoluteFill>;
 };
